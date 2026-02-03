@@ -35,9 +35,11 @@ PatchAt\1:
 .ends
 .endm
 
+.function colour(r,g,b) (r+(g<<2)+(b<<4))
+
 ; Change road colour from dark teal ($14) to grey ($15)
-.define ROAD $15
-.define LINE $3f
+.define ROAD colour(1,1,1); $15
+.define LINE colour(3,3,3); $3f
 .org $138a
 .section "Road lines cycling palette" overwrite
 .dsb 4 ROAD
@@ -50,7 +52,7 @@ PatchAt\1:
 .org $3d9a
 .section "Main palettes" overwrite
 ; Plain bytes are copied from the original
-Palette1:
+InGamePalette:
 ; Background:
 .db $14, $04, $08, $0C, $3F, $3F, $03, $03
 .dsb 4 LINE
@@ -60,7 +62,7 @@ Palette1:
 .db $2A, $34 ; change here, was $27, $30 = pink, blue; now grey, lighter blue
 .db $08, $00, $03, $0F, $15
 
-Palette2:
+TitleScreenPalette:
 ; Background:
 .db $00, $04, $08, $0C, $15, $15, $15, $19, $3F, $19, $3F, $3F, $00, $03
 .db $3e ; was $0F
@@ -69,7 +71,7 @@ Palette2:
 .db $00, $3F
 .db $3e, $3a ; was $29, $25
 .db $15, $14, $10, $00
-.db $3e ; was $0F
+.db $3e ; was $0F = yellow
 .db $27, $30, $08, $00, $03, $3F, $00
 
 Palette3:
