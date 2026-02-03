@@ -27,6 +27,14 @@ PatchAt\1:
 .ends
 .endm
 
+.macro PatchB args _address, _value
+.org _address
+.section "Auto patch @ \1" overwrite
+PatchAt\1:
+  .db _value
+.ends
+.endm
+
 ; Change road colour from dark teal ($14) to grey ($15)
 .define ROAD $15
 .define LINE $3f
@@ -119,3 +127,48 @@ TitleScreenLogoTiles: .incbin "TitleScreenLogoTiles.pscompr"
 .ends
 
   PatchW $3ba+1 TitleScreenLogoTiles
+
+; Sprite X, Y fixups
+; These lack explanation...
+  PatchB $26BF $F0
+  PatchB $26D3 $F0
+  PatchB $26D8 $F0
+  PatchB $26DB $F8
+  PatchB $26F5 $01
+  PatchB $26F8 $09
+  PatchB $2705 $F6
+  PatchB $2708 $EE
+  PatchB $270B $E6
+  PatchB $2717 $F8
+  PatchB $271A $F0
+  PatchB $271D $E8
+  PatchB $2734 $03
+  PatchB $2737 $0B
+  PatchB $273A $13
+  PatchB $2746 $02
+  PatchB $2749 $09
+  PatchB $274C $11
+  PatchB $2750 $F6
+  PatchB $2753 $EE
+  PatchB $2756 $E6
+  PatchB $2768 $F8
+  PatchB $276B $F0
+  PatchB $276E $E8
+  PatchB $2772 $F6
+  PatchB $2775 $EE
+  PatchB $2778 $E6
+  PatchB $2784 $F8
+  PatchB $2787 $F0
+  PatchB $278A $E8
+  PatchB $27D3 $03
+  PatchB $27D6 $0B
+  PatchB $27D9 $13
+  PatchB $27E5 $02
+  PatchB $27E8 $09
+  PatchB $27EB $11
+  PatchB $27EF $03
+  PatchB $27F2 $0B
+  PatchB $27F5 $13
+  PatchB $2807 $02
+  PatchB $280A $09
+  PatchB $280D $12
