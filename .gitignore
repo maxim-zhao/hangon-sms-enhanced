@@ -1,0 +1,8 @@
+auto.makefile
+*.bin
+*.pscompr
+*.bmp
+linkfile
+*.sms
+*.o
+*.sym

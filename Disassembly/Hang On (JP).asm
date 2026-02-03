@@ -1,0 +1,7171 @@
+; This disassembly was created using Emulicious (https://www.emulicious.net)
+.MEMORYMAP
+SLOTSIZE $4000
+SLOT 0 $0000
+SLOT 1 $4000
+SLOT 2 $8000
+DEFAULTSLOT 2
+.ENDME
+.ROMBANKMAP
+BANKSTOTAL 2
+BANKSIZE $4000
+BANKS 2
+.ENDRO
+
+.enum $C000 export
+_RAM_C000_GameState db
+_RAM_C001_ db
+_RAM_C002_ db
+.ende
+
+.enum $C004 export
+_RAM_C004_ dw
+_RAM_C006_ db
+_RAM_C007_ db
+.ende
+
+.enum $C00C export
+_RAM_C00C_ db
+_RAM_C00D_ db
+.ende
+
+.enum $C010 export
+_RAM_C010_ db
+_RAM_C011_ db
+.ende
+
+.enum $C013 export
+_RAM_C013_ db
+.ende
+
+.enum $C015 export
+_RAM_C015_ db
+.ende
+
+.enum $C01A export
+_RAM_C01A_ db
+.ende
+
+.enum $C022 export
+_RAM_C022_ db
+_RAM_C023_ dw
+.ende
+
+.enum $C026 export
+_RAM_C026_ db
+.ende
+
+.enum $C02A export
+_RAM_C02A_ dw
+.ende
+
+.enum $C02D export
+_RAM_C02D_ db
+.ende
+
+.enum $C030 export
+_RAM_C030_ dw
+.ende
+
+.enum $C033 export
+_RAM_C033_ db
+_RAM_C034_ db
+.ende
+
+.enum $C044 export
+_RAM_C044_ db
+_RAM_C045_ db
+.ende
+
+.enum $C048 export
+_RAM_C048_ db
+_RAM_C049_ db
+_RAM_C04A_ db
+_RAM_C04B_ db
+.ende
+
+.enum $C04D export
+_RAM_C04D_ dw
+.ende
+
+.enum $C051 export
+_RAM_C051_ dw
+_RAM_C053_ db
+.ende
+
+.enum $C057 export
+_RAM_C057_ dw
+.ende
+
+.enum $C05A export
+_RAM_C05A_ db
+_RAM_C05B_ db
+_RAM_C05C_ dw
+_RAM_C05E_ db
+.ende
+
+.enum $C060 export
+_RAM_C060_ db
+_RAM_C061_ db
+_RAM_C062_ db
+_RAM_C063_ db
+_RAM_C064_ db
+_RAM_C065_ db
+_RAM_C066_ db
+_RAM_C067_ db
+_RAM_C068_ db
+_RAM_C069_ db
+_RAM_C06A_ db
+.ende
+
+.enum $C06C export
+_RAM_C06C_ db
+_RAM_C06D_ db
+_RAM_C06E_ db
+_RAM_C06F_ dw
+_RAM_C071_ db
+_RAM_C072_ db
+_RAM_C073_ db
+_RAM_C074_ db
+_RAM_C075_ db
+.ende
+
+.enum $C078 export
+_RAM_C078_ db
+_RAM_C079_ db
+.ende
+
+.enum $C100 export
+_RAM_C100_ db
+_RAM_C101_ dw
+.ende
+
+.enum $C104 export
+_RAM_C104_ db
+.ende
+
+.enum $C107 export
+_RAM_C107_ db
+_RAM_C108_ dw
+_RAM_C10A_ dw
+.ende
+
+.enum $C110 export
+_RAM_C110_ dsb $9
+.ende
+
+.enum $C11C export
+_RAM_C11C_ dsb $3
+_RAM_C11F_ dw
+.ende
+
+.enum $C130 export
+_RAM_C130_ db
+.ende
+
+.enum $C13F export
+_RAM_C13F_ db
+_RAM_C140_ db
+.ende
+
+.enum $C150 export
+_RAM_C150_ db
+.ende
+
+.enum $C15F export
+_RAM_C15F_ dw
+.ende
+
+.enum $C173 export
+_RAM_C173_ dw
+.ende
+
+.enum $C193 export
+_RAM_C193_ dw
+.ende
+
+.enum $C250 export
+_RAM_C250_ dsb $20
+_RAM_C270_ dsb $9
+.ende
+
+.enum $C290 export
+_RAM_C290_ db
+.ende
+
+.enum $C2B0 export
+_RAM_C2B0_ dsb $9
+.ende
+
+.enum $C2F0 export
+_RAM_C2F0_ db
+_RAM_C2F1_ db
+_RAM_C2F2_ db
+_RAM_C2F3_ db
+_RAM_C2F4_ db
+_RAM_C2F5_ dw
+_RAM_C2F7_ db
+.ende
+
+.enum $C300 export
+_RAM_C300_ db
+_RAM_C301_ db
+_RAM_C302_ db
+.ende
+
+.enum $C304 export
+_RAM_C304_ db
+.ende
+
+.enum $C306 export
+_RAM_C306_ db
+.ende
+
+.enum $C308 export
+_RAM_C308_ db
+_RAM_C309_ db
+_RAM_C30A_ db
+_RAM_C30B_ db
+_RAM_C30C_ db
+_RAM_C30D_ db
+_RAM_C30E_ dw
+_RAM_C310_ db
+_RAM_C311_ db
+_RAM_C312_ db
+_RAM_C313_ db
+_RAM_C314_ db
+_RAM_C315_ db
+_RAM_C316_ db
+_RAM_C317_ db
+_RAM_C318_ db
+_RAM_C319_ db
+_RAM_C31A_ db
+_RAM_C31B_ db
+_RAM_C31C_ db
+_RAM_C31D_ db
+.ende
+
+.enum $C31F export
+_RAM_C31F_ db
+_RAM_C320_ db
+.ende
+
+.enum $C380 export
+_RAM_C380_ db
+.ende
+
+.enum $C3C0 export
+_RAM_C3C0_ db
+.ende
+
+.enum $C3E0 export
+_RAM_C3E0_ db
+.ende
+
+.enum $C400 export
+_RAM_C400_ db
+_RAM_C401_ db
+.ende
+
+.enum $C436 export
+_RAM_C436_ db
+.ende
+
+.enum $C43F export
+_RAM_C43F_ db
+_RAM_C440_ db
+.ende
+
+.enum $C442 export
+_RAM_C442_ db
+.ende
+
+.enum $C4C0 export
+_RAM_C4C0_ db
+_RAM_C4C1_ db
+.ende
+
+.enum $C4C3 export
+_RAM_C4C3_ db
+_RAM_C4C4_ db
+_RAM_C4C5_ db
+_RAM_C4C6_ db
+.ende
+
+.enum $C4D0 export
+_RAM_C4D0_ dsb $2a
+.ende
+
+.enum $C500 export
+_RAM_C500_ dsb $5f
+_RAM_C55F_ db
+_RAM_C560_ db
+.ende
+
+.enum $C57E export
+_RAM_C57E_ db
+.ende
+
+.enum $C5BF export
+_RAM_C5BF_ db
+.ende
+
+.enum $C600 export
+_RAM_C600_ dsb $5f
+_RAM_C65F_ db
+.ende
+
+.enum $C680 export
+_RAM_C680_ db
+.ende
+
+.enum $C700 export
+_RAM_C700_ db
+.ende
+
+.enum $C880 export
+_RAM_C880_ db
+.ende
+
+.enum $CA80 export
+_RAM_CA80_ db
+.ende
+
+.enum $CD03 export
+_RAM_CD03_ db
+.ende
+
+.enum $CD40 export
+_RAM_CD40_ db
+.ende
+
+.enum $D000 export
+_RAM_D000_ db
+.ende
+
+.enum $D700 export
+_RAM_D700_ db
+.ende
+
+.enum $D7E0 export
+_RAM_D7E0_ db
+.ende
+
+.enum $D8A0 export
+_RAM_D8A0_ db
+.ende
+
+; Ports
+.define Port_PSG $7F
+.define Port_VDPData $BE
+.define Port_VDPAddress $BF
+.define _PORT_DE_ $DE
+.define _PORT_DF_ $DF
+
+; Input Ports
+.define Port_VCounter $7E
+.define Port_VDPStatus $BF
+.define Port_IOPort1 $DC
+
+.BANK 0 SLOT 0
+.ORG $0000
+
+	di
+	im 1
+	ld sp, $DFFE
+	jr _LABEL_71_
+
+_LABEL_8_:
+	ei
+	ld hl, _RAM_C002_
+-:
+	ld a, (hl)
+	or a
+	jr z, -
+	xor a
+	ld (hl), a
+	ld (_RAM_C02D_), a
+	ret
+
+; Data from 16 to 17 (2 bytes)
+.db $48, $4F
+
+VDPAddressToHL:
+	ld a, l
+	out (Port_VDPAddress), a
+	ld a, h
+	out (Port_VDPAddress), a
+	ret
+
+; Data from 1F to 1F (1 bytes)
+.db $FF
+
+WriteDataToVDP:
+; de = address
+; hl = data
+; b = count
+	ex de, hl
+	rst $18	; VDPAddressToHL
+	ex (sp), hl ; delay?
+	ex (sp), hl
+	ex de, hl
+	ld c, Port_VDPData
+-:
+	outi
+	jr nz, -
+	ret
+
+; Data from 2C to 2F (4 bytes)
+.db $21, $42, $25, $5E
+
+_LABEL_30_:
+	ei
+	ld hl, _RAM_C002_
+-:
+	ld a, (hl)
+	or a
+	jr +
+
+_LABEL_38_:
+	push af
+	in a, (Port_VDPStatus)
+	or a
+	jp p, _RAM_C4D0_	; Code is loaded from _LABEL_37E_
+	jp _LABEL_1A0_
+
+_LABEL_42_:
+	ld a, $9F
+	out (Port_PSG), a
+	ld a, $BF
+	out (Port_PSG), a
+	ld a, $DF
+	out (Port_PSG), a
+	ld a, $FF
+	out (Port_PSG), a
+	ret
+
+_LABEL_53_:
+	call _LABEL_42_
+	ld a, (_RAM_C02D_)
+	or a
+	jr nz, _LABEL_53_
+	jp _LABEL_161_
+
++:
+	jp z, -
+	ld (hl), $00
+	ret
+
+; Data from 65 to 65 (1 bytes)
+.db $FF
+
+	push af
+	ld a, (_RAM_C02D_)
+	cpl
+	ld (_RAM_C02D_), a
+_LABEL_6E_:
+	pop af
+	retn
+
+_LABEL_71_:
+	call _LABEL_42_
+  ; Detect RAM size for SG-1000 easter egg
+	ld a, $AA
+	ld (_RAM_D000_), a
+	ld a, $55
+	ld (_RAM_C000_GameState), a
+	ld a, (_RAM_D000_)
+	cp $55
+	jp z, _LABEL_7F1D_
+	ld hl, _RAM_C000_GameState
+	ld de, _RAM_C000_GameState + 1
+	ld bc, $1FFF
+	ld (hl), l
+	ldir
+	ld hl, _LABEL_37E_	; Loading Code into RAM
+	ld de, _RAM_C4D0_
+	ld bc, $002A
+	ldir
+	ld a, $92
+	out (_PORT_DF_), a
+	xor a
+	out (_PORT_DE_), a
+	in a, (_PORT_DE_)
+	ld (_RAM_C4C4_), a
+	call _LABEL_7FE_
+	call _LABEL_6F3_
+	ld a, $04
+	ld (_RAM_C000_GameState), a
+	ld a, $FF
+	ld (_RAM_C015_), a
+	ld a, $00
+	ld (_RAM_C4C0_), a
+_LABEL_BE_:
+	call _LABEL_6CC_
+	call _LABEL_42_
+	ld a, (_RAM_C015_)
+	push af
+	ld hl, (_RAM_C004_)
+	push hl
+	ld a, (_RAM_C006_)
+	ld hl, _RAM_C001_
+	ld de, _RAM_C001_ + 1
+	ld bc, $04BE
+	ld (hl), $00
+	ldir
+	ld hl, _RAM_C500_
+	ld de, _RAM_C500_ + 1
+	ld bc, $01FF
+	ld (hl), l
+	ldir
+	pop hl
+	ld (_RAM_C004_), hl
+	ld (_RAM_C006_), a
+	pop af
+	ld (_RAM_C015_), a
+	call _LABEL_4131_
+	call _LABEL_3A8_
+	call _LABEL_29A_
+	di
+	call _LABEL_6CC_
+	call _LABEL_67F_
+	call _LABEL_9D5_
+	call _LABEL_3532_
+	xor a
+	call _LABEL_3D77_
+_LABEL_10D_:
+	ld a, (_RAM_C010_)
+	add a, $31
+	ld de, $7838
+	call _LABEL_24FC_
+	ld hl, $0004
+	ld (_RAM_C060_), hl
+	ld hl, $0000
+	ld (_RAM_C31A_), hl
+	xor a
+	ld (_RAM_C301_), a
+	ld (_RAM_C011_), a
+	ld (_RAM_C2F2_), a
+	ld bc, $7680
+	call _LABEL_63F_
+	ld a, (_RAM_C000_GameState)
+	and $04
+	jr nz, +
+	call _LABEL_3659_
+	call _LABEL_6D7_
+	rst $08	; _LABEL_8_
+	call _LABEL_2509_
+-:
+	rst $08	; _LABEL_8_
+	ld a, (_RAM_C015_)
+	or a
+	jp nz, _LABEL_BE_
+	ld a, (_RAM_C049_)
+	or a
+	jr nz, -
++:
+	call _LABEL_6D7_
+	ld hl, _LABEL_4111_
+	ld (_RAM_C101_), hl
+	ld a, $81
+	ld (_RAM_C100_), a
+_LABEL_161_:
+	rst $30	; _LABEL_30_
+	ld a, (_RAM_C000_GameState)
+	and $04
+	jr z, +
+	ld a, (_RAM_C00D_)
+	cp $13
+	jr nc, ++
+	ld a, $FF
+	ld (_RAM_C015_), a
+	jr ++
+
++:
+	ld a, (_RAM_C02D_)
+	or a
+	jp nz, _LABEL_53_
+++:
+	ld a, (_RAM_C015_)
+	or a
+	jp nz, _LABEL_BE_
+	call _LABEL_13A4_
+	call _LABEL_2509_
+	call _LABEL_2F66_
+	call _LABEL_3479_
+	ld a, (_RAM_C000_GameState)
+	bit 6, a
+	jp nz, _LABEL_3E16_
+	bit 5, a
+	jp nz, _LABEL_3F87_
+	jr _LABEL_161_
+
+_LABEL_1A0_:
+	push bc
+	push de
+	push hl
+	push ix
+	push iy
+	exx
+	ex af, af'
+	push af
+	push bc
+	push de
+	push hl
+	call _LABEL_37F6_
+	call _LABEL_3870_
+	call _LABEL_3843_
+	call _LABEL_26D_
+	ld a, (_RAM_C05B_)
+	neg
+	ld b, a
+	ld c, $88
+	call _LABEL_63F_
+	ld bc, $2F8A
+	call _LABEL_63F_
+	ld a, (_RAM_C000_GameState)
+	or a
+	jp p, _LABEL_237_
+	and $04
+	jr nz, +
+	ld a, (_RAM_C02D_)
+	or a
+	jp nz, _LABEL_24E_
++:
+	call _LABEL_38A2_
+	call _LABEL_2446_
+	call _LABEL_2475_
+	call _LABEL_3686_
+	call _LABEL_373C_
+	ld hl, _RAM_C078_
+	ld a, (hl)
+	or a
+	jp z, _LABEL_21F_
+; Data from 1F3 to 21E (44 bytes)
+.db $FE, $14, $20, $0F, $3A, $07, $C0, $C6, $05, $32, $64, $C0, $11, $E4, $40, $ED
+.db $53, $01, $C1, $35, $20, $16, $3E, $0A, $32, $64, $C0, $21, $E4, $40, $22, $01
+.db $C1, $21, $79, $C0, $35, $28, $05, $3E, $28, $32, $78, $C0
+
+_LABEL_21F_:
+	call _LABEL_3E4B_
+	call _LABEL_3604_
+	call _LABEL_3777_
+	call _LABEL_1322_
+	call _LABEL_3D6B_
+	call _LABEL_12E1_
+	call _LABEL_30FB_
+	jp +
+
+_LABEL_237_:
+	or a
+	jr nz, +
+	ld hl, $7C24
+	rst $18	; VDPAddressToHL
+	ld a, (_RAM_C4C0_)
+	add a, $31
+	out (Port_VDPData), a
++:
+	call _LABEL_790_
+	ld (_RAM_C001_), a
+	call _LABEL_404F_
+_LABEL_24E_:
+	ld a, $01
+	ld (_RAM_C002_), a
+	ld bc, $2F8A
+	call _LABEL_63F_
+	ld hl, _RAM_C073_
+	inc (hl)
+	pop hl
+	pop de
+	pop bc
+	pop af
+	ex af, af'
+	exx
+	pop iy
+	pop ix
+	pop hl
+	pop de
+	pop bc
+	pop af
+	ei
+	ret
+
+_LABEL_26D_:
+	ld hl, _RAM_C045_
+	ld a, (hl)
+	or a
+	ret z
+	ld (hl), $00
+	ld hl, $7F15
+	rst $18	; VDPAddressToHL
+	ld hl, _RAM_C43F_
+	ld bc, $2B00 | Port_VDPData
+-:
+	outi
+	inc hl
+	inc hl
+	jp nz, -
+	ld hl, $7FAA
+	rst $18	; VDPAddressToHL
+	ld hl, _RAM_C440_
+	ld b, $56
+-:
+	outi
+	nop
+	nop
+	outi
+	inc hl
+	jp nz, -
+	ret
+
+_LABEL_29A_:
+	ld ix, _RAM_C000_GameState
+	ld (ix+31), $10
+	ld (ix+24), $01
+	ld (ix+32), $01
+	ld (ix+12), $3C
+	ld (ix+13), $3C
+	ld (ix+116), $3C
+	ld (ix+42), $80
+	ld (ix+19), $54
+	ld (ix+71), $04
+	ld (ix+38), $01
+	ld a, $01
+	ld (_RAM_C300_), a
+	ld hl, _DATA_39A9_
+	ld (_RAM_C04D_), hl
+	ld hl, $0020
+	ld (_RAM_C05C_), hl
+	ld a, $14
+	ld (_RAM_C044_), a
+	ld a, $FF
+	ld (_RAM_C071_), a
+	ld (_RAM_C067_), a
+	ld d, $02
+	ld c, $F8
+	ld hl, _RAM_C400_
+--:
+	ld a, $0F
+	ld b, $0B
+-:
+	ld (hl), a
+	inc hl
+	ld (hl), c
+	inc hl
+	ld (hl), $00
+	inc hl
+	add a, $10
+	djnz -
+	ld c, $F0
+	dec d
+	jr nz, --
+	call _LABEL_73F_
+	ld hl, _DATA_3D9A_Palette1
+	ld de, $C000
+	ld bc, $0020
+	call _LABEL_654_
+	ld hl, $7F00
+	call VDPAddressToHL
+	ld hl, _RAM_C400_
+	ld bc, $1600 | Port_VDPData
+-:
+	outi
+	inc hl
+	inc hl
+	jp nz, -
+	ld hl, $7F80
+	call VDPAddressToHL
+	ld hl, _RAM_C401_
+	ld b, $2C
+-:
+	outi
+	push af
+	pop af
+	outi
+	inc hl
+	jp nz, -
+	ld a, (_RAM_C000_GameState)
+	and $04
+	jp nz, +
+	xor a
+	ld hl, _RAM_C004_
+	ld (hl), a
+	inc hl
+	ld (hl), a
+	inc hl
+	ld (hl), a
+	jp _LABEL_6D7_
+
++:
+	ld a, r
+	and $07
+	ld (_RAM_C010_), a
+	ld a, (_RAM_C4C6_)
+	ld (_RAM_C007_), a
+	ld (_RAM_C04B_), a
+	ld e, a
+	ld d, $00
+	ld hl, _DATA_399D_
+	add hl, de
+	add hl, de
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	ex de, hl
+	ld (_RAM_C04D_), hl
+	inc a
+	cp $04
+	jr c, +
+	xor a
++:
+	ld (_RAM_C4C6_), a
+	call _LABEL_6D7_
+	ld a, $0B
+	ld (_RAM_C068_), a
+	ld (_RAM_C072_), a
+	ret
+
+; Executed in RAM at 4d0
+_LABEL_37E_:
+	in a, (Port_VCounter)
+; Executed in RAM at 4d2
+_LABEL_380_:
+	cp $5F
+; Executed in RAM at 4d4
+_LABEL_382_:
+	jr c, _LABEL_393_
+; Executed in RAM at 4d6
+_LABEL_384_:
+	ld ($C4DA), a
+; Executed in RAM at 4d9
+_LABEL_387_:
+	ld a, ($C500)
+; Executed in RAM at 4dc
+_LABEL_38A_:
+	out (Port_VDPAddress), a
+; Executed in RAM at 4de
+_LABEL_38C_:
+	ld a, $88
+; Executed in RAM at 4e0
+_LABEL_38E_:
+	out (Port_VDPAddress), a
+; Executed in RAM at 4e2
+_LABEL_390_:
+	pop af
+; Executed in RAM at 4e3
+_LABEL_391_:
+	ei
+; Executed in RAM at 4e4
+_LABEL_392_:
+	ret
+
+; Executed in RAM at 4e5
+_LABEL_393_:
+	ld a, ($C051)
+; Executed in RAM at 4e8
+_LABEL_396_:
+	neg
+; Executed in RAM at 4ea
+_LABEL_398_:
+	out (Port_VDPAddress), a
+; Executed in RAM at 4ec
+_LABEL_39A_:
+	ld a, $88
+; Executed in RAM at 4ee
+_LABEL_39C_:
+	out (Port_VDPAddress), a
+; Executed in RAM at 4f0
+_LABEL_39E_:
+	xor a
+; Executed in RAM at 4f1
+_LABEL_39F_:
+	out (Port_VDPAddress), a
+; Executed in RAM at 4f3
+_LABEL_3A1_:
+	ld a, $8A
+; Executed in RAM at 4f5
+_LABEL_3A3_:
+	out (Port_VDPAddress), a
+; Executed in RAM at 4f7
+_LABEL_3A5_:
+	pop af
+; Executed in RAM at 4f8
+_LABEL_3A6_:
+	ei
+; Executed in RAM at 4f9
+_LABEL_3A7_:
+	ret
+
+_LABEL_3A8_:
+	di
+	ld de, $C000
+	ld hl, _DATA_3DBA_Palette
+	ld b, $20
+	call WriteDataToVDP
+	call _LABEL_6B5_
+	ld hl, $6C00
+	ld de, _DATA_7589_TitleScreenTiles
+	ld a, $00
+	ex af, af'
+	call _LABEL_80B_DecompressTiles
+
+	ld hl, _RAM_C000_GameState
+	ld a, (hl)
+	bit 2, a
+	jr z, +
+; Show Mark III logo
+	ld a, (_RAM_C015_)
+	or a
+	jp p, +
+	ld a, (_RAM_C4C5_)
+	or a
+	jr nz, +
+	ld (hl), $01
+	call _LABEL_69A_
+	ld hl, $7ACC
+	ld de, _DATA_5FD_
+	ld bc, $1302
+	call _LABEL_3708_
+	call _LABEL_6D7_
+	ei
+	ld b, $B4
+-:
+	rst $08	; _LABEL_8_
+	ld a, (_RAM_C001_)
+	cpl
+	ld c, a
+	ld a, (_RAM_C01A_)
+	and c
+	and $30
+	jr nz, +
+	djnz -
+  
++:
+	ld hl, _RAM_C000_GameState
+	xor a
+	ld (hl), a
+	ld (_RAM_C015_), a
+	call _LABEL_6CC_
+	di
+	call _LABEL_69A_
+	ld hl, _DATA_4D8_
+	ld b, $09
+-:
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	inc hl
+	ld a, (hl)
+	inc hl
+	ld c, (hl)
+	inc hl
+	push hl
+	ld l, a
+	ld h, c
+	call _LABEL_62F_
+	pop hl
+	djnz -
+	ld hl, $78CA
+	ld de, _DATA_55D_
+	ld bc, $1408
+	call _LABEL_3708_
+	ld hl, $7CA2
+	call VDPAddressToHL
+	ld hl, _RAM_C4C1_
+	call _LABEL_3615_
+_LABEL_43C_:
+	xor a
+	ld (_RAM_C051_), a
+	ld (_RAM_C05A_), a
+	call _LABEL_6D7_
+	ei
+-:
+	rst $08	; _LABEL_8_
+	ld a, (_RAM_C001_)
+	cpl
+	and $30
+	jr nz, -
+	ld de, $00B4
+	ld hl, _RAM_C4C5_
+	dec (hl)
+	jp p, +
+	ld (hl), $00
+	ld de, $01B8
+	ld a, $8F
+	ld (_RAM_C100_), a
++:
+	ld (_RAM_C023_), de
+_LABEL_468_:
+	ld a, $1E
+	ld (_RAM_C022_), a
+	ld hl, (_RAM_C023_)
+	ld de, $00F0
+	or a
+	sbc hl, de
+	jr nc, _LABEL_47C_
+	ld (_RAM_C023_), de
+_LABEL_47C_:
+	rst $08	; _LABEL_8_
+	ld hl, _RAM_C4C0_
+	ld a, (_RAM_C001_)
+	cpl
+	and $33
+	jr nz, +
+	ld hl, (_RAM_C023_)
+	dec hl
+	ld (_RAM_C023_), hl
+	ld a, h
+	or l
+	jr nz, _LABEL_47C_
+	ld a, $84
+	jr +++
+
++:
+	ld c, a
+	and $30
+	jr nz, ++
+	ld a, (_RAM_C01A_)
+	cpl
+	and $03
+	cp c
+	jr nz, +
+	ld a, (_RAM_C022_)
+	dec a
+	ld (_RAM_C022_), a
+	jr nz, _LABEL_47C_
++:
+	bit 0, c
+	jr nz, +
+	bit 1, c
+	jr z, _LABEL_468_
+	inc (hl)
+	ld a, (hl)
+	cp $03
+	jr nz, _LABEL_468_
+	ld (hl), $00
+	jr _LABEL_468_
+
++:
+	dec (hl)
+	jp p, _LABEL_468_
+	ld (hl), $02
+	jr _LABEL_468_
+
+++:
+	ld a, $80
++++:
+	ld b, a
+	xor a
+	ld (_RAM_C100_), a
+	ld (_RAM_C015_), a
+	rst $08	; _LABEL_8_
+	ld a, b
+	ld (_RAM_C000_GameState), a
+	ret
+
+; Data from 4D8 to 55C (133 bytes)
+_DATA_4D8_:
+.db $FC, $04, $8E, $7B, $0F, $05, $18, $7C, $16, $05, $90, $7C, $20, $05, $06, $7D
+.db $50, $05, $30, $7D, $36, $05, $82, $7D, $50, $05, $B4, $7D, $56, $05, $F2, $78
+.db $5A, $05, $AE, $7C, $09, $50, $55, $53, $48, $20, $53, $54, $41, $52, $54, $20
+.db $42, $55, $54, $54, $4F, $4E, $00, $09, $4C, $45, $56, $45, $4C, $00, $09, $48
+.db $49, $3B, $53, $43, $4F, $52, $45, $00, $09, $4F, $52, $49, $47, $49, $4E, $41
+.db $4C, $20, $47, $41, $4D, $45, $20, $AE, $20, $AF, $B0, $B1, $B2, $00, $09, $52
+.db $45, $50, $52, $4F, $47, $52, $41, $4D, $4D, $45, $44, $20, $47, $41, $4D, $45
+.db $20, $AE, $20, $AF, $B0, $B1, $B2, $00, $01, $31, $39, $38, $35, $00, $01, $B3
+.db $B4, $00, $09, $30, $00
+
+; Data from 55D to 5FC (160 bytes)
+_DATA_55D_:
+.db $20, $60, $61, $20, $62, $61, $20, $60, $61, $20, $62, $61, $20, $20, $20, $62
+.db $61, $20, $60, $61, $63, $64, $65, $62, $66, $67, $68, $69, $65, $62, $66, $6A
+.db $20, $20, $62, $66, $67, $68, $69, $65, $6B, $6C, $6D, $6B, $6E, $6F, $6B, $70
+.db $6D, $6B, $71, $72, $20, $20, $6B, $73, $6F, $6B, $70, $6D, $74, $75, $76, $74
+.db $77, $78, $74, $79, $6D, $74, $7A, $7B, $62, $61, $74, $7C, $6D, $74, $79, $6D
+.db $74, $7D, $7E, $74, $7F, $6F, $74, $80, $81, $74, $82, $83, $6B, $6A, $74, $84
+.db $6D, $74, $80, $81, $74, $84, $6D, $74, $7C, $6D, $74, $85, $81, $74, $86, $87
+.db $88, $89, $74, $8A, $87, $74, $85, $81, $74, $8B, $8C, $74, $8B, $8C, $74, $8D
+.db $8E, $74, $8F, $8E, $20, $20, $74, $8F, $8E, $74, $8D, $8E, $90, $91, $20, $90
+.db $91, $20, $90, $91, $20, $90, $8E, $20, $20, $20, $90, $8E, $20, $90, $91, $20
+
+; Data from 5FD to 622 (38 bytes)
+_DATA_5FD_:
+.db $92, $93, $92, $93, $92, $93, $94, $95, $20, $96, $97, $94, $95, $98, $99, $9A
+.db $9B, $9C, $9D, $9E, $9F, $A0, $A1, $A2, $A3, $A4, $A5, $20, $A6, $A7, $A4, $A5
+.db $A8, $A9, $AA, $AB, $AC, $AD
+
+_LABEL_623_:
+	ld d, $00
+	ld l, d
+	ld b, $08
+-:
+	add hl, hl
+	jr nc, +
+	add hl, de
++:
+	djnz -
+	ret
+
+_LABEL_62F_:
+	rst $18	; VDPAddressToHL
+	ld a, (de)
+	ld c, a
+-:
+	inc de
+	ld a, (de)
+	or a
+	ret z
+	out (Port_VDPData), a
+	ld a, c
+	ex (sp), hl
+	ex (sp), hl
+	out (Port_VDPData), a
+	jr -
+
+_LABEL_63F_:
+	ld a, b
+	out (Port_VDPAddress), a
+	ld a, c
+	out (Port_VDPAddress), a
+	ret
+
+_LABEL_646_:
+	push af
+	rst $18	; VDPAddressToHL
+	ex (sp), hl
+	ex (sp), hl
+	pop af
+	out (Port_VDPData), a
+	ret
+
+--:
+	rst $18	; VDPAddressToHL
+	ex (sp), hl
+	ex (sp), hl
+	in a, (Port_VDPData)
+	ret
+
+_LABEL_654_:
+	ex de, hl
+	rst $18	; VDPAddressToHL
+	ex (sp), hl
+	ex (sp), hl
+-:
+	ld a, (de)
+	out (Port_VDPData), a
+	inc de
+	dec bc
+	ld a, b
+	or c
+	jr nz, -
+	ret
+
+_LABEL_662_:
+	rst $18	; VDPAddressToHL
+	ex (sp), hl
+	ex (sp), hl
+-:
+	in a, (Port_VDPData)
+	ld (de), a
+	inc de
+	dec bc
+	ld a, b
+	or c
+	jr nz, -
+	ret
+
+_LABEL_66F_:
+	call --
+	ex de, hl
+	call _LABEL_646_
+	ex de, hl
+	inc hl
+	inc de
+	dec bc
+	ld a, b
+	or c
+	jr nz, _LABEL_66F_
+	ret
+
+_LABEL_67F_:
+	ld hl, $7800
+	ld bc, $0300
+	push de
+	rst $18	; VDPAddressToHL
+-:
+	ex (sp), hl
+	ex (sp), hl
+	ld a, $20
+	out (Port_VDPData), a
+	ex (sp), hl
+	ex (sp), hl
+	ld a, $01
+	out (Port_VDPData), a
+	dec bc
+	ld a, b
+	or c
+	jr nz, -
+	pop de
+	ret
+
+_LABEL_69A_:
+	ld hl, $7800
+	ld bc, $0300
+	push de
+	rst $18	; VDPAddressToHL
+-:
+	ex (sp), hl
+	ex (sp), hl
+	ld a, $20
+	out (Port_VDPData), a
+	ex (sp), hl
+	ex (sp), hl
+	ld a, $09
+	out (Port_VDPData), a
+	dec bc
+	ld a, b
+	or c
+	jr nz, -
+	pop de
+	ret
+
+_LABEL_6B5_:
+	ld hl, $7F00
+	ld bc, $0040
+	ld a, $EF
+_LABEL_6BD_:
+	push de
+	ld d, a
+	rst $18	; VDPAddressToHL
+	ex (sp), hl
+	ex (sp), hl
+-:
+	ld a, d
+	out (Port_VDPData), a
+	dec bc
+	ld a, b
+	or c
+	jr nz, -
+	pop de
+	ret
+
+_LABEL_6CC_:
+	push af
+	ld a, $82
+	out (Port_VDPAddress), a
+	ld a, $81
+	out (Port_VDPAddress), a
+	pop af
+	ret
+
+_LABEL_6D7_:
+	push af
+	ld a, $E2
+	out (Port_VDPAddress), a
+	ld a, $81
+	out (Port_VDPAddress), a
+	pop af
+	ret
+
+--:
+	ld hl, _DATA_785_
+	ld c, $80
+	ld e, $0B
+-:
+	ld b, (hl)
+	call _LABEL_63F_
+	inc hl
+	inc c
+	dec e
+	jr nz, -
+	ret
+
+_LABEL_6F3_:
+	di
+	in a, (Port_VDPStatus)
+	call --
+	ld hl, _DATA_3DBA_Palette
+	ld de, $C000
+	ld b, $20
+	rst $20	; WriteDataToVDP
+	ld hl, $4000
+	ld bc, $4000
+	xor a
+	call _LABEL_6BD_
+	ld de, _DATA_5F03_InGameTiles2
+	ld hl, $4000
+	ld a, $00
+	ex af, af'
+	call _LABEL_80B_DecompressTiles
+	ld de, _DATA_6A48_InGameTiles3
+	ld hl, $C700 ; Decompress to RAM
+	ld a, $FF
+	ex af, af'
+	call _LABEL_80B_DecompressTiles
+	call _LABEL_842_ReverseFlipAndEmitTiles
+	ld hl, $0400
+	ld de, _RAM_D7E0_
+	ld bc, $00C0
+	call _LABEL_662_
+	ld hl, $0CC0
+	ld de, _RAM_D8A0_
+	ld bc, $0700
+	call _LABEL_662_
+_LABEL_73F_:
+	di
+	call _LABEL_6CC_
+	ld hl, $6000
+	ld de, _DATA_4FE3_InGameTiles1
+	ld a, $00
+	ex af, af'
+	call _LABEL_80B_DecompressTiles
+	ld hl, $3800
+	ld de, $7E00
+	ld bc, $0200
+	call _LABEL_66F_
+	ld hl, $3F00
+	ld de, $7F40
+	ld bc, $0040
+	call _LABEL_66F_
+	ld hl, _RAM_C700_
+	ld de, $5D40
+	ld bc, $02C0
+	call _LABEL_654_
+	ld hl, _RAM_D8A0_
+	ld de, $4CC0
+	ld bc, $0700
+	call _LABEL_654_
+	call _LABEL_67F_
+	jp _LABEL_6B5_
+
+; Data from 785 to 78F (11 bytes)
+_DATA_785_:
+.db $66, $82, $FF, $FF, $FF, $FF, $FB, $0C, $00, $00, $FF
+
+_LABEL_790_:
+	ld a, (_RAM_C001_)
+	ld (_RAM_C01A_), a
+	ld a, (_RAM_C4C4_)
+	or a
+	jr nz, _LABEL_7E8_
+	ld a, $07
+	out (_PORT_DE_), a
+	in a, (Port_IOPort1)
+	ld c, a
+	ld a, $02
+	out (_PORT_DE_), a
+	in a, (Port_IOPort1)
+	bit 4, a
+	jr nz, +
+	res 4, c
++:
+	ld a, $03
+	out (_PORT_DE_), a
+	in a, (Port_IOPort1)
+	bit 4, a
+	jr nz, +
+	res 5, c
++:
+	ld a, $04
+	out (_PORT_DE_), a
+	in a, (Port_IOPort1)
+	bit 5, a
+	jr nz, +
+	res 1, c
++:
+	ld a, $05
+	out (_PORT_DE_), a
+	in a, (Port_IOPort1)
+	bit 5, a
+	jr nz, +
+	res 2, c
++:
+	ld a, $06
+	out (_PORT_DE_), a
+	in a, (Port_IOPort1)
+	bit 5, a
+	jr nz, +
+	res 3, c
++:
+	bit 6, a
+	jr nz, +
+	res 0, c
++:
+	ld a, c
+	jr +
+
+_LABEL_7E8_:
+	in a, (Port_IOPort1)
++:
+	ld hl, _RAM_C000_GameState
+	bit 2, (hl)
+	ret z
+	cpl
+	and $30
+	jp z, _LABEL_4F15_
+	ld hl, _RAM_C015_
+	ld (hl), $01
+	ld a, $FF
+	ret
+
+_LABEL_7FE_:
+	ld b, $03
+--:
+	ld de, $0000
+-:
+	dec de
+	ld a, d
+	or e
+	jr nz, -
+	djnz --
+	ret
+
+_LABEL_80B_DecompressTiles:
+	ld b, $04 ; bitplanes
+-:
+	push bc
+	push hl
+	call _LABEL_818_bitplane
+	pop hl
+	inc hl
+	pop bc
+	djnz -
+	ret
+
+_LABEL_818_bitplane:
+	ld a, (de)
+	inc de
+	or a
+	ret z
+	ld c, a
+	and $7F
+	ld b, a
+-:
+	ld a, (de)
+	ex af, af'
+	or a
+	jr nz, +
+	ex af, af'
+	call _LABEL_646_
+	jr ++
+
++:
+	ex af, af'
+	ld (hl), a
+++:
+	bit 7, c
+	jr z, +
+	inc de
++:
+	inc hl
+	inc hl
+	inc hl
+	inc hl
+	djnz -
+	bit 7, c
+	jr nz, _LABEL_818_bitplane
+	inc de
+	jr _LABEL_818_bitplane
+
+; Data from 83F to 841 (3 bytes)
+.db $52, $45, $56
+
+_LABEL_842_ReverseFlipAndEmitTiles:
+	ld hl, $04C0
+	ld de, $5D00
+	ld b, $31
+-:
+	push bc
+	push hl
+	push de
+	ld de, _RAM_C680_
+	ld bc, $0040
+	call _LABEL_662_
+	call +
+	pop de
+	push de
+	ld hl, _RAM_C680_
+	ld bc, $0040
+	call _LABEL_654_
+	pop de
+	ld hl, $FFC0
+	add hl, de
+	ex de, hl
+	pop hl
+	ld bc, $0040
+	add hl, bc
+	pop bc
+	djnz -
+	ret
+
++:
+	push bc
+	push hl
+	ld b, $40
+	ld hl, _RAM_C680_
+--:
+	push bc
+	ld a, (hl)
+	ld b, $08
+-:
+	rrca
+	rl c
+	djnz -
+	ld (hl), c
+	pop bc
+	inc hl
+	djnz --
+	pop hl
+	pop bc
+	ret
+
+; Data from 88B to 88B (1 bytes)
+.db $01
+
+; Data from 88C to 955 (202 bytes)
+_DATA_88C_:
+.dsb 13, $01
+.db $02, $03, $04
+.dsb 13, $05
+.db $06, $07, $20, $08
+.dsb 12, $00
+.db $09, $0A, $20, $20, $0B
+.dsb 11, $00
+.db $0C, $0D, $20, $20, $20, $0E
+.dsb 10, $00
+.db $0F, $10, $20, $20, $20, $20, $11
+.dsb 9, $00
+.db $12, $13, $20, $20, $20, $20, $20, $14, $00, $00, $00, $00, $00, $00, $00, $15
+.db $16, $17, $20, $20, $20, $20, $20, $20, $18, $00, $00, $00, $00, $00, $00, $19
+.db $1A, $1B, $20, $20, $20, $20, $20, $20, $20, $1C, $00, $00, $00, $00, $00, $1D
+.db $1E, $1F, $20, $20, $20, $20, $20, $20, $20, $20, $21, $00, $00, $00, $00, $22
+.db $23, $24
+.dsb 9, $20
+.db $25, $00, $00, $00, $26, $27, $28
+.dsb 10, $20
+.db $29, $00, $00, $2A, $2B, $2C
+.dsb 11, $20
+
+; Data from 956 to 9D4 (127 bytes)
+_DATA_956_:
+.db $2D, $53, $09, $43, $09, $4F, $09, $52, $09, $45, $09, $20, $09, $20, $09, $20
+.db $09, $20, $09, $20, $09, $30, $09, $30, $09, $3D, $09, $66, $09, $3E, $09, $3D
+.db $0B, $72, $09, $6C, $09, $6D, $09, $20, $09, $43, $09, $4F, $09, $55, $09, $52
+.db $09, $53, $09, $45, $09, $20, $09, $30, $09, $20, $09, $73, $09, $73, $09, $73
+.db $09, $53, $09, $50, $09, $45, $09, $45, $09, $44, $09, $20, $09, $30, $09, $30
+.db $09, $30, $09, $69, $09, $6A, $09, $6B, $09, $3D, $0D, $3F, $09, $3F, $09, $3D
+.db $0F, $72, $0D, $6E, $09, $6F, $09, $20, $09, $4C, $09, $45, $09, $46, $09, $54
+.db $09, $20, $09, $30, $09, $30, $09, $30, $09, $20, $09, $73, $09, $73, $09
+
+_LABEL_9D5_:
+	ld hl, $7B00
+	ld de, _DATA_88C_
+	ld c, $0C
+--:
+	rst $18	; VDPAddressToHL
+	ld b, $10
+-:
+	ld a, (de)
+	out (Port_VDPData), a
+	ex (sp), hl
+	ex (sp), hl
+	ld a, $01
+	out (Port_VDPData), a
+	ex (sp), hl
+	ex (sp), hl
+	inc de
+	djnz -
+	inc de
+	push de
+	ld de, $0040
+	add hl, de
+	pop de
+	dec c
+	jr nz, --
+	ld hl, $7DDE
+	ld de, _DATA_956_
+	ld c, $0C
+--:
+	rst $18	; VDPAddressToHL
+	ld b, $11
+-:
+	ld a, (de)
+	out (Port_VDPData), a
+	ex (sp), hl
+	ex (sp), hl
+	ld a, $03
+	out (Port_VDPData), a
+	ex (sp), hl
+	ex (sp), hl
+	dec de
+	djnz -
+	push de
+	ld de, $FFC0
+	add hl, de
+	pop de
+	dec c
+	jr nz, --
+	ld hl, _DATA_956_ + 1
+	ld de, $7802
+	ld b, $7E
+	call WriteDataToVDP
+	ret
+
+; 1st entry of Jump Table from 25B0 (indexed by _RAM_C320_)
+_LABEL_A26_:
+	ld a, (_RAM_C301_)
+	bit 7, a
+	jr nz, +
+	bit 6, a
+	jp nz, _LABEL_F18_
+	ld de, _RAM_C301_
+	ld hl, _DATA_1014_
+	ld bc, $001F
+	ldir
+	ret
+
++:
+	ld a, (_RAM_C001_)
+	ld (_RAM_C316_), a
+	ld a, (_RAM_C000_GameState)
+	bit 5, a
+	jp nz, _LABEL_F55_
+	bit 6, a
+	jr z, +
+	ld (ix+1), $80
+	ld (ix+10), $03
+	ret
+
++:
+	ld a, (_RAM_C00D_)
+	or a
+	jr nz, +
+	set 5, (ix+22)
+	res 4, (ix+22)
++:
+	ld (ix+1), $80
+	ld a, (_RAM_C309_)
+	or a
+	jr z, +
+	ld (ix+31), $FF
+	ld (ix+9), $00
++:
+	ld a, (_RAM_C318_)
+	sub $01
+	jr c, ++
+	jr z, +
+	ld de, _DATA_1033_
+	ld bc, $FED3
+	jr +++
+
++:
+	ld de, _DATA_108D_
+	ld bc, $FF32
+	jr +++
+
+++:
+	ld de, _DATA_10E7_
+	ld bc, $FF8C
++++:
+	ld hl, (_RAM_C31A_)
+	add hl, bc
+	ld bc, $FF00
+	jr c, +
+	ld a, (_RAM_C316_)
+	bit 5, a
+	ld bc, $FFB4
+	jr nz, +
+	ld hl, (_RAM_C31A_)
+	add hl, de
+	ld e, (hl)
+	ld d, $00
+	ld hl, (_RAM_C319_)
+	add hl, de
+	ld (_RAM_C319_), hl
+	ld a, (_RAM_C31B_)
+	adc a, $00
+	ld (_RAM_C31B_), a
+	jr ++
+
++:
+	ld hl, (_RAM_C319_)
+	add hl, bc
+	ld (_RAM_C319_), hl
+	ld a, (_RAM_C31B_)
+	adc a, $FF
+	ld (_RAM_C31B_), a
+	jr c, ++
+	ld hl, $0000
+	ld (_RAM_C31A_), hl
+	ld (_RAM_C319_), hl
+	ld (_RAM_C31C_), hl
+	jr _LABEL_B39_
+
+++:
+	ld a, (_RAM_C316_)
+	bit 4, a
+	jr nz, +
+	ld de, $FF34
+	ld hl, (_RAM_C319_)
+	add hl, de
+	ld (_RAM_C319_), hl
+	ld a, (_RAM_C31B_)
+	adc a, $FF
+	ld (_RAM_C31B_), a
+	jr c, +
+	ld hl, $0000
+	ld (_RAM_C31A_), hl
+	ld (_RAM_C319_), hl
+	ld (_RAM_C31C_), hl
+	jr _LABEL_B39_
+
++:
+	ld hl, (_RAM_C31A_)
+	srl h
+	rr l
+	ld a, (_RAM_C318_)
+	sub $01
+	jr c, +
+	jr z, ++
+	ld de, _DATA_124A_
+	jr ++++
+
++:
+	ld b, $60
+	ld de, _DATA_115F_
+	jr +++
+
+++:
+	ld b, $8E
+	ld de, $11BE
++++:
+	ld a, l
+	cp b
+	jr c, ++++
+	ld a, $3F
+	jr +++++
+
+++++:
+	add hl, de
+	ld a, (hl)
++++++:
+	ld (_RAM_C31D_), a
+_LABEL_B39_:
+	ld a, (_RAM_C316_)
+	cpl
+	and $03
+	jr z, +++
+	ld b, a
+	ld a, (_RAM_C317_)
+	cpl
+	and $03
+	cp b
+	jr z, +++
+	dec b
+	jr nz, +
+	ld a, (_RAM_C318_)
+	or a
+	jr z, +++
+	dec a
+	jr ++
+
++:
+	ld a, (_RAM_C318_)
+	cp $02
+	jr z, +++
+	inc a
+++:
+	ld (_RAM_C318_), a
+	ld (ix+9), $FF
++++:
+	ld hl, (_RAM_C2F5_)
+	ld d, h
+	ld e, l
+	bit 7, h
+	jr nz, +
+	ld bc, $FE40
+	add hl, bc
+	ld b, $06
+	jp c, ++
+	ld h, d
+	ld l, e
+	ld bc, $FF00
+	add hl, bc
+	ld b, $05
+	jp c, ++
+	ex de, hl
+	ld bc, $FFC0
+	add hl, bc
+	ld b, $04
+	jp c, ++
+	ld b, $00
+	jr ++
+
++:
+	ld bc, $01C0
+	add hl, bc
+	ld b, $01
+	jr nc, ++
+	ld h, d
+	ld l, e
+	ld bc, $0100
+	add hl, bc
+	ld b, $02
+	jr nc, ++
+	ex de, hl
+	ld bc, $0040
+	add hl, bc
+	ld b, $03
+	jr nc, ++
+	ld b, $00
+++:
+	ld (ix+12), b
+	ld a, (_RAM_C315_)
+	or a
+	jp nz, _LABEL_F82_
+	ld a, (_RAM_C316_)
+	bit 2, a
+	jp z, _LABEL_DE7_
+	bit 3, a
+	jp z, _LABEL_E7B_
+	ld hl, $0000
+	ld (_RAM_C30E_), hl
+	ld b, $00
+	ld a, (_RAM_C30C_)
+	or a
+	jr z, ++
+	cp $03
+	jr z, ++
+	cp $04
+	jr z, ++
+	jr c, +
+	ld a, (_RAM_C30A_)
+	bit 2, a
+	jr z, ++
+	dec b
+	jr ++
+
++:
+	ld a, (_RAM_C30A_)
+	cp $03
+	jr nc, ++
+	dec b
+++:
+	ld a, b
+	ld (_RAM_C308_), a
+	ld hl, (_RAM_C31A_)
+	ld de, $FFF6
+	add hl, de
+	jr nc, _LABEL_C25_
+	ld a, (_RAM_C30C_)
+	or a
+	jr z, _LABEL_C25_
+	cp $03
+	jr z, _LABEL_C25_
+	cp $04
+	jr z, _LABEL_C25_
+	ld a, (_RAM_C30D_)
+	jr nc, +
+	cp $02
+	jr z, _LABEL_C25_
+	jr ++
+
++:
+	dec a
+	jr z, _LABEL_C25_
+++:
+	ld a, (_RAM_C30A_)
+	bit 0, a
+	jr nz, _LABEL_C57_
+	ld (ix+11), $00
+	jr _LABEL_C57_
+
+_LABEL_C25_:
+	ld a, (_RAM_C316_)
+	cpl
+	and $0C
+	jr nz, +
+	ld a, (_RAM_C304_)
+	inc a
+	ld (_RAM_C304_), a
+	cp $07
+	jr c, _LABEL_C57_
+	xor a
+	ld (_RAM_C304_), a
++:
+	ld a, (_RAM_C30A_)
+	cp $03
+	inc a
+	jr c, +
+	cp $05
+	dec a
+	dec a
+	jr nc, +
+	ld (ix+13), $00
+	ld (ix+11), $00
+	ld a, $03
++:
+	ld (_RAM_C30A_), a
+_LABEL_C57_:
+	ld a, (_RAM_C30C_)
+	cp $04
+	jr c, ++
+	jr z, _LABEL_CB2_
+	ld hl, (_RAM_C31A_)
+	ex de, hl
+	cp $06
+	jr nz, +
+	ld l, e
+	ld h, d
+	add hl, hl
+	add hl, de
+	srl h
+	rr l
+	ex de, hl
++:
+	ld a, (_RAM_C308_)
+	or a
+	jr z, +
+	srl d
+	rr e
++:
+	ld hl, (_RAM_C30E_)
+	add hl, de
+	ld (_RAM_C30E_), hl
+	jr _LABEL_CB2_
+
+++:
+	or a
+	jr z, _LABEL_CB2_
+	cp $03
+	jr z, _LABEL_CB2_
+	ld hl, (_RAM_C31A_)
+	dec a
+	jr nz, +
+	ld e, l
+	ld d, h
+	add hl, hl
+	add hl, de
+	srl h
+	rr l
++:
+	ld a, (_RAM_C308_)
+	or a
+	jr z, +
+	srl h
+	rr l
++:
+	ld a, l
+	cpl
+	ld l, a
+	ld a, h
+	cpl
+	ld h, a
+	inc hl
+	ex de, hl
+	ld hl, (_RAM_C30E_)
+	add hl, de
+	ld (_RAM_C30E_), hl
+_LABEL_CB2_:
+	ld hl, (_RAM_C30E_)
+	ex de, hl
+	ld l, (ix+30)
+	ld a, (_RAM_C013_)
+	ld h, a
+	add hl, de
+	ld a, h
+	cp $C0
+	jr nc, +
+	cp $A9
+	jr c, ++
+	ld hl, $A800
+	jr ++
+
++:
+	ld hl, $0000
+++:
+	ld (ix+30), l
+	ld a, h
+	ld (_RAM_C013_), a
+	ld a, $01
+	ld (_RAM_C033_), a
+_LABEL_CDB_:
+	ld (ix+2), $B6
+	ld a, (_RAM_C013_)
+	cp $12
+	jr c, +
+	cp $97
+	jr c, _LABEL_D5D_
++:
+	ld de, $FFB4
+	ld a, (_RAM_C318_)
+	or a
+	jr z, +
+	sla e
+	rl d
+	dec a
+	jr z, +
+	sla e
+	rl d
++:
+	ld hl, (_RAM_C319_)
+	add hl, de
+	ld (_RAM_C319_), hl
+	ld a, (_RAM_C31B_)
+	adc a, $FF
+	ld (_RAM_C31B_), a
+	jr c, +
+	ld hl, $0000
+	ld (_RAM_C319_), hl
+	ld (_RAM_C31A_), hl
+	ld (_RAM_C31C_), hl
+	jr _LABEL_D5D_
+
++:
+	ld a, (_RAM_C313_)
+	or a
+	jr nz, +
+	ld a, (_RAM_C302_)
+	sub $02
+	ld (_RAM_C302_), a
+	ld a, $81
+	ld (_RAM_C100_), a
+	ld hl, $40B0
+	ld (_RAM_C101_), hl
+	xor a
++:
+	ld b, a
+	ld d, $07
+	ld hl, (_RAM_C31A_)
+	ld a, h
+	or a
+	jr nz, +
+	ld a, l
+	cp $3C
+	jr nc, +
+	ld d, $0A
+	cp $1E
+	jr nc, +
+	ld d, $0F
+	cp $0D
+	jr nc, +
+	ld d, $17
++:
+	ld a, b
+	inc a
+	cp d
+	jr c, +
+	xor a
++:
+	ld (_RAM_C313_), a
+_LABEL_D5D_:
+	ld a, (ix+21)
+	or a
+	jr nz, _LABEL_DB0_
+	ld a, (_RAM_C30C_)
+	or a
+	jp z, _LABEL_DB0_
+	cp $03
+	jp z, _LABEL_DB0_
+	cp $04
+	jp z, _LABEL_DB0_
+	ld de, $FEE3
+	cp $02
+	jr z, +
+	cp $05
+	jr z, +
+	ld de, $FF08
++:
+	ld hl, (_RAM_C31A_)
+	add hl, de
+	jp nc, _LABEL_DB0_
+	cp $04
+	ld a, (_RAM_C316_)
+	ld b, (ix+13)
+	jr c, +
+	bit 3, a
+	jp nz, _LABEL_DB0_
+	ld a, b
+	cp $02
+	jr nz, _LABEL_DB0_
+	ld (ix+21), $02
+	jr _LABEL_DB0_
+
++:
+	bit 2, a
+	jp nz, _LABEL_DB0_
+	ld a, b
+	dec a
+	jr nz, _LABEL_DB0_
+	ld (ix+21), $01
+_LABEL_DB0_:
+	ld a, (_RAM_C30A_)
+	add a, a
+	ld c, a
+	ld b, $00
+	ld hl, _DATA_1006_
+	add hl, bc
+	ld a, (_RAM_C306_)
+	add a, (hl)
+	ld (_RAM_C310_), a
+	inc hl
+	add a, (hl)
+	ld (_RAM_C311_), a
+	ld a, (_RAM_C316_)
+	ld (_RAM_C317_), a
+	ld a, (_RAM_C312_)
+	or a
+	ret z
+	ld a, $0E
+	ld (_RAM_C069_), a
+	ld a, $01
+	ld (_RAM_C06E_), a
+	ld a, $0B
+	ld (_RAM_C300_), a
+	ld a, $00
+	ld (_RAM_C301_), a
+	ret
+
+_LABEL_DE7_:
+	xor a
+	ld (_RAM_C304_), a
+	ld a, (_RAM_C30D_)
+	or a
+	jr z, +
+	dec a
+	jr z, +
+	ld a, (_RAM_C30C_)
+	cp $05
+	jr nc, ++
+	jp _LABEL_C25_
+
++:
+	ld (ix+13), $01
+	ld b, $02
+	ld a, (_RAM_C30B_)
+	inc a
+	cp $19
+	jr c, +
+	dec a
+	dec b
++:
+	ld (_RAM_C30B_), a
+	ld a, b
+	ld (_RAM_C30A_), a
+++:
+	ld (ix+28), $00
+	ld a, (_RAM_C30C_)
+	ld de, $0200
+	or a
+	jr z, ++
+	cp $04
+	jr nc, +
+	dec d
+	dec a
+	jr z, ++
+	ld e, $80
+	jr ++
+
++:
+	ld (ix+28), $FF
+	ld a, (_RAM_C30A_)
+	inc d
+	cp $03
+	jr c, ++
+	ld a, (_RAM_C30C_)
+	dec d
+	cp $06
+	jr z, ++
+	ld de, $0180
+++:
+	ld hl, (_RAM_C31A_)
+	ld a, h
+	or a
+	jr nz, +
+	ld a, l
+	or a
+	jp z, _LABEL_CDB_
+	cp $46
+	jr nc, +
+	srl d
+	rr e
+	cp $28
+	jr nc, +
+	srl d
+	rr e
+	cp $14
+	jr nc, +
+	srl e
+	cp $0A
+	jr nc, +
+	srl e
++:
+	ex de, hl
+	ld (_RAM_C30E_), hl
+	ld a, (_RAM_C31C_)
+	or a
+	jp z, _LABEL_CB2_
+	jp _LABEL_C57_
+
+_LABEL_E7B_:
+	xor a
+	ld (_RAM_C304_), a
+	ld a, (_RAM_C30D_)
+	or a
+	jr z, +
+	dec a
+	jr nz, +
+	ld a, (_RAM_C30C_)
+	dec a
+	jr z, ++
+	dec a
+	jr z, ++
+	jp _LABEL_C25_
+
++:
+	ld (ix+13), $02
+	ld b, $04
+	ld a, (_RAM_C30B_)
+	inc a
+	cp $19
+	jr c, +
+	dec a
+	inc b
++:
+	ld (_RAM_C30B_), a
+	ld a, b
+	ld (_RAM_C30A_), a
+++:
+	ld (ix+28), $00
+	ld a, (_RAM_C30C_)
+	ld de, $0200
+	or a
+	jr z, ++
+	cp $03
+	jr c, +
+	dec d
+	cp $06
+	jr z, ++
+	ld e, $80
+	jr ++
+
++:
+	ld (ix+28), $FF
+	ld a, (_RAM_C30A_)
+	inc d
+	cp $03
+	jr nc, ++
+	ld a, (_RAM_C30C_)
+	dec d
+	dec a
+	jr z, ++
+	ld de, $0180
+++:
+	ld hl, (_RAM_C31A_)
+	ld a, h
+	or a
+	jr nz, +
+	ld a, l
+	or a
+	jp z, _LABEL_CDB_
+	cp $46
+	jr nc, +
+	srl d
+	rr e
+	cp $28
+	jr nc, +
+	srl d
+	rr e
+	cp $14
+	jr nc, +
+	srl e
+	cp $0A
+	jr nc, +
+	srl e
++:
+	ex de, hl
+	ld a, l
+	cpl
+	ld l, a
+	ld a, h
+	cpl
+	ld h, a
+	inc hl
+	ld (_RAM_C30E_), hl
+	ld a, (_RAM_C31C_)
+	or a
+	jp z, _LABEL_CB2_
+	jp _LABEL_C57_
+
+_LABEL_F18_:
+	ld a, (_RAM_C000_GameState)
+	bit 2, a
+	jr z, +
+	ld a, $FF
+	ld (_RAM_C015_), a
+	ret
+
++:
+	ld a, (_RAM_C013_)
+	cp $54
+	jr z, ++
+	jr c, +
+	sub $02
++:
+	inc a
+	ld (_RAM_C013_), a
+	ld a, $01
+	ld (_RAM_C048_), a
+	ld a, $FF
+	ld (_RAM_C067_), a
+	ret
+
+++:
+	ld (ix+1), $00
+	ld a, (_RAM_C000_GameState)
+	bit 5, a
+	ret nz
+	ld a, $81
+	ld (_RAM_C100_), a
+	ld hl, $4111
+	ld (_RAM_C101_), hl
+	ret
+
+_LABEL_F55_:
+	ld (ix+1), $80
+	ld (ix+10), $03
+	ld a, (_RAM_C013_)
+	cp $54
+	jr z, ++
+	jr c, +
+	sub $02
++:
+	inc a
+	ld (_RAM_C013_), a
+	ld a, $01
+	ld (_RAM_C048_), a
+	ret
+
+++:
+	ld hl, (_RAM_C31A_)
+	ld de, $FFFE
+	add hl, de
+	jr c, +
+	ld hl, $0000
++:
+	ld (_RAM_C31A_), hl
+	ret
+
+_LABEL_F82_:
+	ld hl, $0000
+	ld (_RAM_C30E_), hl
+	ld hl, (_RAM_C319_)
+	ld a, (_RAM_C31B_)
+	ld de, $FFCD
+	add hl, de
+	ld (_RAM_C319_), hl
+	adc a, $FF
+	ld (_RAM_C31B_), a
+	ld bc, $01FF
+	ld a, (_RAM_C30D_)
+	dec a
+	jr z, +
+	ld bc, $0501
++:
+	ld (ix+10), b
+	ld a, (_RAM_C314_)
+	ld d, a
+	bit 1, a
+	jr nz, +
+	ld a, b
+	add a, c
+	ld (_RAM_C30A_), a
+	ld a, d
+	or a
+	jr nz, +
+	ld a, $81
+	ld (_RAM_C100_), a
+	ld hl, $40CA
+	ld (_RAM_C101_), hl
+	xor a
+	ld (_RAM_C308_), a
++:
+	inc a
+	cp $0F
+	jr c, +++
+	ld a, (_RAM_C30C_)
+	or a
+	jr z, ++
+	cp $03
+	jr z, ++
+	cp $04
+	jr z, ++
+	ld de, $FF08
+	cp $06
+	jr z, +
+	dec a
+	jr z, +
+	ld de, $FEE3
++:
+	ld hl, (_RAM_C31A_)
+	add hl, de
+	jr nc, ++
+	xor a
+	jr +++
+
+++:
+	ld (ix+11), $18
+	xor a
+	ld (_RAM_C304_), a
+	ld (_RAM_C31C_), a
+	ld (_RAM_C315_), a
++++:
+	ld (_RAM_C314_), a
+	jp _LABEL_C57_
+
+; Data from 1006 to 1013 (14 bytes)
+_DATA_1006_:
+.db $EC, $0F, $EC, $0F, $F1, $0D, $FA, $0C, $03, $0D, $06, $0F, $06, $0F
+
+; Data from 1014 to 1032 (31 bytes)
+_DATA_1014_:
+.db $80, $B6, $57, $00, $00, $7C, $00, $00, $00, $03, $00, $00, $00, $00, $00, $80
+.db $80
+.dsb 14, $00
+
+; Data from 1033 to 108C (90 bytes)
+_DATA_1033_:
+.dsb 60, $14
+.dsb 30, $23
+
+; Data from 108D to 10E6 (90 bytes)
+_DATA_108D_:
+.dsb 20, $23
+.dsb 40, $42
+.dsb 30, $61
+
+; Data from 10E7 to 115E (120 bytes)
+_DATA_10E7_:
+.dsb 20, $80
+.dsb 70, $B3
+.db $80, $80, $80, $80, $80, $66, $66, $66, $66, $66, $4C, $4C, $4C, $4C, $33, $33
+.db $33, $33, $19, $19, $19, $19, $0C, $0C, $06, $04, $02, $02, $01, $01
+
+; Data from 115F to 1249 (235 bytes)
+_DATA_115F_:
+.db $01, $02, $03, $04, $04, $05, $06, $07, $08, $08, $09, $0A, $0B, $0C, $0C, $0D
+.db $0E, $0F, $0F, $10, $11, $12, $13, $14, $14, $15, $16, $17, $18, $19, $19, $1A
+.db $1B, $1C, $1D, $1D, $1E, $1F, $20, $21, $22, $22, $23, $24, $25, $26, $26, $27
+.db $28, $29, $2A, $2B, $2B, $2C, $2D, $2E, $2F, $2F, $30, $30, $31, $31, $31, $32
+.db $32, $33, $33, $33, $34, $34, $35, $35, $35, $36, $36, $37, $37, $37, $38, $38
+.db $39, $39, $39, $3A, $3A, $3B, $3B, $3B, $3C, $3C, $3D, $3D, $3D, $3E, $3E, $01
+.db $01, $02, $02, $03, $03, $04, $04, $04, $05, $05, $06, $06, $07, $07, $08, $08
+.db $08, $09, $09, $0A, $0A, $0B, $0B, $0C, $0C, $0C, $0D, $0D, $0E, $0E, $0F, $0F
+.db $0F, $10, $10, $11, $11, $12, $12, $13, $13, $14, $14, $15, $15, $16, $16, $16
+.db $17, $17, $18, $18, $19, $19, $1A, $1A, $1B, $1B, $1C, $1C, $1C, $1D, $1D, $1E
+.db $1E, $1F, $1F, $20, $20, $21, $21, $22, $22, $23, $23, $23, $24, $24, $25, $25
+.db $26, $26, $27, $27, $28, $28, $29, $29, $29, $2A, $2A, $2B, $2B, $2C, $2C, $2D
+.db $2D, $2E, $2E, $2F, $2F, $2F, $30, $30, $31, $31, $31, $32, $32, $33, $33, $33
+.db $34, $34, $35, $35, $35, $36, $36, $37, $37, $37, $38, $38, $39, $39, $39, $3A
+.db $3A, $3B, $3B, $3B, $3C, $3C, $3D, $3D, $3D, $3E, $3E
+
+; Data from 124A to 12E0 (151 bytes)
+_DATA_124A_:
+.db $01, $01, $01, $02, $02, $02, $03, $03, $03, $03, $04, $04, $04, $05, $05, $05
+.db $06, $06, $06, $06, $07, $07, $07, $08, $08, $08, $09, $09, $09, $09, $0A, $0A
+.db $0A, $0B, $0B, $0B, $0C, $0C, $0C, $0C, $0D, $0D, $0D, $0E, $0E, $0E, $0F, $0F
+.db $0F, $0F, $10, $10, $10, $11, $11, $11, $12, $12, $12, $13, $13, $13, $14, $14
+.db $14, $15, $15, $15, $16, $16, $16, $17, $17, $17, $17, $18, $18, $18, $19, $19
+.db $19, $1A, $1A, $1A, $1B, $1B, $1B, $1C, $1C, $1C, $1D, $1D, $1D, $1E, $1E, $1E
+.db $1F, $1F, $1F, $1F, $20, $20, $20, $21, $21, $21, $22, $22, $22, $23, $23, $23
+.db $24, $24, $24, $25, $25, $25, $26, $26, $26, $27, $27, $27, $27, $28, $28, $28
+.db $29, $29, $29, $2A, $2A, $2A, $2B, $2B, $2B, $2C, $2C, $2C, $2D, $2D, $2D, $2E
+.db $2E, $2E, $2F, $2F, $2F, $2F, $30
+
+_LABEL_12E1_:
+	ld hl, _RAM_C048_
+	ld a, (hl)
+	or a
+	ret z
+	ld (hl), $00
+	ld d, $00
+	ld a, (_RAM_C013_)
+	sub $54
+	ld c, a
+	or a
+	jp p, +
+	ld d, $FF
+	neg
++:
+	add a, a
+	ld l, a
+	ld h, $00
+	add hl, hl
+	ld a, c
+	or a
+	jp p, +
+	ld a, l
+	cpl
+	ld l, a
+	ld a, h
+	cpl
+	ld h, a
+	inc hl
++:
+	ex de, hl
+	ld hl, $0000
+	ld bc, _RAM_C600_
+	exx
+	ld de, _RAM_C55F_
+	ld b, $88
+-:
+	exx
+	add hl, de
+	ld a, (bc)
+	inc bc
+	add a, h
+	exx
+	ld (de), a
+	inc de
+	djnz -
+	ret
+
+_LABEL_1322_:
+	ld hl, (_RAM_C31A_)
+	ld (_RAM_C02A_), hl
+	call _LABEL_379E_
+	ld hl, (_RAM_C31A_)
+	ld e, l
+	ld d, h
+	srl d
+	rr e
+	add hl, de
+	ex de, hl
+	ld a, e
+	or d
+	ret z
+	ld hl, (_RAM_C030_)
+	add hl, de
+	ld a, h
+	cp $08
+	jr c, +
+	sub $08
+	ld h, a
++:
+	ld (_RAM_C030_), hl
+	ld de, $0000
+	or a
+	jr z, +
+	neg
+	ld e, a
+	ld d, $FF
++:
+	push de
+	ld hl, _DATA_137E_
+	add hl, de
+	ld de, $C004
+	ld b, $04
+	rst $20	; WriteDataToVDP
+	pop de
+	push de
+	ld hl, _DATA_138D_
+	add hl, de
+	ld de, $C008
+	ld b, $08
+	rst $20	; WriteDataToVDP
+	pop de
+	ld hl, _DATA_139C_
+	add hl, de
+	ld de, $C011
+	ld b, $02
+	jp WriteDataToVDP
+
+; Pointers here are in the middle of the data, and index to the left
+.db $FF, $FF, $03, $03, $FF, $FF, $03
+_DATA_137E_: ; Red and white
+.db $03, $FF, $FF, $03, $03, $FF, $FF, $03 
+
+.db $3F, $3F, $3F, $3F, $14, $14, $14
+_DATA_138D_: ; Road and white
+.db $14, $3F, $3F, $3F, $3F, $14, $14, $14
+
+$00, $2A, $00, $2A, $00, $2A, $00
+_DATA_139C_:
+.db $2A, $00, $2A, $00, $2A, $00, $2A, $00
+
+_LABEL_13A4_:
+	ld a, (_RAM_C048_)
+	or a
+	ret nz
+	ld ix, _RAM_C2F0_
+	ld a, (_RAM_C2F0_)
+	or a
+	call nz, +
+	ld a, $01
+	ld (_RAM_C048_), a
+	ret
+
++:
+	add a, a
+	and $3E
+	ld l, a
+	ld h, $00
+	ld de, _DATA_13C9_ - 2
+	add hl, de
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	ex de, hl
+	jp (hl)
+
+; Jump Table from 13C9 to 1406 (31 entries, indexed by _RAM_C2F0_)
+_DATA_13C9_:
+.dw _LABEL_1407_, _LABEL_141E_, _LABEL_141E_, _LABEL_1442_, _LABEL_1442_, _LABEL_14C9_, _LABEL_14C9_, _LABEL_1507_
+.dw _LABEL_1507_, _LABEL_1574_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_
+.dw _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_1442_, _LABEL_1442_, _LABEL_15FC_, _LABEL_15FC_, _LABEL_1507_
+.dw _LABEL_1507_, _LABEL_1574_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_
+
+; 1st entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+_LABEL_1407_:
+	bit 0, (ix+8)
+	jr nz, _LABEL_141E_
+	ld (ix+8), $01
+	ld hl, _RAM_C600_
+	ld de, _RAM_C600_ + 1
+	ld bc, $005F
+	ld (hl), $00
+	ldir
+; 2nd entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+_LABEL_141E_:
+	call _LABEL_1434_
+	sub $10
+	ret c
+	ld (_RAM_C2F4_), a
+	dec (ix+1)
+	ret nz
+	ld (ix+2), $00
+	ld (ix+8), $00
+	ret
+
+_LABEL_1434_:
+	ld hl, (_RAM_C02A_)
+	ld de, (_RAM_C2F3_)
+	add hl, de
+	ld (_RAM_C2F3_), hl
+	ld a, h
+	cp d
+	ret
+
+; 4th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+_LABEL_1442_:
+	call _LABEL_1434_
+	ret z
+	ld b, $7E
+	cp b
+	call nc, _LABEL_149E_
+	cp $60
+	call nc, _LABEL_14A8_
+	ld l, a
+	ld h, $00
+	ld de, _DATA_23C6_
+	add hl, de
+	ld a, (hl)
+	ex af, af'
+	ld hl, _DATA_163E_
+	ld a, (ix+0)
+	ld b, a
+	and $0F
+	cp $04
+	jr z, +
+	ld hl, _DATA_16FE_
++:
+	ld a, b
+	and $10
+	jp nz, +
+	ex af, af'
+	neg
+	add a, $BF
+	ld e, a
+	ld d, $00
+	add hl, de
+	ld de, _RAM_C65F_
+	ex de, hl
+	ld b, $60
+-:
+	ld a, (de)
+	ld (hl), a
+	dec de
+	dec hl
+	djnz -
+	ret
+
++:
+	ex af, af'
+	neg
+	add a, $BF
+	ld e, a
+	ld d, $00
+	add hl, de
+	ld de, _RAM_C65F_
+	ex de, hl
+	ld b, $60
+-:
+	ld a, (de)
+	neg
+	ld (hl), a
+	dec de
+	dec hl
+	djnz -
+	ret
+
+_LABEL_149E_:
+	sub b
+	ld (_RAM_C2F7_), a
+	ld (ix+2), $00
+	ld a, b
+	ret
+
+_LABEL_14A8_:
+	ld c, a
+	ld hl, (_RAM_C2F5_)
+	ld a, (_RAM_C2F0_)
+	cp $04
+	ld a, $10
+	jr z, +
+	ld a, $0A
++:
+	ld d, $00
+	bit 4, (ix+0)
+	jr z, +
+	neg
+	dec d
++:
+	ld e, a
+	add hl, de
+	ld (_RAM_C2F5_), hl
+	ld a, c
+	ret
+
+; 6th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+_LABEL_14C9_:
+	call _LABEL_1434_
+	ret z
+	ld b, $3F
+	cp b
+	call nc, _LABEL_149E_
+	rrca
+	and $1E
+	ld l, a
+	ld h, $00
+	ld de, _DATA_1E66_
+	ld a, (ix+0)
+	cp $06
+	jr z, +
+	ld de, _DATA_1E46_
++:
+	add hl, de
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	ld hl, _RAM_C600_
+	ld bc, $0060
+	ex de, hl
+	ldir
+	ld hl, (_RAM_C2F5_)
+	ld de, $0002
+	bit 0, (ix+0)
+	jr nz, +
+	ld de, $FFFE
++:
+	add hl, de
+	ld (_RAM_C2F5_), hl
+	ret
+
+; 8th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+_LABEL_1507_:
+	call _LABEL_1434_
+	ret z
+	ld b, $5F
+	cp b
+	call nc, _LABEL_149E_
+	cp $40
+	call nc, _LABEL_1554_
+	ld e, a
+	ld d, $00
+	ld hl, _RAM_C600_
+	add hl, de
+	push hl
+	ld b, (hl)
+	ld hl, _DATA_17BE_
+	ld a, (ix+0)
+	and $0F
+	cp $08
+	jr z, +
+	ld hl, _DATA_187E_
++:
+	add hl, de
+	add hl, de
+	ld a, e
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	bit 4, (ix+0)
+	jr z, +
+	ex af, af'
+	ld a, e
+	cpl
+	ld e, a
+	ld a, d
+	cpl
+	ld d, a
+	inc de
+	ex af, af'
++:
+	ld h, b
+	ld l, $00
+	pop bc
+	exx
+	ld b, a
+	inc b
+-:
+	exx
+	ld a, h
+	ld (bc), a
+	add hl, de
+	dec bc
+	exx
+	djnz -
+	exx
+	ret
+
+_LABEL_1554_:
+	ld c, a
+	ld de, $0010
+	bit 0, (ix+0)
+	jr z, +
+	ld e, $0A
++:
+	bit 4, (ix+0)
+	jr nz, +
+	ld a, e
+	neg
+	ld e, a
+	dec d
++:
+	ld hl, (_RAM_C2F5_)
+	add hl, de
+	ld (_RAM_C2F5_), hl
+	ld a, c
+	ret
+
+; 10th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+_LABEL_1574_:
+	call _LABEL_1434_
+	ret z
+	ld b, $5F
+	cp b
+	call nc, _LABEL_149E_
+	cp $40
+	call nc, _LABEL_15E4_
+	push af
+	ld e, a
+	ld d, $00
+	ld hl, _RAM_C600_
+	add hl, de
+	push hl
+	ld b, (hl)
+	ld hl, _DATA_17BE_
+	add hl, de
+	add hl, de
+	ld a, e
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	bit 4, (ix+0)
+	jr z, +
+	ex af, af'
+	ld a, e
+	cpl
+	ld e, a
+	ld a, d
+	cpl
+	ld d, a
+	inc de
+	ex af, af'
++:
+	ld h, b
+	ld l, $00
+	pop bc
+	exx
+	ld b, a
+	inc b
+-:
+	exx
+	ld a, h
+	ld (bc), a
+	add hl, de
+	dec bc
+	exx
+	djnz -
+	exx
+	pop af
+	cp $04
+	ret c
+	and $FC
+	ld b, a
+	rrca
+	and $3E
+	ld l, a
+	ld h, $00
+	ld de, _DATA_193E_ - 2
+	add hl, de
+	ld a, (hl)
+	inc hl
+	ld h, (hl)
+	ld l, a
+	ld de, _RAM_C600_
+	bit 4, (ix+0)
+	jp nz, _LABEL_15DC_
+-:
+	ld a, (de)
+	sub (hl)
+	ld (de), a
+	inc hl
+	inc de
+	djnz -
+	ret
+
+_LABEL_15DC_:
+	ld a, (de)
+	add a, (hl)
+	ld (de), a
+	inc hl
+	inc de
+	djnz _LABEL_15DC_
+	ret
+
+_LABEL_15E4_:
+	ld c, a
+	ld de, $0020
+	bit 4, (ix+0)
+	jr nz, +
+	dec d
+	ld a, e
+	neg
+	ld e, a
++:
+	ld hl, (_RAM_C2F5_)
+	add hl, de
+	ld (_RAM_C2F5_), hl
+	ld a, c
+	ret
+
+; 22nd entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+_LABEL_15FC_:
+	call _LABEL_1434_
+	ret z
+	ld b, $3F
+	cp b
+	call nc, _LABEL_149E_
+	rrca
+	and $1E
+	ld l, a
+	ld h, $00
+	ld de, _DATA_1E66_
+	ld a, (ix+0)
+	cp $16
+	jr z, +
+	ld de, _DATA_1E46_
++:
+	add hl, de
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	ld hl, _RAM_C600_
+	ld b, $60
+-:
+	ld a, (de)
+	neg
+	ld (hl), a
+	inc hl
+	inc de
+	djnz -
+	ld hl, (_RAM_C2F5_)
+	ld de, $0002
+	bit 0, (ix+0)
+	jr z, +
+	ld de, $FFFE
++:
+	add hl, de
+	ld (_RAM_C2F5_), hl
+	ret
+
+; 15th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 163E to 16FD (192 bytes)
+_DATA_163E_:
+.db $7E, $77, $71, $6C, $67, $63, $5F, $5B, $58, $55, $52, $4F, $4C, $49, $47, $45
+.db $42, $40, $3E, $3C, $3A, $38, $36, $34, $32, $31, $2F, $2D, $2C, $2A, $29, $27
+.db $26, $24, $23, $22, $21, $1F, $1E, $1D, $1C, $1B, $1A, $19, $18, $17, $16, $15
+.db $14, $13, $12, $11, $10, $10, $0F, $0E, $0D, $0D, $0C, $0B, $0B, $0A, $09, $09
+.db $08, $08, $07, $07, $06, $06, $05, $05, $04, $04, $04, $03, $03, $02, $02, $02
+.db $02, $01, $01, $01, $01
+.dsb 107, $00
+
+; 15th entry of Pointer Table from 1E66 (indexed by unknown)
+; Data from 16FE to 17BD (192 bytes)
+_DATA_16FE_:
+.db $43, $3F, $3B, $38, $35, $33, $31, $2F, $2D, $2C, $2A, $28, $27, $26, $24, $23
+.db $22, $21, $20, $1E, $1D, $1C, $1B, $1A, $1A, $19, $18, $17, $16, $15, $15, $14
+.db $13, $12, $12, $11, $10, $10, $0F, $0F, $0E, $0D, $0D, $0C, $0C, $0B, $0B, $0A
+.db $0A, $09, $09, $09, $08, $08, $07, $07, $07, $06, $06, $05, $05, $05, $05, $04
+.db $04, $04, $03, $03, $03, $03, $02, $02, $02, $02, $02, $01, $01, $01, $01, $01
+.db $01
+.dsb 111, $00
+
+; Data from 17BE to 187D (192 bytes)
+_DATA_17BE_:
+.db $DC, $07, $5E, $06, $78, $05, $DA, $04, $65, $04, $09, $04, $BE, $03, $7F, $03
+.db $4A, $03, $1C, $03, $F3, $02, $CF, $02, $AF, $02, $91, $02, $77, $02, $5E, $02
+.db $47, $02, $32, $02, $1F, $02, $0C, $02, $FB, $01, $EB, $01, $DB, $01, $CD, $01
+.db $BF, $01, $B2, $01, $A5, $01, $99, $01, $8E, $01, $83, $01, $78, $01, $6E, $01
+.db $64, $01, $5A, $01, $51, $01, $48, $01, $40, $01, $37, $01, $2F, $01, $27, $01
+.db $1F, $01, $18, $01, $11, $01, $09, $01, $02, $01, $FC, $00, $F5, $00, $EE, $00
+.db $E8, $00, $E2, $00, $DB, $00, $D5, $00, $CF, $00, $CA, $00, $C4, $00, $BE, $00
+.db $B9, $00, $B3, $00, $AE, $00, $A8, $00, $A3, $00, $9E, $00, $99, $00, $94, $00
+.db $8F, $00, $8A, $00, $85, $00, $80, $00, $7B, $00, $76, $00, $72, $00, $6D, $00
+.db $68, $00, $64, $00, $5F, $00, $5B, $00, $56, $00, $52, $00, $4D, $00, $49, $00
+.db $44, $00, $40, $00, $3C, $00, $37, $00, $33, $00, $2F, $00, $2A, $00, $26, $00
+.db $22, $00, $1E, $00, $19, $00, $15, $00, $11, $00, $0D, $00, $08, $00, $04, $00
+
+; Data from 187E to 193D (192 bytes)
+_DATA_187E_:
+.db $A1, $05, $F3, $03, $33, $03, $BF, $02, $70, $02, $35, $02, $07, $02, $E1, $01
+.db $C2, $01, $A7, $01, $90, $01, $7B, $01, $69, $01, $59, $01, $4A, $01, $3C, $01
+.db $30, $01, $25, $01, $1A, $01, $10, $01, $07, $01, $FE, $00, $F6, $00, $EE, $00
+.db $E7, $00, $E0, $00, $D9, $00, $D3, $00, $CD, $00, $C7, $00, $C2, $00, $BC, $00
+.db $B7, $00, $B2, $00, $AD, $00, $A9, $00, $A4, $00, $A0, $00, $9C, $00, $97, $00
+.db $93, $00, $90, $00, $8C, $00, $88, $00, $84, $00, $81, $00, $7D, $00, $7A, $00
+.db $77, $00, $73, $00, $70, $00, $6D, $00, $6A, $00, $67, $00, $64, $00, $61, $00
+.db $5E, $00, $5C, $00, $59, $00, $56, $00, $53, $00, $51, $00, $4E, $00, $4B, $00
+.db $49, $00, $46, $00, $44, $00, $41, $00, $3F, $00, $3C, $00, $3A, $00, $38, $00
+.db $35, $00, $33, $00, $31, $00, $2E, $00, $2C, $00, $2A, $00, $27, $00, $25, $00
+.db $23, $00, $21, $00, $1E, $00, $1C, $00, $1A, $00, $18, $00, $16, $00, $13, $00
+.db $11, $00, $0F, $00, $0D, $00, $0B, $00, $09, $00, $06, $00, $04, $00, $02, $00
+
+; Pointer Table from 193E to 196D (24 entries, indexed by unknown)
+_DATA_193E_:
+.dw _DATA_196E_, _DATA_1976_, _DATA_1986_, _DATA_1996_, _DATA_19AE_, _DATA_19C6_, _DATA_19E6_, _DATA_1A06_
+.dw _DATA_1A2E_, _DATA_1A56_, _DATA_1A86_, _DATA_1AB6_, _DATA_1AEE_, _DATA_1B26_, _DATA_1B66_, _DATA_1BA6_
+.dw _DATA_1BEE_, _DATA_1C36_, _DATA_1C86_, _DATA_1CD6_, _DATA_1D2E_, _DATA_1D86_, _DATA_1DE6_, _DATA_163E_
+
+; 1st entry of Pointer Table from 193E (indexed by unknown)
+; Data from 196E to 1975 (8 bytes)
+_DATA_196E_:
+.db $02, $01, $00, $00, $00, $00, $00, $01
+
+; 2nd entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1976 to 1985 (16 bytes)
+_DATA_1976_:
+.db $06, $04, $03, $02, $01, $00, $00, $00, $00, $00, $00, $00, $01, $02, $03, $04
+
+; 3rd entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1986 to 1995 (16 bytes)
+_DATA_1986_:
+.db $0A, $08, $06, $05, $04, $03, $02, $01, $00, $00, $00, $00, $00, $00, $00, $00
+
+; 4th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1996 to 19AD (24 bytes)
+_DATA_1996_:
+.db $0F, $0C, $0A, $08, $07, $06, $04, $03, $03, $02, $01, $01
+.dsb 9, $00
+.db $01, $01, $02
+
+; 5th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 19AE to 19C5 (24 bytes)
+_DATA_19AE_:
+.db $14, $11, $0F, $0C, $0B, $09, $08, $06, $05, $04, $03, $03, $02, $01, $01
+.dsb 9, $00
+
+; 6th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 19C6 to 19E5 (32 bytes)
+_DATA_19C6_:
+.db $19, $16, $13, $11, $0F, $0D, $0B, $0A, $08, $07, $06, $05, $04, $03, $03, $02
+.db $02, $01, $01
+.dsb 11, $00
+.db $01, $01
+
+; 7th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 19E6 to 1A05 (32 bytes)
+_DATA_19E6_:
+.db $1F, $1B, $18, $15, $13, $11, $0F, $0D, $0C, $0A, $09, $08, $07, $06, $05, $04
+.db $04, $03, $02, $02, $01, $01
+.dsb 10, $00
+
+; 8th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1A06 to 1A2D (40 bytes)
+_DATA_1A06_:
+.db $24, $20, $1D, $1A, $17, $15, $13, $11, $0F, $0E, $0D, $0B, $0A, $09, $08, $07
+.db $06, $05, $04, $04, $03, $02, $02, $01, $01, $01
+.dsb 13, $00
+.db $01
+
+; 9th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1A2E to 1A55 (40 bytes)
+_DATA_1A2E_:
+.db $29, $25, $21, $1E, $1C, $19, $17, $15, $13, $12, $10, $0F, $0D, $0C, $0B, $0A
+.db $09, $08, $07, $06, $05, $04, $04, $03, $03, $02, $02, $01, $01, $01
+.dsb 10, $00
+
+; 10th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1A56 to 1A85 (48 bytes)
+_DATA_1A56_:
+.db $2F, $2A, $26, $23, $20, $1E, $1B, $19, $17, $16, $14, $12, $11, $0F, $0E, $0D
+.db $0C, $0B, $0A, $09, $08, $07, $06, $05, $05, $04, $03, $03, $02, $02, $01, $01
+.db $01
+.dsb 15, $00
+
+; 11th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1A86 to 1AB5 (48 bytes)
+_DATA_1A86_:
+.db $34, $2F, $2B, $28, $25, $22, $20, $1E, $1B, $1A, $18, $16, $14, $13, $11, $10
+.db $0F, $0E, $0C, $0B, $0A, $09, $09, $08, $07, $06, $05, $05, $04, $04, $03, $03
+.db $02, $02, $01, $01, $01
+.dsb 11, $00
+
+; 12th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1AB6 to 1AED (56 bytes)
+_DATA_1AB6_:
+.db $3A, $35, $31, $2D, $2A, $27, $24, $22, $20, $1E, $1C, $1A, $18, $17, $15, $14
+.db $12, $11, $10, $0E, $0D, $0C, $0B, $0A, $09, $09, $08, $07, $06, $06, $05, $04
+.db $04, $03, $03, $02, $02, $01, $01, $01, $01
+.dsb 15, $00
+
+; 13th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1AEE to 1B25 (56 bytes)
+_DATA_1AEE_:
+.db $3F, $3A, $36, $32, $2F, $2C, $29, $26, $24, $22, $20, $1E, $1C, $1A, $19, $17
+.db $16, $14, $13, $12, $10, $0F, $0E, $0D, $0C, $0B, $0A, $09, $09, $08, $07, $06
+.db $06, $05, $04, $04, $03, $03, $02, $02, $02, $01, $01, $01
+.dsb 12, $00
+
+; 14th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1B26 to 1B65 (64 bytes)
+_DATA_1B26_:
+.db $45, $3F, $3B, $37, $34, $30, $2E, $2B, $29, $26, $24, $22, $20, $1E, $1D, $1B
+.db $19, $18, $16, $15, $14, $12, $11, $10, $0F, $0E, $0D, $0C, $0B, $0A, $09, $09
+.db $08, $07, $06, $06, $05, $05, $04, $04, $03, $03, $02, $02, $02, $01, $01, $01
+.dsb 16, $00
+
+; 15th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1B66 to 1BA5 (64 bytes)
+_DATA_1B66_:
+.db $4A, $45, $40, $3C, $39, $35, $32, $30, $2D, $2B, $28, $26, $24, $22, $20, $1F
+.db $1D, $1B, $1A, $18, $17, $16, $14, $13, $12, $11, $10, $0F, $0E, $0D, $0C, $0B
+.db $0A, $09, $09, $08, $07, $07, $06, $05, $05, $04, $04, $03, $03, $02, $02, $02
+.db $01, $01, $01, $01
+.dsb 12, $00
+
+; 16th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1BA6 to 1BED (72 bytes)
+_DATA_1BA6_:
+.db $50, $4A, $45, $41, $3E, $3A, $37, $34, $32, $2F, $2D, $2A, $28, $26, $24, $23
+.db $21, $1F, $1E, $1C, $1B, $19, $18, $17, $15, $14, $13, $12, $11, $10, $0F, $0E
+.db $0D, $0C, $0B, $0A, $0A, $09, $08, $07, $07, $06, $06, $05, $05, $04, $04, $03
+.db $03, $02, $02, $02, $01, $01, $01
+.dsb 17, $00
+
+; 17th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1BEE to 1C35 (72 bytes)
+_DATA_1BEE_:
+.db $56, $50, $4B, $46, $43, $3F, $3C, $39, $36, $34, $31, $2F, $2D, $2B, $29, $27
+.db $25, $23, $21, $20, $1E, $1D, $1B, $1A, $19, $17, $16, $15, $14, $13, $12, $11
+.db $10, $0F, $0E, $0D, $0C, $0B, $0A, $0A, $09, $08, $08, $07, $06, $06, $05, $05
+.db $04, $04, $03, $03, $02, $02, $02, $01, $01, $01, $01
+.dsb 13, $00
+
+; 18th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1C36 to 1C85 (80 bytes)
+_DATA_1C36_:
+.db $5B, $55, $50, $4C, $48, $44, $41, $3E, $3B, $38, $36, $33, $31, $2F, $2D, $2B
+.db $29, $27, $25, $24, $22, $20, $1F, $1D, $1C, $1B, $19, $18, $17, $16, $15, $13
+.db $12, $11, $10, $0F, $0F, $0E, $0D, $0C, $0B, $0A, $0A, $09, $08, $08, $07, $07
+.db $06, $05, $05, $04, $04, $03, $03, $03, $02, $02, $02, $01, $01, $01, $01
+.dsb 17, $00
+
+; 19th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1C86 to 1CD5 (80 bytes)
+_DATA_1C86_:
+.db $61, $5B, $56, $51, $4D, $49, $46, $43, $40, $3D, $3A, $38, $35, $33, $31, $2F
+.db $2D, $2B, $29, $27, $26, $24, $23, $21, $20, $1E, $1D, $1B, $1A, $19, $18, $17
+.db $15, $14, $13, $12, $11, $10, $0F, $0F, $0E, $0D, $0C, $0B, $0B, $0A, $09, $09
+.db $08, $07, $07, $06, $06, $05, $05, $04, $04, $03, $03, $03, $02, $02, $02, $01
+.db $01, $01, $01
+.dsb 13, $00
+
+; 20th entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1CD6 to 1D2D (88 bytes)
+_DATA_1CD6_:
+.db $67, $60, $5B, $56, $52, $4E, $4B, $47, $44, $42, $3F, $3C, $3A, $37, $35, $33
+.db $31, $2F, $2D, $2B, $2A, $28, $26, $25, $23, $22, $20, $1F, $1D, $1C, $1B, $1A
+.db $19, $17, $16, $15, $14, $13, $12, $11, $10, $0F, $0F, $0E, $0D, $0C, $0B, $0B
+.db $0A, $09, $09, $08, $07, $07, $06, $06, $05, $05, $04, $04, $03, $03, $03, $02
+.db $02, $02, $01, $01, $01, $01
+.dsb 18, $00
+
+; 21st entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1D2E to 1D85 (88 bytes)
+_DATA_1D2E_:
+.db $6C, $66, $60, $5C, $57, $53, $50, $4C, $49, $46, $44, $41, $3E, $3C, $3A, $37
+.db $35, $33, $31, $2F, $2E, $2C, $2A, $28, $27, $25, $24, $22, $21, $20, $1E, $1D
+.db $1C, $1B, $19, $18, $17, $16, $15, $14, $13, $12, $11, $10, $0F, $0F, $0E, $0D
+.db $0C, $0C, $0B, $0A, $09, $09, $08, $08, $07, $07, $06, $05, $05, $05, $04, $04
+.db $03, $03, $03, $02, $02, $02, $01, $01, $01, $01
+.dsb 14, $00
+
+; 22nd entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1D86 to 1DE5 (96 bytes)
+_DATA_1D86_:
+.db $72, $6B, $66, $61, $5D, $58, $55, $51, $4E, $4B, $48, $45, $43, $40, $3E, $3C
+.db $3A, $37, $35, $33, $32, $30, $2E, $2C, $2B, $29, $27, $26, $24, $23, $22, $20
+.db $1F, $1E, $1D, $1B, $1A, $19, $18, $17, $16, $15, $14, $13, $12, $11, $10, $0F
+.db $0F, $0E, $0D, $0C, $0C, $0B, $0A, $0A, $09, $08, $08, $07, $07, $06, $06, $05
+.db $05, $04, $04, $04, $03, $03, $02, $02, $02, $02, $01, $01, $01, $01
+.dsb 18, $00
+
+; 23rd entry of Pointer Table from 193E (indexed by unknown)
+; Data from 1DE6 to 1E45 (96 bytes)
+_DATA_1DE6_:
+.db $78, $71, $6B, $66, $62, $5E, $5A, $56, $53, $50, $4D, $4A, $47, $45, $42, $40
+.db $3E, $3C, $3A, $38, $36, $34, $32, $30, $2E, $2D, $2B, $2A, $28, $27, $25, $24
+.db $22, $21, $20, $1F, $1D, $1C, $1B, $1A, $19, $18, $17, $16, $15, $14, $13, $12
+.db $11, $10, $0F, $0F, $0E, $0D, $0C, $0C, $0B, $0A, $0A, $09, $09, $08, $07, $07
+.db $06, $06, $05, $05, $05, $04, $04, $03, $03, $03, $02, $02, $02, $01, $01, $01
+.db $01, $01
+.dsb 14, $00
+
+; Pointer Table from 1E46 to 1E65 (16 entries, indexed by unknown)
+_DATA_1E46_:
+.dw _DATA_1E86_, _DATA_1EE6_, _DATA_1F46_, _DATA_1FA6_, _DATA_2006_, _DATA_2066_, _DATA_20C6_, _DATA_2126_
+.dw _DATA_2186_, _DATA_21E6_, _DATA_2246_, _DATA_22A6_, _DATA_2306_, _DATA_2366_, _DATA_163E_, _DATA_163E_
+
+; Pointer Table from 1E66 to 1E85 (16 entries, indexed by unknown)
+_DATA_1E66_:
+.dw _DATA_2366_, _DATA_2306_, _DATA_22A6_, _DATA_2246_, _DATA_21E6_, _DATA_2186_, _DATA_2126_, _DATA_20C6_
+.dw _DATA_2066_, _DATA_2006_, _DATA_1FA6_, _DATA_1F46_, _DATA_1EE6_, _DATA_1E86_, _DATA_16FE_, _DATA_16FE_
+
+; 1st entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 1E86 to 1EE5 (96 bytes)
+_DATA_1E86_:
+.db $47, $43, $3F, $3C, $39, $36, $34, $32, $30, $2E, $2D, $2B, $29, $28, $27, $25
+.db $24, $23, $22, $20, $1F, $1E, $1D, $1C, $1B, $1A, $19, $18, $18, $17, $16, $15
+.db $14, $14, $13, $12, $11, $11, $10, $10, $0F, $0E, $0E, $0D, $0D, $0C, $0C, $0B
+.db $0B, $0A, $0A, $09, $09, $08, $08, $07, $07, $07, $06, $06, $05, $05, $05, $05
+.db $04, $04, $04, $03, $03, $03, $03, $02, $02, $02, $02, $01, $01, $01, $01, $01
+.db $01, $01
+.dsb 14, $00
+
+; 2nd entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 1EE6 to 1F45 (96 bytes)
+_DATA_1EE6_:
+.db $4B, $46, $42, $3E, $3C, $39, $37, $35, $32, $31, $2F, $2D, $2B, $2A, $28, $27
+.db $26, $24, $23, $22, $21, $20, $1F, $1E, $1D, $1C, $1B, $1A, $19, $18, $17, $16
+.db $15, $15, $14, $13, $12, $12, $11, $10, $10, $0F, $0E, $0E, $0D, $0D, $0C, $0C
+.db $0B, $0B, $0A, $0A, $09, $09, $08, $08, $07, $07, $07, $06, $06, $05, $05, $05
+.db $04, $04, $04, $04, $03, $03, $03, $02, $02, $02, $02, $02, $01, $01, $01, $01
+.db $01, $01
+.dsb 14, $00
+
+; 3rd entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 1F46 to 1FA5 (96 bytes)
+_DATA_1F46_:
+.db $4F, $4A, $46, $42, $3F, $3C, $3A, $38, $35, $33, $31, $30, $2E, $2C, $2B, $29
+.db $28, $27, $25, $24, $23, $22, $20, $1F, $1E, $1D, $1C, $1B, $1A, $19, $18, $17
+.db $17, $16, $15, $14, $13, $13, $12, $11, $11, $10, $0F, $0F, $0E, $0D, $0D, $0C
+.db $0C, $0B, $0B, $0A, $0A, $09, $09, $08, $08, $07, $07, $07, $06, $06, $05, $05
+.db $05, $04, $04, $04, $03, $03, $03, $03, $02, $02, $02, $02, $01, $01, $01, $01
+.db $01, $01
+.dsb 14, $00
+
+; 4th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 1FA6 to 2005 (96 bytes)
+_DATA_1FA6_:
+.db $53, $4D, $49, $45, $42, $3F, $3C, $3A, $38, $36, $34, $32, $30, $2E, $2D, $2B
+.db $2A, $28, $27, $26, $24, $23, $22, $21, $20, $1E, $1D, $1C, $1B, $1A, $19, $19
+.db $18, $17, $16, $15, $14, $14, $13, $12, $11, $11, $10, $0F, $0F, $0E, $0D, $0D
+.db $0C, $0C, $0B, $0B, $0A, $0A, $09, $09, $08, $08, $07, $07, $06, $06, $06, $05
+.db $05, $05, $04, $04, $04, $03, $03, $03, $03, $02, $02, $02, $02, $01, $01, $01
+.db $01, $01, $01
+.dsb 13, $00
+
+; 5th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 2006 to 2065 (96 bytes)
+_DATA_2006_:
+.db $57, $51, $4C, $49, $45, $42, $3F, $3D, $3B, $38, $36, $34, $32, $31, $2F, $2D
+.db $2C, $2A, $29, $27, $26, $25, $24, $22, $21, $20, $1F, $1E, $1D, $1C, $1B, $1A
+.db $19, $18, $17, $16, $15, $15, $14, $13, $12, $11, $11, $10, $0F, $0F, $0E, $0D
+.db $0D, $0C, $0C, $0B, $0B, $0A, $0A, $09, $09, $08, $08, $07, $07, $06, $06, $06
+.db $05, $05, $05, $04, $04, $04, $03, $03, $03, $02, $02, $02, $02, $01, $01, $01
+.db $01, $01, $01
+.dsb 13, $00
+
+; 6th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 2066 to 20C5 (96 bytes)
+_DATA_2066_:
+.db $5B, $55, $50, $4C, $49, $45, $43, $40, $3D, $3B, $39, $37, $35, $33, $31, $30
+.db $2E, $2C, $2B, $29, $28, $27, $25, $24, $23, $22, $20, $1F, $1E, $1D, $1C, $1B
+.db $1A, $19, $18, $17, $16, $16, $15, $14, $13, $12, $12, $11, $10, $0F, $0F, $0E
+.db $0E, $0D, $0C, $0C, $0B, $0B, $0A, $0A, $09, $09, $08, $08, $07, $07, $06, $06
+.db $05, $05, $05, $04, $04, $04, $03, $03, $03, $03, $02, $02, $02, $02, $01, $01
+.db $01, $01, $01
+.dsb 13, $00
+
+; 7th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 20C6 to 2125 (96 bytes)
+_DATA_20C6_:
+.db $5F, $58, $53, $4F, $4B, $48, $45, $42, $40, $3D, $3B, $39, $37, $35, $33, $31
+.db $30, $2E, $2D, $2B, $2A, $28, $27, $25, $24, $23, $22, $20, $1F, $1E, $1D, $1C
+.db $1B, $1A, $19, $18, $17, $16, $16, $15, $14, $13, $12, $12, $11, $10, $0F, $0F
+.db $0E, $0D, $0D, $0C, $0C, $0B, $0A, $0A, $09, $09, $08, $08, $07, $07, $07, $06
+.db $06, $05, $05, $05, $04, $04, $04, $03, $03, $03, $02, $02, $02, $02, $01, $01
+.db $01, $01, $01, $01
+.dsb 12, $00
+
+; 8th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 2126 to 2185 (96 bytes)
+_DATA_2126_:
+.db $63, $5C, $57, $53, $4F, $4B, $48, $45, $43, $40, $3E, $3C, $39, $37, $36, $34
+.db $32, $30, $2F, $2D, $2B, $2A, $29, $27, $26, $24, $23, $22, $21, $20, $1E, $1D
+.db $1C, $1B, $1A, $19, $18, $17, $17, $16, $15, $14, $13, $12, $12, $11, $10, $0F
+.db $0F, $0E, $0D, $0D, $0C, $0C, $0B, $0A, $0A, $09, $09, $08, $08, $07, $07, $06
+.db $06, $06, $05, $05, $04, $04, $04, $03, $03, $03, $03, $02, $02, $02, $02, $01
+.db $01, $01, $01, $01
+.dsb 12, $00
+
+; 9th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 2186 to 21E5 (96 bytes)
+_DATA_2186_:
+.db $67, $60, $5B, $56, $52, $4F, $4B, $48, $46, $43, $41, $3E, $3C, $3A, $38, $36
+.db $34, $32, $31, $2F, $2D, $2C, $2A, $29, $27, $26, $25, $23, $22, $21, $20, $1F
+.db $1E, $1C, $1B, $1A, $19, $18, $18, $17, $16, $15, $14, $13, $12, $12, $11, $10
+.db $0F, $0F, $0E, $0D, $0D, $0C, $0B, $0B, $0A, $0A, $09, $09, $08, $08, $07, $07
+.db $06, $06, $05, $05, $05, $04, $04, $04, $03, $03, $03, $02, $02, $02, $02, $01
+.db $01, $01, $01, $01
+.dsb 12, $00
+
+; 10th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 21E6 to 2245 (96 bytes)
+_DATA_21E6_:
+.db $6B, $64, $5E, $5A, $56, $52, $4F, $4B, $48, $46, $43, $41, $3E, $3C, $3A, $38
+.db $36, $34, $33, $31, $2F, $2E, $2C, $2B, $29, $28, $26, $25, $24, $22, $21, $20
+.db $1F, $1E, $1D, $1C, $1A, $19, $19, $18, $17, $16, $15, $14, $13, $12, $12, $11
+.db $10, $0F, $0F, $0E, $0D, $0D, $0C, $0B, $0B, $0A, $0A, $09, $08, $08, $07, $07
+.db $07, $06, $06, $05, $05, $04, $04, $04, $03, $03, $03, $02, $02, $02, $02, $01
+.db $01, $01, $01, $01
+.dsb 12, $00
+
+; 11th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 2246 to 22A5 (96 bytes)
+_DATA_2246_:
+.db $6F, $67, $61, $5D, $58, $54, $51, $4E, $4B, $48, $45, $43, $40, $3E, $3C, $3A
+.db $38, $36, $34, $32, $31, $2F, $2D, $2C, $2A, $29, $28, $26, $25, $23, $22, $21
+.db $20, $1F, $1E, $1C, $1B, $1A, $19, $18, $17, $16, $16, $15, $14, $13, $12, $11
+.db $11, $10, $0F, $0E, $0E, $0D, $0C, $0C, $0B, $0A, $0A, $09, $09, $08, $08, $07
+.db $07, $06, $06, $05, $05, $05, $04, $04, $04, $03, $03, $03, $02, $02, $02, $02
+.db $01, $01, $01, $01
+.dsb 12, $00
+
+; 12th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 22A6 to 2305 (96 bytes)
+_DATA_22A6_:
+.db $73, $6B, $65, $60, $5C, $58, $54, $51, $4E, $4B, $48, $45, $43, $41, $3E, $3C
+.db $3A, $38, $36, $34, $33, $31, $2F, $2E, $2C, $2B, $29, $28, $26, $25, $24, $22
+.db $21, $20, $1F, $1E, $1C, $1B, $1A, $19, $18, $17, $16, $15, $15, $14, $13, $12
+.db $11, $10, $10, $0F, $0E, $0D, $0D, $0C, $0C, $0B, $0A, $0A, $09, $09, $08, $08
+.db $07, $07, $06, $06, $05, $05, $04, $04, $04, $03, $03, $03, $02, $02, $02, $02
+.db $01, $01, $01, $01, $01
+.dsb 11, $00
+
+; 13th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 2306 to 2365 (96 bytes)
+_DATA_2306_:
+.db $77, $6F, $69, $64, $5F, $5B, $57, $54, $51, $4E, $4B, $48, $45, $43, $41, $3E
+.db $3C, $3A, $38, $36, $35, $33, $31, $2F, $2E, $2C, $2B, $29, $28, $26, $25, $24
+.db $22, $21, $20, $1F, $1D, $1C, $1B, $1A, $19, $18, $17, $16, $15, $14, $14, $13
+.db $12, $11, $10, $0F, $0F, $0E, $0D, $0D, $0C, $0B, $0B, $0A, $09, $09, $08, $08
+.db $07, $07, $06, $06, $05, $05, $05, $04, $04, $03, $03, $03, $03, $02, $02, $02
+.db $01, $01, $01, $01, $01
+.dsb 11, $00
+
+; 14th entry of Pointer Table from 1E46 (indexed by unknown)
+; Data from 2366 to 23C5 (96 bytes)
+_DATA_2366_:
+.db $7B, $72, $6C, $67, $62, $5E, $5A, $56, $53, $50, $4D, $4A, $47, $45, $43, $40
+.db $3E, $3C, $3A, $38, $36, $34, $32, $31, $2F, $2D, $2C, $2A, $29, $27, $26, $25
+.db $23, $22, $21, $20, $1E, $1D, $1C, $1B, $1A, $19, $18, $17, $16, $15, $14, $13
+.db $12, $12, $11, $10, $0F, $0E, $0E, $0D, $0C, $0C, $0B, $0A, $0A, $09, $09, $08
+.db $08, $07, $07, $06, $06, $05, $05, $04, $04, $04, $03, $03, $03, $02, $02, $02
+.db $01, $01, $01, $01, $01
+.dsb 11, $00
+
+; Data from 23C6 to 2445 (128 bytes)
+_DATA_23C6_:
+.db $00, $0B, $0F, $13, $16, $18, $1A, $1C, $1E, $20, $22, $23, $25, $26, $28, $29
+.db $2B, $2C, $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A
+.db $3A, $3B, $3C, $3D, $3E, $3E, $3F, $40, $40, $41, $42, $42, $43, $44, $44, $45
+.db $45, $46, $47, $47, $48, $48, $49, $49, $4A, $4A, $4B, $4B, $4C, $4C, $4D, $4D
+.db $4E, $4E, $4F, $4F, $4F, $50, $50, $51, $51, $52, $52, $52, $53, $53, $53, $54
+.db $54, $54, $55, $55, $55, $56, $56, $56, $57, $57, $57, $58, $58, $58, $58, $59
+.db $59, $59, $59, $5A, $5A, $5A, $5A, $5B, $5B, $5B, $5B, $5B, $5C, $5C, $5C, $5C
+.db $5C, $5D, $5D, $5D, $5D, $5D, $5D, $5E, $5E, $5E, $5E, $5E, $5E, $5E, $5F, $5F
+
+_LABEL_2446_:
+	ld hl, $784E
+	call VDPAddressToHL
+	ld hl, (_RAM_C31A_)
+	ld de, $0064
+	ld b, $FF
+	and a
+-:
+	sbc hl, de
+	inc b
+	jr nc, -
+	call _LABEL_24F0_
+	ld de, $0064
+	add hl, de
+	ld e, $0A
+	ld b, $FF
+	ld a, l
+-:
+	sub e
+	inc b
+	jr nc, -
+	push af
+	call _LABEL_24F0_
+	pop af
+	add a, $0A
+	ld b, a
+	jp _LABEL_24F0_
+
+_LABEL_2475_:
+	ld hl, _RAM_C00D_
+	ld a, (_RAM_C000_GameState)
+	bit 5, a
+	jr nz, +
+	dec hl
+	ld a, (_RAM_C049_)
+	or a
+	ret nz
+	dec (hl)
+	ret nz
+	ld (hl), $3C
+	inc hl
+	dec (hl)
+	jp p, +
+	inc (hl)
+	ld hl, (_RAM_C31A_)
+	ld a, l
+	or h
+	ret nz
+	ld a, (_RAM_C300_)
+	cp $01
+	ret nz
+	ld a, (_RAM_C301_)
+	or a
+	ret p
+	ld hl, _RAM_C000_GameState
+	set 6, (hl)
+	ret
+
++:
+	ld a, (hl)
+	ld b, $FF
+	ld e, $0A
+-:
+	sub e
+	inc b
+	jr nc, -
+	ld de, $381C
+	call +
+	add a, $0A
+	ld b, a
+	ld de, $381E
+	call +
+	ret
+
++:
+	push hl
+	push af
+	sla b
+	ld h, $00
+	ld l, b
+	ld bc, _DATA_24DC_
+	add hl, bc
+	ld a, (hl)
+	inc hl
+	ld b, (hl)
+	call _LABEL_24FC_
+	ld hl, $0040
+	add hl, de
+	ex de, hl
+	ld a, b
+	call _LABEL_24FC_
+	pop af
+	pop hl
+	ret
+
+; Data from 24DC to 24EF (20 bytes)
+_DATA_24DC_:
+.db $3E, $3F, $60, $61, $62, $63, $62, $64, $65, $61, $66, $64, $66, $3F, $67, $61
+.db $68, $3F, $68, $64
+
+_LABEL_24F0_:
+	ld a, b
+	add a, $30
+	out (Port_VDPData), a
+	push af
+	pop af
+	ld a, $09
+	out (Port_VDPData), a
+	ret
+
+_LABEL_24FC_:
+	push af
+	ld a, e
+	out (Port_VDPAddress), a
+	ld a, d
+	or $40
+	out (Port_VDPAddress), a
+	pop af
+	out (Port_VDPData), a
+	ret
+
+_LABEL_2509_:
+	ld a, (_RAM_C045_)
+	or a
+	ret nz
+	ld ix, _RAM_C300_
+	ld b, $08
+-:
+	push bc
+	ld a, (ix+0)
+	or a
+	jr z, _LABEL_252E_
+	ld hl, _LABEL_252E_	; Overriding return address
+	push hl
+	add a, a
+	and $1E
+	ld d, $00
+	ld e, a
+	ld hl, _DATA_25B0_ - 2
+	add hl, de
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	ex de, hl
+	jp (hl)
+
+_LABEL_252E_:
+	ld de, $0020
+	add ix, de
+	pop bc
+	djnz -
+	ld iy, _RAM_C442_
+	ld ix, _RAM_C300_
+	ld b, $08
+-:
+	bit 7, (ix+1)
+	call nz, +
+	ld de, $0020
+	add ix, de
+	djnz -
+	ld (iy+0), $D0
+	ld a, $FF
+	ld (_RAM_C045_), a
+	ret
+
+_LABEL_2558_:
+	pop af
+	ld (ix+0), $00
+	ld (ix+1), $00
+	jp _LABEL_252E_
+
++:
+	push bc
+	ld a, (ix+10)
+	add a, a
+	ld hl, $25C7
+	ld e, a
+	ld d, $00
+	add hl, de
+	ld e, (hl)
+	inc hl
+	ld h, (hl)
+	ld l, e
+	ld e, (ix+2)
+	ld b, (ix+7)
+	ld c, (ix+6)
+-:
+	ld a, (hl)
+	cp $80
+	jr z, ++
+	add a, e
+	cp $C8
+	jr nc, ++
+	ld (iy+0), a
+	inc hl
+	ld a, (hl)
+	add a, c
+	ld d, a
+	ld a, $00
+	bit 7, (hl)
+	jr z, +
+	dec a
++:
+	adc a, b
+	or a
+	jr nz, +
+	inc iy
+	ld (iy+0), d
+	inc iy
+	inc hl
+	ld a, (hl)
+	ld (iy+0), a
+	inc iy
+	inc hl
+	jr -
+
++:
+	inc hl
+	inc hl
+	jr -
+
+++:
+	pop bc
+	ret
+
+; Jump Table from 25B0 to 25C7 (12 entries, indexed by _RAM_C320_)
+_DATA_25B0_:
+.dw _LABEL_A26_, _LABEL_2AD0_, _LABEL_4D51_, _LABEL_4D51_, _LABEL_4D51_, _LABEL_4D51_, _LABEL_4D51_, _LABEL_4D51_
+.dw _LABEL_4D51_, _LABEL_4D51_, _LABEL_4EBF_, _LABEL_4FC9_
+
+; Data from 25C8 to 2ACF (1288 bytes)
+.incbin "Hang On (JP)_DATA_25C8_.inc"
+
+; 2nd entry of Jump Table from 25B0 (indexed by _RAM_C320_)
+_LABEL_2AD0_:
+	bit 7, (ix+1)
+	jr nz, _LABEL_2B4D_
+	ld a, (_RAM_C073_)
+	rlca
+	rlca
+	rlca
+	rlca
+	and $7F
+	sub $40
+	ld e, a
+	ld a, r
+	and $3F
+	sub $20
+	add a, e
+	ld (ix+8), a
+	ld e, a
+	ld a, (_RAM_C4C0_)
+	cp $02
+	ld a, e
+	jr c, +
+	neg
++:
+	ld (ix+19), a
+	ld (ix+9), $1C
+	ld (ix+11), $06
+	ld (ix+12), $01
+	ld (ix+20), $08
+	xor a
+	ld (ix+24), a
+	ld (ix+25), a
+	ld b, a
+	ld c, a
+	ld a, (_RAM_C31B_)
+	or a
+	jr nz, ++
+	ld a, (_RAM_C31A_)
+	cp $C8
+	jr nc, ++
+	ld (ix+25), $01
+	ld hl, _DATA_2D3E_
+	ld a, (_RAM_C013_)
+	cp $7E
+	jr nc, +
+	inc hl
+	inc hl
+	cp $54
+	jr nc, +
+	inc hl
+	inc hl
+	cp $2A
+	jr nc, +
+	inc hl
+	inc hl
++:
+	ld a, r
+	and (hl)
+	inc hl
+	add a, (hl)
+	ld (ix+8), a
+	ld bc, $8600
+++:
+	ld (ix+3), b
+	ld (ix+4), c
+_LABEL_2B4D_:
+	ld c, $00
+	ld a, (ix+3)
+	ld b, a
+	cp $41
+	jr c, +
+	cp $5F
+	jr nc, +
+	ld c, $01
++:
+	ld a, (ix+24)
+	xor c
+	jr z, ++
+	ld a, c
+	or a
+	ld hl, $4088
+	jr nz, +
+	ld hl, $40A2
++:
+	ld (_RAM_C101_), hl
+	ld (ix+24), c
+	ld a, b
+	cp $5F
+	jr c, ++
+	ld a, (ix+25)
+	or a
+	jr nz, ++
+	ld a, $06
+	ld (ix+25), a
+	call _LABEL_35C6_
+++:
+	ld a, (ix+3)
+	call _LABEL_4CF4_
+	cp $FF
+	jr nz, +
+	ld b, (ix+12)
+	jr ++
+
++:
+	ld b, a
+	ld (ix+12), a
+	add a, a
+	ld c, a
+	add a, a
+	add a, c
+	ld (ix+11), a
+++:
+	ld a, (_RAM_C4C0_)
+	or a
+	jr nz, ++
+	dec (ix+20)
+	jr nz, ++
+	ld (ix+20), $08
+	ld c, $1D
+	ld a, b
+	cp $01
+	jr z, +
+	ld c, $1B
+	ld a, (_RAM_C2F0_)
+	and $0F
+	cp $02
+	jr nz, +
+	ld c, $19
++:
+	ld a, (ix+9)
+	cp c
+	jr z, ++
+	inc a
+	jr c, +
+	dec a
+	dec a
++:
+	ld (ix+9), a
+++:
+	ld a, (ix+3)
+	cp $10
+	jr c, +++
+	cp $50
+	jr nc, +++
+	ld a, b
+	dec a
+	jr z, ++
+	ld b, a
+	ld a, (_RAM_C010_)
+	cp $02
+	jr c, ++
+	ld a, (ix+8)
+	sub b
+	cp $60
+	jr c, +
+	cp $A0
+	jr c, ++
++:
+	ld (ix+8), a
+++:
+	ld b, (ix+8)
+	ld a, (ix+19)
+	cp b
+	jr z, +++
+	ld e, $FF
+	jr c, +
+	ld e, $01
++:
+	xor b
+	ld a, e
+	jp p, +
+	ld a, e
+	neg
++:
+	add a, b
+	ld (ix+8), a
++++:
+	ld (ix+1), $80
+	ld a, (_RAM_C31B_)
+	rrca
+	ld a, (_RAM_C31A_)
+	rra
+	or a
+	rra
+	or a
+	rra
+	ld c, (ix+3)
+	ld b, $00
+	ld hl, _DATA_2DCE_
+	add hl, bc
+	ld h, (hl)
+	ld c, $00
+	sub (ix+9)
+	jr nc, +
+	neg
+	inc c
++:
+	ld e, a
+	call _LABEL_623_
+	dec c
+	jr nz, +
+	ld a, l
+	cpl
+	ld l, a
+	ld a, h
+	cpl
+	ld h, a
+	inc hl
++:
+	ld a, l
+	add a, (ix+4)
+	ld (ix+4), a
+	ld a, h
+	adc a, (ix+3)
+	ld (ix+3), a
+	ld c, a
+	add a, $5F
+	ld (ix+2), a
+	ld a, c
+	cp $87
+	jp nc, _LABEL_2558_
+	cp $60
+	jp nc, _LABEL_2CEB_
+	ld b, $00
+	ld hl, _DATA_2D48_ - 2
+	add hl, bc
+	ld h, (hl)
+	ld c, $00
+	ld a, (ix+8)
+	or a
+	jp p, +
+	inc c
+	neg
++:
+	ld e, a
+	call _LABEL_623_
+	ld a, h
+	ld b, $00
+	dec c
+	jr nz, +
+	cpl
+	ld h, a
+	ld a, l
+	cpl
+	ld l, a
+	inc hl
+	ld a, h
+	dec b
++:
+	add a, $7C
+	ld (ix+6), a
+	ld a, $00
+	adc a, b
+	ld (ix+7), a
+	ld c, (ix+3)
+	ld b, $00
+	ld hl, _RAM_C55F_
+	add hl, bc
+	ld a, (hl)
+	ld e, $00
+	or a
+	jp p, _LABEL_2CA4_
+	dec e
+_LABEL_2CA4_:
+	add a, (ix+6)
+	ld (ix+6), a
+	ld a, e
+	adc a, (ix+7)
+	ld (ix+7), a
+	ld hl, _DATA_2E56_
+	add hl, bc
+	ld a, (hl)
+	add a, $07
+	add a, (ix+11)
+	ld (ix+10), a
+	ld a, (ix+7)
+	or a
+	ret nz
+	ld a, (ix+3)
+	cp $4C
+	ret c
+	cp $64
+	ret nc
+	ld a, (ix+12)
+	add a, a
+	ld c, a
+	ld b, $00
+	ld hl, _DATA_2D38_
+	add hl, bc
+	ld a, (ix+6)
+	add a, (hl)
+	ld b, a
+	inc hl
+	add a, (hl)
+	ld hl, $C310
+	cp (hl)
+	ret c
+	inc hl
+	ld a, b
+	cp (hl)
+	ret nc
+	inc hl
+	ld (hl), $01
+	ret
+
+_LABEL_2CEB_:
+	ld b, $00
+	ld hl, _DATA_2D48_ - 2
+	add hl, bc
+	ld h, (hl)
+	ld c, $00
+	ld a, (ix+8)
+	or a
+	jp p, +
+	inc c
+	neg
++:
+	ld e, a
+	push de
+	call _LABEL_623_
+	pop de
+	ld a, h
+	add a, e
+	ld b, $00
+	dec c
+	jr nz, +
+	cpl
+	ld h, a
+	ld a, l
+	cpl
+	ld l, a
+	inc hl
+	ld a, h
+	dec b
++:
+	add a, $7C
+	ld (ix+6), a
+	ld a, $00
+	adc a, b
+	ld (ix+7), a
+	ld c, (ix+3)
+	ld b, $00
+	ld hl, _RAM_C55F_
+	add hl, bc
+	ld a, (hl)
+	ld d, a
+	ld e, $00
+	ld a, (_RAM_C013_)
+	cp $54
+	ld a, d
+	jp nc, _LABEL_2CA4_
+	dec e
+	jp _LABEL_2CA4_
+
+; Data from 2D38 to 2D3D (6 bytes)
+_DATA_2D38_:
+.db $EC, $10, $F8, $10, $04, $10
+
+; Data from 2D3E to 2D47 (10 bytes)
+_DATA_2D3E_:
+.db $3F, $00, $1F, $20, $1F, $C1, $3F, $C1, $0C, $0E
+
+; Data from 2D48 to 2DCD (134 bytes)
+_DATA_2D48_:
+.db $11, $13, $15, $18, $1A, $1C, $1F, $24, $26, $28, $2B, $2D, $2F, $32, $34, $37
+.db $39, $3B, $40, $42, $45, $47, $49, $4C, $4E, $51, $53, $55, $58, $5C, $5F, $61
+.db $64, $66, $68, $6B, $6D, $6F, $72, $74, $79, $7B, $7E, $80, $82, $85, $87, $89
+.db $8C, $8E, $91, $95, $98, $9A, $9C, $9F, $A1, $A4, $A6, $A8, $AB, $AD, $B2, $B4
+.db $B7, $B9, $BB, $BE, $C0, $C2, $C5, $C7, $C9, $CE, $D1, $D3, $D5, $D8, $DA, $DC
+.db $DF, $E1, $E4, $E6, $EB, $ED, $EF, $F2, $F4, $F7, $F9, $FB, $FE, $FF, $02, $07
+.db $09, $0C, $0E, $11, $13, $15, $18, $1A, $1C, $1F, $24, $26, $28, $2B, $2D, $2F
+.db $32, $34, $37, $39, $3B, $40, $42, $45, $47, $49, $4C, $4E, $51, $53, $55, $58
+.db $5C, $5F, $61, $64, $66, $68
+
+; Data from 2DCE to 2E55 (136 bytes)
+_DATA_2DCE_:
+.db $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0B, $0C, $0D, $0E, $0F
+.db $10, $11, $12, $12, $13, $14, $15, $16, $17, $17, $18, $19, $1A, $1B, $1B, $1C
+.db $1D, $1E, $1E, $1F, $20, $20, $21, $22, $22, $23, $24, $24, $25, $26, $26, $27
+.db $28, $28, $29, $29, $2A, $2B, $2B, $2C, $2C, $2D, $2D, $2E, $2E, $2F, $2F, $30
+.db $30, $31, $31, $32, $32, $33, $33, $34, $34, $34, $35, $35, $36, $36, $36, $37
+.db $37, $37, $38, $38, $38, $39, $39, $39, $3A, $3A, $3A, $3B, $3B, $3B, $3B
+.dsb 41, $3C
+
+; Data from 2E56 to 2EDE (137 bytes)
+_DATA_2E56_:
+.db $00, $00, $00, $00, $01, $01, $01, $01, $01, $01
+.dsb 11, $02
+.dsb 15, $03
+.dsb 26, $04
+.dsb 74, $05
+.db $04
+
+; Data from 2EDF to 2F65 (135 bytes)
+_DATA_2EDF_:
+.db $05, $06, $07, $08, $0A, $0B, $0C, $0D, $0E, $10, $11, $12, $13, $14, $16, $17
+.db $18, $19, $1B, $1C, $1D, $1E, $1F, $21, $22, $23, $24, $25, $27, $28, $29, $2A
+.db $2B, $2D, $2E, $2F, $30, $32, $33, $34, $35, $36, $38, $39, $3A, $3B, $3C, $3E
+.db $3F, $40, $41, $42, $44, $45, $46, $47, $49, $4A, $4B, $4C, $4D, $4F, $50, $51
+.db $52, $53, $55, $56, $57, $58, $59, $5B, $5C, $5D, $5E, $60, $61, $62, $63, $64
+.db $66, $67, $68, $69, $6A, $6C, $6D, $6E, $6F, $70, $72, $73, $74, $75, $77, $78
+.db $79, $7A, $7B, $7D, $7E, $7F, $80, $81, $83, $84, $85, $86, $87, $89, $8A, $8B
+.db $8C, $8E, $8F, $90, $91, $92, $94, $95, $96, $97, $98, $9A, $9B, $9C, $9D, $9E
+.db $A0, $A1, $A2, $A3, $A5, $A6, $A7
+
+_LABEL_2F66_:
+	ld hl, _RAM_C066_
+	bit 0, (hl)
+	jp nz, _LABEL_2FF5_
+	ld hl, _RAM_C067_
+	ld a, (hl)
+	or a
+	jr z, +
+	dec (hl)
+	ret
+
++:
+	ld hl, _RAM_C044_
+	dec (hl)
+	jr nz, ++
+	ld b, $03
+	ld a, (_RAM_C4C0_)
+	or a
+	jr nz, +
+	dec b
++:
+	ld a, (_RAM_C000_GameState)
+	and $04
+	jr z, +
+	ld b, $03
++:
+	ld de, _DATA_30D3_
+	ld hl, (_RAM_C31A_)
+	srl h
+	rr l
+	srl l
+	srl l
+	add hl, de
+	ld a, (hl)
+	ld (_RAM_C044_), a
+	ld a, b
+	or a
+	jr z, ++
+	ld hl, _RAM_C320_
+	ld c, $02
+	call _LABEL_3040_
+++:
+	ld hl, _RAM_C06C_
+	ld a, (hl)
+	or a
+	jp nz, _LABEL_3011_
+	inc hl
+	ld a, (hl)
+	or a
+	jp nz, _LABEL_3015_
+	ld hl, (_RAM_C06F_)
+	ld de, (_RAM_C31A_)
+	add hl, de
+	ld a, h
+	sub $1B
+	jr nc, +
+	ld (_RAM_C06F_), hl
+	ret
+
++:
+	ld h, a
+	ld (_RAM_C06F_), hl
+	ld b, $02
+	ld hl, (_RAM_C060_)
+	ld a, l
+	or a
+	jr nz, +
+	ld a, h
+	cp $08
+	ret c
++:
+	ld hl, _RAM_C380_
+	ld a, (_RAM_C065_)
+	inc a
+	and $01
+	add a, $03
+	ld c, a
+	call _LABEL_3040_
+	ret nc
+	ld a, c
+	sub $03
+	ld (_RAM_C065_), a
+	ret
+
+_LABEL_2FF5_:
+	res 0, (hl)
+	ld hl, _RAM_C380_
+	ld c, $05
+	ld b, $04
+	call _LABEL_3040_
+	ld hl, _RAM_C3C0_
+	ld c, $06
+	ld b, $03
+	call _LABEL_3040_
+	ld a, $78
+	ld (_RAM_C067_), a
+	ret
+
+_LABEL_3011_:
+	ld c, $09
+	jr +
+
+_LABEL_3015_:
+	ld c, $0A
++:
+	push hl
+	ld hl, (_RAM_C06F_)
+	ld de, (_RAM_C31A_)
+	add hl, de
+	ld a, h
+	sub $1B
+	jr nc, +
+	ld (_RAM_C06F_), hl
+	pop hl
+	ret
+
++:
+	ld h, a
+	ld (_RAM_C06F_), hl
+	pop hl
+	ld de, _RAM_C3C0_
+	ld a, (de)
+	or a
+	jr z, +
+	ld de, _RAM_C3E0_
+	ld a, (de)
+	or a
+	ret nz
++:
+	ld a, c
+	ld (de), a
+	dec (hl)
+	ret
+
+_LABEL_3040_:
+	ld de, $0020
+-:
+	ld a, (hl)
+	or a
+	jp z, +
+	add hl, de
+	djnz -
+	and a
+	ret
+
++:
+	ld (hl), c
+	scf
+	ret
+
+; Data from 3050 to 30D2 (131 bytes)
+.db $58, $30, $81, $30, $AA, $30, $D3, $30, $01
+.dsb 40, $FF
+.db $02
+.dsb 13, $78
+.db $7D, $82, $87, $8C, $91, $96, $9B, $A0, $A5, $AA, $B4, $C8, $FF, $C8, $B4, $A0
+.db $8C
+.dsb 10, $78
+.db $02
+.dsb 13, $64
+.db $69, $6E, $73, $78, $7D, $82, $87, $8C, $91, $96, $9B, $A0, $FF, $B4, $78, $8C
+.db $78, $6E, $64, $50, $46, $3C, $32, $2D, $2B, $28, $1E
+
+; Data from 30D3 to 30FA (40 bytes)
+_DATA_30D3_:
+.dsb 13, $64
+.db $69, $6E, $73, $78, $7D, $82, $87, $8C, $91, $96, $9B, $A0, $FF, $B4, $78, $8C
+.db $78, $6E, $64, $50, $46, $3C, $32, $2D, $2B, $28, $1E
+
+_LABEL_30FB_:
+	ld iy, _RAM_C57E_
+	ld de, _RAM_C034_
+	ld ix, _DATA_31A9_
+	ld hl, _DATA_31BB_
+	exx
+	ld b, $09
+_LABEL_310C_:
+	exx
+	push hl
+	ld a, (iy+0)
+	or a
+	jp m, _LABEL_317F_
+	rrca
+	rrca
+	rrca
+	and $1F
+	sub (ix+0)
+	ld b, a
+	jp c, _LABEL_319C_
+	ld a, (de)
+	sub b
+	jp z, _LABEL_316D_
+	jp p, _LABEL_314F_
+_LABEL_3129_:
+	neg
+	ld c, b
+	ld b, a
+	ld a, c
+	dec c
+	ld (de), a
+	push de
+-:
+	ld a, c
+	add a, a
+	add a, c
+	ld c, $00
+	ld d, c
+	ld e, a
+	add hl, de
+	ld a, (hl)
+	out (Port_VDPAddress), a
+	inc hl
+	ld a, (hl)
+	out (Port_VDPAddress), a
+	dec hl
+	xor a
+	push af
+	pop af
+	out (Port_VDPData), a
+	dec hl
+	dec hl
+	dec hl
+	djnz -
+	pop de
+	jp _LABEL_316D_
+
+_LABEL_314F_:
+	ld c, b
+	ld b, a
+	ld a, c
+	ld (de), a
+	push de
+_LABEL_3154_:
+	ld a, c
+	add a, a
+	add a, c
+	ld c, $00
+	ld d, c
+	ld e, a
+	add hl, de
+	ld a, (hl)
+	out (Port_VDPAddress), a
+	inc hl
+	ld a, (hl)
+	out (Port_VDPAddress), a
+	inc hl
+	ld a, (hl)
+	push af
+	pop af
+	out (Port_VDPData), a
+	inc hl
+	djnz _LABEL_3154_
+	pop de
+_LABEL_316D_:
+	pop hl
+	ld bc, $0008
+	add iy, bc
+	ld c, $4E
+	add hl, bc
+	inc ix
+	inc ix
+	inc de
+	exx
+	djnz _LABEL_310C_
+	ret
+
+_LABEL_317F_:
+	neg
+	ld bc, $0027
+	add hl, bc
+	rrca
+	rrca
+	rrca
+	and $1F
+	sub (ix+1)
+	ld b, a
+	jp c, _LABEL_319C_
+	ld a, (de)
+	sub b
+	jp z, _LABEL_316D_
+	jp p, _LABEL_314F_
+	jp _LABEL_3129_
+
+_LABEL_319C_:
+	ld a, (de)
+	or a
+	jp z, _LABEL_316D_
+	ld b, a
+	xor a
+	ld c, a
+	ld (de), a
+	push de
+	jp _LABEL_3154_
+
+; Data from 31A9 to 31BA (18 bytes)
+_DATA_31A9_:
+.db $0A, $0A, $09, $09, $08, $08, $07, $07, $06, $06, $05, $05, $04, $04, $03, $03
+.db $02, $02
+
+; Data from 31BB to 3478 (702 bytes)
+_DATA_31BB_:
+.db $E8, $7B, $0C, $E6, $7B, $0D, $E4, $7B, $20, $E2, $7B, $20, $E0, $7B, $20, $DE
+.db $7B, $20, $DC, $7B, $20, $DA, $7B, $20, $D8, $7B, $20, $D6, $7B, $0D, $D4, $7B
+.db $0C, $D2, $7B, $01, $D0, $7B, $01, $D4, $7B, $0C, $D6, $7B, $0D, $D8, $7B, $20
+.db $DA, $7B, $20, $DC, $7B, $20, $DE, $7B, $20, $E0, $7B, $20, $E2, $7B, $20, $E4
+.db $7B, $20, $E6, $7B, $0D, $E8, $7B, $0C, $EA, $7B, $01, $EC, $7B, $01, $2A, $7C
+.db $0F, $28, $7C, $10, $26, $7C, $20, $24, $7C, $20, $22, $7C, $20, $20, $7C, $20
+.db $1E, $7C, $20, $1C, $7C, $20, $1A, $7C, $20, $18, $7C, $20, $16, $7C, $20, $14
+.db $7C, $10, $12, $7C, $0F, $12, $7C, $0F, $14, $7C, $10, $16, $7C, $20, $18, $7C
+.db $20, $1A, $7C, $20, $1C, $7C, $20, $1E, $7C, $20, $20, $7C, $20, $22, $7C, $20
+.db $24, $7C, $20, $26, $7C, $20, $28, $7C, $10, $2A, $7C, $0F, $6C, $7C, $12, $6A
+.db $7C, $13, $68, $7C, $20, $66, $7C, $20, $64, $7C, $20, $62, $7C, $20, $60, $7C
+.db $20, $5E, $7C, $20, $5C, $7C, $20, $5A, $7C, $20, $58, $7C, $20, $56, $7C, $20
+.db $54, $7C, $20, $50, $7C, $12, $52, $7C, $13, $54, $7C, $20, $56, $7C, $20, $58
+.db $7C, $20, $5A, $7C, $20, $5C, $7C, $20, $5E, $7C, $20, $60, $7C, $20, $62, $7C
+.db $20, $64, $7C, $20, $66, $7C, $20, $68, $7C, $20, $B0, $7C, $15, $AE, $7C, $16
+.db $AC, $7C, $17, $AA, $7C, $20, $A8, $7C, $20, $A6, $7C, $20, $A4, $7C, $20, $A2
+.db $7C, $20, $A0, $7C, $20, $9E, $7C, $20, $9C, $7C, $20, $9A, $7C, $20, $98, $7C
+.db $20, $8C, $7C, $15, $8E, $7C, $16, $90, $7C, $17, $92, $7C, $20, $94, $7C, $20
+.db $96, $7C, $20, $98, $7C, $20, $9A, $7C, $20, $9C, $7C, $20, $9E, $7C, $20, $A0
+.db $7C, $20, $A2, $7C, $20, $A4, $7C, $20, $F2, $7C, $19, $F0, $7C, $1A, $EE, $7C
+.db $1B, $EC, $7C, $20, $EA, $7C, $20, $E8, $7C, $20, $E6, $7C, $20, $E4, $7C, $20
+.db $E2, $7C, $20, $E0, $7C, $20, $DE, $7C, $20, $DC, $7C, $20, $DA, $7C, $20, $CA
+.db $7C, $19, $CC, $7C, $1A, $CE, $7C, $1B, $D0, $7C, $20, $D2, $7C, $20, $D4, $7C
+.db $20, $D6, $7C, $20, $D8, $7C, $20, $DA, $7C, $20, $DC, $7C, $20, $DE, $7C, $20
+.db $E0, $7C, $20, $E2, $7C, $20, $34, $7D, $1D, $32, $7D, $1E, $30, $7D, $1F, $2E
+.db $7D, $20, $2C, $7D, $20, $2A, $7D, $20, $28, $7D, $20, $26, $7D, $20, $24, $7D
+.db $20, $22, $7D, $20, $20, $7D, $20, $1E, $7D, $20, $1C, $7D, $20, $08, $7D, $1D
+.db $0A, $7D, $1E, $0C, $7D, $1F, $0E, $7D, $20, $10, $7D, $20, $12, $7D, $20, $14
+.db $7D, $20, $16, $7D, $20, $18, $7D, $20, $1A, $7D, $20, $1C, $7D, $20, $1E, $7D
+.db $20, $20, $7D, $20, $76, $7D, $22, $74, $7D, $23, $72, $7D, $24, $70, $7D, $20
+.db $6E, $7D, $20, $6C, $7D, $20, $6A, $7D, $20, $68, $7D, $20, $66, $7D, $20, $64
+.db $7D, $20, $62, $7D, $20, $60, $7D, $20, $5E, $7D, $20, $46, $7D, $22, $48, $7D
+.db $23, $4A, $7D, $24, $4C, $7D, $20, $4E, $7D, $20, $50, $7D, $20, $52, $7D, $20
+.db $54, $7D, $20, $56, $7D, $20, $58, $7D, $20, $5A, $7D, $20, $5C, $7D, $20, $5E
+.db $7D, $20, $B8, $7D, $26, $B6, $7D, $27, $B4, $7D, $28, $B2, $7D, $20, $B0, $7D
+.db $20, $AE, $7D, $20, $AC, $7D, $20, $AA, $7D, $20, $A8, $7D, $20, $A6, $7D, $20
+.db $A4, $7D, $20, $A2, $7D, $20, $A0, $7D, $20, $84, $7D, $26, $86, $7D, $27, $88
+.db $7D, $28, $8A, $7D, $20, $8C, $7D, $20, $8E, $7D, $20, $90, $7D, $20, $92, $7D
+.db $20, $94, $7D, $20, $96, $7D, $20, $98, $7D, $20, $9A, $7D, $20, $9C, $7D, $20
+.db $FA, $7D, $2A, $F8, $7D, $2B, $F6, $7D, $2C, $F4, $7D, $20, $F2, $7D, $20, $F0
+.db $7D, $20, $EE, $7D, $20, $EC, $7D, $20, $EA, $7D, $20, $E8, $7D, $20, $E6, $7D
+.db $20, $E4, $7D, $20, $E2, $7D, $20, $C2, $7D, $2A, $C4, $7D, $2B, $C6, $7D, $2C
+.db $C8, $7D, $20, $CA, $7D, $20, $CC, $7D, $20, $CE, $7D, $20, $D0, $7D, $20, $D2
+.db $7D, $20, $D4, $7D, $20, $D6, $7D, $20, $D8, $7D, $20, $DA, $7D, $20
+
+_LABEL_3479_:
+	ld hl, _RAM_C2F2_
+	ld a, (hl)
+	or a
+	ret nz
+	ld hl, $0000
+	ld a, (_RAM_C010_)
+	add a, a
+	add a, l
+	ld l, a
+	ld de, _DATA_78D5_
+	add hl, de
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	ld a, (_RAM_C011_)
+-:
+	ld h, $00
+	ld l, a
+	ld c, a
+	add hl, de
+	ld a, (hl)
+	cp $FF
+	jp nz, +
+	xor a
+	ld (_RAM_C011_), a
+	jp -
+
++:
+	ld e, c
+	inc e
+	ld d, a
+	and $0F
+	cp $04
+	jr nc, +
+	inc hl
+	inc e
+	ld c, (hl)
+	ld hl, _RAM_C2F1_
+	ld (hl), c
++:
+	ld hl, _RAM_C2F0_
+	ld (hl), d
+	ld hl, $0000
+	ld a, (_RAM_C2F7_)
+	ld (_RAM_C2F4_), a
+	nop
+	nop
+	nop
+	ld a, e
+	ld (_RAM_C011_), a
+	ld a, $FF
+	ld (_RAM_C2F2_), a
+	ld a, d
+	and $1F
+	ld l, a
+	ld h, $00
+	add hl, hl
+	ld bc, _DATA_34FC_
+	add hl, bc
+	ld c, (hl)
+	inc hl
+	ld b, (hl)
+	ld (_RAM_C2F5_), bc
+	bit 5, d
+	jr nz, +
+	bit 7, d
+	jr nz, ++
+	bit 6, d
+	ret z
+	ld a, $05
+	ld (_RAM_C04B_), a
+	ret
+
++:
+	ld a, $03
+	ld (_RAM_C06C_), a
+	ret
+
+++:
+	ld a, $03
+	ld (_RAM_C06D_), a
+	ret
+
+; Data from 34FC to 3531 (54 bytes)
+_DATA_34FC_:
+.db $00, $00, $00, $00, $00, $02, $40, $01, $00, $00, $00, $00, $00, $02, $40, $01
+.db $00, $02, $40, $01, $00, $02
+.dsb 15, $00
+.db $FE, $C0, $FE, $00, $00, $00, $00, $00, $FE, $C0, $FE, $00, $FE, $C0, $FE, $00
+.db $FE
+
+_LABEL_3532_:
+	ld de, _DATA_3544_
+	ld hl, $7880
+	call _LABEL_62F_
+	ld de, _DATA_3CA9_
+	ld hl, $7980
+	jp _LABEL_62F_
+
+; Data from 3544 to 35C5 (130 bytes)
+_DATA_3544_:
+.db $09, $20, $20, $20, $88, $89, $8A, $8B, $8C, $20, $20, $91, $92, $93, $94
+.dsb 21, $20
+.db $8D, $8E, $8F, $90, $20, $20, $20, $95, $96, $97, $98, $99, $20, $20, $91, $92
+.db $93, $94
+.dsb 28, $20
+.db $95, $96, $97, $98, $99, $20, $20, $20, $20, $20, $88, $89, $8A, $8B, $8C
+.dsb 27, $20
+.db $8D, $8E, $8F, $90, $20, $00
+
+_LABEL_35C6_:
+	ld c, a
+	ld a, (_RAM_C000_GameState)
+	and $04
+	ret nz
+	ld a, c
+	add a, a
+	add a, c
+	ld c, a
+	ld b, $00
+	ld hl, _DATA_3646_
+	add hl, bc
+	ld de, _RAM_C006_
+	ld b, $03
+	or a
+-:
+	ld a, (de)
+	adc a, (hl)
+	daa
+	ld (de), a
+	dec de
+	dec hl
+	djnz -
+	ld a, $FF
+	ld (_RAM_C072_), a
+	ret
+
+_LABEL_35EB_:
+	ld de, _RAM_C006_
+	ld hl, _RAM_C4C3_
+	ld b, $03
+	xor a
+-:
+	ld a, (de)
+	sbc a, (hl)
+	dec hl
+	dec de
+	djnz -
+	ret c
+	inc de
+	inc hl
+	ex de, hl
+	ld bc, $0003
+	ldir
+	ret
+
+_LABEL_3604_:
+	ld hl, _RAM_C072_
+	ld a, (hl)
+	or a
+	ret z
+	ld (hl), $00
+	ld hl, $780C
+	call VDPAddressToHL
+	ld hl, _RAM_C004_
+_LABEL_3615_:
+	ld bc, $0300
+_LABEL_3618_:
+	ld a, (hl)
+	rrca
+	rrca
+	rrca
+	rrca
+	call ++
+	ld a, b
+	dec a
+	jr nz, +
+	ld c, b
++:
+	ld a, (hl)
+	call ++
+	inc hl
+	djnz _LABEL_3618_
+	ret
+
+++:
+	and $0F
+	jr nz, +
+	cp c
+	jr nz, +
+	ld a, $20
+	jr ++
+
++:
+	add a, $30
+	ld c, a
+++:
+	out (Port_VDPData), a
+	ld a, $09
+	push af
+	pop af
+	out (Port_VDPData), a
+	ret
+
+; Data from 3644 to 3645 (2 bytes)
+.db $00, $00
+
+; Data from 3646 to 3658 (19 bytes)
+_DATA_3646_:
+.db $01, $00, $00, $02, $00, $00, $03, $00, $00, $04, $00, $01, $00, $00, $01, $00
+.db $00, $00, $30
+
+_LABEL_3659_:
+	ld hl, $7B84
+	ld de, _DATA_36DD_
+	ld bc, $0207
+	call _LABEL_3708_
+	ld hl, $7BB6
+	ld de, _DATA_36DD_
+	ld bc, $0207
+	call _LABEL_3708_
+	ld a, $04
+	ld (_RAM_C049_), a
+	ld a, $AE
+	ld (_RAM_C04A_), a
+	ld a, $05
+	ld (_RAM_C064_), a
+	ld a, $86
+	ld (_RAM_C100_), a
+	ret
+
+_LABEL_3686_:
+	ld a, (_RAM_C049_)
+	or a
+	ret z
+	ld hl, _RAM_C04A_
+	dec (hl)
+	ret nz
+	ld (hl), $30
+	dec a
+	ld (_RAM_C049_), a
+	jp z, +
+	dec a
+	ld c, a
+	add a, a
+	add a, a
+	add a, c
+	ld l, a
+	ld h, $00
+	ld de, _DATA_36F9_
+	add hl, de
+	ld c, (hl)
+	inc hl
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	inc hl
+	ld a, (hl)
+	inc hl
+	ld h, (hl)
+	ld l, a
+	ld b, $02
+	push hl
+	push de
+	push bc
+	call _LABEL_3708_
+	pop bc
+	pop de
+	pop hl
+	ld a, l
+	add a, $32
+	ld l, a
+	call _LABEL_3708_
+	ret
+
++:
+	ld hl, $7B84
+	ld de, $0100
+	ld bc, $0207
+	call _LABEL_3723_
+	ld hl, $7BB6
+	ld bc, $0207
+	call _LABEL_3723_
+	ld a, $0A
+	ld (_RAM_C064_), a
+	ret
+
+; Data from 36DD to 36F2 (22 bytes)
+_DATA_36DD_:
+.db $74, $75, $78, $79, $7E, $7F, $80, $81, $78, $79, $84, $85, $86, $87, $76, $77
+.db $78, $79, $7A, $7B, $7C, $7D
+
+; 1st entry of Pointer Table from 36FA (indexed by _RAM_C049_)
+; Data from 36F3 to 36F8 (6 bytes)
+_DATA_36F3_:
+.db $7E, $7F, $80, $81, $82, $83
+
+; Data from 36F9 to 36F9 (1 bytes)
+_DATA_36F9_:
+.db $03
+
+; Pointer Table from 36FA to 3701 (4 entries, indexed by _RAM_C049_)
+.dw _DATA_36F3_, _DATA_7C04_, $2000 | _RAM_CD03_, _RAM_C436_
+
+; Data from 3702 to 3707 (6 bytes)
+.db $7B, $01, $EB, $36, $C4, $7B
+
+_LABEL_3708_:
+	push bc
+	rst $18	; VDPAddressToHL
+-:
+	ld a, (de)
+	out (Port_VDPData), a
+	ld a, $09
+	push af
+	pop af
+	out (Port_VDPData), a
+	inc de
+	djnz -
+	pop bc
+	ld a, l
+	add a, $40
+	ld l, a
+	ld a, h
+	adc a, $00
+	ld h, a
+	dec c
+	jr nz, _LABEL_3708_
+	ret
+
+_LABEL_3723_:
+	push bc
+	rst $18	; VDPAddressToHL
+-:
+	ld a, e
+	out (Port_VDPData), a
+	ld a, d
+	push af
+	pop af
+	out (Port_VDPData), a
+	djnz -
+	pop bc
+	ld a, l
+	add a, $40
+	ld l, a
+	ld a, h
+	adc a, $00
+	ld h, a
+	dec c
+	jr nz, _LABEL_3723_
+	ret
+
+_LABEL_373C_:
+	ld hl, _RAM_C071_
+	ld a, (_RAM_C318_)
+	cp (hl)
+	ret z
+	ld (hl), a
+	add a, a
+	add a, a
+	ld l, a
+	ld h, $00
+	ld de, _DATA_376B_
+	add hl, de
+	ex de, hl
+	ld hl, $7822
+	rst $18	; VDPAddressToHL
+	ld a, (de)
+	out (Port_VDPData), a
+	inc de
+	push af
+	pop af
+	ld a, (de)
+	out (Port_VDPData), a
+	inc de
+	ld hl, $7862
+	rst $18	; VDPAddressToHL
+	ld a, (de)
+	out (Port_VDPData), a
+	inc de
+	push af
+	pop af
+	ld a, (de)
+	out (Port_VDPData), a
+	ret
+
+; Data from 376B to 3776 (12 bytes)
+_DATA_376B_:
+.db $70, $09, $72, $0D, $71, $09, $71, $0D, $72, $09, $70, $0D
+
+_LABEL_3777_:
+	ld hl, $7874
+	rst $18	; VDPAddressToHL
+	ld hl, _RAM_C060_
+	ld a, (hl)
+	or $30
+	out (Port_VDPData), a
+	ld a, $09
+	push af
+	pop af
+	out (Port_VDPData), a
+	ld a, $51
+	push af
+	pop af
+	out (Port_VDPData), a
+	ld a, $09
+	push af
+	pop af
+	out (Port_VDPData), a
+	ld hl, _RAM_C061_
+	ld bc, $0101
+	jp _LABEL_3618_
+
+_LABEL_379E_:
+	ld hl, (_RAM_C060_)
+	ld a, l
+	or h
+	ret z
+	ld hl, (_RAM_C02A_)
+	ld de, (_RAM_C062_)
+	add hl, de
+	ld (_RAM_C062_), hl
+	ld a, h
+	cp $08
+	ret c
+	xor a
+	ld (_RAM_C063_), a
+	ld hl, _RAM_C061_
+	ld a, (hl)
+	sbc a, $01
+	daa
+	ld (hl), a
+	dec hl
+	ld a, (hl)
+	sbc a, $00
+	daa
+	ld (hl), a
+	or a
+	jr nz, +
+	inc hl
+	ld a, (hl)
+	cp $04
+	jr nz, +
+	ld a, $01
+	ld (_RAM_C066_), a
++:
+	ld hl, (_RAM_C02A_)
+	ld c, $04
+	ld a, h
+	or a
+	ld a, l
+	jr z, +
+	cp $2C
+	jr nc, ++
+	dec c
+	cp $15
+	jr nc, ++
+	dec c
+	jr ++
+
++:
+	ld c, $01
+	cp $96
+	jr nc, ++
+	dec c
+	or a
+	ret z
+++:
+	ld a, c
+	jp _LABEL_35C6_
+
+_LABEL_37F6_:
+	ld a, (_RAM_C069_)
+	or a
+	ret nz
+	ld a, (_RAM_C068_)
+	or a
+	ret z
+	dec a
+	jr nz, +
+	ld a, (_RAM_C007_)
+	cp $04
+	ld a, $00
+	jr nz, +
+	ld a, $03
+	ld (_RAM_C06A_), a
+	xor a
++:
+	ld (_RAM_C068_), a
+	add a, a
+	add a, a
+	add a, a
+	add a, a
+	ld l, a
+	ld h, $00
+	add hl, hl
+	add hl, hl
+	ex de, hl
+	ld a, (_RAM_C007_)
+	add a, a
+	ld l, a
+	ld h, $00
+	ld bc, _DATA_3839_
+	add hl, bc
+	ld c, (hl)
+	inc hl
+	ld b, (hl)
+	ld hl, $5D40
+	add hl, de
+	ex de, hl
+	add hl, bc
+	ld bc, $40BE
+	jp WriteDataToVDP
+
+; Pointer Table from 3839 to 3842 (5 entries, indexed by _RAM_C007_)
+_DATA_3839_:
+.dw _RAM_C700_, _RAM_C880_, _RAM_CA80_, _RAM_CD40_, _RAM_C700_
+
+_LABEL_3843_:
+	ld a, (_RAM_C069_)
+	or a
+	ret z
+	dec a
+	ld (_RAM_C069_), a
+	add a, a
+	add a, a
+	add a, a
+	add a, a
+	ld l, a
+	ld h, $00
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	ex de, hl
+	ld hl, _RAM_D000_
+	ld a, (_RAM_C06E_)
+	or a
+	jr nz, +
+	ld hl, _RAM_D8A0_
++:
+	add hl, de
+	ex de, hl
+	ld bc, $4CC0
+	add hl, bc
+	ld bc, $80BE
+	ex de, hl
+	jp WriteDataToVDP
+
+_LABEL_3870_:
+	ld a, (_RAM_C069_)
+	or a
+	ret nz
+	ld a, (_RAM_C06A_)
+	or a
+	ret z
+	dec a
+	ld (_RAM_C06A_), a
+	add a, a
+	add a, a
+	add a, a
+	add a, a
+	ld l, a
+	ld h, $00
+	add hl, hl
+	add hl, hl
+	ex de, hl
+	ld hl, _RAM_D700_
+	ld a, (_RAM_C007_)
+	cp $04
+	jr z, +
+	ld hl, _RAM_D7E0_
++:
+	add hl, de
+	ex de, hl
+	ld bc, $4400
+	add hl, bc
+	ld bc, $40BE
+	ex de, hl
+	jp WriteDataToVDP
+
+_LABEL_38A2_:
+	ld hl, (_RAM_C02A_)
+	ld de, (_RAM_C057_)
+	add hl, de
+	ld (_RAM_C057_), hl
+	ld a, h
+	cp d
+	jr nz, +
+	ld hl, (_RAM_C05A_)
+	ld de, (_RAM_C05C_)
+	add hl, de
+	ld (_RAM_C05A_), hl
+	ret
+
++:
+	ld hl, (_RAM_C2F5_)
+	bit 7, h
+	jr z, +
+	ld a, l
+	cpl
+	ld l, a
+	ld a, h
+	cpl
+	ld h, a
+	inc hl
+	ld a, l
+	srl h
+	rra
+	srl h
+	rra
+	neg
+	ld e, a
+	ld d, $FF
+	jr nz, ++
+	inc d
+	jr ++
+
++:
+	ld a, l
+	srl h
+	rra
+	srl h
+	rra
+	ld d, $00
+	ld e, a
+++:
+	ld hl, (_RAM_C05C_)
+	add hl, de
+	ld de, (_RAM_C05A_)
+	add hl, de
+	ld (_RAM_C05A_), hl
+	ld hl, (_RAM_C2F5_)
+	ld d, l
+	ld c, h
+	ld a, (_RAM_C053_)
+	add a, d
+	ld (_RAM_C053_), a
+	ld hl, (_RAM_C051_)
+	ld d, h
+	ld e, l
+	ld b, $00
+	bit 7, c
+	jr z, +
+	ld b, $FF
++:
+	adc hl, bc
+	or a
+	sbc hl, de
+	ld a, l
+	ld (_RAM_C026_), a
+	ld a, (_RAM_C026_)
+	or a
+	ret z
+	ld e, a
+	ld d, $00
+	jp p, +
+	dec d
++:
+	ld c, e
+	ld hl, (_RAM_C051_)
+	ex de, hl
+	add hl, de
+	res 1, h
+	ld a, h
+	cp d
+	jr z, +
+	push hl
+	push de
+	ld a, (_RAM_C04B_)
+	add a, a
+	ld e, a
+	ld d, $00
+	ld hl, _DATA_399D_
+	add hl, de
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	ex de, hl
+	ld (_RAM_C04D_), hl
+	pop de
+	pop hl
++:
+	ld (_RAM_C051_), hl
+	ld a, e
+	and $F8
+	ld b, a
+	ld a, l
+	and $F8
+	cp b
+	ret z
+	ld a, (_RAM_C026_)
+	or a
+	ld a, l
+	jp p, +
+	ld a, e
++:
+	rrca
+	rrca
+	and $3E
+	ld c, a
+	ld b, $00
+	ex de, hl
+	ld hl, $7A40
+	add hl, bc
+	ex de, hl
+	srl h
+	rr l
+	ld a, l
+	rra
+	rra
+	and $3F
+	ld c, a
+	ld a, (_RAM_C026_)
+	or a
+	jp p, +
+	ld a, c
+	add a, $21
+	and $3F
+	ld c, a
++:
+	ld a, c
+	add a, a
+	add a, c
+	ld c, a
+	ld b, $00
+	ld hl, (_RAM_C04D_)
+	add hl, bc
+	ex de, hl
+	rst $18	; VDPAddressToHL
+	ld a, (de)
+	out (Port_VDPData), a
+	inc de
+	ld a, l
+	add a, $40
+	ld l, a
+	rst $18	; VDPAddressToHL
+	ld a, (de)
+	out (Port_VDPData), a
+	inc de
+	ld a, l
+	add a, $40
+	ld l, a
+	rst $18	; VDPAddressToHL
+	ld a, (de)
+	out (Port_VDPData), a
+	ret
+
+; Data from 399D to 39A8 (12 bytes)
+_DATA_399D_:
+.db $A9, $39, $69, $3A, $29, $3B, $E9, $3B, $A9, $39, $AA, $3C
+
+; Data from 39A9 to 3CA8 (768 bytes)
+_DATA_39A9_:
+.db $20, $20, $20, $20, $20, $9A, $20, $20, $9B, $20, $20, $9C, $20, $A1, $9D, $20
+.db $A2, $9E, $20, $9C, $9F, $20, $A3, $A0, $20, $A4, $9E, $20, $9C, $9E, $20, $9C
+.db $9F, $20, $A3, $A0, $9A, $9D, $9D, $A5, $9D, $9E, $A6, $9E, $9F, $A7, $9F, $A0
+.db $20, $A4, $9E, $20, $A5, $9F, $20, $A6, $A0, $20, $A7, $9D, $20, $20, $A0, $20
+.db $20, $A4, $20, $20, $9C, $20, $20, $A3, $20, $20, $9D, $20, $20, $A4, $20, $20
+.db $A5, $20, $20, $A6, $20, $20, $A7
+.dsb 14, $20
+.db $A8, $20, $20, $A8, $20, $20, $AA, $20, $A9, $AB, $20, $20, $AB, $20, $20, $AB
+.db $20, $20, $AB, $20, $20, $A8, $20, $20, $A8, $20, $20, $A8, $20, $20, $20, $20
+.db $20, $9A, $20, $20, $9B, $20, $20, $9C, $20, $20, $9D, $20, $20, $A4, $20, $20
+.db $A5, $20, $20, $A6, $20, $20, $A7, $20, $20, $9A, $20, $20, $9B, $20, $20, $9C
+.db $20, $A1, $9D, $20, $A2, $9E, $20, $9C, $9F, $20, $A3, $9D, $20, $A4, $9E, $20
+.db $A6, $9F, $20, $20, $A4, $20, $20, $A6, $20, $20, $20, $20, $20, $B2, $20, $20
+.db $9B, $20, $20, $9C, $20, $20, $9D, $20, $20, $A4, $20, $20, $A5, $20, $20, $A6
+.db $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AD, $20
+.db $20, $AE, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20
+.db $B0, $20, $20, $AE, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC
+.db $20, $20, $AC, $20, $20, $9A, $20, $20, $9B, $20, $20, $9C, $20, $9A, $9D, $20
+.db $A7, $9E, $20, $20, $A4, $20, $20, $A5, $20, $20, $A6, $20, $20, $9A, $20, $20
+.db $9B, $20, $20, $A5, $20, $20, $A6, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC
+.db $20, $20, $AC, $20, $20, $AF, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20
+.db $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20
+.db $AC, $20, $20, $AC, $20, $20, $AF, $20, $20, $AC, $20, $20, $AC, $20, $20, $B1
+.db $20, $20, $AE, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $9A, $20
+.db $20, $A2, $20, $20, $A5, $20, $20, $A6, $20, $20, $A7, $20, $20, $20, $20, $20
+.db $20, $20, $20, $B2, $20, $20, $B3, $20, $20, $B4, $20, $20, $B5
+.dsb 17, $20
+.db $B2, $20, $B8, $B3, $B6, $B9, $BB, $B7, $BA, $BC, $20, $20, $B4, $20, $20, $B5
+.db $20, $20, $B2, $20, $B8, $B3, $20, $B9, $BB, $20, $BA, $BC, $20, $BB, $BB, $20
+.db $BA, $BB, $20, $B6, $B9, $20, $B7, $BA, $20, $B8, $B3, $20, $B4, $BB, $20, $BA
+.db $BB, $20, $20, $B4, $20, $20, $B5
+.dsb 14, $20
+.db $B2, $20, $B8, $B3, $20, $B9, $BB, $20, $BA, $BC, $20, $20, $B4, $20, $B8, $B3
+.db $20, $BA, $BB, $20, $B4, $BC, $20, $20, $B4, $20, $B2, $BB, $20, $B3, $BC, $20
+.db $BA, $BC, $20, $B7, $BA, $20, $20, $B4, $20, $20, $B5
+.dsb 11, $20
+.db $B2, $20, $B8, $B3, $B6, $B9, $BB, $B7, $BA, $BC, $20, $20, $B4, $20, $20, $B5
+.db $20, $20, $20, $20, $20, $B2, $20, $B6, $B9, $20, $B7, $BA, $20, $20, $B4, $20
+.db $20, $B5, $20, $20, $BD, $20, $20, $BD, $BE, $BF, $F0, $F5, $F0, $F4, $BE, $BF
+.db $F0, $F1, $F4, $BF, $20, $F3, $F0, $F6, $F7, $F2, $BE, $F0, $BF, $20, $20, $BD
+.db $20, $F3, $F0, $20, $20, $BD, $20, $20, $BD, $F6, $F4, $BF, $F0, $BF, $F0, $F5
+.db $F0, $F4, $F0, $BF, $F4, $BE, $F0, $F0, $20, $F5, $BF, $F1, $F0, $F0, $F1, $BF
+.db $BF, $20, $20, $F5, $F6, $F7, $F4, $BE, $F0, $BF, $F5, $F4, $F4, $F3, $BF, $BF
+.db $BE, $F0, $F4, $20, $20, $BD, $20, $F3, $F0, $20, $20, $BD, $20, $20, $BD, $20
+.db $20, $BD, $20, $20, $BD, $F1, $BF, $BF, $BE, $F4, $F0, $F1, $F0, $BF, $BF, $F0
+.db $F4, $F5, $BF, $F0, $BE, $F4, $BF, $F6, $F0, $BF, $F3, $BF, $F0, $20, $F3, $F4
+.db $20, $F5, $F4, $20, $20, $BD, $20, $20, $BD, $20, $F1, $F0, $20, $F5, $BF, $BE
+.db $F0, $BF, $F1, $F4, $F4, $F5, $BF, $BF, $F0, $F4, $F4, $20, $F3, $F0, $F6, $BF
+.db $F4, $F5, $BF, $F0, $20, $F5, $BF, $F1, $BF, $F0, $BE, $F4, $F4, $F0, $F0, $F0
+.db $20, $F3, $BF, $BE, $BF, $F0, $20, $F5, $BF, $20, $F5, $F4, $F1, $F0, $BF, $20
+.db $20, $BD
+
+; Data from 3CA9 to 3D6A (194 bytes)
+_DATA_3CA9_:
+.db $09
+.dsb 192, $20
+.db $00
+
+_LABEL_3D6B_:
+	ld a, (_RAM_C05E_)
+	ld b, a
+	ld a, (_RAM_C007_)
+	cp b
+	ret z
+	ld (_RAM_C05E_), a
+_LABEL_3D77_:
+	add a, a
+	add a, a
+	push af
+	add a, a
+	ld l, a
+	ld h, $00
+	ld de, _DATA_3DDA_Palette
+	add hl, de
+	ld de, $C010
+	ld b, $08
+	call WriteDataToVDP
+	pop af
+	ld l, a
+	ld h, $00
+	ld de, _DATA_3E02_
+	add hl, de
+	ld de, $C000
+	ld b, $04
+	jp WriteDataToVDP
+
+; Data from 3D9A to 3DB9 (32 bytes)
+_DATA_3D9A_Palette1:
+.db $14, $04, $08, $0C, $3F, $3F, $03, $03, $3F, $3F, $3F, $3F, $14, $14, $14, $14
+.db $38, $00, $00, $2C, $28, $24, $00, $0C, $3F, $27, $30, $08, $00, $03, $0F, $15
+
+; Data from 3DBA to 3DD9 (32 bytes)
+_DATA_3DBA_Palette:
+.db $00, $04, $08, $0C, $15, $15, $15, $19, $3F, $19, $3F, $3F, $00, $03, $0F, $03
+.db $00, $3F, $29, $25, $15, $14, $10, $00, $0F, $27, $30, $08, $00, $03, $3F, $00
+
+; Data from 3DDA to 3E01 (40 bytes)
+_DATA_3DDA_Palette:
+.db $38, $00, $2A, $0C, $08, $04, $3F, $2A, $38, $00, $2A, $1C, $18, $14, $3F, $2A
+.db $38, $00, $2A, $0B, $0A, $06, $3F, $2A, $10, $00, $2A, $15, $26, $00, $10, $10
+
+
+.db $07, $00, $2A, $0E, $0A, $06, $1F, $1B
+_DATA_3E02_: ; Middle pointer again? Scenerey paletes, 7 x 4 bytes
+.db $14, $04, $08, $0C, $14, $05, $09, $0D
+.db $14, $06, $0A, $0E, $14, $10, $20, $30
+.db $14, $16, $1A, $1B
+
+_LABEL_3E16_:
+	ld bc, $003C
+	ld a, (_RAM_C000_GameState)
+	and $04
+	jr nz, _LABEL_3E2D_
+	ld a, $01
+	ld (_RAM_C064_), a
+	ld bc, $0438
+	ld a, $89
+	ld (_RAM_C100_), a
+_LABEL_3E2D_:
+	rst $08	; _LABEL_8_
+	push bc
+	call _LABEL_2509_
+	pop bc
+	ld a, (_RAM_C001_)
+	cpl
+	ld e, a
+	ld a, (_RAM_C01A_)
+	and e
+	and $30
+	jr nz, +
+	dec bc
+	ld a, b
+	or c
+	jr nz, _LABEL_3E2D_
++:
+	call _LABEL_35EB_
+	jp _LABEL_BE_
+
+_LABEL_3E4B_:
+	ld hl, _RAM_C064_
+	ld a, (hl)
+	or a
+	ret z
+	ld (hl), $00
+	add a, a
+	add a, a
+	ld l, a
+	ld h, $00
+	ld de, $3E95
+	add hl, de
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	inc hl
+	ld a, (hl)
+	inc hl
+	ld h, (hl)
+	ld l, a
+	ld a, (_RAM_C051_)
+	rrca
+	rrca
+	and $3E
+	ld c, a
+	ld b, $00
+	add hl, bc
+	ld a, h
+	cp $7A
+	jr c, +
+	ld h, $79
+	ld a, l
+	sub $40
+	ld l, a
++:
+	call VDPAddressToHL
+-:
+	ld a, (de)
+	or a
+	ret z
+	out (Port_VDPData), a
+	inc de
+	inc hl
+	inc hl
+	push af
+	pop af
+	ld a, $09
+	out (Port_VDPData), a
+	ld a, h
+	cp $7A
+	jr c, -
+	ld hl, $79C0
+	call VDPAddressToHL
+	jr -
+
+; Data from 3E98 to 3E98 (1 bytes)
+.db $C9
+
+; Pointer Table from 3E99 to 3EC0 (20 entries, indexed by _RAM_C064_)
+_DATA_3E99_:
+.dw _DATA_3EC1_, _DATA_79D6_, _DATA_3ECB_, _DATA_79D0_, _DATA_3EDC_, _DATA_79C6_, _DATA_3EF6_, _DATA_79C0_
+.dw _DATA_3F17_, _DATA_79CC_, _DATA_3F2B_, _DATA_79CC_, _DATA_3F3F_, _DATA_79C6_, _DATA_3F5B_, _DATA_79CA_
+.dw _DATA_3F72_, _DATA_79CC_, _DATA_3EFB_, _DATA_79C6_
+
+; 1st entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 3EC1 to 3ECA (10 bytes)
+_DATA_3EC1_:
+.db $47, $41, $4D, $45, $20, $4F, $56, $45, $52, $00
+
+; 3rd entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 3ECB to 3EDB (17 bytes)
+_DATA_3ECB_:
+.db $43, $4F, $4E, $47, $52, $41, $54, $55, $4C, $41, $54, $49, $4F, $4E, $53, $3A
+.db $00
+
+; 5th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 3EDC to 3EF5 (26 bytes)
+_DATA_3EDC_:
+.db $43, $48, $41, $4C, $4C, $45, $4E, $47, $45, $20, $54, $48, $45, $20, $4E, $45
+.db $58, $54, $20, $43, $4F, $55, $52, $53, $45, $00
+
+; 7th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 3EF6 to 3EFA (5 bytes)
+_DATA_3EF6_:
+.db $20, $20, $20, $20, $20
+
+; 19th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 3EFB to 3F16 (28 bytes)
+_DATA_3EFB_:
+.dsb 27, $20
+.db $00
+
+; 9th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 3F17 to 3F2A (20 bytes)
+_DATA_3F17_:
+.db $2E, $5A, $5B, $20, $53, $54, $41, $47, $45, $20, $3B, $43, $49, $52, $43, $55
+.db $49, $54, $3B, $00
+
+; 11th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 3F2B to 3F3E (20 bytes)
+_DATA_3F2B_:
+.db $2F, $5C, $5D, $20, $53, $54, $41, $47, $45, $20, $3B, $53, $45, $41, $53, $49
+.db $44, $45, $3B, $00
+
+; 13th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 3F3F to 3F5A (28 bytes)
+_DATA_3F3F_:
+.db $3C, $5E, $5D, $20, $53, $54, $41, $47, $45, $20, $3B, $4D, $4F, $4E, $55, $4D
+.db $45, $4E, $54, $20, $56, $41, $4C, $4C, $45, $59, $3B, $00
+
+; 15th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 3F5B to 3F71 (23 bytes)
+_DATA_3F5B_:
+.db $40, $5B, $5F, $20, $53, $54, $41, $47, $45, $20, $3B, $43, $49, $54, $59, $20
+.db $4E, $49, $47, $48, $54, $3B, $00
+
+; 17th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 3F72 to 3F86 (21 bytes)
+_DATA_3F72_:
+.db $4C, $41, $53, $54, $20, $53, $54, $41, $47, $45, $20, $3B, $43, $49, $52, $43
+.db $55, $49, $54, $3B, $00
+
+_LABEL_3F87_:
+	ld a, $02
+	ld (_RAM_C064_), a
+	ld hl, _RAM_C380_
+	ld de, $001F
+	ld b, $04
+	xor a
+-:
+	ld (hl), a
+	inc hl
+	ld (hl), a
+	add hl, de
+	djnz -
+	ld bc, $012C
+	ld a, $88
+	ld (_RAM_C100_), a
+-:
+	rst $08	; _LABEL_8_
+	push bc
+	call _LABEL_2509_
+	pop bc
+	dec bc
+	ld a, c
+	or b
+	jr nz, -
+	ld a, (_RAM_C00D_)
+	or a
+	jr nz, +
+-:
+	rst $08	; _LABEL_8_
+	call _LABEL_2509_
+	ld hl, (_RAM_C31A_)
+	ld a, l
+	or h
+	jr nz, -
+	jr ++
+
++:
+	ld b, $1E
+-:
+	rst $08	; _LABEL_8_
+	push bc
+	call _LABEL_2509_
+	pop bc
+	djnz -
+	ld hl, $C00D
+--:
+	push hl
+	ld b, $08
+-:
+	rst $08	; _LABEL_8_
+	push bc
+	call _LABEL_2509_
+	pop bc
+	djnz -
+	ld a, $05
+	call _LABEL_35C6_
+	ld a, $87
+	ld (_RAM_C100_), a
+	pop hl
+	dec (hl)
+	jr nz, --
+++:
+	ld b, $78
+-:
+	rst $08	; _LABEL_8_
+	push bc
+	call _LABEL_2509_
+	pop bc
+	djnz -
+	ld a, $03
+	ld (_RAM_C064_), a
+-:
+	rst $08	; _LABEL_8_
+	call _LABEL_2509_
+	ld hl, (_RAM_C31A_)
+	ld a, l
+	or h
+	jr nz, -
+	ld b, $B4
+-:
+	rst $08	; _LABEL_8_
+	push bc
+	call _LABEL_2509_
+	pop bc
+	djnz -
+	ld a, $04
+	ld (_RAM_C064_), a
+	ld hl, _RAM_C010_
+	ld a, (hl)
+	inc a
+	cp $08
+	jr c, +++
+	ld a, (_RAM_C4C0_)
+	inc a
+	cp $03
+	jr c, +
+	ld a, (_RAM_C074_)
+	sub $02
+	cp $32
+	jr c, ++
+	ld (_RAM_C074_), a
+	jr ++
+
++:
+	ld (_RAM_C4C0_), a
+++:
+	xor a
++++:
+	ld (hl), a
+	ld a, $3C
+	ld (_RAM_C00D_), a
+	rst $08	; _LABEL_8_
+	ld a, $80
+	ld (_RAM_C000_GameState), a
+	ld a, $64
+	ld (_RAM_C067_), a
+	ld a, $03
+	ld (_RAM_C06A_), a
+	jp _LABEL_10D_
+
+; Data from 404C to 404E (3 bytes)
+.db $C3, $31, $41
+
+_LABEL_404F_:
+	ld a, (_RAM_C100_)
+	cp $81
+	jr z, +
+	call _LABEL_43C0_
+	call _LABEL_4239_
+	ld ix, _RAM_C150_
+	ld b, $0C
+	jp _LABEL_4469_
+
++:
+	call +
+	call _LABEL_4239_
+	ld ix, (_RAM_C108_)
+	call _LABEL_413C_
+	ld ix, (_RAM_C10A_)
+	call _LABEL_413C_
+	ld ix, _RAM_C150_
+	call _LABEL_41D1_
+	ret
+
++:
+	ld hl, (_RAM_C101_)
+	ld a, l
+	or h
+	ret z
+	jp (hl)
+
+_LABEL_4088_:
+	ld bc, $0003
+	call _LABEL_40F5_
+	ld hl, _DATA_4728_
+	ld (_RAM_C173_), hl
+	ld hl, $4770
+	ld (_RAM_C193_), hl
+	ld hl, $C170
+	ld de, $C190
+	jr _LABEL_4103_
+
+_LABEL_40A2_:
+	ld hl, _DATA_474F_
+	ld (_RAM_C173_), hl
+	ld hl, $4794
+	ld (_RAM_C193_), hl
+	jr _LABEL_410A_
+
+; Data from 40B0 to 40F4 (69 bytes)
+.db $01, $02, $01, $CD, $F5, $40, $21, $B5, $47, $22, $B3, $C1, $21, $CA, $47, $22
+.db $D3, $C1, $21, $B0, $C1, $11, $D0, $C1, $18, $39, $01, $02, $01, $CD, $F5, $40
+.db $21, $E2, $47, $22, $F3, $C1, $21, $F5, $47, $22, $13, $C2, $21, $F0, $C1, $11
+.db $10, $C2, $18, $1F, $01, $00, $02, $CD, $F5, $40, $21, $0C, $48, $22, $33, $C2
+.db $21, $30, $C2, $18, $12
+
+_LABEL_40F5_:
+	ld a, (_RAM_C107_)
+	and c
+	jr z, +
+	pop af
+	jr _LABEL_410A_
+
++:
+	or b
+	ld (_RAM_C107_), a
+	ret
+
+_LABEL_4103_:
+	ld (_RAM_C10A_), de
+	ld (_RAM_C108_), hl
+_LABEL_410A_:
+	ld hl, $0000
+	ld (_RAM_C101_), hl
+	ret
+
+_LABEL_4111_:
+	call _LABEL_461C_
+	ld a, $E7
+	out (Port_PSG), a
+	ld a, $88
+	ld (_RAM_C150_), a
+	ld hl, $0080
+	ld (_RAM_C15F_), hl
+	ld hl, $033D
+	ld (_RAM_C11F_), hl
+	ld de, _RAM_C130_
+	ld hl, _RAM_C110_
+	jr _LABEL_4103_
+
+_LABEL_4131_:
+	ld hl, _DATA_46CB_
+	ld de, _RAM_C110_
+	ld b, $0A
+	jp _LABEL_444B_
+
+_LABEL_413C_:
+	ld a, (ix+11)
+	inc a
+	ld (ix+11), a
+	sub (ix+10)
+	jp nz, _LABEL_41D1_
+	ld e, (ix+3)
+	ld d, (ix+4)
+_LABEL_414F_:
+	ld a, (de)
+	inc de
+	cp $E0
+	jp nc, ++
+	ld (ix+16), a
+	ld a, (de)
+	inc de
+	ld (ix+15), a
+	bit 5, (ix+0)
+	jr z, +
+	ld a, (de)
+	inc de
+	ld (ix+17), a
++:
+	ld a, (de)
+	inc de
+	ld (ix+10), a
+	ld (ix+3), e
+	ld (ix+4), d
+	xor a
+	ld (ix+11), a
+	jp _LABEL_41D1_
+
+++:
+	cp $E0
+	jr z, +
+	cp $E1
+	jr z, +++++
+	cp $E8
+	jr z, ++
+	cp $E9
+	jr z, +++
+	cp $E5
+	jr z, ++++
+	jp _LABEL_41D1_
+
++:
+	ld a, (de)
+	ld (ix+8), a
+	inc de
+	jp _LABEL_414F_
+
+++:
+	set 5, (ix+0)
+	jp _LABEL_414F_
+
++++:
+	res 5, (ix+0)
+	jp _LABEL_414F_
+
+++++:
+	ex de, hl
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	jp _LABEL_414F_
+
++++++:
+	call _LABEL_4612_
+	ld a, (de)
+	ld hl, _DATA_460E_
+	ld c, a
+	ld b, $00
+	add hl, bc
+	ld a, (_RAM_C107_)
+	and (hl)
+	ld (_RAM_C107_), a
+	xor a
+	ld (ix+11), a
+	ld hl, $C110
+	ld (_RAM_C108_), hl
+	ld hl, $C130
+	ld (_RAM_C10A_), hl
+_LABEL_41D1_:
+	ld e, (ix+15)
+	ld d, (ix+16)
+	ld a, e
+	or d
+	jr nz, +
+	ld l, $0F
+	jp _LABEL_4230_
+
++:
+	bit 5, (ix+0)
+	jr z, +++
+	ld a, e
+	ld c, (ix+17)
+	sub c
+	bit 7, c
+	jr z, +
+	jr c, ++
+	inc d
+	jr ++
+
++:
+	jr nc, ++
+	dec d
+++:
+	ld e, a
+	ld (ix+15), e
+	ld (ix+16), d
++++:
+	ld a, (ix+7)
+	or a
+	jr z, +
+	ld hl, _DATA_481D_
+	call _LABEL_4493_
+	call _LABEL_44A1_
+	jr ++
+
++:
+	ld a, (ix+8)
+	cpl
+	and $0F
+	ld l, a
+++:
+	ld a, (ix+1)
+	cp $E0
+	jr nz, +
+	ld a, $C0
++:
+	ld c, a
+	ld a, e
+	and $0F
+	or c
+	out (Port_PSG), a
+	ld a, e
+	and $F0
+	or d
+	rrca
+	rrca
+	rrca
+	rrca
+	out (Port_PSG), a
+_LABEL_4230_:
+	ld a, (ix+1)
+	add a, $10
+	or l
+	out (Port_PSG), a
+	ret
+
+_LABEL_4239_:
+	ld a, (_RAM_C104_)
+	inc a
+	ld (_RAM_C104_), a
+	ld a, (_RAM_C290_)
+	or a
+	ret nz
+	ld a, (_RAM_C31D_)
+	ld c, a
+	ld b, $00
+	ld hl, _DATA_433C_
+	call _LABEL_42B1_
+	ld a, (_RAM_C31F_)
+	or a
+	jr nz, +++
+	ld de, (_RAM_C15F_)
+	sbc hl, de
+	jr c, +
+	jr z, ++
+	inc de
+	jr ++
+
++:
+	dec de
+++:
+	ex de, hl
+	ld a, (_RAM_C104_)
+	and $01
+	jr z, +
+	ld de, $0020
+	jr ++
+
++:
+	ld de, $FFE0
+++:
+	add hl, de
++++:
+	ld (_RAM_C15F_), hl
+	ld a, (_RAM_C250_)
+	or a
+	ret nz
+	ld hl, _DATA_42B8_
+	call _LABEL_42B1_
+	ld a, (_RAM_C31F_)
+	or a
+	jr z, +
+	xor a
+	ld (_RAM_C31F_), a
+	jr +++
+
++:
+	ld de, (_RAM_C11F_)
+	sbc hl, de
+	jr c, +
+	jr z, ++
+	inc de
+	inc de
+	jr ++
+
++:
+	dec de
+	dec de
+++:
+	ex de, hl
++++:
+	ld (_RAM_C11F_), hl
+	ld a, l
+	add a, $64
+	ld (_RAM_C13F_), a
+	ld a, $00
+	adc a, h
+	ld (_RAM_C140_), a
+	ret
+
+_LABEL_42B1_:
+	add hl, bc
+	add hl, bc
+	ld a, (hl)
+	inc hl
+	ld h, (hl)
+	ld l, a
+	ret
+
+; Data from 42B8 to 433B (132 bytes)
+_DATA_42B8_:
+.db $4D, $03, $3D, $03, $2D, $03, $1E, $03, $0E, $03, $FF, $02, $F0, $02, $E2, $02
+.db $D4, $02, $C7, $02, $BA, $02, $AB, $02, $9F, $02, $92, $02, $85, $02, $79, $02
+.db $6D, $02, $61, $02, $56, $02, $4A, $02, $3F, $02, $34, $02, $29, $02, $1E, $02
+.db $14, $02, $0A, $02, $00, $02, $F7, $01, $EC, $01, $E3, $01, $DA, $01, $D1, $01
+.db $C8, $01, $C0, $01, $B7, $01, $AF, $01, $A7, $01, $9F, $01, $96, $01, $8F, $01
+.db $87, $01, $80, $01, $79, $01, $72, $01, $6A, $01, $64, $01, $5D, $01, $56, $01
+.db $50, $01, $49, $01, $43, $01, $3D, $01, $37, $01, $30, $01, $2D, $01, $26, $01
+.db $1F, $01, $1A, $01, $15, $01, $0F, $01, $0A, $01, $05, $01, $00, $01, $FC, $00
+.db $F8, $00, $F2, $00
+
+; Data from 433C to 43BF (132 bytes)
+_DATA_433C_:
+.db $8A, $01, $82, $01, $7A, $01, $72, $01, $6A, $01, $62, $01, $5A, $01, $53, $01
+.db $4C, $01, $45, $01, $3E, $01, $37, $01, $30, $01, $2A, $01, $24, $01, $1E, $01
+.db $18, $01, $12, $01, $0D, $01, $09, $01, $04, $01, $9F, $00, $9A, $00, $95, $00
+.db $90, $00, $8C, $00, $88, $00, $84, $00, $80, $00, $7C, $00, $78, $00, $74, $00
+.db $70, $00, $6C, $00, $68, $00, $64, $00, $61, $00, $5E, $00, $5B, $00, $58, $00
+.db $55, $00, $52, $00, $4F, $00, $4C, $00, $49, $00, $46, $00, $43, $00, $40, $00
+.db $3D, $00, $3A, $00, $38, $00, $36, $00, $34, $00, $32, $00, $30, $00, $2E, $00
+.db $2C, $00, $2A, $00, $28, $00, $27, $00, $26, $00, $25, $00, $24, $00, $23, $00
+.db $22, $00, $21, $00
+
+_LABEL_43C0_:
+	bit 7, a
+	jp z, _LABEL_461C_
+	cp $94
+	jp nc, _LABEL_461C_
+	sub $80
+	ret z
+	ld c, a
+	ld b, $00
+	ld hl, _DATA_43E1_
+	add hl, bc
+	add hl, bc
+	ld c, (hl)
+	inc hl
+	ld b, (hl)
+	ld de, $001F
+	add hl, de
+	ld a, (hl)
+	inc hl
+	ld h, (hl)
+	ld l, a
+	jp (hl)
+
+; Data from 43E1 to 43EC (12 bytes)
+_DATA_43E1_:
+.db $63, $44, $63, $44, $63, $44, $63, $44, $63, $44, $63, $44
+
+; Pointer Table from 43ED to 43FC (8 entries, indexed by _RAM_C100_)
+_DATA_43ED_:
+.dw _DATA_4891_, _DATA_48DB_, _DATA_48F1_, _DATA_4977_, _DATA_4AA8_, _DATA_4C6D_, _DATA_4C99_, _DATA_4CA9_
+
+; Data from 43FD to 4400 (4 bytes)
+.db $63, $44, $B8, $4C
+
+; Jump Table from 4401 to 4420 (16 entries, indexed by _RAM_C100_)
+_DATA_4401_:
+.dw _LABEL_4463_, _LABEL_4463_, _LABEL_4463_, _LABEL_4463_, _LABEL_4463_, _LABEL_4438_, _LABEL_4421_, _LABEL_4421_
+.dw _LABEL_4426_, _LABEL_4426_, _LABEL_4426_, _LABEL_442B_, _LABEL_4441_, _LABEL_4441_, _LABEL_4463_, _LABEL_4426_
+
+; 7th entry of Jump Table from 4401 (indexed by _RAM_C100_)
+_LABEL_4421_:
+	ld de, _RAM_C250_
+	jr ++
+
+; 9th entry of Jump Table from 4401 (indexed by _RAM_C100_)
+_LABEL_4426_:
+	ld de, _RAM_C250_
+	jr +
+
+; 12th entry of Jump Table from 4401 (indexed by _RAM_C100_)
+_LABEL_442B_:
+	ld de, _RAM_C270_
++:
+	push bc
+	xor a
+	ld (_RAM_C150_), a
+	call _LABEL_4629_
+	jr +++
+
+; 6th entry of Jump Table from 4401 (indexed by _RAM_C100_)
+_LABEL_4438_:
+	xor a
+	ld (_RAM_C150_), a
+	call _LABEL_4629_
+	jr _LABEL_4463_
+
+; 13th entry of Jump Table from 4401 (indexed by _RAM_C100_)
+_LABEL_4441_:
+	call _LABEL_4637_
+	ld de, _RAM_C2B0_
+++:
+	push bc
++++:
+	pop hl
+	ld b, (hl)
+	inc hl
+_LABEL_444B_:
+	push bc
+	ld bc, $0009
+	ldir
+	ld a, $20
+	ld (de), a
+	inc de
+	ld a, $01
+	ld (de), a
+	inc de
+	xor a
+	ld b, $15
+-:
+	ld (de), a
+	inc de
+	djnz -
+	pop bc
+	djnz _LABEL_444B_
+; 1st entry of Jump Table from 4401 (indexed by _RAM_C100_)
+_LABEL_4463_:
+	ld a, $80
+	ld (_RAM_C100_), a
+	ret
+
+_LABEL_4469_:
+	push bc
+	bit 7, (ix+0)
+	call nz, +
+	ld de, $0020
+	add ix, de
+	pop bc
+	djnz _LABEL_4469_
+	ret
+
++:
+	ld a, (ix+11)
+	inc a
+	ld (ix+11), a
+	sub (ix+10)
+	call z, _LABEL_44D6_
+	bit 2, (ix+0)
+	jp z, _LABEL_41D1_
+	ld l, $0F
+	jp _LABEL_4230_
+
+_LABEL_4493_:
+	dec a
+	ld c, a
+	ld b, $00
+	add hl, bc
+	add hl, bc
+	ld a, (hl)
+	inc hl
+	ld h, (hl)
+	ld l, a
+	ret
+
+-:
+	ld (ix+13), a
+_LABEL_44A1_:
+	push hl
+	ld a, (ix+13)
+	srl a
+	push af
+	ld c, a
+	ld b, $00
+	add hl, bc
+	pop af
+	ld a, (hl)
+	pop hl
+	jr c, ++
+	rrca
+	rrca
+	rrca
+	rrca
+	or a
+	jr z, -
+	cp $10
+	jr nz, +
+	dec (ix+13)
+	jr _LABEL_44A1_
+
++:
+	cp $20
+	jr z, +++
+++:
+	inc (ix+13)
+	or $F0
+	add a, (ix+8)
+	inc a
+	jr c, ++++
++++:
+	xor a
+++++:
+	cpl
+	and $0F
+	ld l, a
+	ret
+
+_LABEL_44D6_:
+	ld e, (ix+3)
+	ld d, (ix+4)
+_LABEL_44DC_:
+	ld a, (de)
+	inc de
+	cp $E0
+	jp nc, _LABEL_4532_
+	bit 4, (ix+0)
+	jp nz, _LABEL_452C_
+	or a
+	jp p, ++
+	sub $80
+	jr z, +
+	add a, (ix+5)
++:
+	ld hl, _DATA_4640_
+	ld c, a
+	ld b, $00
+	add hl, bc
+	add hl, bc
+	ld a, (hl)
+	ld (ix+15), a
+	inc hl
+	ld a, (hl)
+	ld (ix+16), a
+	bit 5, (ix+0)
+	jr z, +++
+	ld a, (de)
+	inc de
+	ld (ix+17), a
+---:
+	ld a, (de)
+--:
+	inc de
+++:
+	ld (ix+10), a
+-:
+	xor a
+	ld (ix+13), a
+	ld (ix+3), e
+	ld (ix+4), d
+	xor a
+	ld (ix+11), a
+	ret
+
++++:
+	ld a, (de)
+	or a
+	jp p, --
+	jr -
+
+_LABEL_452C_:
+	ld (_RAM_C100_), a
+	jp ---
+
+_LABEL_4532_:
+	cp $EE
+	ret z
+	ld hl, +	; Overriding return address
+	push hl
+	and $1F
+	ld hl, _DATA_454C_
+	ld c, a
+	ld b, $00
+	add hl, bc
+	add hl, bc
+	ld a, (hl)
+	inc hl
+	ld h, (hl)
+	ld l, a
+	jp (hl)
+
++:
+	inc de
+	jp _LABEL_44DC_
+
+; Jump Table from 454C to 4567 (14 entries, indexed by unknown)
+_DATA_454C_:
+.dw _LABEL_4570_, _LABEL_45F4_, _LABEL_4575_, _LABEL_457F_, _LABEL_4579_, _LABEL_459C_, _LABEL_45A2_, _LABEL_45BD_
+.dw _LABEL_45E8_, _LABEL_45EE_, _LABEL_45D0_, _LABEL_4568_, _LABEL_4584_, _LABEL_458E_
+
+; 12th entry of Jump Table from 454C (indexed by unknown)
+_LABEL_4568_:
+	ld a, (de)
+	add a, (ix+5)
+	ld (ix+5), a
+	ret
+
+; 1st entry of Jump Table from 454C (indexed by unknown)
+_LABEL_4570_:
+	ld a, (de)
+	ld (ix+8), a
+	ret
+
+; 3rd entry of Jump Table from 454C (indexed by unknown)
+_LABEL_4575_:
+	ld a, $E3
+	jr +
+
+; 5th entry of Jump Table from 454C (indexed by unknown)
+_LABEL_4579_:
+	ld a, $E7
++:
+	out (Port_PSG), a
+	dec de
+	ret
+
+; 4th entry of Jump Table from 454C (indexed by unknown)
+_LABEL_457F_:
+	ld a, (de)
+	ld (ix+7), a
+	ret
+
+; 13th entry of Jump Table from 454C (indexed by unknown)
+_LABEL_4584_:
+	set 4, (ix+0)
+	set 2, (ix+0)
+	jr +
+
+; 14th entry of Jump Table from 454C (indexed by unknown)
+_LABEL_458E_:
+	res 4, (ix+0)
+	res 2, (ix+0)
+	xor a
+	ld (_RAM_C2B0_), a
++:
+	dec de
+	ret
+
+; 6th entry of Jump Table from 454C (indexed by unknown)
+_LABEL_459C_:
+	ex de, hl
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	dec de
+	ret
+
+; 7th entry of Jump Table from 454C (indexed by unknown)
+_LABEL_45A2_:
+	ld a, (de)
+	ld c, a
+	inc de
+	ld a, (de)
+	ld b, a
+	push bc
+	push ix
+	pop hl
+	dec (ix+9)
+	ld c, (ix+9)
+	dec (ix+9)
+	ld b, $00
+	add hl, bc
+	ld (hl), d
+	dec hl
+	ld (hl), e
+	pop de
+	dec de
+	ret
+
+; 8th entry of Jump Table from 454C (indexed by unknown)
+_LABEL_45BD_:
+	push ix
+	pop hl
+	ld c, (ix+9)
+	ld b, $00
+	add hl, bc
+	ld e, (hl)
+	inc hl
+	ld d, (hl)
+	inc (ix+9)
+	inc (ix+9)
+	ret
+
+; 11th entry of Jump Table from 454C (indexed by unknown)
+_LABEL_45D0_:
+	ld a, (de)
+	inc de
+	add a, $12
+	ld c, a
+	ld b, $00
+	push ix
+	pop hl
+	add hl, bc
+	ld a, (hl)
+	or a
+	jr nz, +
+	ld a, (de)
+	ld (hl), a
++:
+	inc de
+	dec (hl)
+	jp nz, _LABEL_459C_
+	inc de
+	ret
+
+; 9th entry of Jump Table from 454C (indexed by unknown)
+_LABEL_45E8_:
+	set 5, (ix+0)
+	dec de
+	ret
+
+; 10th entry of Jump Table from 454C (indexed by unknown)
+_LABEL_45EE_:
+	res 5, (ix+0)
+	dec de
+	ret
+
+; 2nd entry of Jump Table from 454C (indexed by unknown)
+_LABEL_45F4_:
+	call _LABEL_4612_
+	ld a, (de)
+	ld hl, _DATA_460E_
+	ld c, a
+	ld b, $00
+	add hl, bc
+	ld a, (_RAM_C107_)
+	and (hl)
+	ld (_RAM_C107_), a
+	ld a, $00
+	ld (ix+0), a
+	pop hl
+	pop hl
+	ret
+
+; Data from 460E to 4611 (4 bytes)
+_DATA_460E_:
+.db $FF, $00, $FE, $FD
+
+_LABEL_4612_:
+	ld a, (ix+1)
+	add a, $10
+	or $0F
+	out (Port_PSG), a
+	ret
+
+_LABEL_461C_:
+	ld hl, _RAM_C250_
+	ld de, _RAM_C250_ + 1
+	ld bc, $007F
+	ld (hl), $00
+	ldir
+_LABEL_4629_:
+	ld hl, _DATA_4633_
+	ld c, Port_PSG
+	ld b, $04
+	otir
+	ret
+
+; Data from 4633 to 4636 (4 bytes)
+_DATA_4633_:
+.db $9F, $BF, $DF, $FF
+
+_LABEL_4637_:
+	ld a, $DF
+	out (Port_PSG), a
+	ld a, $FF
+	out (Port_PSG), a
+	ret
+
+; Data from 4640 to 46CA (139 bytes)
+_DATA_4640_:
+.db $00, $00, $FF, $03, $C7, $03, $90, $03, $5D, $03, $2D, $03, $FF, $02, $D4, $02
+.db $AB, $02, $85, $02, $61, $02, $3F, $02, $1E, $02, $00, $02, $E3, $01, $C8, $01
+.db $AF, $01, $96, $01, $80, $01, $6A, $01, $56, $01, $43, $01, $30, $01, $1F, $01
+.db $0F, $01, $00, $01, $F2, $00, $E4, $00, $D7, $00, $CB, $00, $C0, $00, $B5, $00
+.db $AB, $00, $A1, $00, $98, $00, $90, $00, $88, $00, $80, $00, $79, $00, $72, $00
+.db $6C, $00, $66, $00, $60, $00, $5B, $00, $55, $00, $51, $00, $4C, $00, $48, $00
+.db $44, $00, $40, $00, $3C, $00, $39, $00, $36, $00, $33, $00, $30, $00, $2D, $00
+.db $2B, $00, $28, $00, $26, $00, $24, $00, $22, $00, $20, $00, $1E, $00, $1C, $00
+.db $1B, $00, $19, $00, $10, $00, $0E, $00, $05, $00, $FF
+
+; Data from 46CB to 4727 (93 bytes)
+_DATA_46CB_:
+.db $08, $80, $01, $25, $47, $00, $00, $00, $0A, $08, $A0, $01, $26, $47, $00, $00
+.db $00, $08, $08, $E0, $01, $27, $47, $00, $00, $00, $09, $08, $80, $01, $28, $47
+.db $00, $00, $00, $0F, $08, $A0, $01, $70, $47, $00, $00, $00, $0E, $08, $80, $01
+.db $B5, $47, $00, $00, $00, $0D, $08, $A0, $01, $CA, $47, $00, $00, $00, $0C, $08
+.db $80, $01, $E2, $47, $00, $00, $00, $0C, $08, $A0, $01, $F5, $47, $00, $00, $00
+.db $0A, $08, $80, $01, $0C, $48, $00, $00, $00, $0F, $EE, $EE, $EE
+
+; Data from 4728 to 474E (39 bytes)
+_DATA_4728_:
+.db $E9, $E0, $04, $00, $00, $03, $01, $9D, $02, $E0, $06, $01, $9C, $04, $E0, $09
+.db $01, $9C, $04, $E0, $0B, $01, $9C, $04, $E8, $01, $9F, $01, $04, $E9, $01, $9B
+.db $0A, $01, $9C, $0A, $E5, $46, $47
+
+; Data from 474F to 481C (206 bytes)
+_DATA_474F_:
+.db $E8, $E0, $0A, $01, $91, $FB, $08, $E9, $01, $B9, $08, $E0, $08, $01, $B9, $08
+.db $E0, $06, $01, $B9, $0A, $E0, $04, $01, $B9, $0C, $E0, $02, $01, $B9, $0C, $E1
+.db $02, $E9, $E0, $04, $01, $94, $04, $E0, $06, $01, $93, $04, $E0, $08, $01, $93
+.db $04, $E0, $09, $01, $94, $04, $E8, $01, $94, $01, $02, $E9, $01, $92, $08, $01
+.db $91, $08, $E5, $8B, $47, $E8, $E0, $0A, $01, $A4, $FC, $08, $E9, $01, $C8, $08
+.db $E0, $07, $01, $C8, $08, $E0, $05, $01, $C7, $0A, $E0, $03, $01, $C9, $0C, $E0
+.db $02, $01, $C8, $0C, $E1, $02, $E9, $03, $60, $01, $01, $50, $01, $01, $40, $01
+.db $00, $A0, $01, $03, $F0, $01, $00, $00, $01, $E1, $02, $E9, $00, $00, $01, $03
+.db $62, $01, $01, $52, $01, $01, $43, $01, $00, $A0, $01, $03, $F3, $01, $00, $00
+.db $01, $E1, $02, $E8, $00, $C2, $0C, $04, $00, $C1, $0F, $03, $00, $C0, $0C, $04
+.db $00, $B9, $0F, $03, $E1, $02, $E9, $00, $00, $01, $E8, $00, $C5, $0C, $04, $00
+.db $C3, $0F, $03, $00, $C1, $0C, $04, $00, $BF, $0F, $03, $E1, $02, $E9, $00, $30
+.db $02, $E0, $0D, $00, $30, $02, $E0, $0B, $00, $30, $03, $E1, $03, $FF
+
+; Pointer Table from 481D to 482C (8 entries, indexed by _RAM_C117_)
+_DATA_481D_:
+.dw _DATA_482D_, _DATA_484D_, _DATA_4850_, _DATA_4868_, _DATA_4871_, _DATA_4878_, _DATA_4887_, _DATA_488D_
+
+; 1st entry of Pointer Table from 481D (indexed by _RAM_C117_)
+; Data from 482D to 484C (32 bytes)
+_DATA_482D_:
+.db $FF, $FF, $FF, $EE, $EE, $DD, $DD, $CC, $CC, $BB, $BB, $AA, $AA, $99, $99, $88
+.db $88, $77, $77, $77, $66, $66, $66, $55, $55, $55, $44, $43, $33, $32, $22, $02
+
+; 2nd entry of Pointer Table from 481D (indexed by _RAM_C117_)
+; Data from 484D to 484F (3 bytes)
+_DATA_484D_:
+.db $FD, $96, $02
+
+; 3rd entry of Pointer Table from 481D (indexed by _RAM_C117_)
+; Data from 4850 to 4867 (24 bytes)
+_DATA_4850_:
+.db $FF, $ED, $DC, $BB, $A9, $98, $77, $BB, $AA, $99, $88, $77, $66, $55, $77, $76
+.db $66, $55, $54, $44, $33, $22, $11, $02
+
+; 4th entry of Pointer Table from 481D (indexed by _RAM_C117_)
+; Data from 4868 to 4870 (9 bytes)
+_DATA_4868_:
+.db $ED, $CB, $A9, $87, $76, $54, $32, $21, $02
+
+; 5th entry of Pointer Table from 481D (indexed by _RAM_C117_)
+; Data from 4871 to 4877 (7 bytes)
+_DATA_4871_:
+.db $FF, $EE, $DC, $BB, $A9, $87, $01
+
+; 6th entry of Pointer Table from 481D (indexed by _RAM_C117_)
+; Data from 4878 to 4886 (15 bytes)
+_DATA_4878_:
+.db $DE, $FF, $FF, $EE, $DD, $CC, $BB, $AA, $99, $88, $77, $66, $55, $44, $01
+
+; 7th entry of Pointer Table from 481D (indexed by _RAM_C117_)
+; Data from 4887 to 488C (6 bytes)
+_DATA_4887_:
+.db $FD, $A8, $64, $33, $21, $02
+
+; 8th entry of Pointer Table from 481D (indexed by _RAM_C117_)
+; Data from 488D to 4890 (4 bytes)
+_DATA_488D_:
+.db $FF, $EE, $DC, $01
+
+; 1st entry of Pointer Table from 43ED (indexed by _RAM_C100_)
+; Data from 4891 to 48DA (74 bytes)
+_DATA_4891_:
+.db $02, $80, $80, $01, $A4, $48, $00, $00, $02, $0F, $80, $A0, $01, $C6, $48, $00
+.db $00, $02, $0E, $C3, $0C, $EA, $00, $0E, $A4, $48, $C3, $06, $E3, $01, $A5, $06
+.db $E3, $02, $C3, $0C, $EA, $00, $03, $B3, $48, $C3, $06, $E3, $01, $A5, $06, $80
+.db $24, $B1, $30, $E1, $00, $80, $01, $C2, $0B, $EA, $00, $13, $C6, $48, $80, $25
+.db $E3, $01, $E8, $B1, $FF, $01, $E9, $2F, $E1, $00
+
+; 2nd entry of Pointer Table from 43ED (indexed by _RAM_C100_)
+; Data from 48DB to 48F0 (22 bytes)
+_DATA_48DB_:
+.db $01, $88, $80, $01, $E5, $48, $00, $00, $00, $0F, $B6, $02, $E0, $0D, $B6, $02
+.db $E0, $0B, $B6, $03, $E1, $03
+
+; 3rd entry of Pointer Table from 43ED (indexed by _RAM_C100_)
+; Data from 48F1 to 4976 (134 bytes)
+_DATA_48F1_:
+.db $03, $80, $80, $01, $0D, $49, $F4, $00, $03, $0C, $80, $A0, $01, $30, $49, $F4
+.db $00, $03, $0B, $80, $C0, $01, $53, $49, $F4, $00, $03, $0C, $A2, $0E, $07, $07
+.db $07, $07, $A0, $0E, $07, $99, $9D, $A0, $EA, $00, $02, $0D, $49, $A3, $0E, $07
+.db $9B, $9E, $A3, $A5, $0E, $07, $07, $07, $07, $E3, $08, $AA, $46, $E1, $01, $9E
+.db $0E, $07, $07, $07, $07, $9D, $0E, $07, $07, $07, $07, $EA, $00, $02, $30, $49
+.db $9E, $0E, $07, $8F, $92, $97, $A0, $0E, $07, $07, $07, $07, $E3, $08, $A5, $46
+.db $E1, $01, $8D, $0E, $07, $07, $07, $07, $0E, $07, $07, $07, $07, $EA, $00, $02
+.db $53, $49, $8F, $0E, $07, $07, $07, $91, $0E, $07, $07, $07, $07, $92, $15, $8D
+.db $E3, $08, $92, $1C, $E1, $01
+
+; 4th entry of Pointer Table from 43ED (indexed by _RAM_C100_)
+; Data from 4977 to 4AA7 (305 bytes)
+_DATA_4977_:
+.db $03, $80, $80, $01, $93, $49, $F4, $00, $06, $0C, $80, $A0, $01, $F0, $49, $F4
+.db $00, $06, $0C, $80, $C0, $01, $40, $4A, $00, $00, $03, $0D, $A7, $15, $07, $A6
+.db $A7, $A6, $15, $07, $A4, $A6, $A7, $15, $A6, $A4, $0E, $07, $A6, $15, $23, $07
+.db $A4, $1C, $A2, $07, $A4, $A6, $15, $A4, $A2, $A6, $A2, $07, $E6, $E7, $49, $A4
+.db $07, $E6, $E7, $49, $A2, $07, $E6, $E7, $49, $A7, $15, $A6, $A2, $A4, $A2, $1C
+.db $07, $07, $A4, $0E, $A6, $9B, $A4, $1C, $07, $07, $2A, $A6, $0E, $07, $9F, $A2
+.db $A6, $A4, $0E, $A6, $A7, $E3, $08, $A9, $1C, $E0, $0B, $E3, $01, $23, $E1, $01
+.db $07, $07, $07, $07, $07, $15, $0E, $07, $E7, $9D, $15, $07, $07, $07, $15, $07
+.db $07, $07, $9D, $15, $15, $0E, $07, $15, $9C, $23, $07, $1C, $98, $07, $A2, $9C
+.db $15, $9C, $9C, $9C, $9F, $07, $E6, $E7, $49, $A1, $07, $E6, $E7, $49, $9F, $07
+.db $E6, $E7, $49, $A1, $15, $A1, $9F, $A1, $9F, $1C, $07, $07, $0E, $0E, $0E, $A1
+.db $1C, $07, $07, $2A, $A2, $0E, $07, $96, $9A, $9D, $A1, $0E, $A2, $A4, $E3, $08
+.db $A6, $1C, $E0, $0B, $E3, $01, $23, $E1, $01, $8A, $07, $E6, $9C, $4A, $85, $07
+.db $8A, $8E, $8A, $8E, $91, $91, $96, $9A, $9A, $9D, $A2, $87, $23, $07, $07, $07
+.db $07, $07, $07, $07, $87
+.dsb 9, $07
+.db $15, $83, $07, $E6, $9C, $4A, $9D, $07, $E6, $E7, $49, $83, $07, $E6, $9C, $4A
+.db $85, $07, $E6, $9C, $4A, $83, $1C, $07, $07, $83, $0E, $85, $87, $85, $1C, $07
+.db $07, $2A, $87, $0E, $07, $07, $8A, $82, $85, $0E, $87, $89, $E3, $08, $8A, $1C
+.db $E0, $0B, $E3, $01, $23, $E1, $01
+.dsb 11, $07
+.db $E7
+
+; 5th entry of Pointer Table from 43ED (indexed by _RAM_C100_)
+; Data from 4AA8 to 4C6C (453 bytes)
+_DATA_4AA8_:
+.db $03, $80, $80, $01, $C4, $4A, $F7, $00, $03, $0F, $80, $A0, $01, $40, $4B, $F7
+.db $00, $03, $0E, $80, $C0, $01, $E0, $4B, $03, $00, $05, $0F, $E6, $31, $4B, $EA
+.db $00, $03, $C4, $4A, $E6, $18, $4B, $99, $48, $E0, $0A, $E3, $00, $60, $E3, $03
+.db $E0, $0F, $99, $08, $10, $28, $08, $10, $A1, $28, $10, $10, $A3, $20, $08, $10
+.db $A0, $48, $A1, $20, $10, $10, $9E, $20, $10, $10, $A0, $48, $08, $08, $18, $10
+.db $99, $28, $10, $A1, $28, $10, $10, $A3, $20, $08, $10, $A0, $28, $10, $10, $A1
+.db $20, $10, $10, $9E, $20, $10, $10, $A0, $48, $10, $18, $08, $08, $E5, $C4, $4A
+.db $A8, $08, $A8, $A7, $A8, $10, $AA, $E3, $05, $AC, $48, $E0, $0A, $E3, $00, $28
+.db $E3, $05, $E0, $0F, $9C, $08, $80, $08, $E7, $A8, $08, $A8, $A7, $A8, $10, $AA
+.db $A8, $A7, $A8, $A7, $08, $A5, $10, $E7, $E6, $D7, $4B, $E6, $CB, $4B, $E6, $A9
+.db $4B, $99, $48, $E0, $07, $E3, $00, $60, $E3, $05, $E0, $0D, $99, $08, $9B, $10
+.db $9C, $28, $08, $9B, $10, $99, $28, $9C, $10, $9E, $9B, $20, $99, $08, $9B, $10
+.db $97, $48, $99, $20, $9B, $10, $9C, $9B, $20, $99, $10, $98, $9B, $48, $99, $08
+.db $99, $98, $18, $99, $10, $9C, $28, $9B, $10, $99, $28, $9B, $10, $9C, $9B, $20
+.db $99, $08, $9B, $10, $97, $28, $99, $10, $9B, $99, $20, $9B, $10, $9C, $9B, $20
+.db $99, $10, $98, $9B, $40, $80, $08, $99, $10, $98, $18, $99, $08, $9B, $E5, $40
+.db $4B, $A5, $08, $08, $08, $10, $10, $E3, $05, $A5, $48, $E0, $07, $E3, $00, $28
+.db $E3, $05, $E0, $0F, $99, $10, $E7, $A0, $08, $08, $08, $10, $10, $10, $10, $10
+.db $08, $10, $E7, $A5, $08, $08, $08, $10, $10, $10, $10, $10, $08, $10, $E7, $E6
+.db $BF, $4B, $EA, $00, $02, $D7, $4B, $E7, $E6, $3D, $4C, $8D, $08, $EA, $00, $14
+.db $E3, $4B, $88, $08, $8B, $10, $8D, $08, $8D, $08, $8D, $08, $EA, $00, $06, $F2
+.db $4B, $89, $10, $89, $08, $EA, $00, $06, $FB, $4B, $8B, $10, $8B, $08, $EA, $00
+.db $06, $04, $4C, $88, $10, $88, $08, $EA, $00, $07, $0D, $4C, $89, $08, $EA, $00
+.db $08, $14, $4C, $86, $08, $EA, $00, $06, $1B, $4C, $87, $08, $80, $88, $08, $EA
+.db $00, $07, $25, $4C, $88, $10, $10, $08, $08, $8B, $10, $8D, $08, $EA, $01, $02
+.db $F0, $4B, $E5, $E0, $4B, $8B, $08, $8D, $08, $EA, $00, $0F, $3F, $4C, $EA, $03
+.db $02, $3D, $4C, $88, $08, $89, $08, $EA, $00, $0F, $4D, $4C, $EA, $03, $02, $4B
+.db $4C, $89, $08, $08, $08, $10, $90, $10, $8D, $08, $E7, $08, $08, $10, $10, $10
+.db $10, $10, $08, $10, $E7
+
+; 6th entry of Pointer Table from 43ED (indexed by _RAM_C100_)
+; Data from 4C6D to 4C98 (44 bytes)
+_DATA_4C6D_:
+.db $02, $A0, $A0, $01, $80, $4C, $00, $00, $03, $0C, $A0, $E0, $01, $8B, $4C, $00
+.db $00, $00, $0F, $82, $FC, $04, $81, $10, $1F, $E9, $8D, $32, $E1, $01, $E4, $BD
+.db $FB, $04, $A2, $03, $1F, $E3, $01, $E9, $B2, $32, $E1, $01
+
+; 7th entry of Pointer Table from 43ED (indexed by _RAM_C100_)
+; Data from 4C99 to 4CA8 (16 bytes)
+_DATA_4C99_:
+.db $01, $A0, $E0, $01, $A3, $4C, $00, $00, $07, $0F, $E4, $B1, $FD, $0C, $E1, $00
+
+; 8th entry of Pointer Table from 43ED (indexed by _RAM_C100_)
+; Data from 4CA9 to 4CF3 (75 bytes)
+_DATA_4CA9_:
+.db $01, $80, $E0, $01, $B3, $4C, $00, $00, $04, $0F, $E4, $C0, $0C, $E1, $00, $03
+.db $80, $80, $01, $D4, $4C, $F7, $00, $03, $0C, $80, $A0, $01, $E0, $4C, $F7, $00
+.db $03, $0B, $80, $C0, $01, $EC, $4C, $03, $00, $05, $0C, $E6, $31, $4B, $E6, $18
+.db $4B, $E3, $03, $99, $20, $E1, $01, $E6, $CB, $4B, $E6, $A9, $4B, $E3, $03, $99
+.db $20, $E1, $01, $E6, $4B, $4C, $80, $18, $E1, $01, $FF
+
+_LABEL_4CF4_:
+	ld c, a
+	ld a, (_RAM_C2F0_)
+	and $1F
+	ld e, a
+	ld d, $00
+	ld hl, _DATA_4D32_ - 1
+	add hl, de
+	ld a, (hl)
+	or a
+	ret p
+	cp $FF
+	ret z
+	ld d, a
+	and $0F
+	ld b, a
+	bit 6, d
+	jr nz, ++
+	bit 5, d
+	jr nz, +++
+	ld a, (_RAM_C2F4_)
+	cp c
+	jr c, +
+-:
+	ld a, b
+	ret
+
++:
+	ld a, $02
+	sub b
+	ret
+
+++:
+	ld a, (_RAM_C2F4_)
+	cp c
+	jr nc, -
+	ld a, $01
+	ret
+
++++:
+	ld a, (_RAM_C2F4_)
+	cp c
+	jr c, -
+	ld a, $01
+	ret
+
+; Data from 4D31 to 4D31 (1 bytes)
+.db $FF
+
+; Data from 4D32 to 4D50 (31 bytes)
+_DATA_4D32_:
+.db $01, $02, $02, $C2, $C2, $02, $02, $A2, $A2, $80, $FF, $FF, $FF, $FF, $FF, $FF
+.db $FF, $00, $00, $C0, $C0, $00, $00, $A0, $A0, $82, $FF, $FF, $FF, $FF, $FF
+
+; 3rd entry of Jump Table from 25B0 (indexed by _RAM_C320_)
+_LABEL_4D51_:
+	bit 7, (ix+1)
+	jr nz, +++
+	xor a
+	ld (ix+3), a
+	ld (ix+4), a
+	ld (ix+16), a
+	ld de, $4EAA
+	ld a, (ix+0)
+	cp $05
+	jr nc, ++
+	ld a, (_RAM_C007_)
+	add a, a
+	bit 0, (ix+0)
+	jr z, +
+	inc a
++:
+	ld de, _DATA_4EB5_
+++:
+	ld l, a
+	ld h, $00
+	add hl, de
+	ld a, (hl)
+	ld (ix+17), a
++++:
+	ld a, (ix+0)
+	cp $05
+	jr nz, +
+	ld a, $3C
+	ld (_RAM_C067_), a
++:
+	ld (ix+1), $80
+	ld a, (_RAM_C31B_)
+	rrca
+	ld a, (_RAM_C31A_)
+	rra
+	or a
+	rra
+	ld c, (ix+3)
+	ld b, $00
+	ld hl, _DATA_2DCE_
+	add hl, bc
+	ld h, (hl)
+	ld e, a
+	call _LABEL_623_
+	ld a, h
+	or a
+	rra
+	ld b, a
+	ld a, l
+	rra
+	add a, (ix+4)
+	ld (ix+4), a
+	ld a, b
+	adc a, (ix+3)
+	ld (ix+3), a
+	ld c, a
+	ld a, (ix+0)
+	cp $05
+	jr nz, _LABEL_4E20_
+	ld a, c
+	cp $58
+	jr c, _LABEL_4E2D_
+	ld a, (ix+16)
+	or a
+	ld a, c
+	jr nz, _LABEL_4E20_
+	ld (ix+16), a
+	ld a, (_RAM_C007_)
+	inc a
+	cp $05
+	jr c, +
+	ld hl, _RAM_C000_GameState
+	set 5, (hl)
+	xor a
+	ld (_RAM_C011_), a
+	jr ++
+
++:
+	ld b, a
+	ld a, (_RAM_C00D_)
+	ld hl, _RAM_C074_
+	add a, (hl)
+	cp $64
+	jr c, +
+	ld a, $63
++:
+	ld (_RAM_C00D_), a
+	ld a, $01
+	ld (_RAM_C00C_), a
+	ld hl, $0004
+	ld (_RAM_C060_), hl
+	ld a, (_RAM_C011_)
+	add a, $02
+	ld (_RAM_C011_), a
+	ld a, $14
+	ld (_RAM_C078_), a
+	ld a, $03
+	ld (_RAM_C079_), a
+	ld a, b
+++:
+	ld (_RAM_C007_), a
+	ld (_RAM_C04B_), a
+	xor a
+	ld (_RAM_C2F2_), a
+	ld a, c
+_LABEL_4E20_:
+	ld a, c
+	cp $87
+	jr c, _LABEL_4E2D_
+	ld hl, _RAM_C068_
+	ld (hl), $0B
+	jp _LABEL_2558_
+
+_LABEL_4E2D_:
+	add a, $5F
+	ld (ix+2), a
+	ld hl, _DATA_2EDF_ - 1
+	ld b, $00
+	add hl, bc
+	ld a, (hl)
+	bit 0, (ix+0)
+	jr nz, +
+	neg
+	dec b
++:
+	add a, $7C
+	ld (ix+5), a
+	ld a, $00
+	adc a, b
+	ld (ix+8), a
+	ld a, c
+	cp $60
+	jr c, ++
+	ld b, $00
+	ld hl, $C55F
+	add hl, bc
+	ld a, (_RAM_C5BF_)
+	or a
+	jp p, +
+	dec b
++:
+	ld a, (hl)
+	jr +++
+
+++:
+	ld b, $00
+	ld hl, $C55F
+	add hl, bc
+	ld a, (hl)
+	or a
+	jp p, +++
+	dec b
++++:
+	add a, (ix+5)
+	ld (ix+6), a
+	ld a, b
+	adc a, (ix+8)
+	ld (ix+7), a
+	ld b, $00
+	ld hl, _DATA_2E56_
+	add hl, bc
+	ld a, (hl)
+	add a, (ix+17)
+	ld (ix+10), a
+	ld a, (ix+7)
+	or a
+	ret nz
+	ld a, (ix+3)
+	cp $4C
+	ret c
+	cp $64
+	ret nc
+	ld hl, $C310
+	ld a, (ix+6)
+	bit 0, (ix+0)
+	jr nz, +
+	cp (hl)
+	ret c
+	inc hl
+	jr ++
+
++:
+	inc hl
+	cp (hl)
+	ret nc
+++:
+	inc hl
+	ld (hl), $01
+	ret
+
+; Data from 4EAF to 4EB4 (6 bytes)
+.db $49, $4F, $49, $4F, $55, $5B
+
+; Data from 4EB5 to 4EBE (10 bytes)
+_DATA_4EB5_:
+.db $1F, $19, $2B, $25, $37, $31, $43, $3D, $1F, $19
+
+; 11th entry of Jump Table from 25B0 (indexed by _RAM_C320_)
+_LABEL_4EBF_:
+	bit 7, (ix+1)
+	jr nz, +
+	ld (ix+10), $61
+	ld (ix+16), $00
+	ld a, $8B
+	ld (_RAM_C100_), a
++:
+	ld (ix+1), $80
+	ld a, $FF
+	ld (_RAM_C067_), a
+	ld hl, (_RAM_C31A_)
+	ld de, $FFF8
+	add hl, de
+	jr c, +
+	ld hl, $0000
++:
+	ld (_RAM_C31A_), hl
+	inc (ix+16)
+	ld a, (_RAM_C310_)
+	cp $09
+	ret c
+	ld a, $00
+	ld (_RAM_C310_), a
+	inc (ix+10)
+	ld a, (_RAM_C30A_)
+	cp $6B
+	ret c
+	ld a, $01
+	ld (_RAM_C300_), a
+	ld a, $41
+	ld (_RAM_C301_), a
+	ld a, $0E
+	ld (_RAM_C069_), a
+	xor a
+	ld (_RAM_C06E_), a
+	ret
+
+_LABEL_4F15_:
+	ld c, $FF
+	ld b, $00
+	ld a, (_RAM_C075_)
+	or a
+	ld a, (_RAM_C013_)
+	jr nz, _LABEL_4F8A_
+	cp $35
+	jr nc, +
+	dec b
++:
+	cp $73
+	jr c, +
+	dec b
++:
+	ld a, b
+	ld (_RAM_C075_), a
+	ld hl, (_RAM_C31A_)
+	ld de, $FF24
+	add hl, de
+	jr nc, _LABEL_4F9E_
+	push bc
+	ld ix, _RAM_C320_
+	ld de, $0020
+	ld b, $03
+	ld hl, $0000
+	ld c, l
+-:
+	ld a, (ix+0)
+	or a
+	jr z, +
+	ld a, (ix+3)
+	cp c
+	jr c, +
+	ld c, a
+	ld h, (ix+8)
+	ld l, $FF
++:
+	add ix, de
+	djnz -
+	ld a, c
+	pop bc
+	cp $30
+	jr c, _LABEL_4F9E_
+	ld a, l
+	or a
+	jr z, _LABEL_4F9E_
+	ld a, h
+	or a
+	jp p, +
+	cp $A0
+	jr c, _LABEL_4F9E_
+	ld a, (_RAM_C013_)
+	cp $44
+	jr c, _LABEL_4F9E_
+	res 3, c
+	jr _LABEL_4F9E_
+
++:
+	cp $60
+	jr nc, _LABEL_4F9E_
+	ld a, (_RAM_C013_)
+	cp $64
+	jr nc, _LABEL_4F9E_
+	res 2, c
+	jr _LABEL_4F9E_
+
+_LABEL_4F8A_:
+	cp $50
+	jr nc, +
+	res 2, c
+	jr _LABEL_4F9E_
+
++:
+	cp $58
+	jr c, +
+	res 3, c
+	jr _LABEL_4F9E_
+
++:
+	xor a
+	ld (_RAM_C075_), a
+_LABEL_4F9E_:
+	xor a
+	ld de, (_RAM_C31A_)
+	ld hl, $FFA6
+	add hl, de
+	jr nc, +
+	inc a
++:
+	ld hl, $FF4C
+	add hl, de
+	jr nc, +
+	inc a
++:
+	ld (_RAM_C318_), a
+	ld hl, (_RAM_C2F5_)
+	bit 7, h
+	jr z, +
+	ld a, l
+	cpl
+	ld l, a
+	ld a, h
+	cpl
+	ld h, a
+	inc hl
++:
+	ld a, l
+	or h
+	jr z, +++
+	ld de, $FE80
+; 12th entry of Jump Table from 25B0 (indexed by _RAM_C320_)
+_LABEL_4FC9_:
+	add hl, de
+	jr nc, +
+	ld hl, $FF01
+	jr ++
+
++:
+	ld hl, $FEED
+++:
+	ld de, (_RAM_C31A_)
+	add hl, de
+	jr nc, +++
+	res 4, c
+	jr ++++
+
++++:
+	res 5, c
+++++:
+	ld a, c
+	ret
+
+; Data from 4FE3 to 5F02 (3872 bytes)
+_DATA_4FE3_InGameTiles1:
+.incbin "Hang On (JP)_DATA_4FE3_InGameTiles1.inc"
+; Road, font, HUD, clouds, mountains
+
+; Data from 5F03 to 6A47 (2885 bytes)
+_DATA_5F03_InGameTiles2:
+.incbin "Hang On (JP)_DATA_5F03_InGameTiles2.inc"
+; Motorcycles, GO!, ..?
+
+; Data from 6A48 to 7588 (2881 bytes)
+_DATA_6A48_InGameTiles3:
+.incbin "Hang On (JP)_DATA_6A48_InGameTiles3.inc"
+; Poles, explosion, ..?
+
+; Data from 7589 to 78D4 (844 bytes)
+_DATA_7589_TitleScreenTiles:
+.incbin "Hang On (JP)_DATA_7589_TitleScreenTiles.inc"
+; Hang On logo, MArk III logo, Sega logo
+
+; Pointer Table from 78D5 to 7904 (24 entries, indexed by unknown)
+_DATA_78D5_:
+.dw _DATA_7905_, _DATA_79B6_, _DATA_7A7C_, _DATA_7B43_, _DATA_7BF6_, _DATA_7CAF_, _DATA_7D6E_, _DATA_7E34_
+.dw _DATA_7905_, _DATA_79B6_, _DATA_7A7C_, _DATA_7B43_, _DATA_7BF6_, _DATA_7CAF_, _DATA_7D6E_, _DATA_7E34_
+.dw _DATA_7905_, _DATA_79B6_, _DATA_7A7C_, _DATA_7B43_, _DATA_7BF6_, _DATA_7CAF_, _DATA_7D6E_, _DATA_7E34_
+
+; 1st entry of Pointer Table from 78D5 (indexed by unknown)
+; Data from 7905 to 79B5 (177 bytes)
+_DATA_7905_:
+.db $01, $15, $81, $04, $05, $03, $14, $09, $01, $13, $81, $04, $05, $03, $16, $09
+.db $01, $10, $21, $04, $15, $53, $1E, $19, $01, $C8, $01, $0E, $21, $08, $15, $13
+.db $0F, $17, $12, $0F, $16, $13, $0A, $19, $21, $06, $15, $13, $04, $17, $12, $0A
+.db $18, $01, $11, $81, $08, $05, $03, $12, $07, $42, $16, $08, $01, $C8, $01, $0B
+.db $81, $06, $05, $03, $11, $09, $01, $09, $81, $06, $04, $02, $0A, $06, $03, $0A
+.db $09, $81, $05, $04, $02, $0B, $08, $01, $0A, $81, $08, $05, $03, $0A, $07, $42
+.db $14, $08, $01, $C8, $01, $0F, $21, $09, $14, $12, $0A, $18, $21, $05, $14, $12
+.db $0A, $1A, $02, $0A, $08, $05, $07, $02, $0F, $08, $01, $12, $21, $09, $14, $52
+.db $1E, $18, $01, $C8, $01, $0A, $81, $04, $04, $02, $0A, $08, $21, $04, $14, $12
+.db $0A, $92, $06, $1A, $02, $05, $22, $06, $0A, $12, $05, $16, $13, $0A, $19, $01
+.db $05, $81, $06, $05, $03, $05, $07, $02, $04, $22, $06, $0A, $52, $12, $18, $01
+.db $C8
+
+; 2nd entry of Pointer Table from 78D5 (indexed by unknown)
+; Data from 79B6 to 79BF (10 bytes)
+_DATA_79B6_:
+.db $01, $15, $21, $04, $15, $13, $14, $19, $01, $0F
+
+; 8th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 79C0 to 79C5 (6 bytes)
+_DATA_79C0_:
+.db $21, $04, $15, $13, $16, $19
+
+; 6th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 79C6 to 79C9 (4 bytes)
+_DATA_79C6_:
+.db $01, $10, $81, $04
+
+; 16th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 79CA to 79CB (2 bytes)
+_DATA_79CA_:
+.db $05, $43
+
+; 10th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 79CC to 79CF (4 bytes)
+_DATA_79CC_:
+.db $1E, $09, $01, $C8
+
+; 4th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 79D0 to 79D5 (6 bytes)
+_DATA_79D0_:
+.db $01, $0B, $21, $06, $15, $13
+
+; 2nd entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
+; Data from 79D6 to 7A7B (166 bytes)
+_DATA_79D6_:
+.db $11, $19, $01, $09, $21, $06, $14, $12, $0A, $16, $13, $0A, $19, $21, $05, $14
+.db $12, $0B, $18, $01, $0A, $21, $08, $15, $13, $0A, $17, $52, $14, $18, $01, $C8
+.db $01, $0A, $21, $04, $15, $13, $09, $17, $12, $09, $16, $13, $09, $17, $12, $05
+.db $92, $06, $1A, $02, $08, $06, $03, $08, $09, $01, $05, $81, $05, $04, $02, $08
+.db $22, $06, $0A, $12, $0E, $18, $21, $06, $14, $52, $12, $16, $19, $01, $C8, $01
+.db $0A, $21, $06, $14, $12, $0F, $18, $21, $06, $15, $13, $06, $17, $12, $0A, $18
+.db $81, $04, $04, $02, $0B, $22, $06, $0A, $12, $0A, $92, $05, $1A, $06, $03, $0A
+.db $09, $81, $08, $04, $42, $14, $08, $01, $C8, $01, $0A, $21, $04, $14, $12, $0F
+.db $18, $81, $04, $04, $02, $0A, $22, $06, $0A, $12, $05, $92, $06, $1A, $02, $08
+.db $06, $03, $0A, $09, $01, $05, $21, $06, $15, $13, $05, $17, $12, $04, $92, $06
+.db $1A, $42, $12, $08, $01, $C8
+
+; 3rd entry of Pointer Table from 78D5 (indexed by unknown)
+; Data from 7A7C to 7B42 (199 bytes)
+_DATA_7A7C_:
+.db $01, $0C, $81, $06, $05, $03, $0A, $07, $02, $0D, $06, $03, $0A, $09, $81, $06
+.db $05, $03, $06, $07, $02, $0A, $08, $01, $0C, $21, $08, $15, $13, $12, $17, $52
+.db $16, $18, $01, $C8, $01, $0A, $81, $06, $04, $02, $0F, $08, $81, $05, $04, $02
+.db $05, $22, $06, $0A, $12, $0A, $18, $15, $17, $12, $0F, $18, $01, $0F, $81, $07
+.db $04, $42, $1F, $08, $01, $C8, $01, $0A, $81, $04, $04, $02, $0A, $08, $81, $06
+.db $05, $03, $04, $07, $02, $0A, $08, $21, $06, $14, $12, $0A, $92, $06, $1A, $02
+.db $05, $22, $05, $0A, $16, $13, $0A, $19, $21, $06, $14, $52, $14, $18, $01, $C8
+.db $01, $0F, $81, $04, $04, $02, $0F, $22, $05, $0A, $12, $0A, $16, $13, $0A, $19
+.db $81, $05, $04, $02, $05, $0A, $12, $0A, $18, $01, $0A, $21, $08, $14, $12, $0A
+.db $92, $05, $1A, $42, $14, $08, $01, $C8, $01, $0A, $81, $04, $05, $03, $09, $07
+.db $02, $08, $06, $03, $09, $07, $02, $08, $22, $06, $0A, $12, $08, $16, $13, $05
+.db $19, $01, $05, $21, $05, $14, $12, $05, $92, $06, $1A, $02, $0A, $08, $81, $06
+.db $04, $42, $12, $06, $09, $01, $C8
+
+; 4th entry of Pointer Table from 78D5 (indexed by unknown)
+; Data from 7B43 to 7BF5 (179 bytes)
+_DATA_7B43_:
+.db $01, $11, $81, $08, $04, $02, $0C, $22, $06, $0A, $12, $14, $16, $17, $18, $01
+.db $14, $81, $08, $05, $03, $0F, $07, $42, $1E, $08, $01, $C8, $01, $0F, $21, $04
+.db $14, $12, $0F, $92, $05, $1A, $02, $0F, $06, $03, $0A, $09, $21, $05, $14, $12
+.db $05, $1A, $02, $0A, $08, $01, $0A, $81, $08, $04, $02, $0A, $22, $05, $0A, $52
+.db $14, $18, $01, $C8, $01, $0A, $21, $06, $14, $12, $0F, $18, $21, $06, $15, $13
+.db $06, $17, $12, $0A, $18, $01, $10, $81, $04, $04, $02, $14, $08, $01, $0C, $21
+.db $08, $15, $53, $1E, $19, $01, $C8, $01, $1A, $81, $04, $04, $02, $13, $22, $06
+.db $0A, $12, $19, $16, $13, $12, $17, $12, $12, $92, $06, $1A, $02, $10, $06, $43
+.db $1E, $09, $01, $C8, $01, $0A, $21, $04, $15, $13, $09, $17, $12, $09, $16, $13
+.db $09, $17, $12, $05, $92, $06, $1A, $02, $08, $06, $03, $08, $09, $01, $05, $81
+.db $05, $04, $02, $08, $22, $06, $0A, $12, $0E, $18, $21, $06, $14, $52, $12, $16
+.db $19, $01, $C8
+
+; 5th entry of Pointer Table from 78D5 (indexed by unknown)
+; Data from 7BF6 to 7C03 (14 bytes)
+_DATA_7BF6_:
+.db $01, $0B, $21, $06, $15, $13, $0A, $19, $01, $05, $21, $06, $14, $12
+
+; 2nd entry of Pointer Table from 36FA (indexed by _RAM_C049_)
+; Data from 7C04 to 7CAE (171 bytes)
+_DATA_7C04_:
+.db $0A, $16, $13, $0A, $19, $21, $05, $14, $12, $0B, $18, $01, $0A, $21, $08, $15
+.db $13, $0A, $17, $52, $14, $18, $01, $C8, $01, $11, $81, $07, $04, $02, $18, $22
+.db $06, $0A, $16, $13, $14, $19, $01, $10, $21, $08, $15, $13, $09, $17, $12, $0E
+.db $92, $06, $1A, $42, $14, $08, $01, $C8, $01, $0F, $81, $06, $05, $03, $0F, $07
+.db $02, $0F, $06, $03, $09, $09, $21, $05, $14, $12, $05, $1A, $02, $05, $08, $01
+.db $0B, $21, $04, $14, $12, $09, $16, $53, $1E, $19, $01, $C8, $01, $12, $81, $04
+.db $04, $02, $12, $22, $06, $0A, $12, $14, $16, $13, $0A, $17, $12, $14, $18, $81
+.db $06, $04, $02, $0C, $06, $03, $0A, $07, $42, $14, $08, $01, $C8, $01, $0A, $81
+.db $05, $05, $03, $0A, $07, $02, $0A, $22, $06, $0A, $12, $05, $16, $13, $05, $19
+.db $01, $08, $21, $04, $14, $12, $0A, $16, $13, $05, $17, $12, $07, $92, $06, $1A
+.db $02, $0A, $08, $21, $06, $14, $52, $12, $18, $01, $C8
+
+; 6th entry of Pointer Table from 78D5 (indexed by unknown)
+; Data from 7CAF to 7D6D (191 bytes)
+_DATA_7CAF_:
+.db $01, $0F, $81, $08, $04, $02, $0F, $22, $06, $0A, $12, $14, $16, $17, $18, $01
+.db $14, $81, $08, $05, $03, $0F, $07, $42, $1E, $08, $01, $C8, $01, $11, $21, $07
+.db $14, $12, $18, $92, $06, $1A, $06, $03, $14, $09, $01, $10, $81, $08, $05, $03
+.db $09, $07, $02, $0E, $22, $06, $0A, $52, $14, $18, $01, $C8, $01, $0D, $21, $04
+.db $14, $12, $12, $92, $06, $1A, $02, $14, $06, $03, $0A, $07, $02, $14, $08, $21
+.db $06, $14, $12, $10, $16, $13, $0A, $17, $52, $14, $18, $01, $C8, $01, $05, $21
+.db $05, $14, $12, $07, $92, $06, $1A, $02, $04, $22, $06, $0A, $18, $81, $06, $04
+.db $02, $05, $06, $03, $05, $07, $02, $04, $22, $06, $0A, $12, $07, $18, $01, $04
+.db $21, $04, $15, $13, $04, $17, $12, $04, $92, $06, $1A, $42, $14, $06, $09, $01
+.db $C8, $01, $0A, $21, $05, $15, $13, $05, $17, $12, $0A, $92, $06, $1A, $02, $05
+.db $06, $03, $05, $09, $01, $05, $81, $04, $04, $02, $0A, $06, $03, $05, $07, $02
+.db $07, $22, $06, $0A, $12, $0A, $18, $21, $06, $14, $52, $12, $18, $01, $C8
+
+; 7th entry of Pointer Table from 78D5 (indexed by unknown)
+; Data from 7D6E to 7E33 (198 bytes)
+_DATA_7D6E_:
+.db $01, $0A, $81, $04, $04, $02, $0A, $06, $03, $0A, $09, $01, $0A, $21, $04, $14
+.db $12, $11, $18, $81, $06, $04, $02, $0C, $06, $03, $0B, $07, $42, $14, $06, $03
+.db $0A, $09, $01, $C8, $01, $11, $81, $06, $04, $02, $0F, $06, $03, $0A, $07, $02
+.db $04, $22, $06, $0A, $12, $07, $92, $06, $1A, $02, $0F, $08, $01, $0C, $21, $05
+.db $15, $13, $09, $17, $52, $14, $16, $13, $0A, $19, $01, $C8, $01, $0A, $81, $06
+.db $05, $03, $0F, $07, $02, $0F, $06, $03, $05, $09, $21, $05, $14, $12, $08, $1A
+.db $02, $0A, $08, $01, $0B, $21, $04, $14, $12, $09, $16, $53, $1E, $19, $01, $C8
+.db $01, $0A, $81, $05, $05, $03, $0A, $07, $02, $0A, $22, $06, $0A, $12, $05, $16
+.db $13, $05, $19, $01, $08, $21, $04, $14, $12, $0A, $16, $13, $05, $17, $12, $07
+.db $92, $06, $1A, $02, $0A, $08, $21, $06, $14, $52, $12, $18, $01, $C8, $01, $12
+.db $21, $06, $14, $12, $0E, $16, $13, $0A, $17, $12, $04, $92, $06, $1A, $02, $04
+.db $22, $06, $0A, $12, $0F, $18, $01, $0E, $81, $05, $05, $03, $09, $07, $42, $14
+.db $06, $03, $0A, $09, $01, $C8
+
+; 8th entry of Pointer Table from 78D5 (indexed by unknown)
+; Data from 7E34 to 7F1C (233 bytes)
+_DATA_7E34_:
+.db $01, $05, $21, $05, $14, $12, $07, $92, $06, $1A, $02, $04, $22, $06, $0A, $18
+.db $81, $06, $04, $02, $05, $06, $03, $05, $07, $02, $04, $22, $06, $0A, $12, $07
+.db $18, $01, $04, $21, $04, $15, $13, $04, $17, $12, $04, $92, $06, $1A, $42, $14
+.db $06, $09, $01, $C8, $01, $0A, $21, $05, $15, $13, $05, $17, $12, $0A, $92, $06
+.db $1A, $02, $05, $06, $03, $05, $09, $01, $05, $81, $04, $04, $02, $0A, $06, $03
+.db $05, $07, $02, $07, $22, $06, $0A, $12, $0A, $18, $21, $06, $14, $52, $12, $18
+.db $01, $C8, $01, $0A, $21, $06, $15, $13, $06, $17, $12, $0A, $16, $13, $05, $19
+.db $81, $05, $04, $02, $05, $0A, $12, $05, $18, $01, $0A, $81, $04, $04, $02, $05
+.db $06, $43, $1E, $09, $01, $C8, $01, $0A, $81, $04, $05, $03, $09, $07, $02, $08
+.db $06, $03, $09, $07, $02, $08, $22, $06, $0A, $12, $08, $16, $13, $05, $19, $01
+.db $05, $21, $05, $14, $12, $05, $92, $06, $1A, $02, $0A, $08, $81, $06, $04, $42
+.db $12, $06, $09, $01, $C8, $01, $05, $81, $05, $04, $02, $07, $22, $06, $0A, $12
+.db $05, $92, $06, $1A, $08, $21, $06, $14, $12, $05, $16, $13, $05, $17, $12, $04
+.db $92, $06, $1A, $02, $07, $08, $01, $04, $81, $04, $05, $03, $04, $07, $02, $04
+.db $22, $06, $0A, $52, $14, $16, $19, $01, $C8
+
+_LABEL_7F1D_:
+	ld sp, $C400
+	ld hl, _RAM_C000_GameState
+	ld de, _RAM_C000_GameState + 1
+	ld bc, $0400
+	ld (hl), $00
+	ldir
+	call _LABEL_4131_
+	call _LABEL_7FE_
+	ld a, $02
+	out (Port_VDPAddress), a
+	ld a, $80
+	out (Port_VDPAddress), a
+	ld a, $E2
+	out (Port_VDPAddress), a
+	ld a, $81
+	out (Port_VDPAddress), a
+	ld a, $8A
+	ld (_RAM_C100_), a
+-:
+	ei
+	rst $08	; _LABEL_8_
+	jp -
+
+; Data from 7F4D to 7FFF (179 bytes)
+.dsb 158, $FF
+.db $48, $2E, $4F, $20, $53, $45, $50, $2E, $20, $31, $31, $20, $31, $39, $38, $35
+.db $20, $02, $05, $00, $3C
+
