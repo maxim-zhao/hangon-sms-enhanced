@@ -73,14 +73,15 @@ Palette2:
 .db $27, $30, $08, $00, $03, $3F, $00
 
 Palette3:
-; Background:
+; Background:  ; $3dda
 .db $30 ; was $38
 .db $00, $2A
 .db $2c ; was $0C
 .db $08, $04, $3F, $2A
 .db $35 ; was $38
-.db $00, $2A, $1C, $18, $14, $3F, $2A
-; Sprites:
+.db $00, $2A, $1C, $18, $14, $3F
+.db $3a ; was $2A
+; Sprites: ; $3dea
 .db $0b ; was $38
 .db $00, $2A
 .db $1b ; was $0B
@@ -91,7 +92,8 @@ Palette3:
 .db $00, $10
 .db $00 ; was $10
 
-ExtraPalettes: ; changing backgrounds, 28 bytes
+ExtraPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
+; No longer swapped!
 .db $1B, $2A, $00, $1C ; was $07, $00, $2A, $0E
 .db $08, $2F, $04, $3A ; was $0A, $06, $1F, $1B
 .db $15, $14, $28, $2C ; was $14, $04, $08, $0C
@@ -106,69 +108,57 @@ ExtraPalettes: ; changing backgrounds, 28 bytes
 .unbackground $4fe3 $78d4
 .section "BackgroundTiles" free
 BackgroundTiles: .incbin "BackgroundTiles.pscompr"
-.ends
-
-  PatchW $746+1 BackgroundTiles
-
-.section "SpriteTiles1" free
 SpriteTiles1: .incbin "SpriteTiles1.pscompr"
-.ends
-
-  PatchW $70c+1 SpriteTiles1
-
-.section "SpriteTiles2" free
 SpriteTiles2: .incbin "SpriteTiles2.pscompr"
-.ends
-
-  PatchW $718+1 SpriteTiles2
-
-.section "TitleScreenLogoTiles" free
 TitleScreenLogoTiles: .incbin "TitleScreenLogoTiles.pscompr"
 .ends
 
+  PatchW $746+1 BackgroundTiles
+  PatchW $70c+1 SpriteTiles1
+  PatchW $718+1 SpriteTiles2
   PatchW $3ba+1 TitleScreenLogoTiles
 
 ; Sprite X, Y fixups
 ; These lack explanation...
-  PatchB $26BF $F0
-  PatchB $26D3 $F0
-  PatchB $26D8 $F0
-  PatchB $26DB $F8
-  PatchB $26F5 $01
-  PatchB $26F8 $09
-  PatchB $2705 $F6
-  PatchB $2708 $EE
-  PatchB $270B $E6
-  PatchB $2717 $F8
-  PatchB $271A $F0
-  PatchB $271D $E8
-  PatchB $2734 $03
-  PatchB $2737 $0B
-  PatchB $273A $13
-  PatchB $2746 $02
-  PatchB $2749 $09
-  PatchB $274C $11
-  PatchB $2750 $F6
-  PatchB $2753 $EE
-  PatchB $2756 $E6
-  PatchB $2768 $F8
-  PatchB $276B $F0
-  PatchB $276E $E8
-  PatchB $2772 $F6
-  PatchB $2775 $EE
-  PatchB $2778 $E6
-  PatchB $2784 $F8
-  PatchB $2787 $F0
-  PatchB $278A $E8
-  PatchB $27D3 $03
-  PatchB $27D6 $0B
-  PatchB $27D9 $13
-  PatchB $27E5 $02
-  PatchB $27E8 $09
-  PatchB $27EB $11
-  PatchB $27EF $03
-  PatchB $27F2 $0B
-  PatchB $27F5 $13
-  PatchB $2807 $02
-  PatchB $280A $09
-  PatchB $280D $12
+  PatchB $26BF $F0 ; was EE
+  PatchB $26D3 $F0 ; was EE
+  PatchB $26D8 $F0 ; was ED
+  PatchB $26DB $F8 ; was F5
+  PatchB $26F5 $01 ; was 04
+  PatchB $26F8 $09 ; was 0C
+  PatchB $2705 $F6 ; was F3
+  PatchB $2708 $EE ; was EB
+  PatchB $270B $E6 ; was E3
+  PatchB $2717 $F8 ; was FB
+  PatchB $271A $F0 ; was F3
+  PatchB $271D $E8 ; was EB
+  PatchB $2734 $03 ; was 06
+  PatchB $2737 $0B ; was 0E
+  PatchB $273A $13 ; was 16
+  PatchB $2746 $02 ; was FE
+  PatchB $2749 $09 ; was 06
+  PatchB $274C $11 ; was 0E
+  PatchB $2750 $F6 ; was F3
+  PatchB $2753 $EE ; was EB
+  PatchB $2756 $E6 ; was E3
+  PatchB $2768 $F8 ; was FB
+  PatchB $276B $F0 ; was F3
+  PatchB $276E $E8 ; was EB
+  PatchB $2772 $F6 ; was F3
+  PatchB $2775 $EE ; was EB
+  PatchB $2778 $E6 ; was E3
+  PatchB $2784 $F8 ; was FB
+  PatchB $2787 $F0 ; was F3
+  PatchB $278A $E8 ; was EB
+  PatchB $27D3 $03 ; was 06
+  PatchB $27D6 $0B ; was 0E
+  PatchB $27D9 $13 ; was 16
+  PatchB $27E5 $02 ; was FE
+  PatchB $27E8 $09 ; was 06
+  PatchB $27EB $11 ; was 0E
+  PatchB $27EF $03 ; was 06
+  PatchB $27F2 $0B ; was 0E
+  PatchB $27F5 $13 ; was 16
+  PatchB $2807 $02 ; was FE
+  PatchB $280A $09 ; was 06
+  PatchB $280D $12 ; was 0E
