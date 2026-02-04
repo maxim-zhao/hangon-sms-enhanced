@@ -86,7 +86,7 @@ SceneryPalettes:
 GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 ; For the ground and road?
 ; No longer swapped!
-; Road is always the same
+; Road is always the same as the lines palette effect needs to match
 ;   Road  Ground-------
 .db ROAD, $14, $28, $2C ; was $14, $04, $08, $0C
 .db ROAD, $04, $18, $2D ; was $14, $05, $09, $0D
