@@ -16,7 +16,7 @@ banks 1
 ; Empty space at end
 .unbackground $7f4d $7fff
 ; So we can add a header!
-.sdsctag 0.1, "Hang On enhanced", "", "chirinea"
+.sdsctag 0.1, "Hang On enhanced", "SMS Power! Hacks Competition 2026", "chirinea"
 
 ; Helper macros for patching
 .macro PatchW args _address, _value
@@ -37,6 +37,8 @@ PatchAt\1:
 
 .function colour(r,g,b) (r+(g<<2)+(b<<4))
 
+.bank 0 slot 0
+
 ; Change road colour from dark teal ($14) to grey ($15)
 .define ROAD colour(1,1,1); $15
 .define LINE colour(3,3,3); $3f
@@ -46,8 +48,6 @@ PatchAt\1:
 .dsb 4 LINE
 .dsb 3 ROAD
 .ends
-
-.bank 0 slot 0
 
 .org $3d9a
 .section "Main palettes" overwrite
@@ -74,35 +74,25 @@ TitleScreenPalette:
 .db $3e ; was $0F = yellow
 .db $27, $30, $08, $00, $03, $3F, $00
 
-Palette3:
-; Background:  ; $3dda
-.db $30 ; was $38
-.db $00, $2A
-.db $2c ; was $0C
-.db $08, $04, $3F, $2A
-.db $35 ; was $38
-.db $00, $2A, $1C, $18, $14, $3F
-.db $3a ; was $2A
-; Sprites: ; $3dea
-.db $0b ; was $38
-.db $00, $2A
-.db $1b ; was $0B
-.db $0A, $06
-.db $1f, $1b, $00 ; was $3F, $2A, $10
-.db $00, $2A, $15
-.db $2c ; was $26
-.db $00, $10
-.db $00 ; was $10
+SceneryPalettes:
+; For clouds, scenery
+;   Sky  Tyre----  Scenery-------  Clouds--
+.db $30, $00, $2A, $2c, $08, $04, $3F, $2A ; 1st Stage -Circuit-
+.db $35, $00, $2A, $1C, $18, $14, $3F, $3a ; 2nd Stage -Seaside-
+.db $0b, $00, $2A, $1b, $0A, $06, $1f, $1b ; 3rd Stage -Monument Valley-
+.db $00, $00, $2A, $15, $2c, $00, $10, $00 ; 4th Stage -City Night-
+.db $1B, $2A, $00, $1C, $08, $2F, $04, $3A ; Last Stage -Circuit-
 
-ExtraPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
+GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
+; For the ground and road?
 ; No longer swapped!
-.db $1B, $2A, $00, $1C ; was $07, $00, $2A, $0E
-.db $08, $2F, $04, $3A ; was $0A, $06, $1F, $1B
-.db $15, $14, $28, $2C ; was $14, $04, $08, $0C
-.db $15, $04, $18, $2D ; was $14, $05, $09, $0D
-.db $15, $06, $1A, $2F ; was $14, $06, $0A, $0E
-.db $15, $00, $10, $20 ; was $14, $10, $20, $30
-.db $15, $14, $29, $2C ; was $14, $16, $1A, $1B
+; Road is always the same
+;   Road  Ground-------
+.db ROAD, $14, $28, $2C ; was $14, $04, $08, $0C
+.db ROAD, $04, $18, $2D ; was $14, $05, $09, $0D
+.db ROAD, $06, $1A, $2F ; was $14, $06, $0A, $0E ; Desert
+.db ROAD, $00, $10, $20 ; was $14, $10, $20, $30
+.db ROAD, $14, $29, $2C ; was $14, $16, $1A, $1B
 
 .ends
 
@@ -122,6 +112,10 @@ TitleScreenLogoTiles: .incbin "TitleScreenLogoTiles.pscompr"
 
 ; Sprite X, Y fixups
 ; These lack explanation...
+; The original game aligns the various 8x16 sprites
+; relative to the mob origin using this data.
+; The updated sprites are sometimes arranged a bit differently,
+; mostly more aligned to the grid than the original.
   PatchB $26BF $F0 ; was EE
   PatchB $26D3 $F0 ; was EE
   PatchB $26D8 $F0 ; was ED

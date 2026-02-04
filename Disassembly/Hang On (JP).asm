@@ -532,7 +532,7 @@ _LABEL_BE_:
 	call _LABEL_9D5_
 	call _LABEL_3532_
 	xor a
-	call _LABEL_3D77_
+	call _LABEL_3D77_LoadStagePalettes
 _LABEL_10D_:
 	ld a, (_RAM_C010_)
 	add a, $31
@@ -760,7 +760,7 @@ _LABEL_29A_:
 	dec d
 	jr nz, --
 	call _LABEL_73F_
-	ld hl, _DATA_3D9A_Palette1
+	ld hl, _DATA_3D9A_InGameBasePalette
 	ld de, $C000
 	ld bc, $0020
 	call _LABEL_654_
@@ -899,7 +899,7 @@ _LABEL_3A7_:
 _LABEL_3A8_:
 	di
 	ld de, $C000
-	ld hl, _DATA_3DBA_Palette
+	ld hl, _DATA_3DBA_TitleScreenPalette
 	ld b, $20
 	call WriteDataToVDP
 	call _LABEL_6B5_
@@ -1284,7 +1284,7 @@ _LABEL_6F3_:
 	di
 	in a, (Port_VDPStatus)
 	call --
-	ld hl, _DATA_3DBA_Palette
+	ld hl, _DATA_3DBA_TitleScreenPalette
 	ld de, $C000
 	ld b, $20
 	rst $20	; WriteDataToVDP
@@ -5221,47 +5221,57 @@ _LABEL_3D6B_:
 	cp b
 	ret z
 	ld (_RAM_C05E_), a
-_LABEL_3D77_:
+
+_LABEL_3D77_LoadStagePalettes:
+  ; a*4
 	add a, a
 	add a, a
 	push af
-	add a, a
-	ld l, a
-	ld h, $00
-	ld de, _DATA_3DDA_Palette
-	add hl, de
-	ld de, $C010
-	ld b, $08
-	call WriteDataToVDP
+    add a, a ; x8
+    ld l, a
+    ld h, $00
+    ld de, _DATA_3DDA_SceneryPalettes
+    add hl, de
+    ld de, $C010
+    ld b, $08
+    call WriteDataToVDP
 	pop af
 	ld l, a
 	ld h, $00
-	ld de, _DATA_3E02_
+	ld de, _DATA_3E02_GroundPalettes
 	add hl, de
 	ld de, $C000
 	ld b, $04
 	jp WriteDataToVDP
 
 ; Data from 3D9A to 3DB9 (32 bytes)
-_DATA_3D9A_Palette1:
+_DATA_3D9A_InGameBasePalette:
 .db $14, $04, $08, $0C, $3F, $3F, $03, $03, $3F, $3F, $3F, $3F, $14, $14, $14, $14
 .db $38, $00, $00, $2C, $28, $24, $00, $0C, $3F, $27, $30, $08, $00, $03, $0F, $15
 
 ; Data from 3DBA to 3DD9 (32 bytes)
-_DATA_3DBA_Palette:
+_DATA_3DBA_TitleScreenPalette:
 .db $00, $04, $08, $0C, $15, $15, $15, $19, $3F, $19, $3F, $3F, $00, $03, $0F, $03
 .db $00, $3F, $29, $25, $15, $14, $10, $00, $0F, $27, $30, $08, $00, $03, $3F, $00
 
 ; Data from 3DDA to 3E01 (40 bytes)
-_DATA_3DDA_Palette:
-.db $38, $00, $2A, $0C, $08, $04, $3F, $2A, $38, $00, $2A, $1C, $18, $14, $3F, $2A
-.db $38, $00, $2A, $0B, $0A, $06, $3F, $2A, $10, $00, $2A, $15, $26, $00, $10, $10
+_DATA_3DDA_SceneryPalettes:
+.db $38, $00, $2A, $0C
+.db $08, $04, $3F, $2A
+.db $38, $00, $2A, $1C
+.db $18, $14, $3F, $2A
+.db $38, $00, $2A, $0B
+.db $0A, $06, $3F, $2A
+.db $10, $00, $2A, $15
+.db $26, $00, $10, $10
+.db $07, $00, $2A, $0E
+.db $0A, $06, $1F, $1B
 
-
-.db $07, $00, $2A, $0E, $0A, $06, $1F, $1B
-_DATA_3E02_: ; Middle pointer again? Scenerey paletes, 7 x 4 bytes
-.db $14, $04, $08, $0C, $14, $05, $09, $0D
-.db $14, $06, $0A, $0E, $14, $10, $20, $30
+_DATA_3E02_GroundPalettes: ; Middle pointer again? Scenery paletes, 7 x 4 bytes
+.db $14, $04, $08, $0C
+.db $14, $05, $09, $0D
+.db $14, $06, $0A, $0E
+.db $14, $10, $20, $30
 .db $14, $16, $1A, $1B
 
 _LABEL_3E16_:
