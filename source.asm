@@ -99,10 +99,10 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 ; Tile assets
 .unbackground $4fe3 $78d4
 .section "BackgroundTiles" free
-BackgroundTiles: .incbin "BackgroundTiles.pscompr"
-SpriteTiles1: .incbin "SpriteTiles1.pscompr"
-SpriteTiles2: .incbin "SpriteTiles2.pscompr"
-TitleScreenLogoTiles: .incbin "TitleScreenLogoTiles.pscompr"
+BackgroundTiles: .incbin {"BackgroundTiles.{COMPRESSION}"}
+SpriteTiles1: .incbin {"SpriteTiles1.{COMPRESSION}"}
+SpriteTiles2: .incbin {"SpriteTiles2.{COMPRESSION}"}
+TitleScreenLogoTiles: .incbin {"TitleScreenLogoTiles.{COMPRESSION}"}
 .ends
 
   PatchW $746+1 BackgroundTiles
@@ -158,3 +158,19 @@ TitleScreenLogoTiles: .incbin "TitleScreenLogoTiles.pscompr"
   PatchB $2807 $02 ; was FE
   PatchB $280A $09 ; was 06
   PatchB $280D $12 ; was 0E
+; Replacement compressor
+.if COMPRESSION == "lzsa2"
+.unbackground $80b $841
+.section "LZSA decompressor" free
+.define LZSAToVRAM
+.include "unlzsa2_fast.asm" ; TODO doesn't support decompression to RAM...
+.ends
+
+  PatchW $3c0+1 DecompressLZSA2
+  PatchW $715+1 DecompressLZSA2
+  PatchW $721+1 DecompressLZSA2
+  PatchW $74c+1 DecompressLZSA2
+.endif
+
+
+.ends
