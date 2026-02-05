@@ -116,45 +116,45 @@ TitleScreenLogoTiles: .incbin "TitleScreenLogoTiles.pscompr"
 ; relative to the mob origin using this data.
 ; The updated sprites are sometimes arranged a bit differently,
 ; mostly more aligned to the grid than the original.
-  PatchB $26BF $F0 ; was EE
-  PatchB $26D3 $F0 ; was EE
-  PatchB $26D8 $F0 ; was ED
-  PatchB $26DB $F8 ; was F5
-  PatchB $26F5 $01 ; was 04
-  PatchB $26F8 $09 ; was 0C
-  PatchB $2705 $F6 ; was F3
-  PatchB $2708 $EE ; was EB
-  PatchB $270B $E6 ; was E3
-  PatchB $2717 $F8 ; was FB
-  PatchB $271A $F0 ; was F3
-  PatchB $271D $E8 ; was EB
-  PatchB $2734 $03 ; was 06
-  PatchB $2737 $0B ; was 0E
-  PatchB $273A $13 ; was 16
-  PatchB $2746 $02 ; was FE
-  PatchB $2749 $09 ; was 06
-  PatchB $274C $11 ; was 0E
-  PatchB $2750 $F6 ; was F3
-  PatchB $2753 $EE ; was EB
-  PatchB $2756 $E6 ; was E3
-  PatchB $2768 $F8 ; was FB
-  PatchB $276B $F0 ; was F3
-  PatchB $276E $E8 ; was EB
-  PatchB $2772 $F6 ; was F3
-  PatchB $2775 $EE ; was EB
-  PatchB $2778 $E6 ; was E3
-  PatchB $2784 $F8 ; was FB
-  PatchB $2787 $F0 ; was F3
-  PatchB $278A $E8 ; was EB
-  PatchB $27D3 $03 ; was 06
-  PatchB $27D6 $0B ; was 0E
-  PatchB $27D9 $13 ; was 16
-  PatchB $27E5 $02 ; was FE
-  PatchB $27E8 $09 ; was 06
-  PatchB $27EB $11 ; was 0E
-  PatchB $27EF $03 ; was 06
-  PatchB $27F2 $0B ; was 0E
-  PatchB $27F5 $13 ; was 16
-  PatchB $2807 $02 ; was FE
-  PatchB $280A $09 ; was 06
-  PatchB $280D $12 ; was 0E
+  PatchB $26BF $F0 ; was EE (Y - opponent lean left, distance 2, left)
+  PatchB $26D3 $F0 ; was EE (Y - opponent lean right, distance 2, right)
+  PatchB $26D8 $F0 ; was ED (X - opponent lean left, distance 1, top right)
+  PatchB $26DB $F8 ; was F5 (X - opponent lean left, distance 1, top left)
+  PatchB $26F5 $01 ; was 04 (X - opponent lean right, distance 1, top left)
+  PatchB $26F8 $09 ; was 0C (X - opponent lean right, distance 1, top right)
+;  PatchB $2705 $F6 ; was F3 (X - opponent max lean left, top right)
+;  PatchB $2708 $EE ; was EB (X - opponent max lean left, top middle)
+;  PatchB $270B $E6 ; was E3 (X - opponent max lean left, top left)
+  PatchB $2717 $FA ; was FB (X - opponent max lean left, bottom right)
+  PatchB $271A $F2 ; was F3 (X - opponent max lean left, bottom middle)
+  PatchB $271D $EA ; was EB (X - opponent max lean left, bottom left)
+;  PatchB $2734 $03 ; was 06 (X - opponent, max lean right, top left)
+;  PatchB $2737 $0B ; was 0E (X - opponent, max lean right, top middle)
+;  PatchB $273A $13 ; was 16 (X - opponent, max lean right, top right)
+  PatchB $2746 $FF ; was FE (X - opponent, max lean right, bottom left)
+  PatchB $2749 $07 ; was 06 (X - opponent, max lean right, bottom middle)
+  PatchB $274C $0F ; was 0E (X - opponent, max lean right, bottom right)
+;  PatchB $2750 $F6 ; was F3 (X - max lean left skidding, top left)
+;  PatchB $2753 $EE ; was EB (X - max lean left skidding, top middle)
+;  PatchB $2756 $E6 ; was E3 (X - max lean left skidding, top right)
+  PatchB $2768 $FA ; was FB (X - max lean left skidding, bottom left)
+  PatchB $276B $F2 ; was F3 (X - max lean left skidding, bottom middle)
+  PatchB $276E $EA ; was EB (X - max lean left skidding, bottom right)
+;  PatchB $2772 $F6 ; was F3 (X - max lean left, top right)
+;  PatchB $2775 $EE ; was EB (X - max lean left, top middle)
+;  PatchB $2778 $E6 ; was E3 (X - max lean left, top left)
+  PatchB $2784 $FA ; was FB (X - max lean left, bottom right)
+  PatchB $2787 $F2 ; was F3 (X - max lean left, bottom middle)
+  PatchB $278A $EA ; was EB (X - max lean left, bottom left)
+;  PatchB $27D3 $03 ; was 06 (X - max lean right, top left)
+;  PatchB $27D6 $0B ; was 0E (X - max lean right, top middle)
+;  PatchB $27D9 $13 ; was 16 (X - max lean right, top right)
+  PatchB $27E5 $FF ; was FE (X - max lean right, bottom left)
+  PatchB $27E8 $07 ; was 06 (X - max lean right, bottom middle)
+  PatchB $27EB $0F ; was 0E (X - max lean right, bottom right)
+;  PatchB $27EF $03 ; was 06 (X - max lean right skidding, top left)
+;  PatchB $27F2 $0B ; was 0E (X - max lean right skidding, top middle)
+;  PatchB $27F5 $13 ; was 16 (X - max lean right skidding, top right)
+  PatchB $2807 $FF ; was FE (X - max lean right skidding, bottom left)
+  PatchB $280A $07 ; was 06 (X - max lean right skidding, bottom middle)
+  PatchB $280D $0F ; was 0E (X - max lean right skidding, bottom right)
