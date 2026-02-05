@@ -6,3 +6,5 @@ linkfile
 *.sms
 *.o
 *.sym
+/tools/
+*.tmp
