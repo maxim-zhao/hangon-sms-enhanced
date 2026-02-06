@@ -158,7 +158,6 @@ flags               db  ; +0
 CommandHighBits     db  ; +1 High 3 bits of a channel write, i.e. n << 6 | 1 << 7
 b2 db
 dataPtr             dw  ; +3-4 Pointer to data
-b4 db
 toneOffset          db  ; +5 = tone offset
 b6 db
 envelope            db  ; +7 0 -> no envelope, 1+ -> envelope index
@@ -6890,10 +6889,10 @@ _DATA_4CA9_:
 
 _DATA_4CB8_Music_TitleScreen:
 .db $03 ; 3 channels
-;               flags  CommandHighBits ???   dataPtr   ???  toneOffset  ??? envelope
-  ChannelHeader $80,   PSG0,           $01, _channel0, $F7, $00,        $03,    $0C
-  ChannelHeader $80,   PSG1,           $01, _channel1, $F7, $00,        $03,    $0B
-  ChannelHeader $80,   PSG2,           $01, _channel2, $03, $00,        $05,    $0C
+;               flags  CommandHighBits ???   dataPtr   toneOffset   ???  envelope volume
+  ChannelHeader $80,   PSG0,           $01, _channel0, -9,          $00, $03,     $0C
+  ChannelHeader $80,   PSG1,           $01, _channel1, -9,          $00, $03,     $0B
+  ChannelHeader $80,   PSG2,           $01, _channel2, +3,          $00, $05,     $0C
 _channel0:
   SoundCall _4b31
   SoundCall _4b18
