@@ -81,7 +81,7 @@ SceneryPalettes:
 .db $35, $00, $2A, $1C, $18, $14, $3F, $3a ; 2nd Stage -Seaside-
 .db $0b, $00, $2A, $1b, $0A, $06, $1f, $1b ; 3rd Stage -Monument Valley-
 .db $00, $00, $2A, $15, $2c, $00, $10, $00 ; 4th Stage -City Night-
-.db $1B, $2A, $00, $1C, $08, $2F, $04, $3A ; Last Stage -Circuit-
+.db $1B, $2A, $00, $1C, $08, $04, $2F, $3A ; Last Stage -Circuit-
 
 GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 ; For the ground and road?
