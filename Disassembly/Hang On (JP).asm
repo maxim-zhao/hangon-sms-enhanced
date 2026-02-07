@@ -156,18 +156,18 @@ flags               db  ; +0
 ; Bit 0 set -> voice is active
 ; Bit 5 set -> do vibrato; notes are followed by vibrato value
 CommandHighBits     db  ; +1 High 3 bits of a channel write, i.e. n << 6 | 1 << 7
-b2 db
+b2 db ; unused
 dataPtr             dw  ; +3-4 Pointer to data
 toneOffset          db  ; +5 = tone offset
-b6 db
+b6 db ; unused
 envelope            db  ; +7 0 -> no envelope, 1+ -> envelope index
 volume              db  ; +8 overall volume of track
 stackOffset         db  ; +9 Index into stack for call/return
 duration            db  ; +10
 durCounter          db  ; +11
-b12 db
+b12 db ; unused
 envCounter          db  ; +13 ; index into current envelope
-b14 db
+b14 db ; unused
 PSGTone             dw  ; +15-16
 vibratoAdjustment   db  ; +17
 counterSlots        dsb 15 ; +18 Slots for counters for $EA
@@ -5924,12 +5924,12 @@ _LABEL_43C0_CheckForNewSoundTrigger:
 
 _DATA_43E1_MusicDataLookup:
 .dsw 6 _LABEL_4463_NoSongDataToLoad ; $81..85
-.dw _DATA_4891_ ; $86
-.dw _DATA_48DB_ ; $87
-.dw _DATA_48F1_ ; $88
-.dw _DATA_4977_ ; $89
-.dw _DATA_4AA8_ ; $8a
-.dw _DATA_4C6D_ ; $8b
+.dw _DATA_4891_Track86 ; $86
+.dw _DATA_48DB_Track87 ; $87
+.dw _DATA_48F1_Track88 ; $88
+.dw _DATA_4977_Track89 ; $89
+.dw _DATA_4AA8_Track8a ; $8a
+.dw _DATA_4C6D_Track8b ; $8b
 .dw _DATA_4C99_ ; $8c
 .dw _DATA_4CA9_ ; $8d
 .dw _LABEL_4463_NoSongDataToLoad ; $8e
@@ -6366,20 +6366,19 @@ _LABEL_4637_MuteTone3AndNoise:
   🎵A2 db
   🎵A♯2 db
   🎵B2 db
-  🎵A2 db
   🎵C3 db
   🎵C♯3 db
   🎵D3 db
-  🎵D♯3 db ; $88
-  🎵E3 db  ; $89
-  🎵F3 db
+  🎵D♯3 db 
+  🎵E3 db  ; $88
+  🎵F3 db  ; $89
   🎵F♯3 db
   🎵G3 db
-  🎵G♯3 db ; $8d
-  🎵A3 db
+  🎵G♯3 db 
+  🎵A3 db  ; $8d
   🎵A♯3 db
-  🎵B3 db  ; $90
-  🎵C4 db
+  🎵B3 db  
+  🎵C4 db  ; $90
   🎵C♯4 db
   🎵D4 db
   🎵D♯4 db
@@ -6429,6 +6428,9 @@ _LABEL_4637_MuteTone3AndNoise:
   🎵B7 db
   🎵C8 db
   🎵C♯8 db
+  🎵hi1 db ; Not notes
+  🎵hi2 db
+  🎵hi3 db
 .end
 
 ; Data from 4640 to 46CA (139 bytes)
@@ -6499,9 +6501,9 @@ _DATA_4640_ToneTable:
 .dw $001c                ; ~B7    $bf
 .dw $001b                ; ~C8    $c0
 .dw $0019                ; ~C#8   $c1
-.dw $0010 ; not in tune here...
-.dw $000E
-.dw $0005
+.dw $0010 ; not in tune here...6991Hz
+.dw $000E ; 7990Hz
+.dw $0005 ; 22372Hz
 .db $ff
 
 ; Data from 46CB to 4727 (93 bytes)
@@ -6697,157 +6699,6 @@ _DATA_488D_Envelope8:
 ; ######...
 ; ######...
 
-; 1st entry of Pointer Table from 43ED (indexed by _RAM_C100_SoundTrigger)
-; Data from 4891 to 48DA (74 bytes)
-_DATA_4891_:
-.db $02, $80, $80, $01, $A4, $48, $00, $00, $02, $0F, $80, $A0, $01, $C6, $48, $00
-.db $00, $02, $0E, $C3, $0C, $EA, $00, $0E, $A4, $48, $C3, $06, $E3, $01, $A5, $06
-.db $E3, $02, $C3, $0C, $EA, $00, $03, $B3, $48, $C3, $06, $E3, $01, $A5, $06, $80
-.db $24, $B1, $30, $E1, $00, $80, $01, $C2, $0B, $EA, $00, $13, $C6, $48, $80, $25
-.db $E3, $01, $E8, $B1, $FF, $01, $E9, $2F, $E1, $00
-
-; 2nd entry of Pointer Table from 43ED (indexed by _RAM_C100_SoundTrigger)
-; Data from 48DB to 48F0 (22 bytes)
-_DATA_48DB_:
-.db $01, $88, $80, $01, $E5, $48, $00, $00, $00, $0F, $B6, $02, $E0, $0D, $B6, $02
-.db $E0, $0B, $B6, $03, $E1, $03
-
-; 3rd entry of Pointer Table from 43ED (indexed by _RAM_C100_SoundTrigger)
-; Data from 48F1 to 4976 (134 bytes)
-_DATA_48F1_:
-.db $03, $80, $80, $01, $0D, $49, $F4, $00, $03, $0C, $80, $A0, $01, $30, $49, $F4
-.db $00, $03, $0B, $80, $C0, $01, $53, $49, $F4, $00, $03, $0C, $A2, $0E, $07, $07
-.db $07, $07, $A0, $0E, $07, $99, $9D, $A0, $EA, $00, $02, $0D, $49, $A3, $0E, $07
-.db $9B, $9E, $A3, $A5, $0E, $07, $07, $07, $07, $E3, $08, $AA, $46, $E1, $01, $9E
-.db $0E, $07, $07, $07, $07, $9D, $0E, $07, $07, $07, $07, $EA, $00, $02, $30, $49
-.db $9E, $0E, $07, $8F, $92, $97, $A0, $0E, $07, $07, $07, $07, $E3, $08, $A5, $46
-.db $E1, $01, $8D, $0E, $07, $07, $07, $07, $0E, $07, $07, $07, $07, $EA, $00, $02
-.db $53, $49, $8F, $0E, $07, $07, $07, $91, $0E, $07, $07, $07, $07, $92, $15, $8D
-.db $E3, $08, $92, $1C, $E1, $01
-
-; 4th entry of Pointer Table from 43ED (indexed by _RAM_C100_SoundTrigger)
-; Data from 4977 to 4AA7 (305 bytes)
-_DATA_4977_:
-.db $03, $80, $80, $01, $93, $49, $F4, $00, $06, $0C, $80, $A0, $01, $F0, $49, $F4
-.db $00, $06, $0C, $80, $C0, $01, $40, $4A, $00, $00, $03, $0D, $A7, $15, $07, $A6
-.db $A7, $A6, $15, $07, $A4, $A6, $A7, $15, $A6, $A4, $0E, $07, $A6, $15, $23, $07
-.db $A4, $1C, $A2, $07, $A4, $A6, $15, $A4, $A2, $A6, $A2, $07, $E6, $E7, $49, $A4
-.db $07, $E6, $E7, $49, $A2, $07, $E6, $E7, $49, $A7, $15, $A6, $A2, $A4, $A2, $1C
-.db $07, $07, $A4, $0E, $A6, $9B, $A4, $1C, $07, $07, $2A, $A6, $0E, $07, $9F, $A2
-.db $A6, $A4, $0E, $A6, $A7, $E3, $08, $A9, $1C, $E0, $0B, $E3, $01, $23, $E1, $01
-.db $07, $07, $07, $07, $07, $15, $0E, $07, $E7, $9D, $15, $07, $07, $07, $15, $07
-.db $07, $07, $9D, $15, $15, $0E, $07, $15, $9C, $23, $07, $1C, $98, $07, $A2, $9C
-.db $15, $9C, $9C, $9C, $9F, $07, $E6, $E7, $49, $A1, $07, $E6, $E7, $49, $9F, $07
-.db $E6, $E7, $49, $A1, $15, $A1, $9F, $A1, $9F, $1C, $07, $07, $0E, $0E, $0E, $A1
-.db $1C, $07, $07, $2A, $A2, $0E, $07, $96, $9A, $9D, $A1, $0E, $A2, $A4, $E3, $08
-.db $A6, $1C, $E0, $0B, $E3, $01, $23, $E1, $01, $8A, $07, $E6, $9C, $4A, $85, $07
-.db $8A, $8E, $8A, $8E, $91, $91, $96, $9A, $9A, $9D, $A2, $87, $23, $07, $07, $07
-.db $07, $07, $07, $07, $87
-.dsb 9, $07
-.db $15, $83, $07, $E6, $9C, $4A, $9D, $07, $E6, $E7, $49, $83, $07, $E6, $9C, $4A
-.db $85, $07, $E6, $9C, $4A, $83, $1C, $07, $07, $83, $0E, $85, $87, $85, $1C, $07
-.db $07, $2A, $87, $0E, $07, $07, $8A, $82, $85, $0E, $87, $89, $E3, $08, $8A, $1C
-.db $E0, $0B, $E3, $01, $23, $E1, $01
-.dsb 11, $07
-.db $E7
-
-; 5th entry of Pointer Table from 43ED (indexed by _RAM_C100_SoundTrigger)
-; Data from 4AA8 to 4C6C (453 bytes)
-_DATA_4AA8_:
-.db $03
-.db $80, $80, $01, $C4, $4A, $F7, $00, $03, $0F
-.db $80, $A0, $01, $40, $4B, $F7, $00, $03, $0E
-.db $80, $C0, $01, $E0, $4B, $03, $00, $05, $0F
-
-.db $E6, $31, $4B, $EA
-.db $00, $03, $C4, $4A, $E6, $18, $4B, $99, $48, $E0, $0A, $E3, $00, $60, $E3, $03
-.db $E0, $0F, $99, $08, $10, $28, $08, $10, $A1, $28, $10, $10, $A3, $20, $08, $10
-.db $A0, $48, $A1, $20, $10, $10, $9E, $20, $10, $10, $A0, $48, $08, $08, $18, $10
-.db $99, $28, $10, $A1, $28, $10, $10, $A3, $20, $08, $10, $A0, $28, $10, $10, $A1
-.db $20, $10, $10, $9E, $20, $10, $10, $A0, $48, $10, $18, $08, $08, $E5, $C4, $4A
-
-_4b18:
-.db 🎵B6, 8, 🎵B6, 🎵A♯5, 🎵B6, 16, 🎵C♯6 ; $A8, $08, $A8, $A7, $A8, $10, $AA
-  SoundEnvelope 5 ; $E3, $05
-.db 🎵D♯6, 72 ; $AC, $48
-  SoundVolume 10 ; $E0, $0A
-  SoundEnvelope 0 ; $E3, $00
-.db 40
-  SoundEnvelope 5 ; $E3, $05
-  SoundVolume 15 ; $E0, $0F
-.db 🎵B5, 8, 🎵rest, 8 ; $9C, $08, $80, $08
-  SoundReturn
-
-_4b31:
-.db 🎵B6, 8, 🎵B6, 🎵A♯5, 🎵B6, 16, 🎵C♯6 ;.db $A8, $08, $A8, $A7, $A8, $10, $AA
-.db 🎵B6, 🎵A♯5, 🎵B6, 🎵A♯5, 8, 🎵G♯5, 16 ; .db $A8, $A7, $A8, $A7, $08, $A5, $10
-  SoundReturn
-  
-  $E6, $D7, $4B
-  $E6, $CB, $4B, $E6, $A9
-.db $4B, $99, $48, $E0, $07, $E3, $00, $60, $E3, $05, $E0, $0D, $99, $08, $9B, $10
-.db $9C, $28, $08, $9B, $10, $99, $28, $9C, $10, $9E, $9B, $20, $99, $08, $9B, $10
-.db $97, $48, $99, $20, $9B, $10, $9C, $9B, $20, $99, $10, $98, $9B, $48, $99, $08
-.db $99, $98, $18, $99, $10, $9C, $28, $9B, $10, $99, $28, $9B, $10, $9C, $9B, $20
-.db $99, $08, $9B, $10, $97, $28, $99, $10, $9B, $99, $20, $9B, $10, $9C, $9B, $20
-.db $99, $10, $98, $9B, $40, $80, $08, $99, $10, $98, $18, $99, $08, $9B, $E5, $40
-.db $4B, 
-
-_4ba9:
-.db 🎵G♯5, 8, 8, 8, 16, 16   ; $A5, $08, $08, $08, $10, $10, 
-  SoundEnvelope 5           ; $E3, $05
-.db 🎵G♯5, 72                ; $A5, $48
-  SoundVolume 7             ; $E0, $07
-  SoundEnvelope 0           ; $E3, $00
-.db 40                      ; $28
-  SoundEnvelope 5           ; $E3, $05
-  SoundVolume 15            ; $E0, $0F
-  🎵G♯4, 16                  ; $99, $10
-  SoundReturn               ; $E7
-  
-.db $A0, $08, $08, $08, $10, $10, $10, $10, $10
-.db $08, $10, $E7
-
-_4bcb:
-.db 🎵G♯5, 8, 8, 8, 16, 16, 16, 16, 16, 8, 16, SoundReturn ; $A5, $08, $08, $08, $10, $10, $10, $10, $10, $08, $10, $E7, $E6
-
-.db $BF, $4B, $EA, $00, $02, $D7, $4B, $E7, $E6, $3D, $4C, $8D, $08, $EA, $00, $14
-.db $E3, $4B, $88, $08, $8B, $10, $8D, $08, $8D, $08, $8D, $08, $EA, $00, $06, $F2
-.db $4B, $89, $10, $89, $08, $EA, $00, $06, $FB, $4B, $8B, $10, $8B, $08, $EA, $00
-.db $06, $04, $4C, $88, $10, $88, $08, $EA, $00, $07, $0D, $4C, $89, $08, $EA, $00
-.db $08, $14, $4C, $86, $08, $EA, $00, $06, $1B, $4C, $87, $08, $80, $88, $08, $EA
-.db $00, $07, $25, $4C, $88, $10, $10, $08, $08, $8B, $10, $8D, $08, $EA, $01, $02
-.db $F0, $4B, $E5, $E0, $4B, $8B, $08, $8D, $08, $EA, $00, $0F, $3F, $4C, $EA, $03
-.db $02, $3D, $4C, 
-
-_4c4b:
---: .db 🎵D♯3, 8 ; $88, $08
--:  .db 🎵E3, 8 ; $89, $08
-  SoundLoop(0, 15, -) ; $EA, $00, $0F, $4D, $4C
-  SoundLoop(3, 2, --) ; $EA, $03, $02, $4B, $4C
-.db 🎵E3, 8, 8, 8, 16, 🎵B3, 16,🎵G♯3, 8 ; $89, $08, $08, $08, $10, $90, $10, $8D, $08
-  SoundReturn ; $E7
-
-.db $08, $08, $10, $10, $10
-.db $10, $10, $08, $10, $E7
-
-; 6th entry of Pointer Table from 43ED (indexed by _RAM_C100_SoundTrigger)
-; Data from 4C6D to 4C98 (44 bytes)
-_DATA_4C6D_:
-.db $02, $A0, $A0, $01, $80, $4C, $00, $00, $03, $0C, $A0, $E0, $01, $8B, $4C, $00
-.db $00, $00, $0F, $82, $FC, $04, $81, $10, $1F, $E9, $8D, $32, $E1, $01, $E4, $BD
-.db $FB, $04, $A2, $03, $1F, $E3, $01, $E9, $B2, $32, $E1, $01
-
-; 7th entry of Pointer Table from 43ED (indexed by _RAM_C100_SoundTrigger)
-; Data from 4C99 to 4CA8 (16 bytes)
-_DATA_4C99_:
-.db $01, $A0, $E0, $01, $A3, $4C, $00, $00, $07, $0F, $E4, $B1, $FD, $0C, $E1, $00
-
-; 8th entry of Pointer Table from 43ED (indexed by _RAM_C100_SoundTrigger)
-; Data from 4CA9 to 4CF3 (75 bytes)
-_DATA_4CA9_:
-.db $01, $80, $E0, $01, $B3, $4C, $00, $00, $04, $0F, $E4, $C0, $0C, $E1, $00
-
 .macro ChannelHeader args flags, CommandHighBits, b2, dataPtr, b4, toneOffset, b6, envelope
 .db flags, CommandHighBits, b2
 .dw dataPtr
@@ -6881,52 +6732,363 @@ _DATA_4CA9_:
 .dw address
 .endm
 
-
 .define PSG0 %10000000 ; $80
 .define PSG1 %10100000 ; $a0
 .define PSG2 %11000000 ; $c0
 .define PSG3 %11100000 ; $e0
 
+_DATA_4891_Track86:
+.db 2 ; channels
+  ChannelHeader $80, PSG0, $01, MusicData_48a4_Track86ch0, +0, $00, 2, 15
+  ChannelHeader $80, PSG1, $01, MusicData_48c6_Track86ch1, +0, $00, 2, 14
+
+MusicData_48a4_Track86ch0:
+-:
+.db 🎵hi2, 12
+  SoundLoop(0, 14, -)
+.db 🎵hi2, 6
+  SoundEnvelope(1)
+.db 🎵A5, 6
+  SoundEnvelope(2)
+-:
+.db 🎵hi2, 12
+  SoundLoop(0, 3, -)
+.db 🎵hi2, 6
+  SoundEnvelope(1)
+.db 🎵A5, 6, 🎵rest, 36, 🎵A6, 48
+  SoundEndMask($00)
+
+MusicData_48c6_Track86ch1:
+-:
+.db 🎵rest, 1, 🎵hi1, 11
+  SoundLoop(0, 19, -)
+.db 🎵rest, 37
+  SoundEnvelope(1)
+  SoundVibratoOn
+.db 🎵A6, $ff, 1
+  SoundVibratoOff
+.db 47
+  SoundEndMask($00)
+
+
+_DATA_48DB_Track87:
+.db 1 ; channels
+  ChannelHeader $88, PSG0, $01, MusicData_48e5_Track87ch0, +0, $00, 0, 15
+
+MusicData_48e5_Track87ch0:
+.db 🎵D7, 2
+  SoundVolume($13)
+.db 🎵D7, 2
+  SoundVolume($11)
+.db 🎵D7, 3
+  SoundEndMask($03)
+
+
+_DATA_48F1_Track88:
+.db 3 ; channels
+  ChannelHeader $80, PSG0, $01, MusicData_490d_Track88ch0, -12, $00, 3, 12
+  ChannelHeader $80, PSG1, $01, MusicData_4930_Track88ch1, -12, $00, 3, 11
+  ChannelHeader $80, PSG2, $01, MusicData_4953_Track88ch2, -12, $00, 3, 12
+
+MusicData_490d_Track88ch0:
+-:
+.db 🎵F♯5, 14, 7, 7, 7, 7, 🎵E5, 14, 7, 🎵A4, 🎵C♯5, 🎵E5
+  SoundLoop(0, 2, -)
+.db 🎵G5, 14, 7, 🎵B5, 🎵D5, 🎵G5, 🎵A5, 14, 7, 7, 7, 7
+  SoundEnvelope(8)
+.db 🎵D6, 70
+  SoundEndMask($01)
+
+MusicData_4930_Track88ch1:
+-:
+.db 🎵D5, 14, 7, 7, 7, 7, 🎵C♯5, 14, 7, 7, 7, 7
+  SoundLoop(0, 2, -)
+.db 🎵D5, 14, 7, 🎵B3, 🎵D4, 🎵G4, 🎵E5, 14, 7, 7, 7, 7
+  SoundEnvelope(8)
+.db 🎵A5, 70
+  SoundEndMask($01)
+
+MusicData_4953_Track88ch2:
+-:
+.db 🎵A3, 14, 7, 7, 7, 7, 14, 7, 7, 7, 7
+  SoundLoop(0, 2, -)
+.db 🎵B3, 14, 7, 7, 7, 🎵C♯4, 14, 7, 7, 7, 7, 🎵D4, 21, 🎵A3
+  SoundEnvelope(8)
+.db 🎵D4, 28
+  SoundEndMask($01)
+
+
+_DATA_4977_Track89:
+.db 3 ; channels
+  ChannelHeader $80, PSG0, $01, MusicData_4993_Track89ch0, -12, $00, 6, 12
+  ChannelHeader $80, PSG1, $01, MusicData_49f0_Track89ch1, -12, $00, 6, 12
+  ChannelHeader $80, PSG2, $01, MusicData_4a40_Track89ch2, +0, $00, 3, 13
+
+MusicData_4993_Track89ch0:
+.db 🎵B6, 21, 7, 🎵A♯5, 🎵B6, 🎵A♯5, 21, 7, 🎵G♯5, 🎵A♯5, 🎵B6, 21, 🎵A♯5, 🎵G♯5, 14, 7, 🎵A♯5, 21, 35, 7, 🎵G♯5, 28, 🎵F♯5, 7, 🎵G♯5, 🎵A♯5, 21, 🎵G♯5, 🎵F♯5, 🎵A♯5, 🎵F♯5, 7
+  SoundCall(SharedSequence_49e7)
+.db 🎵G♯5, 7
+  SoundCall(SharedSequence_49e7)
+.db 🎵F♯5, 7
+  SoundCall(SharedSequence_49e7)
+.db 🎵B6, 21, 🎵A♯5, 🎵F♯5, 🎵G♯5, 🎵F♯5, 28, 7, 7, 🎵G♯5, 14, 🎵A♯5, 🎵B5, 🎵G♯5, 28, 7, 7, 42, 🎵A♯5, 14, 7, 🎵D♯5, 🎵F♯5, 🎵A♯5, 🎵G♯5, 14, 🎵A♯5, 🎵B6
+  SoundEnvelope(8)
+.db 🎵C♯6, 28
+  SoundVolume($11)
+  SoundEnvelope(1)
+.db 35
+  SoundEndMask($01)
+
+SharedSequence_49e7:
+.db 7, 7, 7, 7, 7, 21, 14, 7
+  SoundReturn
+
+
+MusicData_49f0_Track89ch1:
+.db 🎵C♯5, 21, 7, 7, 7, 21, 7, 7, 7, 🎵C♯5, 21, 21, 14, 7, 21, 🎵C5, 35, 7, 28, 🎵G♯4, 7, 🎵F♯5, 🎵C5, 21, 🎵C5, 🎵C5, 🎵C5, 🎵D♯5, 7
+  SoundCall(SharedSequence_49e7)
+.db 🎵F5, 7
+  SoundCall(SharedSequence_49e7)
+.db 🎵D♯5, 7
+  SoundCall(SharedSequence_49e7)
+.db 🎵F5, 21, 🎵F5, 🎵D♯5, 🎵F5, 🎵D♯5, 28, 7, 7, 14, 14, 14, 🎵F5, 28, 7, 7, 42, 🎵F♯5, 14, 7, 🎵F♯4, 🎵A♯4, 🎵C♯5, 🎵F5, 14, 🎵F♯5, 🎵G♯5
+  SoundEnvelope(8)
+.db 🎵A♯5, 28
+  SoundVolume($11)
+  SoundEnvelope(1)
+.db 35
+  SoundEndMask($01)
+
+
+MusicData_4a40_Track89ch2:
+.db 🎵F♯3, 7
+  SoundCall(SharedSequence_4a9c)
+.db 🎵C♯3, 7, 🎵F♯3, 🎵A♯3, 🎵F♯3, 🎵A♯3, 🎵C♯4, 🎵C♯4, 🎵F♯4, 🎵A♯4, 🎵A♯4, 🎵C♯5, 🎵F♯5, 🎵D♯3, 35, 7, 7, 7, 7, 7, 7, 7, 🎵D♯3, 7, 7, 7, 7, 7, 7, 7, 7, 7, 21, 🎵B2, 7
+  SoundCall(SharedSequence_4a9c)
+.db 🎵C♯5, 7
+  SoundCall(SharedSequence_49e7)
+.db 🎵B2, 7
+  SoundCall(SharedSequence_4a9c)
+.db 🎵C♯3, 7
+  SoundCall(SharedSequence_4a9c)
+.db 🎵B2, 28, 7, 7, 🎵B2, 14, 🎵C♯3, 🎵D♯3, 🎵C♯3, 28, 7, 7, 42, 🎵D♯3, 14, 7, 7, 🎵F♯3, 🎵A♯2, 🎵C♯3, 14, 🎵D♯3, 🎵F3
+  SoundEnvelope(8)
+.db 🎵F♯3, 28
+  SoundVolume($11)
+  SoundEnvelope(1)
+.db 35
+  SoundEndMask($01)
+
+SharedSequence_4a9c:
+.db 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7
+  SoundReturn
+
+
+_DATA_4AA8_Track8a:
+.db 3 ; channels
+  ChannelHeader $80, PSG0, $01, MusicData_4ac4_Track8aCh0, -9, $00, 3, 15
+  ChannelHeader $80, PSG1, $01, MusicData_4b40_Track8aCh1, -9, $00, 3, 14
+  ChannelHeader $80, PSG2, $01, MusicData_4be0_Track8aCh2, +3, $00, 5, 15
+
+MusicData_4ac4_Track8aCh0:
+-:
+  SoundCall(SharedSequence_4b31)
+  SoundLoop(0, 3, -)
+  SoundCall(SharedSequence_4b18)
+.db 🎵A4, 72
+  SoundVolume($10)
+  SoundEnvelope(0)
+.db 96
+  SoundEnvelope(3)
+  SoundVolume($15)
+.db 🎵A4, 8, 16, 40, 8, 16, 🎵F5, 40, 16, 16, 🎵G5, 32, 8, 16, 🎵E5, 72, 🎵F5, 32, 16, 16, 🎵D5, 32, 16, 16, 🎵E5, 72, 8, 8, 24, 16, 🎵A4, 40, 16, 🎵F5, 40, 16, 16, 🎵G5, 32, 8, 16, 🎵E5, 40, 16, 16, 🎵F5, 32, 16, 16, 🎵D5, 32, 16, 16, 🎵E5, 72, 16, 24, 8, 8
+  SoundJump(MusicData_4ac4_Track8aCh0) ; loop
+
+SharedSequence_4b18: ; Used in multiple tracks
+.db 🎵C6, 8, 🎵C6, 🎵B6, 🎵C6, 16, 🎵D6
+  SoundEnvelope(5)
+.db 🎵E6, 72
+  SoundVolume($10)
+  SoundEnvelope(0)
+.db 40
+  SoundEnvelope(5)
+  SoundVolume($15)
+.db 🎵C5, 8, 🎵rest, 8
+  SoundReturn
+
+SharedSequence_4b31: ; Used in multiple tracks
+.db 🎵C6, 8, 🎵C6, 🎵B6, 🎵C6, 16, 🎵D6, 🎵C6, 🎵B6, 🎵C6, 🎵B6, 8, 🎵A5, 16
+  SoundReturn
+
+MusicData_4b40_Track8aCh1:
+  SoundCall(SharedSequence_4bd7)
+  SoundCall(SharedSequence_4bcb)
+  SoundCall(SharedSequence_4ba9)
+.db 🎵A4, 72
+  SoundVolume($7)
+  SoundEnvelope(0)
+.db 96
+  SoundEnvelope(5)
+  SoundVolume($13)
+.db 🎵A4, 8, 🎵B5, 16, 🎵C5, 40, 8, 🎵B5, 16, 🎵A4, 40, 🎵C5, 16, 🎵D5, 🎵B5, 32, 🎵A4, 8, 🎵B5, 16, 🎵G4, 72, 🎵A4, 32, 🎵B5, 16, 🎵C5, 🎵B5, 32, 🎵A4, 16, 🎵G♯4, 🎵B5, 72, 🎵A4, 8, 🎵A4, 🎵G♯4, 24, 🎵A4, 16, 🎵C5, 40, 🎵B5, 16, 🎵A4, 40, 🎵B5, 16, 🎵C5, 🎵B5, 32, 🎵A4, 8, 🎵B5, 16, 🎵G4, 40, 🎵A4, 16, 🎵B5, 🎵A4, 32, 🎵B5, 16, 🎵C5, 🎵B5, 32, 🎵A4, 16, 🎵G♯4, 🎵B5, 64, 🎵rest, 8, 🎵A4, 16, 🎵G♯4, 24, 🎵A4, 8, 🎵B5
+  SoundJump(MusicData_4b40_Track8aCh1) ; loop
+
+SharedSequence_4ba9: ; Used in multiple tracks
+.db 🎵A5, 8, 8, 8, 16, 16
+  SoundEnvelope(5)
+.db 🎵A5, 72
+  SoundVolume($7)
+  SoundEnvelope(0)
+.db 40
+  SoundEnvelope(5)
+  SoundVolume($15)
+.db 🎵A4, 16
+  SoundReturn
+
+SharedSequence_4bbf: ; Only used once
+.db 🎵E5, 8, 8, 8, 16, 16, 16, 16, 16, 8, 16
+  SoundReturn
+
+SharedSequence_4bcb: ; Used in multiple tracks
+.db 🎵A5, 8, 8, 8, 16, 16, 16, 16, 16, 8, 16
+  SoundReturn
+
+SharedSequence_4bd7:
+-:SoundCall(SharedSequence_4bbf)
+  SoundLoop(0, 2, -)
+  SoundReturn
+
+
+MusicData_4be0_Track8aCh2:
+  SoundCall(SharedSequence_4c3d)
+-:
+.db 🎵A3, 8
+  SoundLoop(0, 20, -)
+.db 🎵E3, 8, 🎵G3, 16, 🎵A3, 8
+--: ; looped here much later
+.db 🎵A3, 8
+-:
+.db 🎵A3, 8
+  SoundLoop(0, 6, -)
+.db 🎵F3, 16
+-:
+.db 🎵F3, 8
+  SoundLoop(0, 6, -)
+.db 🎵G3, 16
+-:
+.db 🎵G3, 8
+  SoundLoop(0, 6, -)
+.db 🎵E3, 16
+-:
+.db 🎵E3, 8
+  SoundLoop(0, 7, -)
+-:
+.db 🎵F3, 8
+  SoundLoop(0, 8, -)
+-:
+.db 🎵D3, 8
+  SoundLoop(0, 6, -)
+.db 🎵D♯3, 8, 🎵rest
+-:
+.db 🎵E3, 8
+  SoundLoop(0, 7, -)
+.db 🎵E3, 16, 16, 8, 8, 🎵G3, 16, 🎵A3, 8
+  SoundLoop(1, 2, --)
+  SoundJump(MusicData_4be0_Track8aCh2) ; loop whole track
+
+SharedSequence_4c3d: ; only used once
+--:
+.db 🎵G3, 8
+-:
+.db 🎵A3, 8
+  SoundLoop(0, 15, -)
+  SoundLoop(3, 2, --)
+  ; falls through to
+SharedSequence_4c4b:
+--:
+.db 🎵E3, 8
+-:
+.db 🎵F3, 8
+  SoundLoop(0, 15, -)
+  SoundLoop(3, 2, --)
+.db 🎵F3, 8, 8, 8, 16, 🎵C4, 16, 🎵A3, 8
+  SoundReturn
+; data ends at $4c62
+
+; Unused: sequence of waits at $4c63..c
+.db 8, 8, 16, 16, 16, 16, 16, 8, 16
+  SoundReturn
+
+
+_DATA_4C6D_Track8b:
+.db 2 ; channels
+  ChannelHeader $A0, PSG1, $01, MusicData_4c80_Track8bCh1, +0, $00, 3, 12
+  ChannelHeader $A0, PSG3, $01, MusicData_4c8b_Track8bCh3, +0, $00, 0, 15
+
+
+MusicData_4c80_Track8bCh1:
+.db 🎵A♯2, $fc, 4, 🎵A2, 16, 31
+  SoundVibratoOff
+.db 🎵A3, 50
+  SoundEndMask($01)
+
+
+MusicData_4c8b_Track8bCh3:
+  SoundWhiteTone2
+.db 🎵A7, $fb, 4, 🎵F♯5, 3, 31
+  SoundEnvelope(1)
+  SoundVibratoOff
+.db 🎵A♯6, 50
+  SoundEndMask($01)
+
+
+; Unused SFX at 4c99..4ca8
+.db 1 ; channels
+  ChannelHeader $A0, PSG3, $01, MusicData_4ca3, +0, $00, 7, 15
+
+MusicData_4ca3:
+  SoundWhiteTone2
+.db 🎵A6, $fd, 12
+  SoundEndMask($00)
+; data ends at $4ca8
+
+
+; Unused SFX at 4ca9..4cb8
+.db 1 ; channels
+  ChannelHeader $80, PSG3, $01, MusicData_4cb3, +0, $00, 4, 15
+
+MusicData_4cb3:
+  SoundWhiteTone2
+.db 🎵C8, 12
+  SoundEndMask($00)
+
+
 _DATA_4CB8_Music_TitleScreen:
-.db $03 ; 3 channels
-;               flags  CommandHighBits ???   dataPtr   toneOffset   ???  envelope volume
-  ChannelHeader $80,   PSG0,           $01, _channel0, -9,          $00, $03,     $0C
-  ChannelHeader $80,   PSG1,           $01, _channel1, -9,          $00, $03,     $0B
-  ChannelHeader $80,   PSG2,           $01, _channel2, +3,          $00, $05,     $0C
-_channel0:
-  SoundCall _4b31
-  SoundCall _4b18
-  SoundEnvelope 3
-  .db 🎵G♯4, 32 ; $99, $20
-  SoundEndMask 1
-;.db $E6, $31, $4B
-;.db $E6, $18, $4B
-;.db $E3, $03
-;.db $99
-;.db $20
-;.db $E1, $01
-_channel1:
-  SoundCall _4bcb
-  SoundCall _4ba9
-  SoundEnvelope 3
-  .db 🎵G♯4, 32 ; $99, $20
-  SoundEndMask 1
-;.db $E6, $CB, $4B
-;.db $E6, $A9, $4B
-;.db $E3, $03
-;.db $99
-;.db $20
-;.db $E1, $01
-_channel2:
-  SoundCall _4c4b
-  .db 🎵rest, 24 ; $80, $18
-  SoundEndMask 1
-  .db $ff ; Not used?
-;.db $E6, $4B, $4C
-;.db $80
-;.db $18
-;.db $E1, $01
-;.db $FF
+.db 3 ; channels
+  ChannelHeader $80, PSG0, $01, MusicData_4cd4_TitleScreenCh0, -9, $00, 3, 12
+  ChannelHeader $80, PSG1, $01, MusicData_4ce0_TitleScreenCh1, -9, $00, 3, 11
+  ChannelHeader $80, PSG2, $01, MusicData_4cec_TitleScreenCh2, +3, $00, 5, 12
+
+MusicData_4cd4_TitleScreenCh0:
+  SoundCall(SharedSequence_4b31)
+  SoundCall(SharedSequence_4b18)
+  SoundEnvelope(3)
+.db 🎵A4, 32
+  SoundEndMask($01)
+
+MusicData_4ce0_TitleScreenCh1:
+  SoundCall(SharedSequence_4bcb)
+  SoundCall(SharedSequence_4ba9)
+  SoundEnvelope(3)
+.db 🎵A4, 32
+  SoundEndMask($01)
+
+MusicData_4cec_TitleScreenCh2:
+  SoundCall(SharedSequence_4c4b)
+.db 🎵rest, 24
+  SoundEndMask($01)
+
+.db $ff ; unused byte
 
 _LABEL_4CF4_:
 	ld c, a
