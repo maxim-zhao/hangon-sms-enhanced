@@ -158,3 +158,7 @@ TitleScreenLogoTiles: .incbin "TitleScreenLogoTiles.pscompr"
   PatchB $2807 $FF ; was FE (X - max lean right skidding, bottom left)
   PatchB $280A $07 ; was 06 (X - max lean right skidding, bottom middle)
   PatchB $280D $0F ; was 0E (X - max lean right skidding, bottom right)
+
+
+.include "MusicDefinitions.asm"
+.include "TitleScreenMusic.asm"

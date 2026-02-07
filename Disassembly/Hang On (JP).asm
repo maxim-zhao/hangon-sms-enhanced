@@ -5946,11 +5946,11 @@ _LABEL_43C0_CheckForNewSoundTrigger:
 _DATA_43E1_MusicDataLookup:
 .dsw 6 _LABEL_4463_NoSongDataToLoad ; $81..85
 .dw _DATA_4891_Track86 ; $86 = race start
-.dw _DATA_48DB_Track87 ; $87
-.dw _DATA_48F1_Track88 ; $88
-.dw _DATA_4977_Track89 ; $89
+.dw _DATA_48DB_Track87 ; $87 = time count down
+.dw _DATA_48F1_Track88 ; $88 = congratulations
+.dw _DATA_4977_Track89 ; $89 = game over
 .dw _DATA_4AA8_Track8a ; $8a = easter egg Hang On theme
-.dw _DATA_4C6D_Track8b ; $8b
+.dw _DATA_4C6D_Track8b ; $8b = explosion
 .dw _DATA_4C99_ ; $8c
 .dw _DATA_4CA9_ ; $8d
 .dw _LABEL_4463_NoSongDataToLoad ; $8e
@@ -6410,7 +6410,7 @@ _LABEL_4637_MuteTone3AndNoise:
   🎵G♯4 db ; $99
   🎵A4 db
   🎵A♯4 db
-  🎵B5 db  ; $9c
+  🎵B4 db  ; $9c
   🎵C5 db
   🎵C♯5 db
   🎵D5 db
@@ -6422,7 +6422,7 @@ _LABEL_4637_MuteTone3AndNoise:
   🎵G♯5 db ;  $a5
   🎵A5 db
   🎵A♯5 db ; $a7
-  🎵B6 db  ; $a8
+  🎵B5 db  ; $a8
   🎵C6 db
   🎵C♯6 db ; $aa
   🎵D6 db
@@ -6434,7 +6434,7 @@ _LABEL_4637_MuteTone3AndNoise:
   🎵G♯6 db
   🎵A6 db
   🎵A♯6 db
-  🎵B7 db
+  🎵B6 db
   🎵C7 db
   🎵C♯7 db
   🎵D7 db
@@ -6798,9 +6798,9 @@ _DATA_48DB_Track87:
 
 MusicData_48e5_Track87ch0:
 .db 🎵D7, 2
-  SoundVolume($13)
+  SoundVolume(13)
 .db 🎵D7, 2
-  SoundVolume($11)
+  SoundVolume(11)
 .db 🎵D7, 3
   SoundEndMask($03)
 
@@ -6855,7 +6855,7 @@ MusicData_4993_Track89ch0:
 .db 🎵B6, 21, 🎵A♯5, 🎵F♯5, 🎵G♯5, 🎵F♯5, 28, 7, 7, 🎵G♯5, 14, 🎵A♯5, 🎵B5, 🎵G♯5, 28, 7, 7, 42, 🎵A♯5, 14, 7, 🎵D♯5, 🎵F♯5, 🎵A♯5, 🎵G♯5, 14, 🎵A♯5, 🎵B6
   SoundEnvelope(8)
 .db 🎵C♯6, 28
-  SoundVolume($11)
+  SoundVolume(11)
   SoundEnvelope(1)
 .db 35
   SoundEndMask($01)
@@ -6875,7 +6875,7 @@ MusicData_49f0_Track89ch1:
 .db 🎵F5, 21, 🎵F5, 🎵D♯5, 🎵F5, 🎵D♯5, 28, 7, 7, 14, 14, 14, 🎵F5, 28, 7, 7, 42, 🎵F♯5, 14, 7, 🎵F♯4, 🎵A♯4, 🎵C♯5, 🎵F5, 14, 🎵F♯5, 🎵G♯5
   SoundEnvelope(8)
 .db 🎵A♯5, 28
-  SoundVolume($11)
+  SoundVolume(11)
   SoundEnvelope(1)
 .db 35
   SoundEndMask($01)
@@ -6895,7 +6895,7 @@ MusicData_4a40_Track89ch2:
 .db 🎵B2, 28, 7, 7, 🎵B2, 14, 🎵C♯3, 🎵D♯3, 🎵C♯3, 28, 7, 7, 42, 🎵D♯3, 14, 7, 7, 🎵F♯3, 🎵A♯2, 🎵C♯3, 14, 🎵D♯3, 🎵F3
   SoundEnvelope(8)
 .db 🎵F♯3, 28
-  SoundVolume($11)
+  SoundVolume(11)
   SoundEnvelope(1)
 .db 35
   SoundEndMask($01)
@@ -6917,11 +6917,11 @@ MusicData_4ac4_Track8aCh0:
   SoundLoop(0, 3, -)
   SoundCall(SharedSequence_4b18)
 .db 🎵A4, 72
-  SoundVolume($10)
+  SoundVolume(10)
   SoundEnvelope(0)
 .db 96
   SoundEnvelope(3)
-  SoundVolume($15)
+  SoundVolume(15)
 .db 🎵A4, 8, 16, 40, 8, 16, 🎵F5, 40, 16, 16, 🎵G5, 32, 8, 16, 🎵E5, 72, 🎵F5, 32, 16, 16, 🎵D5, 32, 16, 16, 🎵E5, 72, 8, 8, 24, 16, 🎵A4, 40, 16, 🎵F5, 40, 16, 16, 🎵G5, 32, 8, 16, 🎵E5, 40, 16, 16, 🎵F5, 32, 16, 16, 🎵D5, 32, 16, 16, 🎵E5, 72, 16, 24, 8, 8
   SoundJump(MusicData_4ac4_Track8aCh0) ; loop
 
@@ -6929,11 +6929,11 @@ SharedSequence_4b18: ; Used in multiple tracks
 .db 🎵C6, 8, 🎵C6, 🎵B6, 🎵C6, 16, 🎵D6
   SoundEnvelope(5)
 .db 🎵E6, 72
-  SoundVolume($10)
+  SoundVolume(10)
   SoundEnvelope(0)
 .db 40
   SoundEnvelope(5)
-  SoundVolume($15)
+  SoundVolume(15)
 .db 🎵C5, 8, 🎵rest, 8
   SoundReturn
 
@@ -6946,11 +6946,11 @@ MusicData_4b40_Track8aCh1:
   SoundCall(SharedSequence_4bcb)
   SoundCall(SharedSequence_4ba9)
 .db 🎵A4, 72
-  SoundVolume($7)
+  SoundVolume(7)
   SoundEnvelope(0)
 .db 96
   SoundEnvelope(5)
-  SoundVolume($13)
+  SoundVolume(13)
 .db 🎵A4, 8, 🎵B5, 16, 🎵C5, 40, 8, 🎵B5, 16, 🎵A4, 40, 🎵C5, 16, 🎵D5, 🎵B5, 32, 🎵A4, 8, 🎵B5, 16, 🎵G4, 72, 🎵A4, 32, 🎵B5, 16, 🎵C5, 🎵B5, 32, 🎵A4, 16, 🎵G♯4, 🎵B5, 72, 🎵A4, 8, 🎵A4, 🎵G♯4, 24, 🎵A4, 16, 🎵C5, 40, 🎵B5, 16, 🎵A4, 40, 🎵B5, 16, 🎵C5, 🎵B5, 32, 🎵A4, 8, 🎵B5, 16, 🎵G4, 40, 🎵A4, 16, 🎵B5, 🎵A4, 32, 🎵B5, 16, 🎵C5, 🎵B5, 32, 🎵A4, 16, 🎵G♯4, 🎵B5, 64, 🎵rest, 8, 🎵A4, 16, 🎵G♯4, 24, 🎵A4, 8, 🎵B5
   SoundJump(MusicData_4b40_Track8aCh1) ; loop
 
@@ -6958,11 +6958,11 @@ SharedSequence_4ba9: ; Used in multiple tracks
 .db 🎵A5, 8, 8, 8, 16, 16
   SoundEnvelope(5)
 .db 🎵A5, 72
-  SoundVolume($7)
+  SoundVolume(7)
   SoundEnvelope(0)
 .db 40
   SoundEnvelope(5)
-  SoundVolume($15)
+  SoundVolume(15)
 .db 🎵A4, 16
   SoundReturn
 
