@@ -14,19 +14,18 @@ BANKS 2
 
 .enum $C000 export
 _RAM_C000_GameState db
-_RAM_C001_ db
+_RAM_C001_Buttons db
 _RAM_C002_VBlankComplete db
 .ende
 
 .enum $C004 export
-_RAM_C004_ dw
-_RAM_C006_ db
-_RAM_C007_ db
+_RAM_C004_Score_BCD dsb 3
+_RAM_C007_StageNumber db
 .ende
 
 .enum $C00C export
-_RAM_C00C_ db
-_RAM_C00D_ db
+_RAM_C00C_TimeLeftFrameCounter db
+_RAM_C00D_TimeLeft db
 .ende
 
 .enum $C010 export
@@ -43,7 +42,7 @@ _RAM_C015_ db
 .ende
 
 .enum $C01A export
-_RAM_C01A_ db
+_RAM_C01A_Buttons_PreviousFrame db
 .ende
 
 .enum $C022 export
@@ -137,8 +136,8 @@ _RAM_C079_ db
 
 .enum $C100 export
 ; Sound RAM
-_RAM_C100_SoundTrigger db
-_RAM_C101_SoundFunctionPointer dw
+_RAM_C100_SoundTrigger db ; Triggers track changes
+_RAM_C101_SoundFunctionPointer dw ; Used to inject SFX to engine mode
 .ende
 
 .enum $C104 export
@@ -491,11 +490,11 @@ _LABEL_BE_:
 	call _LABEL_42_
 	ld a, (_RAM_C015_)
 	push af
-	ld hl, (_RAM_C004_)
+	ld hl, (_RAM_C004_Score_BCD)
 	push hl
-	ld a, (_RAM_C006_)
-	ld hl, _RAM_C001_
-	ld de, _RAM_C001_ + 1
+	ld a, (_RAM_C004_Score_BCD+2)
+	ld hl, _RAM_C001_Buttons
+	ld de, _RAM_C001_Buttons + 1
 	ld bc, $04BE
 	ld (hl), $00
 	ldir
@@ -505,8 +504,8 @@ _LABEL_BE_:
 	ld (hl), l
 	ldir
 	pop hl
-	ld (_RAM_C004_), hl
-	ld (_RAM_C006_), a
+	ld (_RAM_C004_Score_BCD), hl
+	ld (_RAM_C004_Score_BCD+2), a
 	pop af
 	ld (_RAM_C015_), a
 	call _LABEL_4131_InitialiseLow10VoiceData
@@ -551,16 +550,16 @@ _LABEL_10D_:
 	jr nz, -
 +:
 	call _LABEL_6D7_
-	ld hl, _LABEL_4111_SoundFunction
+	ld hl, _LABEL_4111_SoundFunction_Engine
 	ld (_RAM_C101_SoundFunctionPointer), hl
-	ld a, $81
+	ld a, $81 ; engine sounds
 	ld (_RAM_C100_SoundTrigger), a
 _LABEL_161_:
 	rst $30	; _LABEL_30_WaitForVBlank
 	ld a, (_RAM_C000_GameState)
 	and $04
 	jr z, +
-	ld a, (_RAM_C00D_)
+	ld a, (_RAM_C00D_TimeLeft)
 	cp $13
 	jr nc, ++
 	ld a, $FF
@@ -627,10 +626,26 @@ _LABEL_1A0_:
 	ld a, (hl)
 	or a
 	jp z, _LABEL_21F_
-; Data from 1F3 to 21E (44 bytes)
-.db $FE, $14, $20, $0F, $3A, $07, $C0, $C6, $05, $32, $64, $C0, $11, $E4, $40, $ED
-.db $53, $01, $C1, $35, $20, $16, $3E, $0A, $32, $64, $C0, $21, $E4, $40, $22, $01
-.db $C1, $21, $79, $C0, $35, $28, $05, $3E, $28, $32, $78, $C0
+
+  cp $14
+  jr nz, +
+  ld a, (_RAM_C007_StageNumber)
+  add a, $05
+  ld (_RAM_C064_), a
+  ld de, _LABEL_40E4_SoundFunction_GoSign
+  ld (_RAM_C101_SoundFunctionPointer), de
++:
+  dec (hl)
+  jr nz, ++
+  ld a, $0A
+  ld (_RAM_C064_), a
+  ld hl, _LABEL_40E4_SoundFunction_GoSign
+  ld (_RAM_C101_SoundFunctionPointer), hl
+  ld hl, _RAM_C079_
+  dec (hl)
+  jr z, ++
+  ld a, $28
+  ld (_RAM_C078_), a
 
 _LABEL_21F_:
 	call _LABEL_3E4B_
@@ -652,7 +667,7 @@ _LABEL_237_:
 	out (Port_VDPData), a
 +:
 	call _LABEL_790_
-	ld (_RAM_C001_), a
+	ld (_RAM_C001_Buttons), a
 	call _LABEL_404F_SoundUpdate
 _LABEL_24E_:
 	ld a, $01
@@ -774,7 +789,7 @@ _LABEL_29A_:
 	and $04
 	jp nz, +
 	xor a
-	ld hl, _RAM_C004_
+	ld hl, _RAM_C004_Score_BCD
 	ld (hl), a
 	inc hl
 	ld (hl), a
@@ -787,7 +802,7 @@ _LABEL_29A_:
 	and $07
 	ld (_RAM_C010_), a
 	ld a, (_RAM_C4C6_)
-	ld (_RAM_C007_), a
+	ld (_RAM_C007_StageNumber), a
 	ld (_RAM_C04B_), a
 	ld e, a
 	ld d, $00
@@ -917,10 +932,10 @@ _LABEL_3A8_:
 	ld b, $B4
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
-	ld a, (_RAM_C001_)
+	ld a, (_RAM_C001_Buttons)
 	cpl
 	ld c, a
-	ld a, (_RAM_C01A_)
+	ld a, (_RAM_C01A_Buttons_PreviousFrame)
 	and c
 	and $30
 	jr nz, +
@@ -967,7 +982,7 @@ _LABEL_43C_:
 	ei
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
-	ld a, (_RAM_C001_)
+	ld a, (_RAM_C001_Buttons)
 	cpl
 	and $30
 	jr nz, -
@@ -977,7 +992,7 @@ _LABEL_43C_:
 	jp p, +
 	ld (hl), $00
 	ld de, $01B8
-	ld a, $8F
+	ld a, $8F ; title screen
 	ld (_RAM_C100_SoundTrigger), a
 +:
 	ld (_RAM_C023_), de
@@ -993,7 +1008,7 @@ _LABEL_468_:
 _LABEL_47C_:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	ld hl, _RAM_C4C0_
-	ld a, (_RAM_C001_)
+	ld a, (_RAM_C001_Buttons)
 	cpl
 	and $33
 	jr nz, +
@@ -1010,7 +1025,7 @@ _LABEL_47C_:
 	ld c, a
 	and $30
 	jr nz, ++
-	ld a, (_RAM_C01A_)
+	ld a, (_RAM_C01A_Buttons_PreviousFrame)
 	cpl
 	and $03
 	cp c
@@ -1329,8 +1344,8 @@ _DATA_785_:
 .db $66, $82, $FF, $FF, $FF, $FF, $FB, $0C, $00, $00, $FF
 
 _LABEL_790_:
-	ld a, (_RAM_C001_)
-	ld (_RAM_C01A_), a
+	ld a, (_RAM_C001_Buttons)
+	ld (_RAM_C01A_Buttons_PreviousFrame), a
 	ld a, (_RAM_C4C4_)
 	or a
 	jr nz, _LABEL_7E8_
@@ -1612,7 +1627,7 @@ _LABEL_A26_:
 	ret
 
 +:
-	ld a, (_RAM_C001_)
+	ld a, (_RAM_C001_Buttons)
 	ld (_RAM_C316_), a
 	ld a, (_RAM_C000_GameState)
 	bit 5, a
@@ -1624,7 +1639,7 @@ _LABEL_A26_:
 	ret
 
 +:
-	ld a, (_RAM_C00D_)
+	ld a, (_RAM_C00D_TimeLeft)
 	or a
 	jr nz, +
 	set 5, (ix+22)
@@ -2017,7 +2032,7 @@ _LABEL_CDB_:
 	ld (_RAM_C302_), a
 	ld a, $81
 	ld (_RAM_C100_SoundTrigger), a
-	ld hl, _LABEL_40B0_SoundFunction
+	ld hl, _LABEL_40B0_SoundFunction_Bump
 	ld (_RAM_C101_SoundFunctionPointer), hl
 	xor a
 +:
@@ -2314,7 +2329,7 @@ _LABEL_F18_:
 	ret nz
 	ld a, $81
 	ld (_RAM_C100_SoundTrigger), a
-	ld hl, _LABEL_4111_SoundFunction
+	ld hl, _LABEL_4111_SoundFunction_Engine ; after a crash
 	ld (_RAM_C101_SoundFunctionPointer), hl
 	ret
 
@@ -2372,7 +2387,7 @@ _LABEL_F82_:
 	jr nz, +
 	ld a, $81
 	ld (_RAM_C100_SoundTrigger), a
-	ld hl, _LABEL_40CA_
+	ld hl, _LABEL_40CA_SoundFunction_Skid
 	ld (_RAM_C101_SoundFunctionPointer), hl
 	xor a
 	ld (_RAM_C308_), a
@@ -3434,19 +3449,19 @@ _LABEL_2446_:
 	jp _LABEL_24F0_
 
 _LABEL_2475_:
-	ld hl, _RAM_C00D_
+	ld hl, _RAM_C00D_TimeLeft
 	ld a, (_RAM_C000_GameState)
 	bit 5, a
 	jr nz, +
-	dec hl
+	dec hl ; point to _RAM_C00C_TimeLeftFrameCounter
 	ld a, (_RAM_C049_)
 	or a
 	ret nz
 	dec (hl)
 	ret nz
-	ld (hl), $3C
+	ld (hl), 60 ; frames per second ; $3C
 	inc hl
-	dec (hl)
+	dec (hl) ; and decrement seconds
 	jp p, +
 	inc (hl)
 	ld hl, (_RAM_C31A_)
@@ -3718,9 +3733,9 @@ _LABEL_2B4D_:
 	jr z, ++
 	ld a, c
 	or a
-	ld hl, _LABEL_4088_SoundFunction
+	ld hl, _LABEL_4088_SoundFunction_OvertakeHi
 	jr nz, +
-	ld hl, _LABEL_40A2_SoundFunction
+	ld hl, _LABEL_40A2_SoundFunction_OvertakeLo
 +:
 	ld (_RAM_C101_SoundFunctionPointer), hl
 	ld (ix+24), c
@@ -4512,7 +4527,7 @@ _LABEL_35C6_:
 	ld b, $00
 	ld hl, _DATA_3646_
 	add hl, bc
-	ld de, _RAM_C006_
+	ld de, _RAM_C004_Score_BCD+2
 	ld b, $03
 	or a
 -:
@@ -4528,7 +4543,7 @@ _LABEL_35C6_:
 	ret
 
 _LABEL_35EB_:
-	ld de, _RAM_C006_
+	ld de, _RAM_C004_Score_BCD+2
 	ld hl, _RAM_C4C3_
 	ld b, $03
 	xor a
@@ -4554,7 +4569,7 @@ _LABEL_3604_:
 	ld (hl), $00
 	ld hl, $780C
 	call VDPAddressToHL
-	ld hl, _RAM_C004_
+	ld hl, _RAM_C004_Score_BCD
 _LABEL_3615_:
 	ld bc, $0300
 _LABEL_3618_:
@@ -4617,7 +4632,7 @@ _LABEL_3659_:
 	ld (_RAM_C04A_), a
 	ld a, $05
 	ld (_RAM_C064_), a
-	ld a, $86
+	ld a, $86 ; race start
 	ld (_RAM_C100_SoundTrigger), a
 	ret
 
@@ -4870,7 +4885,7 @@ _LABEL_37F6_:
 	ret z
 	dec a
 	jr nz, +
-	ld a, (_RAM_C007_)
+	ld a, (_RAM_C007_StageNumber)
 	cp $04
 	ld a, $00
 	jr nz, +
@@ -4888,7 +4903,7 @@ _LABEL_37F6_:
 	add hl, hl
 	add hl, hl
 	ex de, hl
-	ld a, (_RAM_C007_)
+	ld a, (_RAM_C007_StageNumber)
 	add a, a
 	ld l, a
 	ld h, $00
@@ -4904,7 +4919,7 @@ _LABEL_37F6_:
 	ld bc, $40BE
 	jp WriteDataToVDP
 
-; Pointer Table from 3839 to 3842 (5 entries, indexed by _RAM_C007_)
+; Pointer Table from 3839 to 3842 (5 entries, indexed by _RAM_C007_StageNumber)
 _DATA_3839_:
 .dw _RAM_C700_, _RAM_C880_, _RAM_CA80_, _RAM_CD40_, _RAM_C700_
 
@@ -4957,7 +4972,7 @@ _LABEL_3870_:
 	add hl, hl
 	ex de, hl
 	ld hl, _RAM_D700_
-	ld a, (_RAM_C007_)
+	ld a, (_RAM_C007_StageNumber)
 	cp $04
 	jr z, +
 	ld hl, _RAM_D7E0_
@@ -5204,7 +5219,7 @@ _DATA_3CA9_:
 _LABEL_3D6B_:
 	ld a, (_RAM_C05E_)
 	ld b, a
-	ld a, (_RAM_C007_)
+	ld a, (_RAM_C007_StageNumber)
 	cp b
 	ret z
 	ld (_RAM_C05E_), a
@@ -5269,17 +5284,17 @@ _LABEL_3E16_:
 	ld a, $01
 	ld (_RAM_C064_), a
 	ld bc, $0438
-	ld a, $89
+	ld a, $89 ; game over
 	ld (_RAM_C100_SoundTrigger), a
 _LABEL_3E2D_:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	push bc
 	call _LABEL_2509_
 	pop bc
-	ld a, (_RAM_C001_)
+	ld a, (_RAM_C001_Buttons)
 	cpl
 	ld e, a
-	ld a, (_RAM_C01A_)
+	ld a, (_RAM_C01A_Buttons_PreviousFrame)
 	and e
 	and $30
 	jr nz, +
@@ -5427,7 +5442,7 @@ _LABEL_3F87_:
 	add hl, de
 	djnz -
 	ld bc, $012C
-	ld a, $88
+	ld a, $88 ; congratulations
 	ld (_RAM_C100_SoundTrigger), a
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
@@ -5438,7 +5453,7 @@ _LABEL_3F87_:
 	ld a, c
 	or b
 	jr nz, -
-	ld a, (_RAM_C00D_)
+	ld a, (_RAM_C00D_TimeLeft)
 	or a
 	jr nz, +
 -:
@@ -5470,7 +5485,7 @@ _LABEL_3F87_:
 	djnz -
 	ld a, $05
 	call _LABEL_35C6_
-	ld a, $87
+	ld a, $87 ; time count down
 	ld (_RAM_C100_SoundTrigger), a
 	pop hl
 	dec (hl)
@@ -5523,8 +5538,8 @@ _LABEL_3F87_:
 	xor a
 +++:
 	ld (hl), a
-	ld a, $3C
-	ld (_RAM_C00D_), a
+	ld a, 60 ; $3C
+	ld (_RAM_C00D_TimeLeft), a
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	ld a, $80
 	ld (_RAM_C000_GameState), a
@@ -5556,7 +5571,7 @@ _LABEL_404F_SoundUpdate:
 	jp _LABEL_4469_UpdateSoundLoop
 
 _Sound81:
-  ; In-game motorcycle engine noise enabled
+  ; In-game motorcycle engine noise mode
 	call _CallSoundFunctionPointerIfNotZero
 	call _LABEL_4239_UpdateEngineSounds
 	ld ix, (_RAM_C108_VoicePointer1)
@@ -5575,55 +5590,56 @@ _CallSoundFunctionPointerIfNotZero
 	ret z
 	jp (hl)
 
-_LABEL_4088_SoundFunction:
+_LABEL_4088_SoundFunction_OvertakeHi:
 	ld bc, $0003
-	call _LABEL_40F5_
-	ld hl, _DATA_4728_
+	call _LABEL_40F5_CheckFlagsMask
+	ld hl, _DATA_4728_OvertakeHi1
 	ld (_RAM_C110_Voices.4.dataPtr), hl
-	ld hl, $4770
+	ld hl, _DATA_4770_OvertakeHi2
 	ld (_RAM_C110_Voices.5.dataPtr), hl
 	ld hl, _RAM_C110_Voices.4 ; $C170
 	ld de, _RAM_C110_Voices.5 ; $C190
 	jr _LABEL_4103_SetSFXVoicePointers
 
-_LABEL_40A2_SoundFunction:
-	ld hl, _DATA_474F_
+_LABEL_40A2_SoundFunction_OvertakeLo:
+	ld hl, _DATA_474F_OvertakeLo1
 	ld (_RAM_C110_Voices.4.dataPtr), hl
-	ld hl, _DATA_4794
+	ld hl, _DATA_4794_OvertakeLo2
 	ld (_RAM_C110_Voices.5.dataPtr), hl
 	jr _LABEL_410A_SoundFunctionEnd
 
-_LABEL_40B0_SoundFunction:	
-	ld bc, $0102
-	call _LABEL_40F5_
-	ld hl, _DATA_47B5_
-	ld (_RAM_C1B3_), hl
-	ld hl, _DATA_47CA_
-	ld (_RAM_C1D3_), hl
-	ld hl, $C1B0
-	ld de, $C1D0
+_LABEL_40B0_SoundFunction_Bump:	
+	ld bc, $0102 ; If flags & 2, flags |= 1, else return
+	call _LABEL_40F5_CheckFlagsMask
+	ld hl, _DATA_47B5_Bump1
+	ld (_RAM_C110_Voices.6.dataPtr), hl ; _RAM_C1B3_
+	ld hl, _DATA_47CA_Bump2
+	ld (_RAM_C110_Voices.6.dataPtr), hl ; _RAM_C1D3_
+	ld hl, _RAM_C110_Voices.6 ; $C1B0
+	ld de, _RAM_C110_Voices.7 ; $C1D0
 	jr _LABEL_4103_SetSFXVoicePointers
 
-_LABEL_40CA_:	
-	ld bc, $0102
-	call _LABEL_40F5_
-	ld hl, $47E2
-	ld (_RAM_C1F3_), hl
-	ld hl, $47F5
-	ld (_RAM_C213_), hl
-	ld hl, $C1F0
-	ld de, $C210
+_LABEL_40CA_SoundFunction_Skid:	
+	ld bc, $0102 ; If flags & 2, flags |= 1, else return
+	call _LABEL_40F5_CheckFlagsMask
+  ; These are already set?
+	ld hl, _DATA_47E2_Skid1
+	ld (_RAM_C110_Voices.8.dataPtr), hl ; _RAM_C1F3_
+	ld hl, _DATA_47F5_Skid2
+	ld (_RAM_C110_Voices.9.dataPtr), hl ; _RAM_C213_
+	ld hl, _RAM_C110_Voices.8 ; $C1F0
+	ld de, _RAM_C110_Voices.9 ; $C210
 	jr _LABEL_4103_SetSFXVoicePointers
 
-_LABEL_40E4_:	
+_LABEL_40E4_SoundFunction_GoSign:
 	ld bc, $0200
-	call _LABEL_40F5_
-	ld hl, $480C
-	ld (_RAM_C233_), hl
-	ld hl, $C230
+	call _LABEL_40F5_CheckFlagsMask
+	ld hl, _DATA_480C_GoSign
+	ld (_RAM_C110_Voices.10.dataPtr), hl ; _RAM_C233_
+	ld hl, _RAM_C110_Voices.10 ; $c230
 	jr ++
 
-_LABEL_40F5_:
+_LABEL_40F5_CheckFlagsMask:
 	ld a, (_RAM_C107_FlagsMask)
 	and c
 	jr z, +
@@ -5637,6 +5653,7 @@ _LABEL_40F5_:
 
 _LABEL_4103_SetSFXVoicePointers:
 	ld (_RAM_C10A_VoicePointer2), de
+++:
 	ld (_RAM_C108_VoicePointer1), hl
 _LABEL_410A_SoundFunctionEnd:
   ; Clear pointer as we are done
@@ -5644,7 +5661,7 @@ _LABEL_410A_SoundFunctionEnd:
 	ld (_RAM_C101_SoundFunctionPointer), hl
 	ret
 
-_LABEL_4111_SoundFunction:
+_LABEL_4111_SoundFunction_Engine:
 	call _LABEL_461C_ClearSound
 	ld a, $E7
 	out (Port_PSG), a
@@ -5674,18 +5691,19 @@ _LABEL_413C_UpdateVoice:
 	ld e, (ix+Voice.dataPtr+0)
 	ld d, (ix+Voice.dataPtr+1)
 _LABEL_414F_GetNextSoundByte2:
-	ld a, (de)
+	ld a, (de)  ; consume a byte of sound data
 	inc de
 	cp $E0
-	jp nc, _JumpToSoundRoutine
-  ; Emit data as raw sound tone values
+	jp nc, _JumpToSoundRoutine ;  if read byte >= $e0: it is a sound routine, so go execute it
+  ; Emit data as raw sound tone values, no note lookup!
 	ld (ix+Voice.PSGTone+1), a
 	ld a, (de)
 	inc de
 	ld (ix+Voice.PSGTone+0), a
-  ; Check for 
+  ; Check for vibrato
 	bit 5, (ix+Voice.flags)
 	jr z, +
+_readVibrato:
 	ld a, (de)
 	inc de
 	ld (ix+Voice.vibratoAdjustment), a
@@ -6561,19 +6579,19 @@ _DATA_4640_ToneTable:
 
 ; Data from 46CB to 4727 (93 bytes)
 _DATA_46CB_Low10VoiceInitialisationData:
-;               flags       b2,     dataPtr,    toneOffset, 
-;                ||  CommandHighBits,||||||   b4,  ||   b6, envelope
-;                ||  ||||   ||  ,,,,,||||||   ||   ||   ||   ||
-  ChannelHeader $08, PSG0, $01, _data_4725_, $00, $00, $00, $0A
-  ChannelHeader $08, PSG1, $01, _data_4726_, $00, $00, $00, $08
-  ChannelHeader $08, PSG3, $01, _data_4727_, $00, $00, $00, $09
-  ChannelHeader $08, PSG0, $01, _DATA_4728_, $00, $00, $00, $0F
-  ChannelHeader $08, PSG1, $01, _DATA_4770_, $00, $00, $00, $0E
-  ChannelHeader $08, PSG0, $01, _DATA_47B5_, $00, $00, $00, $0D
-  ChannelHeader $08, PSG1, $01, _DATA_47CA_, $00, $00, $00, $0C
-  ChannelHeader $08, PSG0, $01, _DATA_47E2_, $00, $00, $00, $0C
-  ChannelHeader $08, PSG1, $01, _DATA_47F5_, $00, $00, $00, $0A
-  ChannelHeader $08, PSG0, $01, _DATA_480C_, $00, $00, $00, $0F
+;               flags       b2,     dataPtr,               toneOffset, 
+;                ||  CommandHighBits,||||||              b4,  ||   b6, envelope
+;                ||  ||||   ||  ,,,,,||||||              ||   ||   ||   ||
+  ChannelHeader $08, PSG0, $01, _data_4725_,            $00, $00, $00, $0A ; c110 1
+  ChannelHeader $08, PSG1, $01, _data_4726_,            $00, $00, $00, $08 ; c130 2
+  ChannelHeader $08, PSG3, $01, _data_4727_,            $00, $00, $00, $09 ; c150 3
+  ChannelHeader $08, PSG0, $01, _DATA_4728_OvertakeHi1, $00, $00, $00, $0F ; c170 4
+  ChannelHeader $08, PSG1, $01, _DATA_4770_OvertakeHi2, $00, $00, $00, $0E ; c190 5
+  ChannelHeader $08, PSG0, $01, _DATA_47B5_Bump1,       $00, $00, $00, $0D ; c1b0 6
+  ChannelHeader $08, PSG1, $01, _DATA_47CA_Bump2,       $00, $00, $00, $0C ; c1d0 7
+  ChannelHeader $08, PSG0, $01, _DATA_47E2_Skid1,       $00, $00, $00, $0C ; c1f0 8
+  ChannelHeader $08, PSG1, $01, _DATA_47F5_Skid2,       $00, $00, $00, $0A ; c210 9
+  ChannelHeader $08, PSG0, $01, _DATA_480C_GoSign,            $00, $00, $00, $0F ; c230 10
 ; Flags $08 = bit 3 -> no effect?
 ; b2, b4, b6 are all unused too...
 
@@ -6585,7 +6603,7 @@ _data_4727_:
 .db $EE
 
 ; Data from 4728 to 474E (39 bytes)
-_DATA_4728_:
+_DATA_4728_OvertakeHi1:
   SoundVibratoOff
   SoundVolume(4)
 .db 0, 0, 3, 1, 🎵C♯5, 2
@@ -6603,10 +6621,10 @@ _DATA_4728_:
 ; data ends at $474e
 
 ; Data from 474F to 481C (206 bytes)
-_DATA_474F_:
+_DATA_474F_OvertakeLo1:
   SoundVibratoOn
   SoundVolume(10)
-.db 1, 🎵C♯4, $fb, 8
+.db 1, 🎵C♯4, -5, 8
   SoundVibratoOff
 .db 1, 🎵F7, 8
   SoundVolume(8)
@@ -6620,7 +6638,7 @@ _DATA_474F_:
   SoundEndMask($02)
 ; data ends at $476f
 
-_DATA_4770_:
+_DATA_4770_OvertakeHi2:
   SoundVibratoOff
   SoundVolume(4)
 .db 1, 🎵E4, 4
@@ -6637,10 +6655,10 @@ _DATA_4770_:
 -:SoundJump(-)
 ; data ends at $4793
 
-_DATA_4794:
+_DATA_4794_OvertakeLo2:
   SoundVibratoOn
   SoundVolume(10)
-.db 1, 🎵G♯5, $fc, 8
+.db 1, 🎵G♯5, -4, 8
   SoundVibratoOff
 .db 1, $c8, 8
   SoundVolume(7)
@@ -6654,25 +6672,25 @@ _DATA_4794:
   SoundEndMask($02)
 ; data ends at $47b4
 
-_DATA_47B5_:
+_DATA_47B5_Bump1:
   SoundVibratoOff
 .db 3, 96, 1, 1, 80, 1, 1, 64, 1, 0, 🎵E5, 1, 3, $f0, 1, 0, 0, 1
   SoundEndMask($02)
 ; data ends at $47c9
 
-_DATA_47CA_:
+_DATA_47CA_Bump2:
   SoundVibratoOff
 .db 0, 0, 1, 3, 98, 1, 1, 82, 1, 1, 67, 1, 0, 🎵E5, 1, 3, $f3, 1, 0, 0, 1
   SoundEndMask($02)
 ; data ends at $47e1
 
-_DATA_47E2_:
+_DATA_47E2_Skid1:
   SoundVibratoOn
 .db 0, 🎵hi1, 12, 4, 0, 🎵C♯8, 15, 3, 0, 🎵C8, 12, 4, 0, 🎵F7, 15, 3
   SoundEndMask($02)
 ; data ends at $47f4
 
-_DATA_47F5_:
+_DATA_47F5_Skid2:
   SoundVibratoOff
 .db 0, 0, 1
   SoundVibratoOn
@@ -6680,7 +6698,7 @@ _DATA_47F5_:
   SoundEndMask($02)
 ; data ends at $480b
 
-_DATA_480C_:
+_DATA_480C_GoSign:
   SoundVibratoOff
 .db 0, 48, 2
   SoundVolume(13)
@@ -6927,8 +6945,8 @@ MusicData_48c6_Track86ch1:
   SoundLoop(0, 19, -)
 .db 🎵rest, 37
   SoundEnvelope(1)
-  SoundVibratoOnSoundVibratoOn
-.db 🎵A6, $ff, 1
+  SoundVibratoOn
+.db 🎵A6, -1, 1
   SoundVibratoOff
 .db 47
   SoundEndMask($00)
@@ -7318,7 +7336,7 @@ _LABEL_4D51_:
 	ld a, (ix+0)
 	cp $05
 	jr nc, ++
-	ld a, (_RAM_C007_)
+	ld a, (_RAM_C007_StageNumber)
 	add a, a
 	bit 0, (ix+0)
 	jr z, +
@@ -7375,7 +7393,7 @@ _LABEL_4D51_:
 	ld a, c
 	jr nz, _LABEL_4E20_
 	ld (ix+16), a
-	ld a, (_RAM_C007_)
+	ld a, (_RAM_C007_StageNumber)
 	inc a
 	cp $05
 	jr c, +
@@ -7387,16 +7405,16 @@ _LABEL_4D51_:
 
 +:
 	ld b, a
-	ld a, (_RAM_C00D_)
+	ld a, (_RAM_C00D_TimeLeft)
 	ld hl, _RAM_C074_
 	add a, (hl)
-	cp $64
+	cp 100 ; $64
 	jr c, +
-	ld a, $63
+	ld a, 99 ; $63
 +:
-	ld (_RAM_C00D_), a
+	ld (_RAM_C00D_TimeLeft), a
 	ld a, $01
-	ld (_RAM_C00C_), a
+	ld (_RAM_C00C_TimeLeftFrameCounter), a
 	ld hl, $0004
 	ld (_RAM_C060_), hl
 	ld a, (_RAM_C011_)
@@ -7408,7 +7426,7 @@ _LABEL_4D51_:
 	ld (_RAM_C079_), a
 	ld a, b
 ++:
-	ld (_RAM_C007_), a
+	ld (_RAM_C007_StageNumber), a
 	ld (_RAM_C04B_), a
 	xor a
 	ld (_RAM_C2F2_), a
@@ -7511,7 +7529,7 @@ _LABEL_4EBF_:
 	jr nz, +
 	ld (ix+10), $61
 	ld (ix+16), $00
-	ld a, $8B
+	ld a, $8B ; explosion
 	ld (_RAM_C100_SoundTrigger), a
 +:
 	ld (ix+1), $80
