@@ -154,6 +154,8 @@ _RAM_C10A_VoicePointer2 dw
 .STRUCT Voice
 flags               db  ; +0
 ; Bit 0 set -> voice is active
+; Bit 2 set -> voice is muted (but still output to PSG)
+; Bit 4 set -> data is instead a new song trigger? Not set in header
 ; Bit 5 set -> do vibrato; notes are followed by vibrato value
 CommandHighBits     db  ; +1 High 3 bits of a channel write, i.e. n << 6 | 1 << 7
 b2 db ; unused
@@ -5558,9 +5560,9 @@ _Sound81:
 	call _CallSoundFunctionPointerIfNotZero
 	call _LABEL_4239_UpdateEngineSounds
 	ld ix, (_RAM_C108_VoicePointer1)
-	call _LABEL_413C_
+	call _LABEL_413C_UpdateVoice
 	ld ix, (_RAM_C10A_VoicePointer2)
-	call _LABEL_413C_
+	call _LABEL_413C_UpdateVoice
 	ld ix, _RAM_C110_Voices.3
 	call _LABEL_41D1_
 	ret
@@ -5662,23 +5664,26 @@ _LABEL_4131_InitialiseLow10VoiceData:
 	ld b, $0A ; 10 channels
 	jp _LABEL_444B_LoadVoiceData
 
-_LABEL_413C_:
+_LABEL_413C_UpdateVoice:
 	ld a, (ix+Voice.durCounter)
 	inc a
 	ld (ix+Voice.durCounter), a
 	sub (ix+Voice.duration)
 	jp nz, _LABEL_41D1_
+  ; Duration expired, reset it
 	ld e, (ix+Voice.dataPtr+0)
 	ld d, (ix+Voice.dataPtr+1)
-_LABEL_414F_:
+_LABEL_414F_GetNextSoundByte2:
 	ld a, (de)
 	inc de
 	cp $E0
-	jp nc, ++
+	jp nc, _JumpToSoundRoutine
+  ; Emit data as raw sound tone values
 	ld (ix+Voice.PSGTone+1), a
 	ld a, (de)
 	inc de
 	ld (ix+Voice.PSGTone+0), a
+  ; Check for 
 	bit 5, (ix+Voice.flags)
 	jr z, +
 	ld a, (de)
@@ -5694,7 +5699,7 @@ _LABEL_414F_:
 	ld (ix+Voice.durCounter), a
 	jp _LABEL_41D1_
 
-++:
+_JumpToSoundRoutine:
 	cp $E0
 	jr z, +
 	cp $E1
@@ -5712,17 +5717,17 @@ _LABEL_414F_:
 	ld a, (de)
 	ld (ix+Voice.volume), a
 	inc de
-	jp _LABEL_414F_
+	jp _LABEL_414F_GetNextSoundByte2
 
 ++:
 ; E8 = enable vibrato
 	set 5, (ix+Voice.flags)
-	jp _LABEL_414F_
+	jp _LABEL_414F_GetNextSoundByte2
 
 +++:
 ; E9 = disable vibrato
 	res 5, (ix+Voice.flags)
-	jp _LABEL_414F_
+	jp _LABEL_414F_GetNextSoundByte2
 
 ++++:
 ; E5 xx xx = jump to xx
@@ -5730,7 +5735,7 @@ _LABEL_414F_:
 	ld e, (hl)
 	inc hl
 	ld d, (hl)
-	jp _LABEL_414F_
+	jp _LABEL_414F_GetNextSoundByte2
 
 +++++:
 ; E1 x = set flags mask x
@@ -6569,9 +6574,11 @@ _DATA_46CB_Low10VoiceInitialisationData:
   ChannelHeader $08, PSG0, $01, _DATA_47E2_, $00, $00, $00, $0C
   ChannelHeader $08, PSG1, $01, _DATA_47F5_, $00, $00, $00, $0A
   ChannelHeader $08, PSG0, $01, _DATA_480C_, $00, $00, $00, $0F
+; Flags $08 = bit 3 -> no effect?
+; b2, b4, b6 are all unused too...
 
 _data_4725_:
-.db $EE
+.db $EE ; No effect
 _data_4726_:
 .db $EE
 _data_4727_:

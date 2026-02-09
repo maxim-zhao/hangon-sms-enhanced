@@ -6,36 +6,78 @@
 .db b4, toneOffset, b6, envelope
 .endm
 
-; Macros for the in-track commands. Not all are used.
+; Macros for the in-track commands
+
+; Set the channel volume
 .macro SoundVolume args level
 .db $E0, level
 .endm
 
+; End the track. Not sure what the mask values mean.
 .macro SoundEndMask args mask
 .db $E1, mask
 .endm
 
+; PSG3 will now play 1/16 bass driven by PSG2
+.macro SoundEnablePSG2PeriodicNoise
+.db $E2
+.endm
+
+; Set the volume envelope for the channel
 .macro SoundEnvelope args index
 .db $E3, index
 .endm
 
+; PSG3 will now play noise driven by PSG2
+.macro SoundEnablePSG2PeriodicNoise
+.db $E4
+.endm
+
+; Do a jump, useful for looping tracks
+.macro SoundJump args offset
+.db E5
+.dw offset
+.endm
+
+; Play a sub-track that is shared in multiple places.
+; The sub-track must end with SoundReturn.
+; Can be nested, but not too deep!
 .macro SoundCall args offset
 .db $E6
 .dw offset
 .endm
 
+; End of a called sub-track
 .macro SoundReturn
 .db $E7
 .endm
 
+; Enable vibrato
+.macro SoundVibratoOn
+.db $E8
+.endm
+
+; Disable vibrato
+.macro SoundVibratoOff
+.db $E9
+.endm
+
+; Loop a fixed number of times.
+; Pick a slot not already in use for looping, start at 0
 .macro SoundLoop args slot, count, address
 ; EA xx yy zzzz: call zzzz every y'th time, using slot x to count
 .db $ea, slot, count
 .dw address
 .endm
 
-; Definitions for the channel high three bits
+; Change track transposition. This adds on to the current transposition.
+.macro SoundTranspose args semitones
+.db $eb, semitones
+.endm
 
+; No macros for ec, ed as I don't know how they work...
+
+; Definitions for the channel high three bits
 .define PSG0 %10000000 ; $80
 .define PSG1 %10100000 ; $a0
 .define PSG2 %11000000 ; $c0
