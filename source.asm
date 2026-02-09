@@ -162,3 +162,5 @@ TitleScreenLogoTiles: .incbin "TitleScreenLogoTiles.pscompr"
 
 .include "MusicDefinitions.asm"
 .include "TitleScreenMusic.asm"
+
+  PatchW $045d 1000 ; Title screen timeout, original is 440 frames

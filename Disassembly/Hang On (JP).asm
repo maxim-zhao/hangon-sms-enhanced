@@ -5799,9 +5799,9 @@ _applyVibrato:
 	ld l, a
 ++:
 	ld a, (ix+Voice.CommandHighBits)
-	cp $E0 ; channel 3
+	cp PSG3 ; channel 3
 	jr nz, +
-	ld a, $C0 ; channel 3 tone -> channel 2
+	ld a, PSG2 ; channel 3 tone -> channel 2, assuming we are in periodic/white tone2 mode
 +:
 	ld c, a
 	ld a, e
@@ -5983,8 +5983,8 @@ _DATA_43E1_MusicDataLookup:
 .dw _DATA_4977_Track89 ; $89 = game over
 .dw _DATA_4AA8_Track8a ; $8a = easter egg Hang On theme
 .dw _DATA_4C6D_Track8b ; $8b = explosion
-.dw _DATA_4C99_ ; $8c
-.dw _DATA_4CA9_ ; $8d
+.dw _DATA_4C99_Track8c ; $8c = ?
+.dw _DATA_4CA9_Track8d ; $8d = ?
 .dw _LABEL_4463_NoSongDataToLoad ; $8e
 .dw _DATA_4CB8_Music_TitleScreen ; $8f = title screen music
 
@@ -7205,7 +7205,7 @@ MusicData_4c8b_Track8bCh3:
   SoundEndMask($01)
 
 
-; Unused SFX at 4c99..4ca8
+_DATA_4C99_Track8c:
 .db 1 ; channels
   ChannelHeader $A0, PSG3, $01, MusicData_4ca3, +0, $00, 7, 15
 
@@ -7213,10 +7213,9 @@ MusicData_4ca3:
   SoundWhiteTone2
 .db 🎵A6, $fd, 12
   SoundEndMask($00)
-; data ends at $4ca8
 
 
-; Unused SFX at 4ca9..4cb8
+_DATA_4CA9_Track8d:
 .db 1 ; channels
   ChannelHeader $80, PSG3, $01, MusicData_4cb3, +0, $00, 4, 15
 
