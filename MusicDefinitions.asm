@@ -19,7 +19,7 @@
 .endm
 
 ; PSG3 will now play 1/16 bass driven by PSG2
-.macro SoundEnablePSG2PeriodicNoise
+.macro SoundPeriodicTone2
 .db $E2
 .endm
 
@@ -29,7 +29,7 @@
 .endm
 
 ; PSG3 will now play noise driven by PSG2
-.macro SoundEnablePSG2PeriodicNoise
+.macro SoundWhiteTone2
 .db $E4
 .endm
 
