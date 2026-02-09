@@ -4,7 +4,7 @@
 ; Add new data...
 .section "Title screen music header" free
 TitleScreenMusic:
-.db 3 ; channels                     transpose -vv      env dur
+.db 3 ; channels                     transpose -vv      env vol
   ChannelHeader $80, PSG0, $01, TitleScreenCh0, 0, $00, 1, 12
   ChannelHeader $80, PSG1, $01, TitleScreenCh1, 0, $00, 1, 11
   ChannelHeader $80, PSG2, $01, TitleScreenCh2, 0, $00, 1, 12

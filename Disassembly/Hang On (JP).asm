@@ -5759,7 +5759,7 @@ _JumpToSoundRoutine:
 ; E1 x = set flags mask x and end?
 	call _LABEL_4612_Mute
 	ld a, (de)
-	ld hl, _DATA_460E_
+	ld hl, _DATA_460E_FlagsMaskTable
 	ld c, a
 	ld b, $00
 	add hl, bc
@@ -5772,7 +5772,7 @@ _JumpToSoundRoutine:
 	ld (_RAM_C108_VoicePointer1), hl
 	ld hl, _RAM_C110_Voices.2
 	ld (_RAM_C10A_VoicePointer2), hl
-_LABEL_41D1_:
+_LABEL_41D1_: ; shared between SFX and music from here on
 	ld e, (ix+Voice.PSGTone)
 	ld d, (ix+Voice.PSGTone+1)
 	ld a, e
@@ -6379,7 +6379,7 @@ _LABEL_45F4_SoundRoutineE1:
 ; E1 xx: clear bits in _RAM_C107_FlagsMask according to X, and end channel/track?
 	call _LABEL_4612_Mute
 	ld a, (de)
-	ld hl, _DATA_460E_
+	ld hl, _DATA_460E_FlagsMaskTable
 	ld c, a
 	ld b, $00
 	add hl, bc
@@ -6393,7 +6393,7 @@ _LABEL_45F4_SoundRoutineE1:
 	ret
 
 ; Data from 460E to 4611 (4 bytes)
-_DATA_460E_:
+_DATA_460E_FlagsMaskTable:
 ; %11111111 = no effect
 ; %00000000 = clear all
 ; %11111110 = clear 0
@@ -6579,8 +6579,8 @@ _DATA_4640_ToneTable:
 
 ; Data from 46CB to 4727 (93 bytes)
 _DATA_46CB_Low10VoiceInitialisationData:
-;               flags       b2,     dataPtr,               toneOffset, 
-;                ||  CommandHighBits,||||||              b4,  ||   b6, envelope
+;               flags       b2,     dataPtr                       envelope,
+;                ||  CommandHighBits,||||||      toneOffset,  b6,  ||  volume
 ;                ||  ||||   ||  ,,,,,||||||              ||   ||   ||   ||
   ChannelHeader $08, PSG0, $01, _data_4725_,            $00, $00, $00, $0A ; c110 1
   ChannelHeader $08, PSG1, $01, _data_4726_,            $00, $00, $00, $08 ; c130 2
@@ -6591,7 +6591,7 @@ _DATA_46CB_Low10VoiceInitialisationData:
   ChannelHeader $08, PSG1, $01, _DATA_47CA_Bump2,       $00, $00, $00, $0C ; c1d0 7
   ChannelHeader $08, PSG0, $01, _DATA_47E2_Skid1,       $00, $00, $00, $0C ; c1f0 8
   ChannelHeader $08, PSG1, $01, _DATA_47F5_Skid2,       $00, $00, $00, $0A ; c210 9
-  ChannelHeader $08, PSG0, $01, _DATA_480C_GoSign,            $00, $00, $00, $0F ; c230 10
+  ChannelHeader $08, PSG0, $01, _DATA_480C_GoSign,      $00, $00, $00, $0F ; c230 10
 ; Flags $08 = bit 3 -> no effect?
 ; b2, b4, b6 are all unused too...
 
