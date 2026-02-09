@@ -66,10 +66,10 @@ def dump_sequence(f, strings, doneDataOffsets, pendingDataOffsets):
             done = True
         elif b == 0xE8:
             flush(pendingDB, strings)
-            strings.append("  SoundVibratoOn")
+            strings.append("  SoundPitchBendOn")
         elif b == 0xE9:
             flush(pendingDB, strings)
-            strings.append("  SoundVibratoOff")
+            strings.append("  SoundPitchBendOff")
         elif b == 0xEA:
             flush(pendingDB, strings)
             data = struct.unpack("BBH", f.read(4))

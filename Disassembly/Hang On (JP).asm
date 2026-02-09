@@ -155,7 +155,7 @@ flags               db  ; +0
 ; Bit 0 set -> voice is active
 ; Bit 2 set -> voice is muted (but still output to PSG)
 ; Bit 4 set -> data is instead a new song trigger? Not set in header
-; Bit 5 set -> do vibrato; notes are followed by vibrato value
+; Bit 5 set -> do pitch bends; notes are followed by bend value
 CommandHighBits     db  ; +1 High 3 bits of a channel write, i.e. n << 6 | 1 << 7
 b2 db ; unused
 dataPtr             dw  ; +3-4 Pointer to data
@@ -170,7 +170,7 @@ b12 db ; unused
 envCounter          db  ; +13 ; index into current envelope
 b14 db ; unused
 PSGTone             dw  ; +15-16
-vibratoAdjustment   db  ; +17
+pitchBend           db  ; +17
 counterSlots        dsb 15 ; +18 Slots for counters for $EA
 .ENDST
 
@@ -5700,13 +5700,13 @@ _LABEL_414F_GetNextSoundByte2:
 	ld a, (de)
 	inc de
 	ld (ix+Voice.PSGTone+0), a
-  ; Check for vibrato
+  ; Check for pitch bend
 	bit 5, (ix+Voice.flags)
 	jr z, +
-_readVibrato:
+_readPitchBend:
 	ld a, (de)
 	inc de
-	ld (ix+Voice.vibratoAdjustment), a
+	ld (ix+Voice.pitchBend), a
 +:
 	ld a, (de)
 	inc de
@@ -5738,12 +5738,12 @@ _JumpToSoundRoutine:
 	jp _LABEL_414F_GetNextSoundByte2
 
 ++:
-; E8 = enable vibrato
+; E8 = enable pitch bend
 	set 5, (ix+Voice.flags)
 	jp _LABEL_414F_GetNextSoundByte2
 
 +++:
-; E9 = disable vibrato
+; E9 = disable pitch bend
 	res 5, (ix+Voice.flags)
 	jp _LABEL_414F_GetNextSoundByte2
 
@@ -5756,7 +5756,7 @@ _JumpToSoundRoutine:
 	jp _LABEL_414F_GetNextSoundByte2
 
 +++++:
-; E1 x = set flags mask x
+; E1 x = set flags mask x and end?
 	call _LABEL_4612_Mute
 	ld a, (de)
 	ld hl, _DATA_460E_
@@ -5778,16 +5778,16 @@ _LABEL_41D1_:
 	ld a, e
 	or d
 	jr nz, +
-	ld l, $0F ; if base tone = 0 (i.e. sound data byte was $80), silence the corresponding PSG channel
+	ld l, $0F ; if tone = 0, silence the volume
 	jp _LABEL_4230_SetAttenuationToL
 
 +:
 	bit 5, (ix+Voice.flags)
 	jr z, +++
-_applyVibrato:
-  ; Apply vibrato
+_applyPitchBend:
+  ; Apply pitch bend
 	ld a, e
-	ld c, (ix+Voice.vibratoAdjustment)
+	ld c, (ix+Voice.pitchBend)
 	sub c ; Subtract it
 	bit 7, c ; Was it a negative number?
 	jr z, +
@@ -6187,10 +6187,10 @@ ProcessToneIndex:
 	ld (ix+Voice.PSGTone+1), a
 	bit 5, (ix+Voice.flags)
 	jr z, _bit5Zero
-_readVibrato:
-	ld a, (de)  ; Next byte is a vibrato value, if enabled
+_readPitchBend:
+	ld a, (de)  ; Next byte is a bend value, if enabled
 	inc de
-	ld (ix+Voice.vibratoAdjustment), a
+	ld (ix+Voice.pitchBend), a
 ---:
 	ld a, (de)
 --:
@@ -6364,13 +6364,13 @@ _LABEL_45D0_SoundRoutineEA:
 	ret
 
 _LABEL_45E8_SoundRoutineE8:
-; E8: set vibrato flag
+; E8: set pitch bend flag
 	set 5, (ix+Voice.flags)
 	dec de
 	ret
 
 _LABEL_45EE_SoundRoutineE9:
-; E9: clear vibrato flag
+; E9: clear pitch bend flag
 	res 5, (ix+Voice.flags)
 	dec de
 	ret
@@ -6595,8 +6595,18 @@ _DATA_46CB_Low10VoiceInitialisationData:
 ; Flags $08 = bit 3 -> no effect?
 ; b2, b4, b6 are all unused too...
 
+; In SFX, data is a mix of commands ($E0+) and 
+; PSG raw tone values (big-endian), followed by durations
+.macro SFX args tone, duration
+  .db >tone, <tone, duration
+.endm
+
+.macro SFXBend args tone, bend, duration
+  .db >tone, <tone, bend, duration
+.endm
+
 _data_4725_:
-.db $EE ; No effect
+.db $EE ; No effect?
 _data_4726_:
 .db $EE
 _data_4727_:
@@ -6604,107 +6614,127 @@ _data_4727_:
 
 ; Data from 4728 to 474E (39 bytes)
 _DATA_4728_OvertakeHi1:
-  SoundVibratoOff
+  SoundPitchBendOff
   SoundVolume(4)
-.db 0, 0, 3, 1, 🎵C♯5, 2
+  SFX($000, 3)
+  SFX($19d, 2) 
   SoundVolume(6)
-.db 1, 🎵C5, 4
+  SFX($19c, 4) 
   SoundVolume(9)
-.db 1, 🎵C5, 4
+  SFX($19c, 4) 
   SoundVolume(11)
-.db 1, 🎵C5, 4
-  SoundVibratoOn
-.db 1, 🎵D♯5, 1, 4
-  SoundVibratoOff
-.db 1, 🎵B4, 10, 1, 🎵C5, 10
+  SFX($19c, 4) 
+  SoundPitchBendOn
+  SFXbend($19f, +1, 4) 
+  SoundPitchBendOff
+  SFX($19b, 10) 
+  SFX($19c, 10) 
 -:SoundJump(-)
 ; data ends at $474e
 
 ; Data from 474F to 481C (206 bytes)
 _DATA_474F_OvertakeLo1:
-  SoundVibratoOn
+  SoundPitchBendOn
   SoundVolume(10)
-.db 1, 🎵C♯4, -5, 8
-  SoundVibratoOff
-.db 1, 🎵F7, 8
+  SFXBend($191, -5, 8)
+  SoundPitchBendOff
+  SFX($1b9, 8)
   SoundVolume(8)
-.db 1, 🎵F7, 8
+  SFX($1b9, 8)
   SoundVolume(6)
-.db 1, 🎵F7, 10
+  SFX($1b9, 10)
   SoundVolume(4)
-.db 1, 🎵F7, 12
+  SFX($1b9, 12)
   SoundVolume(2)
-.db 1, 🎵F7, 12
+  SFX($1b9, 12
   SoundEndMask($02)
 ; data ends at $476f
 
 _DATA_4770_OvertakeHi2:
-  SoundVibratoOff
+  SoundPitchBendOff
   SoundVolume(4)
-.db 1, 🎵E4, 4
+  SFX($194, 4)
   SoundVolume(6)
-.db 1, 🎵D♯4, 4
+  SFX($193, 4)
   SoundVolume(8)
-.db 1, 🎵D♯4, 4
+  SFX($193, 4)
   SoundVolume(9)
-.db 1, 🎵E4, 4
-  SoundVibratoOn
-.db 1, 🎵E4, 1, 2
-  SoundVibratoOff
-.db 1, 🎵D4, 8, 1, 🎵C♯4, 8
+  SFX($194, 4)
+  SoundPitchBendOn
+  SFXBend($194, +1, 2)
+  SoundPitchBendOff
+  SFX($192, 8)
+  SFX($191, 8)
 -:SoundJump(-)
 ; data ends at $4793
 
 _DATA_4794_OvertakeLo2:
-  SoundVibratoOn
+  SoundPitchBendOn
   SoundVolume(10)
-.db 1, 🎵G♯5, -4, 8
-  SoundVibratoOff
-.db 1, $c8, 8
+  SFXBend($1a4, -4, 8)
+  SoundPitchBendOff
+  SFX($1c8, 8)
   SoundVolume(7)
-.db 1, $c8, 8
+  SFX($1c8, 8)
   SoundVolume(5)
-.db 1, $c7, 10
+  SFX($1c8, 10)
   SoundVolume(3)
-.db 1, $c9, 12
+  SFX($1c9, 12)
   SoundVolume(2)
-.db 1, $c8, 12
+  SFX($1c8, 12)
   SoundEndMask($02)
 ; data ends at $47b4
 
 _DATA_47B5_Bump1:
-  SoundVibratoOff
-.db 3, 96, 1, 1, 80, 1, 1, 64, 1, 0, 🎵E5, 1, 3, $f0, 1, 0, 0, 1
+  SoundPitchBendOff
+  SFX($360, 1)
+  SFX($150, 1)
+  SFX($140, 1)
+  SFX($0a0, 1)
+  SFX($3f0, 1)
+  SFX($000, 1)
   SoundEndMask($02)
 ; data ends at $47c9
 
 _DATA_47CA_Bump2:
-  SoundVibratoOff
-.db 0, 0, 1, 3, 98, 1, 1, 82, 1, 1, 67, 1, 0, 🎵E5, 1, 3, $f3, 1, 0, 0, 1
+  SoundPitchBendOff
+  SFX($000, 1)
+  SFX($362, 1)
+  SFX($152, 1)
+  SFX($143, 1)
+  SFX($0a0, 1)
+  SFX($3f3, 1)
+  SFX($000, 1)
   SoundEndMask($02)
 ; data ends at $47e1
 
 _DATA_47E2_Skid1:
-  SoundVibratoOn
-.db 0, 🎵hi1, 12, 4, 0, 🎵C♯8, 15, 3, 0, 🎵C8, 12, 4, 0, 🎵F7, 15, 3
+  SoundPitchBendOn
+  SFXBend($0c2, +12, 4)
+  SFXBend($0c1, +15, 3)
+  SFXBend($0c0, +12, 4)
+  SFXBend($0b9, +15, 3)
   SoundEndMask($02)
 ; data ends at $47f4
 
 _DATA_47F5_Skid2:
-  SoundVibratoOff
-.db 0, 0, 1
-  SoundVibratoOn
-.db 0, $c5, 12, 4, 0, 🎵hi2, 15, 3, 0, 🎵C♯8, 12, 4, 0, 🎵B7, 15, 3
+  SoundPitchBendOff
+  SFX($000, 1)
+  SoundPitchBendOn
+  SFXBend($0c5, +12, 4)
+  SFXBend($0c3, +15, 3)
+  SFXBend($0c1, +12, 4)
+  SFXBend($0bf, +15, 3)
   SoundEndMask($02)
 ; data ends at $480b
 
 _DATA_480C_GoSign:
-  SoundVibratoOff
-.db 0, 48, 2
+  SoundPitchBendOff
+  SFX($030, 2)
   SoundVolume(13)
-.db 0, 48, 2
+  SFX($030, 2)
   SoundVolume(11)
-.db 0, 48, 3
+  SFX($030, 3)
   SoundEndMask($03)
 ; data ends at $481b
 
@@ -6899,11 +6929,11 @@ _DATA_488D_Envelope8:
 .db $E7
 .endm
 
-.macro SoundVibratoOn
+.macro SoundPitchBendOn
 .db $E8
 .endm
 
-.macro SoundVibratoOff
+.macro SoundPitchBendOff
 .db $E9
 .endm
 
@@ -6945,9 +6975,9 @@ MusicData_48c6_Track86ch1:
   SoundLoop(0, 19, -)
 .db 🎵rest, 37
   SoundEnvelope(1)
-  SoundVibratoOn
+  SoundPitchBendOn
 .db 🎵A6, -1, 1
-  SoundVibratoOff
+  SoundPitchBendOff
 .db 47
   SoundEndMask($00)
 
@@ -7209,7 +7239,7 @@ _DATA_4C6D_Track8b:
 
 MusicData_4c80_Track8bCh1:
 .db 🎵A♯2, $fc, 4, 🎵A2, 16, 31
-  SoundVibratoOff
+  SoundPitchBendOff
 .db 🎵A3, 50
   SoundEndMask($01)
 
@@ -7218,7 +7248,7 @@ MusicData_4c8b_Track8bCh3:
   SoundWhiteTone2
 .db 🎵A7, $fb, 4, 🎵F♯5, 3, 31
   SoundEnvelope(1)
-  SoundVibratoOff
+  SoundPitchBendOff
 .db 🎵A♯6, 50
   SoundEndMask($01)
 

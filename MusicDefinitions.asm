@@ -52,13 +52,13 @@
 .db $E7
 .endm
 
-; Enable vibrato
-.macro SoundVibratoOn
+; Enable pitch bend
+.macro SoundPitchBendOn
 .db $E8
 .endm
 
-; Disable vibrato
-.macro SoundVibratoOff
+; Disable pitch bend
+.macro SoundPitchBendOff
 .db $E9
 .endm
 
@@ -108,32 +108,32 @@
   🎵E4 db
   🎵F4 db
   🎵F♯4 db
-  🎵G4 db  ; $98
-  🎵G♯4 db ; $99
+  🎵G4 db  ; $97
+  🎵G♯4 db ; $98
   🎵A4 db
   🎵A♯4 db
-  🎵B4 db  ; $9c
+  🎵B4 db  ; $9b
   🎵C5 db
   🎵C♯5 db
   🎵D5 db
-  🎵D♯5 db ; $a0
-  🎵E5 db  ; $a1
-  🎵F5 db  ; $a2
+  🎵D♯5 db ; $9f
+  🎵E5 db  ; $a0
+  🎵F5 db  ; $a1
   🎵F♯5 db
   🎵G5 db
-  🎵G♯5 db ;  $a5
+  🎵G♯5 db ;  $a4
   🎵A5 db
-  🎵A♯5 db ; $a7
-  🎵B5 db  ; $a8
+  🎵A♯5 db ; $a6
+  🎵B5 db  ; $a7
   🎵C6 db
-  🎵C♯6 db ; $aa
+  🎵C♯6 db ; $a9
   🎵D6 db
-  🎵D♯6 db ; $ac
+  🎵D♯6 db ; $ab
   🎵E6 db
   🎵F6 db
   🎵F♯6 db
-  🎵G6 db
-  🎵G♯6 db
+  🎵G6 db  ; $af
+  🎵G♯6 db ; $b0
   🎵A6 db
   🎵A♯6 db
   🎵B6 db
@@ -148,10 +148,10 @@
   🎵G♯7 db
   🎵A7 db
   🎵A♯7 db
-  🎵B7 db
-  🎵C8 db
+  🎵B7 db ; $bf
+  🎵C8 db ; $c0
   🎵C♯8 db
   🎵hi1 db ; Not notes
   🎵hi2 db
-  🎵hi3 db
+  🎵hi3 db ; $c4
 .ende
