@@ -6449,7 +6449,7 @@ _LABEL_4637_MuteTone3AndNoise:
   🎵G♯5 db ;  $a5
   🎵A5 db
   🎵A♯5 db ; $a7
-  🎵B4 db  ; $a8
+  🎵B5 db  ; $a8
   🎵C6 db
   🎵C♯6 db ; $aa
   🎵D6 db
@@ -6461,7 +6461,7 @@ _LABEL_4637_MuteTone3AndNoise:
   🎵G♯6 db
   🎵A6 db
   🎵A♯6 db
-  🎵B5 db
+  🎵B6 db
   🎵C7 db
   🎵C♯7 db
   🎵D7 db
@@ -6473,13 +6473,13 @@ _LABEL_4637_MuteTone3AndNoise:
   🎵G♯7 db
   🎵A7 db
   🎵A♯7 db
-  🎵B6 db
+  🎵B7 db
   🎵C8 db
   🎵C♯8 db
   🎵hi1 db ; Not notes
   🎵hi2 db
   🎵hi3 db
-.end
+.ende
 
 ; Data from 4640 to 46CA (139 bytes)
 _DATA_4640_ToneTable:
