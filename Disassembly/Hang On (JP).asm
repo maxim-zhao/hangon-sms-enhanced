@@ -47,7 +47,7 @@ _RAM_C01A_Buttons_PreviousFrame db
 
 .enum $C022 export
 _RAM_C022_ db
-_RAM_C023_ dw
+_RAM_C023_TitleScreenTimeout dw
 .ende
 
 .enum $C026 export
@@ -265,14 +265,10 @@ _RAM_C442_ db
 .ende
 
 .enum $C4C0 export
-_RAM_C4C0_ db
-_RAM_C4C1_HighScore_BCD db
-.ende
-
-.enum $C4C3 export
-_RAM_C4C3_ db
+_RAM_C4C0_Level db
+_RAM_C4C1_HighScore_BCD dsb 3
 _RAM_C4C4_DoNotUsePPI db
-_RAM_C4C5_ db
+_RAM_C4C5_TitleScreenShortLoopCounter db ; Used to do a faster title screen loop, but seems broken - always 0
 _RAM_C4C6_ db
 .ende
 
@@ -489,9 +485,9 @@ _LABEL_71_EntryPoint:
 	ld a, $FF
 	ld (_RAM_C015_HaveDoneColdStart), a
 	ld a, $00
-	ld (_RAM_C4C0_), a
+	ld (_RAM_C4C0_Level), a
 _LABEL_BE_:
-	call _LABEL_6CC_
+	call _LABEL_6CC_TurnScreenOff
 	call _LABEL_42_MutePSG
   ; Blank game RAM, saving the high score and this flag
 	ld a, (_RAM_C015_HaveDoneColdStart)
@@ -519,8 +515,8 @@ _LABEL_BE_:
 	call _LABEL_3A8_
 	call _LABEL_29A_
 	di
-	call _LABEL_6CC_
-	call _LABEL_67F_
+	call _LABEL_6CC_TurnScreenOff
+	call _LABEL_67F_BlankTilemap_Palette1
 	call _LABEL_9D5_
 	call _LABEL_3532_DrawSkyTilemap
 	xor a
@@ -539,7 +535,7 @@ _LABEL_10D_:
 	ld (_RAM_C011_), a
 	ld (_RAM_C2F2_), a
 	ld bc, $7680
-	call _LABEL_63F_WriteBCToVDP
+	call _LABEL_63F_SetVDPRegisterCToB
 	ld a, (_RAM_C000_GameState)
 	and $04
 	jr nz, +
@@ -612,9 +608,9 @@ _LABEL_1A0_VBlankHandler:
     neg
     ld b, a
     ld c, $88
-    call _LABEL_63F_WriteBCToVDP
+    call _LABEL_63F_SetVDPRegisterCToB
     ld bc, $2F8A ; Line interrupt at $2f, duplicated later?
-    call _LABEL_63F_WriteBCToVDP
+    call _LABEL_63F_SetVDPRegisterCToB
     ld a, (_RAM_C000_GameState)
     or a
     jp p, _LABEL_237_ ; Skip next section if high bit is set
@@ -669,8 +665,8 @@ _LABEL_237_:
     jr nz, +
     ld hl, $7C24
     rst $18	; VDPAddressToHL
-    ld a, (_RAM_C4C0_)
-    add a, $31
+    ld a, (_RAM_C4C0_Level)
+    add a, "1" ; $31
     out (Port_VDPData), a
 +:
     call _LABEL_790_
@@ -680,7 +676,7 @@ _LABEL_24E_:
     ld a, $01
     ld (_RAM_C002_VBlankComplete), a
     ld bc, $2F8A ; Set line interrupt counter to $2f
-    call _LABEL_63F_WriteBCToVDP
+    call _LABEL_63F_SetVDPRegisterCToB
     ld hl, _RAM_C073_VBlankCounter
     inc (hl)
 	pop hl
@@ -869,7 +865,7 @@ _LABEL_3A8_:
 	ld hl, _DATA_3DBA_TitleScreenPalette
 	ld b, $20
 	call WriteDataToVDP
-	call _LABEL_6B5_
+	call _LABEL_6B5_AllSpritesOffscreen
 	ld hl, $6C00
 	ld de, _DATA_7589_TitleScreenTiles
 	ld a, $00
@@ -884,11 +880,11 @@ _LABEL_3A8_:
 	ld a, (_RAM_C015_HaveDoneColdStart)
 	or a
 	jp p, +
-	ld a, (_RAM_C4C5_)
+	ld a, (_RAM_C4C5_TitleScreenShortLoopCounter)
 	or a
 	jr nz, +
 	ld (hl), $01
-	call _LABEL_69A_BlankTilemap
+	call _LABEL_69A_BlankTilemap_Palette2
 	ld hl, $7ACC
 	ld de, _DATA_5FD_Tilemap_MarkIIILogo
 	ld bc, $1302 ; 19x2
@@ -912,9 +908,9 @@ _LABEL_3A8_:
 	xor a
 	ld (hl), a
 	ld (_RAM_C015_HaveDoneColdStart), a
-	call _LABEL_6CC_
+	call _LABEL_6CC_TurnScreenOff
 	di
-	call _LABEL_69A_BlankTilemap
+	call _LABEL_69A_BlankTilemap_Palette2
 	ld hl, _DATA_4D8_TitleScreenText
 	ld b, $09
 -:
@@ -932,15 +928,17 @@ _LABEL_3A8_:
     call _LABEL_62F_DrawNullTerminatedTilemap
 	pop hl
 	djnz -
+  ; Logo...
 	ld hl, $78CA
 	ld de, _DATA_55D_Tilemap_HangOnLogo
 	ld bc, $1408 ; 20x8
 	call _LABEL_3708_EmitTilemapRectangle
+  ; High score...
 	ld hl, $7CA2
 	call VDPAddressToHL
 	ld hl, _RAM_C4C1_HighScore_BCD
 	call _LABEL_3615_DrawBCDNumber
-_LABEL_43C_:
+  
 	xor a
 	ld (_RAM_C051_), a
 	ld (_RAM_C05A_), a
@@ -953,34 +951,35 @@ _LABEL_43C_:
 	and $30
 	jr nz, -
 	ld de, $00B4
-	ld hl, _RAM_C4C5_
+	ld hl, _RAM_C4C5_TitleScreenShortLoopCounter
 	dec (hl)
 	jp p, +
 	ld (hl), $00
 	ld de, $01B8
-	ld a, $8F ; title screen
+	ld a, $8F ; title screen music
 	ld (_RAM_C100_SoundTrigger), a
 +:
-	ld (_RAM_C023_), de
+	ld (_RAM_C023_TitleScreenTimeout), de
 _LABEL_468_:
 	ld a, $1E
 	ld (_RAM_C022_), a
-	ld hl, (_RAM_C023_)
+	ld hl, (_RAM_C023_TitleScreenTimeout)
 	ld de, $00F0
 	or a
 	sbc hl, de
 	jr nc, _LABEL_47C_
-	ld (_RAM_C023_), de
+	ld (_RAM_C023_TitleScreenTimeout), de
 _LABEL_47C_:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
-	ld hl, _RAM_C4C0_
+	ld hl, _RAM_C4C0_Level
 	ld a, (_RAM_C001_Buttons)
 	cpl
 	and $33
 	jr nz, +
-	ld hl, (_RAM_C023_)
+  ; Holding buttons makes the title screen timeout stop...
+	ld hl, (_RAM_C023_TitleScreenTimeout)
 	dec hl
-	ld (_RAM_C023_), hl
+	ld (_RAM_C023_TitleScreenTimeout), hl
 	ld a, h
 	or l
 	jr nz, _LABEL_47C_
@@ -1098,14 +1097,14 @@ _LABEL_62F_DrawNullTerminatedTilemap:
 	out (Port_VDPData), a
 	jr -
 
-_LABEL_63F_WriteBCToVDP:
+_LABEL_63F_SetVDPRegisterCToB:
 	ld a, b
 	out (Port_VDPAddress), a
 	ld a, c
 	out (Port_VDPAddress), a
 	ret
 
-_LABEL_646_:
+_LABEL_646_WriteAToVDPAtHL:
 	push af
 	rst $18	; VDPAddressToHL
 	ex (sp), hl
@@ -1114,7 +1113,7 @@ _LABEL_646_:
 	out (Port_VDPData), a
 	ret
 
---:
+_ReadAFromVDPAtHL:
 	rst $18	; VDPAddressToHL
 	ex (sp), hl
 	ex (sp), hl
@@ -1150,82 +1149,85 @@ _LABEL_662_LdirFromVDP:
 	jr nz, -
 	ret
 
-_LABEL_66F_:
-	call --
+_LABEL_66F_LdirVRAMToVRAM:
+  ; Copy bc bytes from VRAM address HL to DE
+-:call _ReadAFromVDPAtHL
 	ex de, hl
-	call _LABEL_646_
+	call _LABEL_646_WriteAToVDPAtHL
 	ex de, hl
 	inc hl
 	inc de
 	dec bc
 	ld a, b
 	or c
-	jr nz, _LABEL_66F_
+	jr nz, -
 	ret
 
-_LABEL_67F_:
+_LABEL_67F_BlankTilemap_Palette1:
+	ld hl, $7800 ; Tilemap address
+	ld bc, $0300 ; Tilemap size
+	push de
+    rst $18	; VDPAddressToHL
+-:
+    ex (sp), hl
+    ex (sp), hl
+    ld a, $20 ; Blank
+    out (Port_VDPData), a
+    ex (sp), hl
+    ex (sp), hl
+    ld a, $01 ; High tiles
+    out (Port_VDPData), a
+    dec bc
+    ld a, b
+    or c
+    jr nz, -
+	pop de
+	ret
+
+_LABEL_69A_BlankTilemap_Palette2:
+  ; Same as above but the spritepalette bit is set
 	ld hl, $7800
 	ld bc, $0300
 	push de
-	rst $18	; VDPAddressToHL
+    rst $18	; VDPAddressToHL
 -:
-	ex (sp), hl
-	ex (sp), hl
-	ld a, $20
-	out (Port_VDPData), a
-	ex (sp), hl
-	ex (sp), hl
-	ld a, $01
-	out (Port_VDPData), a
-	dec bc
-	ld a, b
-	or c
-	jr nz, -
+    ex (sp), hl
+    ex (sp), hl
+    ld a, $20 ; Blank
+    out (Port_VDPData), a
+    ex (sp), hl
+    ex (sp), hl
+    ld a, $09 ; High tiles, sprite palette
+    out (Port_VDPData), a
+    dec bc
+    ld a, b
+    or c
+    jr nz, -
 	pop de
 	ret
 
-_LABEL_69A_BlankTilemap:
-	ld hl, $7800
-	ld bc, $0300
+_LABEL_6B5_AllSpritesOffscreen:
+	ld hl, $7F00 ; Sprite table  Ys
+	ld bc, $0040 ; Count
+	ld a, $EF ; Offscreen
+_LABEL_6BD_FillVRAM:
+; Sets bc bytes from hl to value a
 	push de
-	rst $18	; VDPAddressToHL
+    ld d, a
+    rst $18	; VDPAddressToHL
+    ex (sp), hl
+    ex (sp), hl
 -:
-	ex (sp), hl
-	ex (sp), hl
-	ld a, $20
-	out (Port_VDPData), a
-	ex (sp), hl
-	ex (sp), hl
-	ld a, $09
-	out (Port_VDPData), a
-	dec bc
-	ld a, b
-	or c
-	jr nz, -
+    ld a, d
+    out (Port_VDPData), a
+    dec bc
+    ld a, b
+    or c
+    jr nz, -
 	pop de
 	ret
 
-_LABEL_6B5_:
-	ld hl, $7F00
-	ld bc, $0040
-	ld a, $EF
-_LABEL_6BD_:
-	push de
-	ld d, a
-	rst $18	; VDPAddressToHL
-	ex (sp), hl
-	ex (sp), hl
--:
-	ld a, d
-	out (Port_VDPData), a
-	dec bc
-	ld a, b
-	or c
-	jr nz, -
-	pop de
-	ret
-
-_LABEL_6CC_:
+_LABEL_6CC_TurnScreenOff:
 	push af
 	ld a, $82
 	out (Port_VDPAddress), a
@@ -1243,13 +1245,13 @@ _LABEL_6D7_TurnScreenOn:
 	pop af
 	ret
 
---:
+_SetVDPRegisters:
 	ld hl, _DATA_785_VDPRegisterData
 	ld c, $80
 	ld e, $0B
 -:
 	ld b, (hl)
-	call _LABEL_63F_WriteBCToVDP
+	call _LABEL_63F_SetVDPRegisterCToB
 	inc hl
 	inc c
 	dec e
@@ -1259,15 +1261,18 @@ _LABEL_6D7_TurnScreenOn:
 _LABEL_6F3_:
 	di
 	in a, (Port_VDPStatus)
-	call --
+	call _SetVDPRegisters
+  ; Load title screen palette
 	ld hl, _DATA_3DBA_TitleScreenPalette
 	ld de, $C000
 	ld b, $20
 	rst $20	; WriteDataToVDP
+  ; Clear all VRAM to zero
 	ld hl, $4000
 	ld bc, $4000
 	xor a
-	call _LABEL_6BD_
+	call _LABEL_6BD_FillVRAM
+  ; Load tiles to VRAM
 	ld de, _DATA_5F03_InGameTiles2
 	ld hl, $4000
 	ld a, $00
@@ -1289,20 +1294,23 @@ _LABEL_6F3_:
 	call _LABEL_662_LdirFromVDP
 _LABEL_73F_:
 	di
-	call _LABEL_6CC_
+	call _LABEL_6CC_TurnScreenOff
 	ld hl, $6000
 	ld de, _DATA_4FE3_InGameTiles1
 	ld a, $00
 	ex af, af'
 	call _LABEL_80B_DecompressTiles
+  ; Move the tiles in the tilemap area forwards
 	ld hl, $3800
 	ld de, $7E00
 	ld bc, $0200
-	call _LABEL_66F_
+	call _LABEL_66F_LdirVRAMToVRAM
+  ; Move the tiles in the sprite table Y area forwards
 	ld hl, $3F00
 	ld de, $7F40
 	ld bc, $0040
-	call _LABEL_66F_
+	call _LABEL_66F_LdirVRAMToVRAM
+  ; Load the scenery tiles to VRAM
 	ld hl, _RAM_C700_
 	ld de, $5D40
 	ld bc, $02C0
@@ -1311,8 +1319,8 @@ _LABEL_73F_:
 	ld de, $4CC0
 	ld bc, $0700
 	call _LABEL_654_LdirToVDP
-	call _LABEL_67F_
-	jp _LABEL_6B5_
+	call _LABEL_67F_BlankTilemap_Palette1
+	jp _LABEL_6B5_AllSpritesOffscreen
 
 ; Data from 785 to 78F (11 bytes)
 _DATA_785_VDPRegisterData:
@@ -1424,7 +1432,7 @@ _LABEL_818_bitplane:
 	or a
 	jr nz, +
 	ex af, af'
-	call _LABEL_646_
+	call _LABEL_646_WriteAToVDPAtHL
 	jr ++
 
 +:
@@ -3648,7 +3656,7 @@ _LABEL_2AD0_:
 	add a, e ; Add together
 	ld (ix+8), a ; and save
 	ld e, a
-	ld a, (_RAM_C4C0_)
+	ld a, (_RAM_C4C0_Level)
 	cp $02
 	ld a, e
 	jr c, +
@@ -3742,7 +3750,7 @@ _LABEL_2B4D_:
 	add a, c
 	ld (ix+11), a
 ++:
-	ld a, (_RAM_C4C0_)
+	ld a, (_RAM_C4C0_Level)
 	or a
 	jr nz, ++
 	dec (ix+20)
@@ -4051,7 +4059,7 @@ _LABEL_2F66_:
 	dec (hl)
 	jr nz, ++
 	ld b, $03
-	ld a, (_RAM_C4C0_)
+	ld a, (_RAM_C4C0_Level)
 	or a
 	jr nz, +
 	dec b
@@ -4521,7 +4529,7 @@ _LABEL_35C6_:
 
 _LABEL_35EB_:
 	ld de, _RAM_C004_Score_BCD+2
-	ld hl, _RAM_C4C3_
+	ld hl, _RAM_C4C1_HighScore_BCD+2
 	ld b, $03
 	xor a
 -:
@@ -5502,7 +5510,7 @@ _LABEL_3F87_:
 	inc a
 	cp $08
 	jr c, +++
-	ld a, (_RAM_C4C0_)
+	ld a, (_RAM_C4C0_Level)
 	inc a
 	cp $03
 	jr c, +
@@ -5514,7 +5522,7 @@ _LABEL_3F87_:
 	jr ++
 
 +:
-	ld (_RAM_C4C0_), a
+	ld (_RAM_C4C0_Level), a
 ++:
 	xor a
 +++:
