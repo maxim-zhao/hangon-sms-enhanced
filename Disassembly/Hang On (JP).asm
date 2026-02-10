@@ -124,7 +124,7 @@ _RAM_C06E_ db
 _RAM_C06F_ dw
 _RAM_C071_ db
 _RAM_C072_ db
-_RAM_C073_ db
+_RAM_C073_VBlankCounter db ; Used as a source of randomness?
 _RAM_C074_ db
 _RAM_C075_ db
 .ende
@@ -266,7 +266,7 @@ _RAM_C442_ db
 
 .enum $C4C0 export
 _RAM_C4C0_ db
-_RAM_C4C1_ db
+_RAM_C4C1_HighScore_BCD db
 .ende
 
 .enum $C4C3 export
@@ -411,12 +411,12 @@ _LABEL_30_WaitForVBlank:
 	or a
 	jr +
 
-_LABEL_38_:
+_LABEL_38_InterruptHandler:
 	push af
-	in a, (Port_VDPStatus)
-	or a
-	jp p, _RAM_C4D0_LineInterruptHandlerCode	; Code is loaded from _LABEL_37E_LineInterruptHandler
-	jp _LABEL_1A0_VBlankHandler
+    in a, (Port_VDPStatus)
+    or a
+    jp p, _RAM_C4D0_LineInterruptHandlerCode	; Code is loaded from _LABEL_37E_LineInterruptHandler
+    jp _LABEL_1A0_VBlankHandler
 
 _LABEL_42_MutePSG:
 	ld a, $9F
@@ -522,7 +522,7 @@ _LABEL_BE_:
 	call _LABEL_6CC_
 	call _LABEL_67F_
 	call _LABEL_9D5_
-	call _LABEL_3532_
+	call _LABEL_3532_DrawSkyTilemap
 	xor a
 	call _LABEL_3D77_LoadStagePalettes
 _LABEL_10D_:
@@ -539,12 +539,12 @@ _LABEL_10D_:
 	ld (_RAM_C011_), a
 	ld (_RAM_C2F2_), a
 	ld bc, $7680
-	call _LABEL_63F_
+	call _LABEL_63F_WriteBCToVDP
 	ld a, (_RAM_C000_GameState)
 	and $04
 	jr nz, +
 	call _LABEL_3659_
-	call _LABEL_6D7_
+	call _LABEL_6D7_TurnScreenOn
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	call _LABEL_2509_
 -:
@@ -556,7 +556,7 @@ _LABEL_10D_:
 	or a
 	jr nz, -
 +:
-	call _LABEL_6D7_
+	call _LABEL_6D7_TurnScreenOn
 	ld hl, _LABEL_4111_SoundFunction_Engine
 	ld (_RAM_C101_SoundFunctionPointer), hl
 	ld a, $81 ; engine sounds
@@ -604,85 +604,85 @@ _LABEL_1A0_VBlankHandler:
 	push bc
 	push de
 	push hl
-	call _LABEL_37F6_
-	call _LABEL_3870_
-	call _LABEL_3843_
-	call _LABEL_26D_
-	ld a, (_RAM_C05B_)
-	neg
-	ld b, a
-	ld c, $88
-	call _LABEL_63F_
-	ld bc, $2F8A
-	call _LABEL_63F_
-	ld a, (_RAM_C000_GameState)
-	or a
-	jp p, _LABEL_237_
-	and $04
-	jr nz, +
-	ld a, (_RAM_C02D_PauseFlag)
-	or a
-	jp nz, _LABEL_24E_
+    call _LABEL_37F6_
+    call _LABEL_3870_
+    call _LABEL_3843_
+    call _LABEL_26D_
+    ld a, (_RAM_C05B_)
+    neg
+    ld b, a
+    ld c, $88
+    call _LABEL_63F_WriteBCToVDP
+    ld bc, $2F8A ; Line interrupt at $2f, duplicated later?
+    call _LABEL_63F_WriteBCToVDP
+    ld a, (_RAM_C000_GameState)
+    or a
+    jp p, _LABEL_237_ ; Skip next section if high bit is set
+    and $04
+    jr nz, + ; bit 2 set -> can't pause
+    ld a, (_RAM_C02D_PauseFlag)
+    or a
+    jp nz, _LABEL_24E_ ; Skip next section if paused
 +:
-	call _LABEL_38A2_
-	call _LABEL_2446_
-	call _LABEL_2475_
-	call _LABEL_3686_
-	call _LABEL_373C_
-	ld hl, _RAM_C078_
-	ld a, (hl)
-	or a
-	jp z, _LABEL_21F_
+    call _LABEL_38A2_
+    call _LABEL_2446_
+    call _LABEL_2475_
+    call _LABEL_3686_
+    call _LABEL_373C_
+    ld hl, _RAM_C078_
+    ld a, (hl)
+    or a
+    jp z, _LABEL_21F_
 
-  cp $14
-  jr nz, +
-  ld a, (_RAM_C007_StageNumber)
-  add a, $05
-  ld (_RAM_C064_), a
-  ld de, _LABEL_40E4_SoundFunction_GoSign
-  ld (_RAM_C101_SoundFunctionPointer), de
+    cp $14
+    jr nz, +
+    ld a, (_RAM_C007_StageNumber)
+    add a, $05
+    ld (_RAM_C064_), a
+    ld de, _LABEL_40E4_SoundFunction_GoSign
+    ld (_RAM_C101_SoundFunctionPointer), de
 +:
-  dec (hl)
-  jr nz, ++
-  ld a, $0A
-  ld (_RAM_C064_), a
-  ld hl, _LABEL_40E4_SoundFunction_GoSign
-  ld (_RAM_C101_SoundFunctionPointer), hl
-  ld hl, _RAM_C079_
-  dec (hl)
-  jr z, ++
-  ld a, $28
-  ld (_RAM_C078_), a
+    dec (hl)
+    jr nz, ++
+    ld a, $0A
+    ld (_RAM_C064_), a
+    ld hl, _LABEL_40E4_SoundFunction_GoSign
+    ld (_RAM_C101_SoundFunctionPointer), hl
+    ld hl, _RAM_C079_
+    dec (hl)
+    jr z, ++
+    ld a, $28
+    ld (_RAM_C078_), a
 
 _LABEL_21F_:
-	call _LABEL_3E4B_
-	call _LABEL_3604_
-	call _LABEL_3777_
-	call _LABEL_1322_
-	call _LABEL_3D6B_
-	call _LABEL_12E1_
-	call _LABEL_30FB_
-	jp +
+    call _LABEL_3E4B_
+    call _LABEL_3604_DrawScore
+    call _LABEL_3777_
+    call _LABEL_1322_
+    call _LABEL_3D6B_
+    call _LABEL_12E1_
+    call _LABEL_30FB_
+    jp +
 
 _LABEL_237_:
-	or a
-	jr nz, +
-	ld hl, $7C24
-	rst $18	; VDPAddressToHL
-	ld a, (_RAM_C4C0_)
-	add a, $31
-	out (Port_VDPData), a
+    or a
+    jr nz, +
+    ld hl, $7C24
+    rst $18	; VDPAddressToHL
+    ld a, (_RAM_C4C0_)
+    add a, $31
+    out (Port_VDPData), a
 +:
-	call _LABEL_790_
-	ld (_RAM_C001_Buttons), a
-	call _LABEL_404F_SoundUpdate
+    call _LABEL_790_
+    ld (_RAM_C001_Buttons), a
+    call _LABEL_404F_SoundUpdate
 _LABEL_24E_:
-	ld a, $01
-	ld (_RAM_C002_VBlankComplete), a
-	ld bc, $2F8A
-	call _LABEL_63F_
-	ld hl, _RAM_C073_
-	inc (hl)
+    ld a, $01
+    ld (_RAM_C002_VBlankComplete), a
+    ld bc, $2F8A ; Set line interrupt counter to $2f
+    call _LABEL_63F_WriteBCToVDP
+    ld hl, _RAM_C073_VBlankCounter
+    inc (hl)
 	pop hl
 	pop de
 	pop bc
@@ -803,7 +803,7 @@ _LABEL_29A_:
 	ld (hl), a
 	inc hl
 	ld (hl), a
-	jp _LABEL_6D7_
+	jp _LABEL_6D7_TurnScreenOn
 
 +:
 	ld a, r
@@ -828,7 +828,7 @@ _LABEL_29A_:
 	xor a
 +:
 	ld (_RAM_C4C6_), a
-	call _LABEL_6D7_
+	call _LABEL_6D7_TurnScreenOn
 	ld a, $0B
 	ld (_RAM_C068_), a
 	ld (_RAM_C072_), a
@@ -888,14 +888,14 @@ _LABEL_3A8_:
 	or a
 	jr nz, +
 	ld (hl), $01
-	call _LABEL_69A_
+	call _LABEL_69A_BlankTilemap
 	ld hl, $7ACC
-	ld de, _DATA_5FD_
-	ld bc, $1302
-	call _LABEL_3708_
-	call _LABEL_6D7_
+	ld de, _DATA_5FD_Tilemap_MarkIIILogo
+	ld bc, $1302 ; 19x2
+	call _LABEL_3708_EmitTilemapRectangle
+	call _LABEL_6D7_TurnScreenOn
 	ei
-	ld b, $B4
+	ld b, $B4 ; Frames to wait
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	ld a, (_RAM_C001_Buttons)
@@ -914,11 +914,11 @@ _LABEL_3A8_:
 	ld (_RAM_C015_HaveDoneColdStart), a
 	call _LABEL_6CC_
 	di
-	call _LABEL_69A_
-	ld hl, _DATA_4D8_
+	call _LABEL_69A_BlankTilemap
+	ld hl, _DATA_4D8_TitleScreenText
 	ld b, $09
 -:
-	ld e, (hl)
+	ld e, (hl) ; Read data to de, hl
 	inc hl
 	ld d, (hl)
 	inc hl
@@ -927,24 +927,24 @@ _LABEL_3A8_:
 	ld c, (hl)
 	inc hl
 	push hl
-	ld l, a
-	ld h, c
-	call _LABEL_62F_
+    ld l, a
+    ld h, c
+    call _LABEL_62F_DrawNullTerminatedTilemap
 	pop hl
 	djnz -
 	ld hl, $78CA
-	ld de, _DATA_55D_
-	ld bc, $1408
-	call _LABEL_3708_
+	ld de, _DATA_55D_Tilemap_HangOnLogo
+	ld bc, $1408 ; 20x8
+	call _LABEL_3708_EmitTilemapRectangle
 	ld hl, $7CA2
 	call VDPAddressToHL
-	ld hl, _RAM_C4C1_
-	call _LABEL_3615_
+	ld hl, _RAM_C4C1_HighScore_BCD
+	call _LABEL_3615_DrawBCDNumber
 _LABEL_43C_:
 	xor a
 	ld (_RAM_C051_), a
 	ld (_RAM_C05A_), a
-	call _LABEL_6D7_
+	call _LABEL_6D7_TurnScreenOn
 	ei
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
@@ -1031,35 +1031,40 @@ _LABEL_47C_:
 	ret
 
 ; Data from 4D8 to 55C (133 bytes)
-_DATA_4D8_:
-.db $FC, $04, $8E, $7B, $0F, $05, $18, $7C, $16, $05, $90, $7C, $20, $05, $06, $7D
-.db $50, $05, $30, $7D, $36, $05, $82, $7D, $50, $05, $B4, $7D, $56, $05, $F2, $78
-.db $5A, $05, $AE, $7C, $09, $50, $55, $53, $48, $20, $53, $54, $41, $52, $54, $20
-.db $42, $55, $54, $54, $4F, $4E, $00, $09, $4C, $45, $56, $45, $4C, $00, $09, $48
-.db $49, $3B, $53, $43, $4F, $52, $45, $00, $09, $4F, $52, $49, $47, $49, $4E, $41
-.db $4C, $20, $47, $41, $4D, $45, $20, $AE, $20, $AF, $B0, $B1, $B2, $00, $09, $52
-.db $45, $50, $52, $4F, $47, $52, $41, $4D, $4D, $45, $44, $20, $47, $41, $4D, $45
-.db $20, $AE, $20, $AF, $B0, $B1, $B2, $00, $01, $31, $39, $38, $35, $00, $01, $B3
-.db $B4, $00, $09, $30, $00
+_DATA_4D8_TitleScreenText:
+.dw _DATA_4fc_, $7b8e
+.dw _DATA_50F_, $7C18
+.dw _DATA_516_, $7C90
+.dw _DATA_520_, $7D06
+.dw _DATA_550_, $7D30
+.dw _DATA_536_, $7D82
+.dw _DATA_550_, $7DB4
+.dw _DATA_556_, $78F2
+.dw _DATA_55A_, $7CAE
+_DATA_4fc_: .db 9, "PUSH START BUTTON", 0
+_DATA_50F_: .db 9, "LEVEL", 0
+_DATA_516_: .db 9, "HI", $3B, "SCORE", 0
+_DATA_520_: .db 9, "ORIGINAL GAME ", $AE, " ", $AF, $B0, $B1, $B2, 0
+_DATA_536_: .db 9, "REPROGRAMMED GAME ", $AE, " ", $AF, $B0, $B1, $B2, 0
+_DATA_550_: .db 1, "1985", 0
+_DATA_556_: .db 1, $B3, $B4, 0 ; "TM" on logo
+_DATA_55A_: .db 9, "0", 0 ; High score trailing digit
 
 ; Data from 55D to 5FC (160 bytes)
-_DATA_55D_:
-.db $20, $60, $61, $20, $62, $61, $20, $60, $61, $20, $62, $61, $20, $20, $20, $62
-.db $61, $20, $60, $61, $63, $64, $65, $62, $66, $67, $68, $69, $65, $62, $66, $6A
-.db $20, $20, $62, $66, $67, $68, $69, $65, $6B, $6C, $6D, $6B, $6E, $6F, $6B, $70
-.db $6D, $6B, $71, $72, $20, $20, $6B, $73, $6F, $6B, $70, $6D, $74, $75, $76, $74
-.db $77, $78, $74, $79, $6D, $74, $7A, $7B, $62, $61, $74, $7C, $6D, $74, $79, $6D
-.db $74, $7D, $7E, $74, $7F, $6F, $74, $80, $81, $74, $82, $83, $6B, $6A, $74, $84
-.db $6D, $74, $80, $81, $74, $84, $6D, $74, $7C, $6D, $74, $85, $81, $74, $86, $87
-.db $88, $89, $74, $8A, $87, $74, $85, $81, $74, $8B, $8C, $74, $8B, $8C, $74, $8D
-.db $8E, $74, $8F, $8E, $20, $20, $74, $8F, $8E, $74, $8D, $8E, $90, $91, $20, $90
-.db $91, $20, $90, $91, $20, $90, $8E, $20, $20, $20, $90, $8E, $20, $90, $91, $20
+_DATA_55D_Tilemap_HangOnLogo:
+.db $20, $60, $61, $20, $62, $61, $20, $60, $61, $20, $62, $61, $20, $20, $20, $62, $61, $20, $60, $61
+.db $63, $64, $65, $62, $66, $67, $68, $69, $65, $62, $66, $6A, $20, $20, $62, $66, $67, $68, $69, $65
+.db $6B, $6C, $6D, $6B, $6E, $6F, $6B, $70, $6D, $6B, $71, $72, $20, $20, $6B, $73, $6F, $6B, $70, $6D
+.db $74, $75, $76, $74, $77, $78, $74, $79, $6D, $74, $7A, $7B, $62, $61, $74, $7C, $6D, $74, $79, $6D
+.db $74, $7D, $7E, $74, $7F, $6F, $74, $80, $81, $74, $82, $83, $6B, $6A, $74, $84, $6D, $74, $80, $81
+.db $74, $84, $6D, $74, $7C, $6D, $74, $85, $81, $74, $86, $87, $88, $89, $74, $8A, $87, $74, $85, $81
+.db $74, $8B, $8C, $74, $8B, $8C, $74, $8D, $8E, $74, $8F, $8E, $20, $20, $74, $8F, $8E, $74, $8D, $8E
+.db $90, $91, $20, $90, $91, $20, $90, $91, $20, $90, $8E, $20, $20, $20, $90, $8E, $20, $90, $91, $20
 
 ; Data from 5FD to 622 (38 bytes)
-_DATA_5FD_:
-.db $92, $93, $92, $93, $92, $93, $94, $95, $20, $96, $97, $94, $95, $98, $99, $9A
-.db $9B, $9C, $9D, $9E, $9F, $A0, $A1, $A2, $A3, $A4, $A5, $20, $A6, $A7, $A4, $A5
-.db $A8, $A9, $AA, $AB, $AC, $AD
+_DATA_5FD_Tilemap_MarkIIILogo:
+.db $92, $93, $92, $93, $92, $93, $94, $95, $20, $96, $97, $94, $95, $98, $99, $9A, $9B, $9C, $9D
+.db $9E, $9F, $A0, $A1, $A2, $A3, $A4, $A5, $20, $A6, $A7, $A4, $A5, $A8, $A9, $AA, $AB, $AC, $AD
 
 _LABEL_623_:
 	ld d, $00
@@ -1073,7 +1078,11 @@ _LABEL_623_:
 	djnz -
 	ret
 
-_LABEL_62F_:
+_LABEL_62F_DrawNullTerminatedTilemap:
+  ; HL = VRAM address
+  ; DE = pointer to data
+  ; Data is high byte followed by zero-terminated low bytes
+  ; Used for title screen text and also drawing the sky in-game
 	rst $18	; VDPAddressToHL
 	ld a, (de)
 	ld c, a
@@ -1089,7 +1098,7 @@ _LABEL_62F_:
 	out (Port_VDPData), a
 	jr -
 
-_LABEL_63F_:
+_LABEL_63F_WriteBCToVDP:
 	ld a, b
 	out (Port_VDPAddress), a
 	ld a, c
@@ -1127,7 +1136,7 @@ _LABEL_654_LdirToVDP:
 	jr nz, -
 	ret
 
-_LABEL_662_:
+_LABEL_662_LdirFromVDP:
 	rst $18	; VDPAddressToHL
 	ex (sp), hl
 	ex (sp), hl
@@ -1175,7 +1184,7 @@ _LABEL_67F_:
 	pop de
 	ret
 
-_LABEL_69A_:
+_LABEL_69A_BlankTilemap:
 	ld hl, $7800
 	ld bc, $0300
 	push de
@@ -1225,7 +1234,7 @@ _LABEL_6CC_:
 	pop af
 	ret
 
-_LABEL_6D7_:
+_LABEL_6D7_TurnScreenOn:
 	push af
 	ld a, $E2
 	out (Port_VDPAddress), a
@@ -1240,7 +1249,7 @@ _LABEL_6D7_:
 	ld e, $0B
 -:
 	ld b, (hl)
-	call _LABEL_63F_
+	call _LABEL_63F_WriteBCToVDP
 	inc hl
 	inc c
 	dec e
@@ -1273,11 +1282,11 @@ _LABEL_6F3_:
 	ld hl, $0400
 	ld de, _RAM_D7E0_
 	ld bc, $00C0
-	call _LABEL_662_
+	call _LABEL_662_LdirFromVDP
 	ld hl, $0CC0
 	ld de, _RAM_D8A0_
 	ld bc, $0700
-	call _LABEL_662_
+	call _LABEL_662_LdirFromVDP
 _LABEL_73F_:
 	di
 	call _LABEL_6CC_
@@ -1445,24 +1454,24 @@ _LABEL_842_ReverseFlipAndEmitTiles:
 	ld b, $31
 -:
 	push bc
-	push hl
-	push de
-	ld de, _RAM_C680_
-	ld bc, $0040
-	call _LABEL_662_
-	call +
-	pop de
-	push de
-	ld hl, _RAM_C680_
-	ld bc, $0040
-	call _LABEL_654_LdirToVDP
-	pop de
-	ld hl, $FFC0
-	add hl, de
-	ex de, hl
-	pop hl
-	ld bc, $0040
-	add hl, bc
+    push hl
+      push de
+        ld de, _RAM_C680_
+        ld bc, 64 ; $0040
+        call _LABEL_662_LdirFromVDP
+        call +
+      pop de
+      push de
+        ld hl, _RAM_C680_
+        ld bc, 64 ; $0040
+        call _LABEL_654_LdirToVDP
+      pop de
+      ld hl, -64 ; $FFC0
+      add hl, de
+      ex de, hl
+    pop hl
+    ld bc, $0040
+    add hl, bc
 	pop bc
 	djnz -
 	ret
@@ -1470,20 +1479,21 @@ _LABEL_842_ReverseFlipAndEmitTiles:
 +:
 	push bc
 	push hl
-	ld b, $40
-	ld hl, _RAM_C680_
+    ld b, $40
+    ld hl, _RAM_C680_
 --:
-	push bc
-	ld a, (hl)
-	ld b, $08
--:
-	rrca
-	rl c
-	djnz -
-	ld (hl), c
-	pop bc
-	inc hl
-	djnz --
+    push bc
+      ld a, (hl)
+      ld b, 8 ; bits
+      ; Rotate right out of a and left into c
+      ; Could be faster with a LUT?
+-:    rrca
+      rl c
+      djnz -
+      ld (hl), c
+    pop bc
+    inc hl
+    djnz --
 	pop hl
 	pop bc
 	ret
@@ -3624,19 +3634,19 @@ _DATA_25B0_:
 _LABEL_2AD0_:
 	bit 7, (ix+1)
 	jr nz, _LABEL_2B4D_
-	ld a, (_RAM_C073_)
+	ld a, (_RAM_C073_VBlankCounter)
+	rlca ; Rotate bits around
 	rlca
 	rlca
 	rlca
-	rlca
-	and $7F
+	and $7F ; Discard one
 	sub $40
 	ld e, a
-	ld a, r
+	ld a, r ; Get some randomness from r
 	and $3F
 	sub $20
-	add a, e
-	ld (ix+8), a
+	add a, e ; Add together
+	ld (ix+8), a ; and save
 	ld e, a
 	ld a, (_RAM_C4C0_)
 	cp $02
@@ -4463,24 +4473,24 @@ _DATA_34FC_:
 .db $FE, $C0, $FE, $00, $00, $00, $00, $00, $FE, $C0, $FE, $00, $FE, $C0, $FE, $00
 .db $FE
 
-_LABEL_3532_:
-	ld de, _DATA_3544_
+_LABEL_3532_DrawSkyTilemap:
+	ld de, _DATA_3544_CloudsTilemap
 	ld hl, $7880
-	call _LABEL_62F_
-	ld de, _DATA_3CA9_
+	call _LABEL_62F_DrawNullTerminatedTilemap
+	ld de, _DATA_3CA9_EmptySkyTilemap
 	ld hl, $7980
-	jp _LABEL_62F_
+	jp _LABEL_62F_DrawNullTerminatedTilemap
 
 ; Data from 3544 to 35C5 (130 bytes)
-_DATA_3544_:
-.db $09, $20, $20, $20, $88, $89, $8A, $8B, $8C, $20, $20, $91, $92, $93, $94
-.dsb 21, $20
+_DATA_3544_CloudsTilemap:
+.db 9, "   ", $88, $89, $8A, $8B, $8C, $20, $20, $91, $92, $93, $94
+.dsb 21, " "
 .db $8D, $8E, $8F, $90, $20, $20, $20, $95, $96, $97, $98, $99, $20, $20, $91, $92
 .db $93, $94
-.dsb 28, $20
+.dsb 28, " "
 .db $95, $96, $97, $98, $99, $20, $20, $20, $20, $20, $88, $89, $8A, $8B, $8C
-.dsb 27, $20
-.db $8D, $8E, $8F, $90, $20, $00
+.dsb 27, " "
+.db $8D, $8E, $8F, $90, $20, 0
 
 _LABEL_35C6_:
 	ld c, a
@@ -4528,7 +4538,7 @@ _LABEL_35EB_:
 	ldir
 	ret
 
-_LABEL_3604_:
+_LABEL_3604_DrawScore:
 	ld hl, _RAM_C072_
 	ld a, (hl)
 	or a
@@ -4537,11 +4547,13 @@ _LABEL_3604_:
 	ld hl, $780C
 	call VDPAddressToHL
 	ld hl, _RAM_C004_Score_BCD
-_LABEL_3615_:
-	ld bc, $0300
+  ; fall through
+  
+_LABEL_3615_DrawBCDNumber:
+	ld bc, $0300 ; 3 bytes
 _LABEL_3618_:
 	ld a, (hl)
-	rrca
+	rrca ; First digit
 	rrca
 	rrca
 	rrca
@@ -4588,11 +4600,11 @@ _LABEL_3659_:
 	ld hl, $7B84
 	ld de, _DATA_36DD_
 	ld bc, $0207
-	call _LABEL_3708_
+	call _LABEL_3708_EmitTilemapRectangle
 	ld hl, $7BB6
 	ld de, _DATA_36DD_
 	ld bc, $0207
-	call _LABEL_3708_
+	call _LABEL_3708_EmitTilemapRectangle
 	ld a, $04
 	ld (_RAM_C049_), a
 	ld a, $AE
@@ -4637,14 +4649,14 @@ _LABEL_3686_:
 	push hl
 	push de
 	push bc
-	call _LABEL_3708_
+	call _LABEL_3708_EmitTilemapRectangle
 	pop bc
 	pop de
 	pop hl
 	ld a, l
 	add a, $32
 	ld l, a
-	call _LABEL_3708_
+	call _LABEL_3708_EmitTilemapRectangle
 	ret
 
 +:
@@ -4679,19 +4691,21 @@ _DATA_36F9_:
 ; Data from 3702 to 3707 (6 bytes)
 .db $7B, $01, $EB, $36, $C4, $7B
 
-_LABEL_3708_:
+_LABEL_3708_EmitTilemapRectangle:
+  ; Emit b bytes from de to VRAM address hl
 	push bc
-	rst $18	; VDPAddressToHL
+    rst $18	; VDPAddressToHL
 -:
-	ld a, (de)
-	out (Port_VDPData), a
-	ld a, $09
-	push af
-	pop af
-	out (Port_VDPData), a
-	inc de
-	djnz -
+    ld a, (de) ; Emit a byte from de
+    out (Port_VDPData), a
+    ld a, $09 ; High byte of name table entry is sprite palette + high tileset
+    push af
+    pop af
+    out (Port_VDPData), a
+    inc de
+    djnz -
 	pop bc
+  ; Then move down a row and repeat c times
 	ld a, l
 	add a, $40
 	ld l, a
@@ -4699,7 +4713,7 @@ _LABEL_3708_:
 	adc a, $00
 	ld h, a
 	dec c
-	jr nz, _LABEL_3708_
+	jr nz, _LABEL_3708_EmitTilemapRectangle
 	ret
 
 _LABEL_3723_:
@@ -5178,10 +5192,10 @@ _DATA_39A9_:
 .db $20, $BD
 
 ; Data from 3CA9 to 3D6A (194 bytes)
-_DATA_3CA9_:
-.db $09
-.dsb 192, $20
-.db $00
+_DATA_3CA9_EmptySkyTilemap:
+.db 9 ; High byte
+.dsb 192, " "
+.db 0
 
 _LABEL_3D6B_:
 	ld a, (_RAM_C05E_)
