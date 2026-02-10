@@ -1,9 +1,9 @@
 ; Macro for defining a music channel header
 
-.macro ChannelHeader args flags, CommandHighBits, b2, dataPtr, b4, toneOffset, b6, envelope
+.macro ChannelHeader args flags, CommandHighBits, b2, dataPtr, toneOffset, b6, envelope, volume
 .db flags, CommandHighBits, b2
 .dw dataPtr
-.db b4, toneOffset, b6, envelope
+.db toneOffset, b6, envelope, volume
 .endm
 
 ; Macros for the in-track commands

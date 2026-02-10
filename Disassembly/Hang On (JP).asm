@@ -38,7 +38,7 @@ _RAM_C013_ db
 .ende
 
 .enum $C015 export
-_RAM_C015_ db
+_RAM_C015_HaveDoneColdStart db
 .ende
 
 .enum $C01A export
@@ -271,17 +271,17 @@ _RAM_C4C1_ db
 
 .enum $C4C3 export
 _RAM_C4C3_ db
-_RAM_C4C4_ db
+_RAM_C4C4_DoNotUsePPI db
 _RAM_C4C5_ db
 _RAM_C4C6_ db
 .ende
 
 .enum $C4D0 export
-_RAM_C4D0_ dsb $2a
+_RAM_C4D0_LineInterruptHandlerCode dsb $2a
 .ende
 
 .enum $C500 export
-_RAM_C500_ dsb $5f
+_RAM_C500_HScrollValues dsb $5f ; Must be 256-aligned
 _RAM_C55F_ db
 _RAM_C560_ db
 .ende
@@ -357,7 +357,7 @@ _RAM_D8A0_ db
 	di
 	im 1
 	ld sp, $DFFE
-	jr _LABEL_71_
+	jr _LABEL_71_EntryPoint
 
 _LABEL_8_WaitForVBlankAndClearPauseFlag:
 	ei
@@ -415,10 +415,10 @@ _LABEL_38_:
 	push af
 	in a, (Port_VDPStatus)
 	or a
-	jp p, _RAM_C4D0_	; Code is loaded from _LABEL_37E_
-	jp _LABEL_1A0_
+	jp p, _RAM_C4D0_LineInterruptHandlerCode	; Code is loaded from _LABEL_37E_LineInterruptHandler
+	jp _LABEL_1A0_VBlankHandler
 
-_LABEL_42_:
+_LABEL_42_MutePSG:
 	ld a, $9F
 	out (Port_PSG), a
 	ld a, $BF
@@ -430,7 +430,7 @@ _LABEL_42_:
 	ret
 
 _LABEL_53_:
-	call _LABEL_42_
+	call _LABEL_42_MutePSG
 	ld a, (_RAM_C02D_PauseFlag)
 	or a
 	jr nz, _LABEL_53_
@@ -444,16 +444,16 @@ _LABEL_53_:
 ; Data from 65 to 65 (1 bytes)
 .db $FF
 
+PauseButtonHandler:
 	push af
-	ld a, (_RAM_C02D_PauseFlag)
-	cpl
-	ld (_RAM_C02D_PauseFlag), a
-_LABEL_6E_:
+    ld a, (_RAM_C02D_PauseFlag)
+    cpl
+    ld (_RAM_C02D_PauseFlag), a
 	pop af
 	retn
 
-_LABEL_71_:
-	call _LABEL_42_
+_LABEL_71_EntryPoint:
+	call _LABEL_42_MutePSG
   ; Detect RAM size for SG-1000 easter egg
 	ld a, $AA
 	ld (_RAM_D000_), a
@@ -462,52 +462,59 @@ _LABEL_71_:
 	ld a, (_RAM_D000_)
 	cp $55
 	jp z, _LABEL_7F1D_SG1000EasterEgg
+  ; Blank RAM
 	ld hl, _RAM_C000_GameState
 	ld de, _RAM_C000_GameState + 1
 	ld bc, $1FFF
 	ld (hl), l
 	ldir
-	ld hl, _LABEL_37E_	; Loading Code into RAM
-	ld de, _RAM_C4D0_
-	ld bc, $002A
+  ; Load line interrupt handler to RAM
+	ld hl, _LABEL_37E_LineInterruptHandler	; Loading Code into RAM
+	ld de, _RAM_C4D0_LineInterruptHandlerCode
+	ld bc, _sizeof__LABEL_37E_LineInterruptHandler ; $002A
 	ldir
+  ; Mark III PPI test
 	ld a, $92
 	out (_PORT_DF_), a
 	xor a
 	out (_PORT_DE_), a
 	in a, (_PORT_DE_)
-	ld (_RAM_C4C4_), a
+	ld (_RAM_C4C4_DoNotUsePPI), a
+  
 	call _LABEL_7FE_Delay
-	call _LABEL_6F3_
+	
+  call _LABEL_6F3_
 	ld a, $04
 	ld (_RAM_C000_GameState), a
 	ld a, $FF
-	ld (_RAM_C015_), a
+	ld (_RAM_C015_HaveDoneColdStart), a
 	ld a, $00
 	ld (_RAM_C4C0_), a
 _LABEL_BE_:
 	call _LABEL_6CC_
-	call _LABEL_42_
-	ld a, (_RAM_C015_)
+	call _LABEL_42_MutePSG
+  ; Blank game RAM, saving the high score and this flag
+	ld a, (_RAM_C015_HaveDoneColdStart)
 	push af
-	ld hl, (_RAM_C004_Score_BCD)
-	push hl
-	ld a, (_RAM_C004_Score_BCD+2)
-	ld hl, _RAM_C001_Buttons
-	ld de, _RAM_C001_Buttons + 1
-	ld bc, $04BE
-	ld (hl), $00
-	ldir
-	ld hl, _RAM_C500_
-	ld de, _RAM_C500_ + 1
-	ld bc, $01FF
-	ld (hl), l
-	ldir
-	pop hl
-	ld (_RAM_C004_Score_BCD), hl
-	ld (_RAM_C004_Score_BCD+2), a
+    ld hl, (_RAM_C004_Score_BCD)
+    push hl
+      ld a, (_RAM_C004_Score_BCD+2)
+      ld hl, _RAM_C001_Buttons
+      ld de, _RAM_C001_Buttons + 1
+      ld bc, $04BE
+      ld (hl), $00
+      ldir
+      ld hl, _RAM_C500_HScrollValues
+      ld de, _RAM_C500_HScrollValues + 1
+      ld bc, $01FF
+      ld (hl), l
+      ldir
+    pop hl
+    ld (_RAM_C004_Score_BCD), hl
+    ld (_RAM_C004_Score_BCD+2), a
 	pop af
-	ld (_RAM_C015_), a
+	ld (_RAM_C015_HaveDoneColdStart), a
+
 	call _LABEL_4131_InitialiseLow10VoiceData
 	call _LABEL_3A8_
 	call _LABEL_29A_
@@ -542,7 +549,7 @@ _LABEL_10D_:
 	call _LABEL_2509_
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
-	ld a, (_RAM_C015_)
+	ld a, (_RAM_C015_HaveDoneColdStart)
 	or a
 	jp nz, _LABEL_BE_
 	ld a, (_RAM_C049_)
@@ -563,7 +570,7 @@ _LABEL_161_:
 	cp $13
 	jr nc, ++
 	ld a, $FF
-	ld (_RAM_C015_), a
+	ld (_RAM_C015_HaveDoneColdStart), a
 	jr ++
 
 +:
@@ -571,7 +578,7 @@ _LABEL_161_:
 	or a
 	jp nz, _LABEL_53_
 ++:
-	ld a, (_RAM_C015_)
+	ld a, (_RAM_C015_HaveDoneColdStart)
 	or a
 	jp nz, _LABEL_BE_
 	call _LABEL_13A4_
@@ -585,7 +592,7 @@ _LABEL_161_:
 	jp nz, _LABEL_3F87_
 	jr _LABEL_161_
 
-_LABEL_1A0_:
+_LABEL_1A0_VBlankHandler:
 	push bc
 	push de
 	push hl
@@ -721,16 +728,16 @@ _LABEL_26D_:
 
 _LABEL_29A_:
 	ld ix, _RAM_C000_GameState
-	ld (ix+31), $10
-	ld (ix+24), $01
-	ld (ix+32), $01
-	ld (ix+12), $3C
-	ld (ix+13), $3C
-	ld (ix+116), $3C
-	ld (ix+42), $80
-	ld (ix+19), $54
-	ld (ix+71), $04
-	ld (ix+38), $01
+	ld (ix+31), $10 ; $c01f
+	ld (ix+24), $01 ; $c018
+	ld (ix+32), $01 ; $c020
+	ld (ix+12), $3C ; _RAM_C00C_TimeLeftFrameCounter
+	ld (ix+13), $3C ; _RAM_C00D_TimeLeft
+	ld (ix+116), $3C ; _RAM_C074_
+	ld (ix+42), $80 ; _RAM_C02A_
+	ld (ix+19), $54 ; _RAM_C013_
+	ld (ix+71), $04 ; $c047
+	ld (ix+38), $01 ; _RAM_C026_
 	ld a, $01
 	ld (_RAM_C300_), a
 	ld hl, _DATA_39A9_
@@ -762,9 +769,9 @@ _LABEL_29A_:
 	jr nz, --
 	call _LABEL_73F_
 	ld hl, _DATA_3D9A_InGameBasePalette
-	ld de, $C000
-	ld bc, $0020
-	call _LABEL_654_
+	ld de, $C000 ; Palette
+	ld bc, _sizeof__DATA_3D9A_InGameBasePalette ; $0020
+	call _LABEL_654_LdirToVDP
 	ld hl, $7F00
 	call VDPAddressToHL
 	ld hl, _RAM_C400_
@@ -788,6 +795,7 @@ _LABEL_29A_:
 	ld a, (_RAM_C000_GameState)
 	and $04
 	jp nz, +
+  ; Zero high score
 	xor a
 	ld hl, _RAM_C004_Score_BCD
 	ld (hl), a
@@ -827,74 +835,32 @@ _LABEL_29A_:
 	ret
 
 ; Executed in RAM at 4d0
-_LABEL_37E_:
-	in a, (Port_VCounter)
-; Executed in RAM at 4d2
-_LABEL_380_:
-	cp $5F
-; Executed in RAM at 4d4
-_LABEL_382_:
-	jr c, _LABEL_393_
-; Executed in RAM at 4d6
-_LABEL_384_:
-	ld ($C4DA), a
-; Executed in RAM at 4d9
-_LABEL_387_:
-	ld a, ($C500)
-; Executed in RAM at 4dc
-_LABEL_38A_:
-	out (Port_VDPAddress), a
-; Executed in RAM at 4de
-_LABEL_38C_:
-	ld a, $88
-; Executed in RAM at 4e0
-_LABEL_38E_:
-	out (Port_VDPAddress), a
-; Executed in RAM at 4e2
-_LABEL_390_:
+_LABEL_37E_LineInterruptHandler:
+    in a, (Port_VCounter)
+    cp $5F
+    jr c,+ ; line < $5f
+    ld ($C4DA), a
+; Executed in RAM at $c4d9
+    ld a, (_RAM_C500_HScrollValues) ; self-modified in the previous opcode, this is ld a, ($c500 + line number)
+    out (Port_VDPAddress), a
+    ld a, $88 ; H scroll
+    out (Port_VDPAddress), a
 	pop af
-; Executed in RAM at 4e3
-_LABEL_391_:
 	ei
-; Executed in RAM at 4e4
-_LABEL_392_:
 	ret
 
 ; Executed in RAM at 4e5
-_LABEL_393_:
-	ld a, ($C051)
-; Executed in RAM at 4e8
-_LABEL_396_:
-	neg
-; Executed in RAM at 4ea
-_LABEL_398_:
-	out (Port_VDPAddress), a
-; Executed in RAM at 4ec
-_LABEL_39A_:
-	ld a, $88
-; Executed in RAM at 4ee
-_LABEL_39C_:
-	out (Port_VDPAddress), a
-; Executed in RAM at 4f0
-_LABEL_39E_:
-	xor a
-; Executed in RAM at 4f1
-_LABEL_39F_:
-	out (Port_VDPAddress), a
-; Executed in RAM at 4f3
-_LABEL_3A1_:
-	ld a, $8A
-; Executed in RAM at 4f5
-_LABEL_3A3_:
-	out (Port_VDPAddress), a
-; Executed in RAM at 4f7
-_LABEL_3A5_:
++:  ld a, (_RAM_C500_HScrollValues + $51)
+    neg
+    out (Port_VDPAddress), a
+    ld a, $88 ; -> H scroll
+    out (Port_VDPAddress), a
+    xor a
+    out (Port_VDPAddress), a
+    ld a, $8A ; Zero the line interrupt register
+    out (Port_VDPAddress), a
 	pop af
-; Executed in RAM at 4f8
-_LABEL_3A6_:
 	ei
-; Executed in RAM at 4f9
-_LABEL_3A7_:
 	ret
 
 _LABEL_3A8_:
@@ -915,7 +881,7 @@ _LABEL_3A8_:
 	bit 2, a
 	jr z, +
 ; Show Mark III logo
-	ld a, (_RAM_C015_)
+	ld a, (_RAM_C015_HaveDoneColdStart)
 	or a
 	jp p, +
 	ld a, (_RAM_C4C5_)
@@ -945,7 +911,7 @@ _LABEL_3A8_:
 	ld hl, _RAM_C000_GameState
 	xor a
 	ld (hl), a
-	ld (_RAM_C015_), a
+	ld (_RAM_C015_HaveDoneColdStart), a
 	call _LABEL_6CC_
 	di
 	call _LABEL_69A_
@@ -1058,7 +1024,7 @@ _LABEL_47C_:
 	ld b, a
 	xor a ; Stop music
 	ld (_RAM_C100_SoundTrigger), a
-	ld (_RAM_C015_), a
+	ld (_RAM_C015_HaveDoneColdStart), a
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	ld a, b
 	ld (_RAM_C000_GameState), a
@@ -1146,7 +1112,7 @@ _LABEL_646_:
 	in a, (Port_VDPData)
 	ret
 
-_LABEL_654_:
+_LABEL_654_LdirToVDP:
 	ex de, hl
 	rst $18	; VDPAddressToHL
 	ex (sp), hl
@@ -1269,7 +1235,7 @@ _LABEL_6D7_:
 	ret
 
 --:
-	ld hl, _DATA_785_
+	ld hl, _DATA_785_VDPRegisterData
 	ld c, $80
 	ld e, $0B
 -:
@@ -1331,22 +1297,23 @@ _LABEL_73F_:
 	ld hl, _RAM_C700_
 	ld de, $5D40
 	ld bc, $02C0
-	call _LABEL_654_
+	call _LABEL_654_LdirToVDP
 	ld hl, _RAM_D8A0_
 	ld de, $4CC0
 	ld bc, $0700
-	call _LABEL_654_
+	call _LABEL_654_LdirToVDP
 	call _LABEL_67F_
 	jp _LABEL_6B5_
 
 ; Data from 785 to 78F (11 bytes)
-_DATA_785_:
+_DATA_785_VDPRegisterData:
 .db $66, $82, $FF, $FF, $FF, $FF, $FB, $0C, $00, $00, $FF
 
 _LABEL_790_:
+  ; Copy to previous frame
 	ld a, (_RAM_C001_Buttons)
 	ld (_RAM_C01A_Buttons_PreviousFrame), a
-	ld a, (_RAM_C4C4_)
+	ld a, (_RAM_C4C4_DoNotUsePPI)
 	or a
 	jr nz, _LABEL_7E8_
 	ld a, $07
@@ -1404,7 +1371,7 @@ _LABEL_7E8_:
 	cpl
 	and $30
 	jp z, _LABEL_4F15_
-	ld hl, _RAM_C015_
+	ld hl, _RAM_C015_HaveDoneColdStart
 	ld (hl), $01
 	ld a, $FF
 	ret
@@ -1488,7 +1455,7 @@ _LABEL_842_ReverseFlipAndEmitTiles:
 	push de
 	ld hl, _RAM_C680_
 	ld bc, $0040
-	call _LABEL_654_
+	call _LABEL_654_LdirToVDP
 	pop de
 	ld hl, $FFC0
 	add hl, de
@@ -2304,7 +2271,7 @@ _LABEL_F18_:
 	bit 2, a
 	jr z, +
 	ld a, $FF
-	ld (_RAM_C015_), a
+	ld (_RAM_C015_HaveDoneColdStart), a
 	ret
 
 +:
@@ -6902,10 +6869,10 @@ _DATA_488D_Envelope8:
 ; ######...
 ; ######...
 
-.macro ChannelHeader args flags, CommandHighBits, b2, dataPtr, b4, toneOffset, b6, envelope
+.macro ChannelHeader args flags, CommandHighBits, b2, dataPtr, toneOffset, b6, envelope, volume
 .db flags, CommandHighBits, b2
 .dw dataPtr
-.db b4, toneOffset, b6, envelope
+.db toneOffset, b6, envelope, volume
 .endm
 
 .macro SoundVolume args level
