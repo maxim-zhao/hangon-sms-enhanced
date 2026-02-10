@@ -99,10 +99,10 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 ; Tile assets
 .unbackground $4fe3 $78d4
 .section "BackgroundTiles" free
-BackgroundTiles: .incbin "BackgroundTiles.pscompr"
-SpriteTiles1: .incbin "SpriteTiles1.pscompr"
-SpriteTiles2: .incbin "SpriteTiles2.pscompr"
-TitleScreenLogoTiles: .incbin "TitleScreenLogoTiles.pscompr"
+BackgroundTiles: .incbin {"BackgroundTiles.{COMPRESSION}"}
+SpriteTiles1: .incbin {"SpriteTiles1.{COMPRESSION}"}
+SpriteTiles2: .incbin {"SpriteTiles2.{COMPRESSION}"}
+TitleScreenLogoTiles: .incbin {"TitleScreenLogoTiles.{COMPRESSION}"}
 .ends
 
   PatchW $746+1 BackgroundTiles
@@ -165,7 +165,7 @@ TitleScreenLogoTiles: .incbin "TitleScreenLogoTiles.pscompr"
 
   PatchW $045d 600 ; Title screen timeout, original is 440 frames
   
-  
+
   ;PatchW $46c8 1 ; Patch 🎵hi3
   
 ; Splash screen and logo
@@ -228,3 +228,14 @@ NewTitleScreenText2: .db 1, "2026", 0
 ; LEFT
 ; _________J___________W_Y_
 ; We replace J with &
+
+; Replacement compressor
+.if COMPRESSION == "lzsa2"
+.unbackground $80b $841
+.include "unlzsa2_fast.asm"
+
+  PatchW $3c0+1 DecompressLZSA2ToVRAM
+  PatchW $715+1 DecompressLZSA2ToVRAM
+  PatchW $721+1 DecompressLZSA2ToRAM
+  PatchW $74c+1 DecompressLZSA2ToVRAM
+.endif
