@@ -5,7 +5,7 @@
 ;
 ;  ld hl,data
 ;  ld de,dest
-;  call DecompressLZSA1
+;  call DecompressLZSA2
 ;
 ; Original comments follow.
 ;
@@ -70,14 +70,18 @@
 ; DEFINE  BACKWARD_DECOMPRESS           ; uncomment for data compressed with option -b
 ; DEFINE  HD64180               ; uncomment for systems using Hitachi HD64180
 
-DecompressLZSA2:
-    ex de, hl
-.ifdef LZSAToVRAM
+; This is hacked up to have both the RAM and VRAM variants 
+; in separate sections (so local labels don't clash).
+; This uses a bunch more ROM space, but the compression 
+; gains are worth it.
+
+.section "DecompressLZSA2ToVRAM" free
+DecompressLZSA2ToVRAM:
+    ex de, hl ; we want them the other way round
     ; Set VRAM address
     ld c,$bf
     out (c),e
     out (c),d
-.endif
 
     ; A' stores next nibble as %1111.... or assumed to contain trash
     ; B is assumed to be 0
@@ -98,7 +102,6 @@ _ManyLiterals:
     ld b,(hl)
     jp _ReadToken@NEXTHLuseBC
 
-.ifdef LZSAToVRAM
 _copy_256b_bytes_vram_to_vram:
     ; Emit 256*b bytes
 --: push bc
@@ -120,7 +123,6 @@ _copy_256b_bytes_vram_to_vram:
     or a
     jp nz,_copy_c_bytes_vram_to_vram ; likely
     jp _CopyMatch_Done
-.endif
 
 _MoreLiterals:
     ld b,(hl)
@@ -150,12 +152,7 @@ _MoreLiterals:
 _CopyLiterals:
     ld c,a
     ld a,b ; save b
-.ifdef LZSAToVRAM
     call _ldir_rom_to_vram_c_only
-.else
-    ld b,0
-    ldir
-.endif
     push de
       or a
       jp p,_CASE0xx ; can't jr on sign flag
@@ -215,7 +212,6 @@ _CopyMatch:
       ex (sp),hl            ; BC = len, DE = offset, HL = dest, SP ->[dest,src]
       ex de,hl
       add hl,de            ; BC = len, DE = dest, HL = dest-offset, SP->[src]
-.ifdef LZSAToVRAM
       ; Copy bc bytes from VRAM address hl to VRAM address de
       ; Both hl and de are "write" addresses ($4xxx)
       ; Make hl a read address
@@ -240,10 +236,7 @@ _copy_c_bytes_vram_to_vram:
       inc de
       djnz -
 _CopyMatch_Done:
-.else
-      ldi
-      ldir
-.endif
+
 @popSrc:
     pop hl
     ; fall through
@@ -263,13 +256,9 @@ _ReadToken:
     ld a,(hl)         ; token is re-read for further processing
 @NEXTHLuseBC:
     inc hl
-.ifdef LZSAToVRAM
     push af
       call _ldir_rom_to_vram
     pop af
-.else
-    ldir ; source to dest
-.endif
 
     ; the token and literals are followed by the offset
     push de
@@ -365,7 +354,6 @@ _LongMatch:
     pop de
     ret
 
-.ifdef LZSAToVRAM
 _ldir_rom_to_vram_c_only:
   ; copy c bytes from hl (ROM) to de (VRAM)
   ; leaves hl, de increased by c at the end
@@ -414,5 +402,233 @@ _ldir_rom_to_vram:
   or a
   ret z
   jp --
+.ends
 
-.endif
+.section "DecompressLZSA2ToRAM" free
+DecompressLZSA2ToRAM:
+    ex de, hl ; we want them the other way round
+    ; A' stores next nibble as %1111.... or assumed to contain trash
+    ; B is assumed to be 0
+    ld b,0
+    scf
+    ex af,af'
+    jp _ReadToken ; always taken
+
+_ManyLiterals:
+    ld a,18
+    add (hl)
+    inc hl
+    jp nc,_CopyLiterals ; likely
+
+    ld c,(hl)
+    inc hl
+    ld a,b
+    ld b,(hl)
+    jp _ReadToken@NEXTHLuseBC
+
+_MoreLiterals:
+    ld b,(hl)
+    inc hl
+    scf
+    ex af,af'
+    jr nc,+
+
+    ld a,(hl)
+    or $F0
+    ex af,af'
+    ld a,(hl)
+    inc hl
+    or $0F
+    rrca
+    rrca
+    rrca
+    rrca
+
++:  cp 15+3
+    jr z,_ManyLiterals
+    inc a
+    jr z,_ManyLiterals
+    sub $F0-3+1
+    ; fall through
+
+_CopyLiterals:
+    ld c,a
+    ld a,b ; save b
+    ld b,0
+    ldir
+    push de
+      or a
+      jp p,_CASE0xx ; can't jr on sign flag
+
+      cp %11000000
+      jr c,_CASE10x
+
+_CASE11x:
+      cp %11100000
+      jr c,_CASE110
+
+    ; "111": repeated offset
+_CASE111:
+      ld e,ixl
+      ld d,ixh
+      jp _MatchLen
+
+_Literals0011:
+    jr nz,_MoreLiterals ; unlikely?
+
+    ; if "LL" of the byte token is equal to 0,
+    ; there are no literals to copy
+_NoLiterals:
+    or (hl)
+    inc hl
+    push de
+      jp m,_CASE1xx
+
+    ; short (5 or 9 bit long) offsets
+_CASE0xx:
+      ld d,$FF
+      cp %01000000
+      jr c,_CASE00x
+
+    ; "01x": the case of the 9-bit offset
+_CASE01x:
+      cp %01100000
+      rl d
+
+_ReadOffsetE:
+      ld e,(hl)
+      inc hl
+
+_SaveOffset:
+      ld ixl,e
+      ld ixh,d
+
+_MatchLen:
+      inc a
+      and %00000111
+      jr z,_LongerMatch
+      inc a
+
+_CopyMatch:
+      ld c,a
+@useBC:
+      ex (sp),hl            ; BC = len, DE = offset, HL = dest, SP ->[dest,src]
+      ex de,hl
+      add hl,de            ; BC = len, DE = dest, HL = dest-offset, SP->[src]
+      ldi
+      ldir
+@popSrc:
+    pop hl
+    ; fall through
+
+    ; compressed data stream contains records
+    ; each record begins with the byte token "XYZ|LL|MMM"
+_ReadToken:
+    ld a,(hl)
+    and %00011000
+    jp pe,_Literals0011    ; process the cases 00 and 11 separately
+
+    rrca
+    rrca
+    rrca
+
+    ld c,a
+    ld a,(hl)         ; token is re-read for further processing
+@NEXTHLuseBC:
+    inc hl
+    ldir ; source to dest
+
+    ; the token and literals are followed by the offset
+    push de
+      or a
+      jp p,_CASE0xx
+
+_CASE1xx:
+      cp %11000000
+      jr nc,_CASE11x
+
+    ; "10x": the case of the 13-bit offset
+_CASE10x:
+      ld c,a
+      ex af,af'
+      jr nc,+
+
+      ld a,(hl)
+      or $F0
+      ex af,af'
+      ld a,(hl)
+      inc hl
+      or $0F
+      rrca
+      rrca
+      rrca
+      rrca
+
++:    ld d,a
+      ld a,c
+      cp %10100000
+      dec d
+      rl d
+      jp _ReadOffsetE
+
+    ; "110": 16-bit offset
+_CASE110:
+      ld d,(hl)
+      inc hl
+      jp _ReadOffsetE
+
+    ; "00x": the case of the 5-bit offset
+_CASE00x:
+      ld c,a
+      ex af,af'
+      jr nc,+
+
+      ld a,(hl)
+      or $F0
+      ex af,af'
+      ld a,(hl)
+      inc hl
+      or $0F
+      rrca
+      rrca
+      rrca
+      rrca
+
++:    ld e,a
+      ld a,c
+      cp %00100000
+      rl e
+      jp _SaveOffset
+
+_LongerMatch:
+      scf
+      ex af,af'
+      jr nc,+
+
+      ld a,(hl)
+      or $F0
+      ex af,af'
+      ld a,(hl)
+      inc hl
+      or $0F
+      rrca
+      rrca
+      rrca
+      rrca
+
++:    sub $F0-9
+      cp 15+9
+      jp c,_CopyMatch ; too far for jr, likely
+
+_LongMatch:
+      add (hl)
+      inc hl
+      jp nc,_CopyMatch ; too far for jr, likely
+      ld c,(hl)
+      inc hl
+      ld b,(hl)
+      inc hl
+      jp nz,_CopyMatch@useBC ; too far for jr, unlikely?
+    pop de
+    ret
+.ends

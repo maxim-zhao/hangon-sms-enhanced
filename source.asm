@@ -232,14 +232,10 @@ NewTitleScreenText2: .db 1, "2026", 0
 ; Replacement compressor
 .if COMPRESSION == "lzsa2"
 .unbackground $80b $841
-.section "LZSA decompressor" free
-.define LZSAToVRAM
-.include "unlzsa2_fast.asm" ; TODO doesn't support decompression to RAM...
-.ends
+.include "unlzsa2_fast.asm"
 
-  PatchW $3c0+1 DecompressLZSA2
-  PatchW $715+1 DecompressLZSA2
-  PatchW $721+1 DecompressLZSA2
-  PatchW $74c+1 DecompressLZSA2
+  PatchW $3c0+1 DecompressLZSA2ToVRAM
+  PatchW $715+1 DecompressLZSA2ToVRAM
+  PatchW $721+1 DecompressLZSA2ToRAM
+  PatchW $74c+1 DecompressLZSA2ToVRAM
 .endif
-.ends
