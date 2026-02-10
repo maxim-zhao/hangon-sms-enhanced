@@ -72,7 +72,7 @@ TitleScreenPalette:
 .db $3e, $3a ; was $29, $25
 .db $15, $14, $10, $00
 .db $3e ; was $0F = yellow
-.db $27, $30, $08, $00, $03, $3F, $00
+.db $27, $30, $08, $00, colour(2,2,2), $3F, $00
 
 SceneryPalettes:
 ; For clouds, scenery
