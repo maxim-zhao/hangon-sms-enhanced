@@ -33,13 +33,13 @@ logo-tiles.bin: hangon-logo.png
 	$(BMP2TILE) $< -replacefirsttilewith 0 -savetiles $@
 
 logo-tilemap.lsbtilemap: hangon-logo.png
-	$(BMP2TILE) $< -tileoffset 352 -replacefirsttilewith 32 -savetilemap $@
+	$(BMP2TILE) $< -tileoffset 352 -replacefirsttilewith 32 -nomirroring -savetilemap $@
 
 splash-tiles.bin: markiii-logo.png
-	$(BMP2TILE) $< -savetiles $@
+	$(BMP2TILE) $< -nomirroring -savetiles $@
 
 splash-tilemap.lsbtilemap: markiii-logo.png
-	$(BMP2TILE) $< -tileoffset 402 -savetilemap $@
+	$(BMP2TILE) $< -tileoffset 402 -nomirroring -savetilemap $@
 
 titlescreen-extra-tiles.bin: titlescreen-extra.png
 	$(BMP2TILE) $< -savetiles $@

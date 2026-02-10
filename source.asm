@@ -180,3 +180,18 @@ SplashScreenTilemap: .incbin "splash-tilemap.lsbtilemap"
 HangOnLogoTilemap: .incbin "logo-tilemap.lsbtilemap"
 .ends
   PatchW $428 HangOnLogoTilemap
+
+; If we add extra tiles then we need to fix up the tile indices in a few places...
+.define OFFSET_EXTRA 8
+  PatchB $52f $AE+OFFSET_EXTRA ; (c)
+  PatchB $531 $AF+OFFSET_EXTRA ; S
+  PatchB $532 $B0+OFFSET_EXTRA ; E
+  PatchB $533 $B1+OFFSET_EXTRA ; G
+  PatchB $534 $B2+OFFSET_EXTRA ; A
+  PatchB $549 $AE+OFFSET_EXTRA ; (c)
+  PatchB $54b $AF+OFFSET_EXTRA ; S
+  PatchB $54c $B0+OFFSET_EXTRA ; E
+  PatchB $54d $B1+OFFSET_EXTRA ; G
+  PatchB $54e $B2+OFFSET_EXTRA ; A
+  PatchB $557 $B3+OFFSET_EXTRA ; T
+  PatchB $558 $B4+OFFSET_EXTRA ; M
