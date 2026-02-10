@@ -7,7 +7,7 @@ TitleScreenMusic:
 .db 3 ; channels                     transpose -vv      env vol
   ChannelHeader $80, PSG0, $01, TitleScreenCh0, 0, $00, 1, 12
   ChannelHeader $80, PSG1, $01, TitleScreenCh1, 0, $00, 1, 12
-  ChannelHeader $80, PSG3, $01, TitleScreenCh3, 0, $00, 1, 12
+  ChannelHeader $80, PSG3, $01, TitleScreenCh3, 0, $00, 1, 14
 .ends
 
 ; Patch it in
@@ -35,9 +35,11 @@ TitleScreenCh3:
 .db 🎵E5, 18
   SoundEnvelope 2
   SoundWhiteTone2
+  SoundVolume 12
 .db 🎵hi3, 6
   SoundEnvelope 3
 .db 🎵A6,1 🎵A7, 2
+  SoundVolume 14
   SoundEnvelope 1
   SoundPeriodicTone2
 .db  🎵B5, 21, 🎵D6, 18
