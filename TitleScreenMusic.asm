@@ -6,8 +6,8 @@
 TitleScreenMusic:
 .db 3 ; channels                     transpose -vv      env vol
   ChannelHeader $80, PSG0, $01, TitleScreenCh0, 0, $00, 1, 12
-  ChannelHeader $80, PSG1, $01, TitleScreenCh1, 0, $00, 1, 11
-  ChannelHeader $80, PSG2, $01, TitleScreenCh2, 0, $00, 1, 12
+  ChannelHeader $80, PSG1, $01, TitleScreenCh1, 0, $00, 1, 12
+  ChannelHeader $80, PSG3, $01, TitleScreenCh3, 0, $00, 1, 12
 .ends
 
 ; Patch it in
@@ -24,14 +24,23 @@ TitleScreenCh0:
 TitleScreenCh1:
 -:
 .db 🎵E3, 127, 🎵rest, 5
-  SoundLoop(0, 8, -)
+  SoundLoop(0, 4, -)
   SoundEndMask($01)
 .ends
 
-.section "Title screen music channel 2" free
-TitleScreenCh2:
+.section "Title screen music channel 3" free
+TitleScreenCh3:
 -:
-.db 🎵E3, 24, 🎵B3, 24, 🎵D4, 18
+  SoundPeriodicTone2
+.db 🎵E5, 18
+  SoundEnvelope 2
+  SoundWhiteTone2
+.db 🎵hi3, 6
+  SoundEnvelope 3
+.db 🎵A6,1 🎵A7, 2
+  SoundEnvelope 1
+  SoundPeriodicTone2
+.db  🎵B5, 21, 🎵D6, 18
   SoundLoop(0, 8, -)
   SoundEndMask($01)
 .ends
