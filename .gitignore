@@ -8,3 +8,4 @@ linkfile
 *.sym
 /tools/
 *.tmp
+*.lsbtilemap

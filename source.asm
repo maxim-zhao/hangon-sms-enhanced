@@ -167,3 +167,16 @@ TitleScreenLogoTiles: .incbin "TitleScreenLogoTiles.pscompr"
   
   
   ;PatchW $46c8 1 ; Patch 🎵hi3
+  
+; Splash screen and logo
+.unbackground $5fd $622 ; Mark III logo tilemap
+.section "SplashScreenTilemap" free
+SplashScreenTilemap: .incbin "splash-tilemap.lsbtilemap"
+.ends
+  PatchW $3e1 SplashScreenTilemap
+
+.unbackground $55d $5fc ; Hang On logo tilemap
+.section "HangOnLogoTilemap" free
+HangOnLogoTilemap: .incbin "logo-tilemap.lsbtilemap"
+.ends
+  PatchW $428 HangOnLogoTilemap
