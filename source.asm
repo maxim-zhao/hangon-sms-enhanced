@@ -182,7 +182,7 @@ HangOnLogoTilemap: .incbin "logo-tilemap.lsbtilemap"
   PatchW $428 HangOnLogoTilemap
 
 ; If we add extra tiles then we need to fix up the tile indices in a few places...
-.define OFFSET_EXTRA 8
+.define OFFSET_EXTRA 7
   PatchB $52f $AE+OFFSET_EXTRA ; (c)
   PatchB $531 $AF+OFFSET_EXTRA ; S
   PatchB $532 $B0+OFFSET_EXTRA ; E

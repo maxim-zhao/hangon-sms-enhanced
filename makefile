@@ -30,16 +30,16 @@ BackgroundTiles.pscompr: background-tiles.bin
 
 # The title screen tileset is built up from multiple images...
 logo-tiles.bin: hangon-logo.png
-	$(BMP2TILE) $< -replacefirsttilewith 0 -savetiles $@
+	$(BMP2TILE) $< -replacefirsttilewith 32 -nomirroring -savetiles $@
 
 logo-tilemap.lsbtilemap: hangon-logo.png
-	$(BMP2TILE) $< -tileoffset 352 -replacefirsttilewith 32 -nomirroring -savetilemap $@
+	$(BMP2TILE) $< -replacefirsttilewith 32 -tileoffset 352 -replacefirsttilewith 32 -nomirroring -savetilemap $@
 
 splash-tiles.bin: markiii-logo.png
-	$(BMP2TILE) $< -nomirroring -savetiles $@
+	$(BMP2TILE) $< -replacefirsttilewith 32 -nomirroring -savetiles $@
 
 splash-tilemap.lsbtilemap: markiii-logo.png
-	$(BMP2TILE) $< -tileoffset 402 -nomirroring -savetilemap $@
+	$(BMP2TILE) $< -replacefirsttilewith 32 -tilemaparea 152 16 0 8 -tileoffset 402 -nomirroring -savetilemap $@
 
 titlescreen-extra-tiles.bin: titlescreen-extra.png
 	$(BMP2TILE) $< -savetiles $@
