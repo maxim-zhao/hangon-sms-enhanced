@@ -20,18 +20,39 @@ road.bin: road.png
 
 # The rest of the backgorund tileset
 background-other.bin: background-other.png
-	$(BMP2TILE) $< -noremovedupes -tilerange 0-155 -savetiles $@
+	$(BMP2TILE) $< -noremovedupes -tilerange 0-153 -savetiles $@
 
 # Then merge them together...
 background-tiles.bin: road.bin background-other.bin
-	copy /y /b road.bin+background-other.bin background-tiles.bin
+	copy /y /b road.bin+background-other.bin $@
 
 # ...and compress
 BackgroundTiles.$(COMPRESSION): background-tiles.bin
 	$(BMP2TILE) $< -noremovedupes -savetiles $@
 
-TitleScreenLogoTiles.$(COMPRESSION): TitleScreenLogoTiles.png
-	$(BMP2TILE) $< -noremovedupes -tilerange 0-84 -savetiles $@
+# The title screen tileset is built up from multiple images...
+logo-tiles.bin: hangon-logo.png
+	$(BMP2TILE) $< -replacefirsttilewith 32 -nomirroring -savetiles $@
+
+logo-tilemap.lsbtilemap: hangon-logo.png
+	$(BMP2TILE) $< -replacefirsttilewith 32 -tileoffset 352 -replacefirsttilewith 32 -nomirroring -savetilemap $@
+
+splash-tiles.bin: markiii-logo.png
+	$(BMP2TILE) $< -replacefirsttilewith 32 -nomirroring -savetiles $@
+
+splash-tilemap.lsbtilemap: markiii-logo.png
+	$(BMP2TILE) $< -replacefirsttilewith 32 -tilemaparea 152 16 0 8 -tileoffset 402 -nomirroring -savetilemap $@
+
+titlescreen-extra-tiles.bin: titlescreen-extra.png
+	$(BMP2TILE) $< -savetiles $@
+
+empty:=
+space:= $(empty) $(empty)
+TitleScreenLogoTiles.bin: logo-tiles.bin splash-tiles.bin titlescreen-extra-tiles.bin
+	copy /y /b $(subst $(space),+,$+) $@
+
+TitleScreenLogoTiles.$(COMPRESSION): TitleScreenLogoTiles.bin
+	$(BMP2TILE) $< -noremovedupes -savetiles $@
 
 SpriteTiles1.$(COMPRESSION): SpriteTiles1.png
 	$(BMP2TILE) $< -noremovedupes -8x16 -tilerange 0-135 -savetiles $@
