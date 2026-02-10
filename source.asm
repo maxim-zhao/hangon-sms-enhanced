@@ -195,3 +195,36 @@ HangOnLogoTilemap: .incbin "logo-tilemap.lsbtilemap"
   PatchB $54e $B2+OFFSET_EXTRA ; A
   PatchB $557 $B3+OFFSET_EXTRA ; T
   PatchB $558 $B4+OFFSET_EXTRA ; M
+
+; Change the title screen text
+.unbackground $536 $54f ; old text
+.section "Title screen text" free
+NewTitleScreenText1: .db 9, "MOD BY MAXIM J CHIRINEA", 0
+NewTitleScreenText2: .db 1, "2026", 0
+.ends
+; Patch it in
+  PatchW $4ec NewTitleScreenText1
+  PatchW $4ee $7d82 ; location
+  PatchW $4f0 NewTitleScreenText2
+  PatchW $4f2 $7db4 ; location
+
+; Text in the game:
+; GAME OVER
+; CONGRATULATIONS!
+; CHALLENGE THE NEXT COURSE
+; STAGE
+; CIRCUIT
+; SEASIDE
+; MONUMENT VALLEY
+; CITY NIGHT
+; LAST STAGE
+; PUSH START BUTTON
+; LEVEL
+; HI-SCORE
+; ORIGINAL GAME
+; SCORE
+; COURSE
+; SPEED
+; LEFT
+; _________J___________W_Y_
+; We replace J with &
