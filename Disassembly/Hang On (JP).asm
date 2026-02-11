@@ -55,7 +55,7 @@ _RAM_C026_ db
 .ende
 
 .enum $C02A export
-_RAM_C02A_ dw
+_RAM_C02A_SpeedCopy dw
 .ende
 
 .enum $C02D export
@@ -93,7 +93,7 @@ _RAM_C053_ db
 .ende
 
 .enum $C057 export
-_RAM_C057_ dw
+_RAM_C057_DistanceTravelled1 dw
 .ende
 
 .enum $C05A export
@@ -104,10 +104,9 @@ _RAM_C05E_ db
 .ende
 
 .enum $C060 export
-_RAM_C060_ db
-_RAM_C061_ db
-_RAM_C062_ db
-_RAM_C063_ db
+_RAM_C060_LeftDistanceBCD db
+_RAM_C061_LeftDistanceFractionBCD db
+_RAM_C062_DistanceTravelled2 dw
 _RAM_C064_ db
 _RAM_C065_ db
 _RAM_C066_ db
@@ -223,7 +222,7 @@ _RAM_C316_ db
 _RAM_C317_ db
 _RAM_C318_ db
 _RAM_C319_ db
-_RAM_C31A_ db
+_RAM_C31A_Speed db
 _RAM_C31B_ db
 _RAM_C31C_ db
 _RAM_C31D_BikeRPM db
@@ -380,13 +379,13 @@ VDPAddressToHL:
 ; Data from 1F to 1F (1 bytes)
 .db $FF
 
-WriteDataToVDP:
+WriteDataToVDP: ; could rst $20
 ; de = address
 ; hl = data
 ; b = count
 	ex de, hl
 	rst $18	; VDPAddressToHL
-	ex (sp), hl ; delay?
+	ex (sp), hl ; delay? 19*2 is very long
 	ex (sp), hl
 	ex de, hl
 	ld c, Port_VDPData
@@ -517,7 +516,7 @@ _LABEL_BE_:
 	di
 	call _LABEL_6CC_TurnScreenOff
 	call _LABEL_67F_BlankTilemap_Palette1
-	call _LABEL_9D5_
+	call _LABEL_9D5_DrawRoad
 	call _LABEL_3532_DrawSkyTilemap
 	xor a
 	call _LABEL_3D77_LoadStagePalettes
@@ -525,11 +524,11 @@ _LABEL_10D_:
 	ld a, (_RAM_C010_)
 	add a, $31
 	ld de, $7838
-	call _LABEL_24FC_
+	call _LABEL_24FC_WriteAToVRAMDE
 	ld hl, $0004
-	ld (_RAM_C060_), hl
+	ld (_RAM_C060_LeftDistanceBCD), hl
 	ld hl, $0000
-	ld (_RAM_C31A_), hl
+	ld (_RAM_C31A_Speed), hl
 	xor a
 	ld (_RAM_C301_), a
 	ld (_RAM_C011_), a
@@ -621,7 +620,7 @@ _LABEL_1A0_VBlankHandler:
     jp nz, _LABEL_24E_ ; Skip next section if paused
 +:
     call _LABEL_38A2_
-    call _LABEL_2446_
+    call _LABEL_2446_UpdateSpeedDisplay
     call _LABEL_2475_
     call _LABEL_3686_
     call _LABEL_373C_
@@ -653,7 +652,7 @@ _LABEL_1A0_VBlankHandler:
 _LABEL_21F_:
     call _LABEL_3E4B_
     call _LABEL_3604_DrawScore
-    call _LABEL_3777_
+    call _LABEL_3777_UpdateLeftDistanceDisplay
     call _LABEL_1322_
     call _LABEL_3D6B_
     call _LABEL_12E1_
@@ -730,7 +729,7 @@ _LABEL_29A_:
 	ld (ix+12), $3C ; _RAM_C00C_TimeLeftFrameCounter
 	ld (ix+13), $3C ; _RAM_C00D_TimeLeft
 	ld (ix+116), $3C ; _RAM_C074_
-	ld (ix+42), $80 ; _RAM_C02A_
+	ld (ix+42), $80 ; _RAM_C02A_SpeedCopy
 	ld (ix+19), $54 ; _RAM_C013_
 	ld (ix+71), $04 ; $c047
 	ld (ix+38), $01 ; _RAM_C026_
@@ -937,7 +936,7 @@ _LABEL_3A8_:
 	ld hl, $7CA2
 	call VDPAddressToHL
 	ld hl, _RAM_C4C1_HighScore_BCD
-	call _LABEL_3615_DrawBCDNumber
+	call _LABEL_3615_DrawBCDThreeBytes
   
 	xor a
 	ld (_RAM_C051_), a
@@ -1185,7 +1184,7 @@ _LABEL_67F_BlankTilemap_Palette1:
 	ret
 
 _LABEL_69A_BlankTilemap_Palette2:
-  ; Same as above but the spritepalette bit is set
+  ; Same as above but the sprite palette bit is set
 	ld hl, $7800
 	ld bc, $0300
 	push de
@@ -1510,7 +1509,7 @@ _LABEL_842_ReverseFlipAndEmitTiles:
 .db $01
 
 ; Data from 88C to 955 (202 bytes)
-_DATA_88C_:
+_DATA_88C_Road:
 .dsb 13, $01
 .db $02, $03, $04
 .dsb 13, $05
@@ -1544,13 +1543,13 @@ _DATA_956_:
 .db $0F, $72, $0D, $6E, $09, $6F, $09, $20, $09, $4C, $09, $45, $09, $46, $09, $54
 .db $09, $20, $09, $30, $09, $30, $09, $30, $09, $20, $09, $73, $09, $73, $09
 
-_LABEL_9D5_:
-	ld hl, $7B00
-	ld de, _DATA_88C_
-	ld c, $0C
+_LABEL_9D5_DrawRoad:
+	ld hl, $7B00 ; VRAM destination
+	ld de, _DATA_88C_Road
+	ld c, $0C ; Rows
 --:
 	rst $18	; VDPAddressToHL
-	ld b, $10
+	ld b, $10 ; Columns
 -:
 	ld a, (de)
 	out (Port_VDPData), a
@@ -1569,6 +1568,7 @@ _LABEL_9D5_:
 	pop de
 	dec c
 	jr nz, --
+  ; Repeat but now it's mirrored for the other side
 	ld hl, $7DDE
 	ld de, _DATA_956_
 	ld c, $0C
@@ -1654,7 +1654,7 @@ _LABEL_A26_:
 	ld de, _DATA_10E7_
 	ld bc, $FF8C
 +++:
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	add hl, bc
 	ld bc, $FF00
 	jr c, +
@@ -1662,7 +1662,7 @@ _LABEL_A26_:
 	bit 5, a
 	ld bc, $FFB4
 	jr nz, +
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	add hl, de
 	ld e, (hl)
 	ld d, $00
@@ -1683,7 +1683,7 @@ _LABEL_A26_:
 	ld (_RAM_C31B_), a
 	jr c, ++
 	ld hl, $0000
-	ld (_RAM_C31A_), hl
+	ld (_RAM_C31A_Speed), hl
 	ld (_RAM_C319_), hl
 	ld (_RAM_C31C_), hl
 	jr _LABEL_B39_
@@ -1701,13 +1701,13 @@ _LABEL_A26_:
 	ld (_RAM_C31B_), a
 	jr c, +
 	ld hl, $0000
-	ld (_RAM_C31A_), hl
+	ld (_RAM_C31A_Speed), hl
 	ld (_RAM_C319_), hl
 	ld (_RAM_C31C_), hl
 	jr _LABEL_B39_
 
 +:
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	srl h
 	rr l
 	ld a, (_RAM_C318_)
@@ -1840,7 +1840,7 @@ _LABEL_B39_:
 ++:
 	ld a, b
 	ld (_RAM_C308_), a
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ld de, $FFF6
 	add hl, de
 	jr nc, _LABEL_C25_
@@ -1898,7 +1898,7 @@ _LABEL_C57_:
 	cp $04
 	jr c, ++
 	jr z, _LABEL_CB2_
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ex de, hl
 	cp $06
 	jr nz, +
@@ -1926,7 +1926,7 @@ _LABEL_C57_:
 	jr z, _LABEL_CB2_
 	cp $03
 	jr z, _LABEL_CB2_
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	dec a
 	jr nz, +
 	ld e, l
@@ -2004,7 +2004,7 @@ _LABEL_CDB_:
 	jr c, +
 	ld hl, $0000
 	ld (_RAM_C319_), hl
-	ld (_RAM_C31A_), hl
+	ld (_RAM_C31A_Speed), hl
 	ld (_RAM_C31C_), hl
 	jr _LABEL_D5D_
 
@@ -2023,7 +2023,7 @@ _LABEL_CDB_:
 +:
 	ld b, a
 	ld d, $07
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ld a, h
 	or a
 	jr nz, +
@@ -2063,7 +2063,7 @@ _LABEL_D5D_:
 	jr z, +
 	ld de, $FF08
 +:
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	add hl, de
 	jp nc, _LABEL_DB0_
 	cp $04
@@ -2165,7 +2165,7 @@ _LABEL_DE7_:
 	jr z, ++
 	ld de, $0180
 ++:
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ld a, h
 	or a
 	jr nz, +
@@ -2248,7 +2248,7 @@ _LABEL_E7B_:
 	jr z, ++
 	ld de, $0180
 ++:
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ld a, h
 	or a
 	jr nz, +
@@ -2334,13 +2334,13 @@ _LABEL_F55_:
 	ret
 
 ++:
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ld de, $FFFE
 	add hl, de
 	jr c, +
 	ld hl, $0000
 +:
-	ld (_RAM_C31A_), hl
+	ld (_RAM_C31A_Speed), hl
 	ret
 
 _LABEL_F82_:
@@ -2394,7 +2394,7 @@ _LABEL_F82_:
 	jr z, +
 	ld de, $FEE3
 +:
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	add hl, de
 	jr nc, ++
 	xor a
@@ -2518,10 +2518,10 @@ _LABEL_12E1_:
 	ret
 
 _LABEL_1322_:
-	ld hl, (_RAM_C31A_)
-	ld (_RAM_C02A_), hl
+	ld hl, (_RAM_C31A_Speed)
+	ld (_RAM_C02A_SpeedCopy), hl
 	call _LABEL_379E_
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ld e, l
 	ld d, h
 	srl d
@@ -2635,7 +2635,7 @@ _LABEL_141E_:
 	ret
 
 _LABEL_1434_:
-	ld hl, (_RAM_C02A_)
+	ld hl, (_RAM_C02A_SpeedCopy)
 	ld de, (_RAM_C2F3_)
 	add hl, de
 	ld (_RAM_C2F3_), hl
@@ -3405,21 +3405,21 @@ _DATA_23C6_:
 .db $59, $59, $59, $5A, $5A, $5A, $5A, $5B, $5B, $5B, $5B, $5B, $5C, $5C, $5C, $5C
 .db $5C, $5D, $5D, $5D, $5D, $5D, $5D, $5E, $5E, $5E, $5E, $5E, $5E, $5E, $5F, $5F
 
-_LABEL_2446_:
+_LABEL_2446_UpdateSpeedDisplay:
 	ld hl, $784E
 	call VDPAddressToHL
-	ld hl, (_RAM_C31A_)
-	ld de, $0064
+	ld hl, (_RAM_C31A_Speed)
+	ld de, $0064 ; 100
 	ld b, $FF
 	and a
 -:
 	sbc hl, de
 	inc b
 	jr nc, -
-	call _LABEL_24F0_
-	ld de, $0064
+	call _LABEL_24F0_WriteDigitBToVDP
+	ld de, $0064 ; Add it back on
 	add hl, de
-	ld e, $0A
+	ld e, $0A ; Now tens
 	ld b, $FF
 	ld a, l
 -:
@@ -3427,11 +3427,11 @@ _LABEL_2446_:
 	inc b
 	jr nc, -
 	push af
-	call _LABEL_24F0_
+	call _LABEL_24F0_WriteDigitBToVDP
 	pop af
 	add a, $0A
-	ld b, a
-	jp _LABEL_24F0_
+	ld b, a ; And units
+	jp _LABEL_24F0_WriteDigitBToVDP
 
 _LABEL_2475_:
 	ld hl, _RAM_C00D_TimeLeft
@@ -3447,12 +3447,12 @@ _LABEL_2475_:
 	ld (hl), 60 ; frames per second ; $3C
 	inc hl
 	dec (hl) ; and decrement seconds
-	jp p, +
+	jp p, + ; Update time display
 	inc (hl)
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ld a, l
 	or h
-	ret nz
+	ret nz ; Check for speed >0
 	ld a, (_RAM_C300_)
 	cp $01
 	ret nz
@@ -3466,62 +3466,70 @@ _LABEL_2475_:
 +:
 	ld a, (hl)
 	ld b, $FF
-	ld e, $0A
+	ld e, $0A ; Count tens
 -:
 	sub e
 	inc b
 	jr nc, -
-	ld de, $381C
+	ld de, $381C ; Left digit
 	call +
 	add a, $0A
 	ld b, a
-	ld de, $381E
+	ld de, $381E ; Right digit
 	call +
 	ret
 
 +:
 	push hl
 	push af
-	sla b
-	ld h, $00
-	ld l, b
-	ld bc, _DATA_24DC_
-	add hl, bc
-	ld a, (hl)
-	inc hl
-	ld b, (hl)
-	call _LABEL_24FC_
-	ld hl, $0040
-	add hl, de
-	ex de, hl
-	ld a, b
-	call _LABEL_24FC_
+    sla b
+    ld h, $00
+    ld l, b
+    ld bc, _DATA_24DC_TimeDisplayTileIndices
+    add hl, bc
+    ld a, (hl)
+    inc hl
+    ld b, (hl)
+    call _LABEL_24FC_WriteAToVRAMDE
+    ld hl, $0040 ; One row down
+    add hl, de
+    ex de, hl
+    ld a, b
+    call _LABEL_24FC_WriteAToVRAMDE
 	pop af
 	pop hl
 	ret
 
 ; Data from 24DC to 24EF (20 bytes)
-_DATA_24DC_:
-.db $3E, $3F, $60, $61, $62, $63, $62, $64, $65, $61, $66, $64, $66, $3F, $67, $61
-.db $68, $3F, $68, $64
+_DATA_24DC_TimeDisplayTileIndices:
+.db $3E, $3F ; 0
+.db $60, $61 ; 1
+.db $62, $63 ; etc
+.db $62, $64
+.db $65, $61
+.db $66, $64
+.db $66, $3F
+.db $67, $61
+.db $68, $3F
+.db $68, $64
 
-_LABEL_24F0_:
+_LABEL_24F0_WriteDigitBToVDP:
 	ld a, b
-	add a, $30
+	add a, "0" ; $30
 	out (Port_VDPData), a
 	push af
 	pop af
-	ld a, $09
+	ld a, $09 ; Sprite palette + high tiles
 	out (Port_VDPData), a
 	ret
 
-_LABEL_24FC_:
+_LABEL_24FC_WriteAToVRAMDE:
 	push af
-	ld a, e
-	out (Port_VDPAddress), a
-	ld a, d
-	or $40
-	out (Port_VDPAddress), a
+    ld a, e
+    out (Port_VDPAddress), a
+    ld a, d
+    or $40
+    out (Port_VDPAddress), a
 	pop af
 	out (Port_VDPData), a
 	ret
@@ -3675,7 +3683,7 @@ _LABEL_2AD0_:
 	ld a, (_RAM_C31B_)
 	or a
 	jr nz, ++
-	ld a, (_RAM_C31A_)
+	ld a, (_RAM_C31A_Speed)
 	cp $C8
 	jr nc, ++
 	ld (ix+25), $01
@@ -3818,7 +3826,7 @@ _LABEL_2B4D_:
 	ld (ix+1), $80
 	ld a, (_RAM_C31B_)
 	rrca
-	ld a, (_RAM_C31A_)
+	ld a, (_RAM_C31A_Speed)
 	rra
 	or a
 	rra
@@ -4070,7 +4078,7 @@ _LABEL_2F66_:
 	ld b, $03
 +:
 	ld de, _DATA_30D3_
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	srl h
 	rr l
 	srl l
@@ -4094,7 +4102,7 @@ _LABEL_2F66_:
 	or a
 	jp nz, _LABEL_3015_
 	ld hl, (_RAM_C06F_)
-	ld de, (_RAM_C31A_)
+	ld de, (_RAM_C31A_Speed)
 	add hl, de
 	ld a, h
 	sub $1B
@@ -4106,7 +4114,7 @@ _LABEL_2F66_:
 	ld h, a
 	ld (_RAM_C06F_), hl
 	ld b, $02
-	ld hl, (_RAM_C060_)
+	ld hl, (_RAM_C060_LeftDistanceBCD)
 	ld a, l
 	or a
 	jr nz, +
@@ -4150,7 +4158,7 @@ _LABEL_3015_:
 +:
 	push hl
 	ld hl, (_RAM_C06F_)
-	ld de, (_RAM_C31A_)
+	ld de, (_RAM_C31A_Speed)
 	add hl, de
 	ld a, h
 	sub $1B
@@ -4557,10 +4565,10 @@ _LABEL_3604_DrawScore:
 	ld hl, _RAM_C004_Score_BCD
   ; fall through
   
-_LABEL_3615_DrawBCDNumber:
-	ld bc, $0300 ; 3 bytes
-_LABEL_3618_:
-	ld a, (hl)
+_LABEL_3615_DrawBCDThreeBytes:
+	ld bc, $0300 ; 3 bytes, leading blanks
+_LABEL_3618_DrawBCD:
+-:ld a, (hl)
 	rrca ; First digit
 	rrca
 	rrca
@@ -4574,7 +4582,7 @@ _LABEL_3618_:
 	ld a, (hl)
 	call ++
 	inc hl
-	djnz _LABEL_3618_
+	djnz -
 	ret
 
 ++:
@@ -4582,11 +4590,11 @@ _LABEL_3618_:
 	jr nz, +
 	cp c
 	jr nz, +
-	ld a, $20
+	ld a, " " ; $20
 	jr ++
 
 +:
-	add a, $30
+	add a, "0" ; $30
 	ld c, a
 ++:
 	out (Port_VDPData), a
@@ -4784,44 +4792,55 @@ _LABEL_373C_:
 _DATA_376B_:
 .db $70, $09, $72, $0D, $71, $09, $71, $0D, $72, $09, $70, $0D
 
-_LABEL_3777_:
+_LABEL_3777_UpdateLeftDistanceDisplay:
 	ld hl, $7874
 	rst $18	; VDPAddressToHL
-	ld hl, _RAM_C060_
-	ld a, (hl)
-	or $30
+	ld hl, _RAM_C060_LeftDistanceBCD
+	ld a, (hl) ; Assume it's single-digit
+	or $30 ; So this is the same as add a, $30
+	out (Port_VDPData), a
+	ld a, $09
+	push af ; delay
+	pop af
+	out (Port_VDPData), a
+	ld a, $51 ; decimal
+	push af
+	pop af
 	out (Port_VDPData), a
 	ld a, $09
 	push af
 	pop af
 	out (Port_VDPData), a
-	ld a, $51
-	push af
-	pop af
-	out (Port_VDPData), a
-	ld a, $09
-	push af
-	pop af
-	out (Port_VDPData), a
-	ld hl, _RAM_C061_
-	ld bc, $0101
-	jp _LABEL_3618_
+	ld hl, _RAM_C061_LeftDistanceFractionBCD
+	ld bc, $0101 ; 1 byte, leading zeroes
+	jp _LABEL_3618_DrawBCD
 
 _LABEL_379E_:
-	ld hl, (_RAM_C060_)
+	ld hl, (_RAM_C060_LeftDistanceBCD)
 	ld a, l
 	or h
 	ret z
-	ld hl, (_RAM_C02A_)
-	ld de, (_RAM_C062_)
+  ; Add speed onto distance total
+	ld hl, (_RAM_C02A_SpeedCopy)
+	ld de, (_RAM_C062_DistanceTravelled2)
 	add hl, de
-	ld (_RAM_C062_), hl
+	ld (_RAM_C062_DistanceTravelled2), hl
+  ; Has it reached $8000?
 	ld a, h
 	cp $08
 	ret c
+  ; If so, zero it
 	xor a
-	ld (_RAM_C063_), a
-	ld hl, _RAM_C061_
+	ld (_RAM_C062_DistanceTravelled2+1), a
+  ; And that takes away 0.01 distance
+  ; Maths time...
+  ; Speed is in km/h
+  ; We add these every 1/60s, so 1 unit represents
+  ; 1000/3600 = 0.0046296 metres travelled
+  ; 2048 of these is 9.48 metres
+  ; So 1 unit of "left" is 100 of these = 948m
+  ; Close enough!
+	ld hl, _RAM_C061_LeftDistanceFractionBCD
 	ld a, (hl)
 	sbc a, $01
 	daa
@@ -4840,7 +4859,7 @@ _LABEL_379E_:
 	ld a, $01
 	ld (_RAM_C066_), a
 +:
-	ld hl, (_RAM_C02A_)
+	ld hl, (_RAM_C02A_SpeedCopy)
 	ld c, $04
 	ld a, h
 	or a
@@ -4975,10 +4994,10 @@ _LABEL_3870_:
 	jp WriteDataToVDP
 
 _LABEL_38A2_:
-	ld hl, (_RAM_C02A_)
-	ld de, (_RAM_C057_)
+	ld hl, (_RAM_C02A_SpeedCopy)
+	ld de, (_RAM_C057_DistanceTravelled1)
 	add hl, de
-	ld (_RAM_C057_), hl
+	ld (_RAM_C057_DistanceTravelled1), hl
 	ld a, h
 	cp d
 	jr nz, +
@@ -5448,7 +5467,7 @@ _LABEL_3F87_:
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	call _LABEL_2509_
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ld a, l
 	or h
 	jr nz, -
@@ -5492,7 +5511,7 @@ _LABEL_3F87_:
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	call _LABEL_2509_
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ld a, l
 	or h
 	jr nz, -
@@ -7378,7 +7397,7 @@ _LABEL_4D51_:
 	ld (ix+1), $80
 	ld a, (_RAM_C31B_)
 	rrca
-	ld a, (_RAM_C31A_)
+	ld a, (_RAM_C31A_Speed)
 	rra
 	or a
 	rra
@@ -7435,7 +7454,7 @@ _LABEL_4D51_:
 	ld a, $01
 	ld (_RAM_C00C_TimeLeftFrameCounter), a
 	ld hl, $0004
-	ld (_RAM_C060_), hl
+	ld (_RAM_C060_LeftDistanceBCD), hl
 	ld a, (_RAM_C011_)
 	add a, $02
 	ld (_RAM_C011_), a
@@ -7554,13 +7573,13 @@ _LABEL_4EBF_:
 	ld (ix+1), $80
 	ld a, $FF
 	ld (_RAM_C067_), a
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ld de, $FFF8
 	add hl, de
 	jr c, +
 	ld hl, $0000
 +:
-	ld (_RAM_C31A_), hl
+	ld (_RAM_C31A_Speed), hl
 	inc (ix+16)
 	ld a, (_RAM_C310_)
 	cp $09
@@ -7598,7 +7617,7 @@ _LABEL_4F15_:
 +:
 	ld a, b
 	ld (_RAM_C075_), a
-	ld hl, (_RAM_C31A_)
+	ld hl, (_RAM_C31A_Speed)
 	ld de, $FF24
 	add hl, de
 	jr nc, _LABEL_4F9E_
@@ -7665,7 +7684,7 @@ _LABEL_4F8A_:
 	ld (_RAM_C075_), a
 _LABEL_4F9E_:
 	xor a
-	ld de, (_RAM_C31A_)
+	ld de, (_RAM_C31A_Speed)
 	ld hl, $FFA6
 	add hl, de
 	jr nc, +
@@ -7702,7 +7721,7 @@ _LABEL_4FC9_:
 +:
 	ld hl, $FEED
 ++:
-	ld de, (_RAM_C31A_)
+	ld de, (_RAM_C31A_Speed)
 	add hl, de
 	jr nc, +++
 	res 4, c

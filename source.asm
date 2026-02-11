@@ -239,3 +239,11 @@ NewTitleScreenText2: .db 1, "2026", 0
   PatchW $721+1 DecompressLZSA2ToRAM
   PatchW $74c+1 DecompressLZSA2ToVRAM
 .endif
+
+; Change HUD
+; 1. km/h -> KM
+  PatchB $9a3 " "
+  PatchB $9ab "K"
+  PatchB $9ad "M"
+; 2. Speed digits location
+  PatchW $2446+1 $784e+2
