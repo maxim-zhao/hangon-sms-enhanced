@@ -161,8 +161,16 @@ TitleScreenLogoTiles: .incbin {"generated/TitleScreenLogoTiles.{COMPRESSION}"}
   PatchB $280D $0F ; was 0E (X - max lean right skidding, bottom right)
 
 
-.include "MusicDefinitions.asm"
-.include "TitleScreenMusic.asm"
+.include "music/MusicDefinitions.asm"
+.include "music/RaceStartSounds.asm" ; Music 86
+.include "music/TimeCountDown.asm" ; 87
+.include "music/Congratulations.asm" ; 88
+.include "music/GameOver.asm" ; 89
+.include "music/EasterEgg.asm" ; 8a
+.include "music/Explosion.asm" ; 8b
+.include "music/TitleScreenMusic.asm" ; 8f
+
+  PatchB $0460 $8f ; Patch title screen music for testing, numbers above
 
   PatchW $045d 600 ; Title screen timeout, original is 440 frames
   

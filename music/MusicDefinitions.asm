@@ -35,7 +35,7 @@
 
 ; Do a jump, useful for looping tracks
 .macro SoundJump args offset
-.db E5
+.db $E5
 .dw offset
 .endm
 
