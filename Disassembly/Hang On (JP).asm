@@ -4412,7 +4412,7 @@ _LABEL_3479_:
 	ld e, (hl)
 	inc hl
 	ld d, (hl)
-	ld a, (_RAM_C011_)
+	ld a, (_RAM_C011_) ; Course segment?
 -:
 	ld h, $00
 	ld l, a
@@ -4422,13 +4422,13 @@ _LABEL_3479_:
 	cp $FF
 	jp nz, +
 	xor a
-	ld (_RAM_C011_), a
+	ld (_RAM_C011_), a ; Reset counter when we get to $ff
 	jp -
 
 +:
-	ld e, c
+	ld e, c ; Course segment index
 	inc e
-	ld d, a
+	ld d, a ; Looked up value
 	and $0F
 	cp $04
 	jr nc, +
@@ -5373,6 +5373,7 @@ _LABEL_3E4B_:
 .db $C9
 
 ; Pointer Table from 3E99 to 3EC0 (20 entries, indexed by _RAM_C064_)
+; Not sure where this is referenced from?
 _DATA_3E99_:
 .dw _DATA_3EC1_, _DATA_79D6_, _DATA_3ECB_, _DATA_79D0_, _DATA_3EDC_, _DATA_79C6_, _DATA_3EF6_, _DATA_79C0_
 .dw _DATA_3F17_, _DATA_79CC_, _DATA_3F2B_, _DATA_79CC_, _DATA_3F3F_, _DATA_79C6_, _DATA_3F5B_, _DATA_79CA_
@@ -7751,10 +7752,11 @@ _DATA_6A48_InGameTiles3:
 ; Data from 7589 to 78D4 (844 bytes)
 _DATA_7589_TitleScreenTiles:
 .incbin "Hang On (JP)_DATA_7589_TitleScreenTiles.inc"
-; Hang On logo, MArk III logo, Sega logo
+; Hang On logo, Mark III logo, Sega logo
 
 ; Pointer Table from 78D5 to 7904 (24 entries, indexed by unknown)
 _DATA_78D5_:
+; All three rows are the same!
 .dw _DATA_7905_, _DATA_79B6_, _DATA_7A7C_, _DATA_7B43_, _DATA_7BF6_, _DATA_7CAF_, _DATA_7D6E_, _DATA_7E34_
 .dw _DATA_7905_, _DATA_79B6_, _DATA_7A7C_, _DATA_7B43_, _DATA_7BF6_, _DATA_7CAF_, _DATA_7D6E_, _DATA_7E34_
 .dw _DATA_7905_, _DATA_79B6_, _DATA_7A7C_, _DATA_7B43_, _DATA_7BF6_, _DATA_7CAF_, _DATA_7D6E_, _DATA_7E34_

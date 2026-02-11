@@ -75,7 +75,7 @@
 .db $eb, semitones
 .endm
 
-; No macros for ec, ed as I don't know how they work...
+; No macros for ec, ed as I don't know how they work... and the game doesn't use them
 
 ; Definitions for the channel high three bits
 .define PSG0 %10000000 ; $80
