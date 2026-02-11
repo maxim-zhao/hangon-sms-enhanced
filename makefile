@@ -5,74 +5,93 @@ BMP2TILE = bmp2tile.exe
 
 COMPRESSION = lzsa2
 
+OBJDIR := generated
+
 # These are targets that aren't files
 .PHONY: all clean default
 
 # Disable built-in rules
 .SUFFIXES:
 
-# Default target is all the patch files
-default: hangon-patched.sms
+# Helpers for later
+empty:=
+space:= $(empty) $(empty)
+
+# Default target is the patch
+default: hangon-patched.bps hangon-patched.ips
+
+$(OBJDIR):
+	md $(OBJDIR)
+
+clean:
+	rd /s /q $(OBJDIR)
+	del *.ips;*.bps;hangon-patched.sms;*.sym
+
+# Generate the dependencies list for assembly
+$(OBJDIR)/auto.makefile: source.asm | $(OBJDIR)
+	$(WLAZ80) -M -t -D COMPRESSION=$(COMPRESSION) -o $(OBJDIR)/hangon-patched.o source.asm > $@
+
+-include $(OBJDIR)/auto.makefile
+
+# Now the asset generation...
 
 # Optimize tiles in the road image
-road.bin: road.png
+$(OBJDIR)/road.bin: art/road.png
 	$(BMP2TILE) $< -savetiles $@
 
 # The rest of the backgorund tileset
-background-other.bin: background-other.png
+$(OBJDIR)/background-other.bin: art/background-other.png
 	$(BMP2TILE) $< -noremovedupes -tilerange 0-153 -savetiles $@
 
 # Then merge them together...
-background-tiles.bin: road.bin background-other.bin
-	copy /y /b road.bin+background-other.bin $@
+$(OBJDIR)/background-tiles.bin: $(OBJDIR)/road.bin $(OBJDIR)/background-other.bin
+	copy /y /b $(subst $(space),+,$(subst /,\,$+)) $(subst /,\,$@)
 
 # ...and compress
-BackgroundTiles.$(COMPRESSION): background-tiles.bin
+$(OBJDIR)/BackgroundTiles.$(COMPRESSION): $(OBJDIR)/background-tiles.bin
 	$(BMP2TILE) $< -noremovedupes -savetiles $@
 
 # The title screen tileset is built up from multiple images...
-logo-tiles.bin: hangon-logo.png
+$(OBJDIR)/logo-tiles.bin: art/hangon-logo.png
 	$(BMP2TILE) $< -replacefirsttilewith 32 -nomirroring -savetiles $@
 
-logo-tilemap.lsbtilemap: hangon-logo.png
+$(OBJDIR)/logo-tilemap.lsbtilemap: art/hangon-logo.png
 	$(BMP2TILE) $< -replacefirsttilewith 32 -tileoffset 352 -replacefirsttilewith 32 -nomirroring -savetilemap $@
 
-splash-tiles.bin: markiii-logo.png
+$(OBJDIR)/splash-tiles.bin: art/markiii-logo.png
 	$(BMP2TILE) $< -replacefirsttilewith 32 -nomirroring -savetiles $@
 
-splash-tilemap.lsbtilemap: markiii-logo.png
+$(OBJDIR)/splash-tilemap.lsbtilemap: art/markiii-logo.png
 	$(BMP2TILE) $< -replacefirsttilewith 32 -tilemaparea 152 16 0 8 -tileoffset 402 -nomirroring -savetilemap $@
 
-titlescreen-extra-tiles.bin: titlescreen-extra.png
+$(OBJDIR)/titlescreen-extra-tiles.bin: art/titlescreen-extra.png
 	$(BMP2TILE) $< -savetiles $@
 
-empty:=
-space:= $(empty) $(empty)
-TitleScreenLogoTiles.bin: logo-tiles.bin splash-tiles.bin titlescreen-extra-tiles.bin
-	copy /y /b $(subst $(space),+,$+) $@
+$(OBJDIR)/TitleScreenLogoTiles.bin: $(OBJDIR)/logo-tiles.bin $(OBJDIR)/splash-tiles.bin $(OBJDIR)/titlescreen-extra-tiles.bin
+	copy /y /b $(subst $(space),+,$(subst /,\,$+)) $(subst /,\,$@)
 
-TitleScreenLogoTiles.$(COMPRESSION): TitleScreenLogoTiles.bin
+$(OBJDIR)/TitleScreenLogoTiles.$(COMPRESSION): $(OBJDIR)/TitleScreenLogoTiles.bin
 	$(BMP2TILE) $< -noremovedupes -savetiles $@
 
-SpriteTiles1.$(COMPRESSION): SpriteTiles1.png
+# The sprite tiles are just tilesets...
+$(OBJDIR)/SpriteTiles1.$(COMPRESSION): art/SpriteTiles1.png
 	$(BMP2TILE) $< -noremovedupes -8x16 -tilerange 0-135 -savetiles $@
 
-SpriteTiles2.$(COMPRESSION): SpriteTiles2.png
+$(OBJDIR)/SpriteTiles2.$(COMPRESSION): art/SpriteTiles2.png
 	$(BMP2TILE) $< -noremovedupes -8x16 -tilerange 0-133 -savetiles $@
 
-# Generate the dependencies list for assembly
-auto.makefile: source.asm
-	$(WLAZ80) -M -t -D COMPRESSION=$(COMPRESSION) -o hangon-patched.o source.asm > $@
-
 # Now we add in the recipe to actually compile...
-hangon-patched.o:
+$(OBJDIR)/hangon-patched.o:
 	$(WLAZ80) -D COMPRESSION=$(COMPRESSION) -o $@ source.asm
 
 # And then link
-hangon-patched.sms: hangon-patched.o
-	echo [objects] > linkfile
-	echo "$<" >> linkfile
-	$(WLALINK) -d -r -v -S linkfile $@
+hangon-patched.sms: $(OBJDIR)/hangon-patched.o
+	echo [objects] > $(OBJDIR)/linkfile
+	echo "$<" >> $(OBJDIR)/linkfile
+	$(WLALINK) -d -r -v -S $(OBJDIR)/linkfile $@
 
--include auto.makefile
+%.bps: hangon-j.sms hangon-patched.sms
+	$(FLIPS) --create hangon-j.sms hangon-patched.sms $@
 
+%.ips: hangon-j.sms hangon-patched.sms
+	$(FLIPS) --create hangon-j.sms hangon-patched.sms $@

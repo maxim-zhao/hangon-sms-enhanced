@@ -100,10 +100,10 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 ; Tile assets
 .unbackground $4fe3 $78d4
 .section "BackgroundTiles" free
-BackgroundTiles: .incbin {"BackgroundTiles.{COMPRESSION}"}
-SpriteTiles1: .incbin {"SpriteTiles1.{COMPRESSION}"}
-SpriteTiles2: .incbin {"SpriteTiles2.{COMPRESSION}"}
-TitleScreenLogoTiles: .incbin {"TitleScreenLogoTiles.{COMPRESSION}"}
+BackgroundTiles: .incbin {"generated/BackgroundTiles.{COMPRESSION}"}
+SpriteTiles1: .incbin {"generated/SpriteTiles1.{COMPRESSION}"}
+SpriteTiles2: .incbin {"generated/SpriteTiles2.{COMPRESSION}"}
+TitleScreenLogoTiles: .incbin {"generated/TitleScreenLogoTiles.{COMPRESSION}"}
 .ends
 
   PatchW $746+1 BackgroundTiles
@@ -172,13 +172,13 @@ TitleScreenLogoTiles: .incbin {"TitleScreenLogoTiles.{COMPRESSION}"}
 ; Splash screen and logo
 .unbackground $5fd $622 ; Mark III logo tilemap
 .section "SplashScreenTilemap" free
-SplashScreenTilemap: .incbin "splash-tilemap.lsbtilemap"
+SplashScreenTilemap: .incbin "generated/splash-tilemap.lsbtilemap"
 .ends
   PatchW $3e1 SplashScreenTilemap
 
 .unbackground $55d $5fc ; Hang On logo tilemap
 .section "HangOnLogoTilemap" free
-HangOnLogoTilemap: .incbin "logo-tilemap.lsbtilemap"
+HangOnLogoTilemap: .incbin "generated/logo-tilemap.lsbtilemap"
 .ends
   PatchW $428 HangOnLogoTilemap
 
@@ -233,7 +233,7 @@ NewTitleScreenText2: .db 1, "2026", 0
 ; Replacement compressor
 .if COMPRESSION == "lzsa2"
 .unbackground $80b $841
-.include "unlzsa2_fast.asm"
+.include "asm/unlzsa2_fast.asm"
 
   PatchW $3c0+1 DecompressLZSA2ToVRAM
   PatchW $715+1 DecompressLZSA2ToVRAM
