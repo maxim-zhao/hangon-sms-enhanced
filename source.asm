@@ -36,6 +36,7 @@ PatchAt\1:
 .endm
 
 .function colour(r,g,b) (r+(g<<2)+(b<<4))
+.function TileMapWriteAddress(x, y) ($3800 + (y*32+x)*2) | $4000
 
 .bank 0 slot 0
 
@@ -241,9 +242,25 @@ NewTitleScreenText2: .db 1, "2026", 0
 .endif
 
 ; Change HUD
-; 1. km/h -> KM
-  PatchB $9a3 " "
-  PatchB $9ab "K"
-  PatchB $9ad "M"
-; 2. Speed digits location
-  PatchW $2446+1 $784e+2
+; 1. Rearrange the template
+.macro Suffix9
+.redefine _out $0900+\1
+.endm
+.org $957
+.section "HUD replacement" overwrite
+.dwm Suffix9  "COURSE 0  rlm =f SCORE     00ss"
+.dwm Suffix9 "sLEFT 0.00 rno    SPEED 000KM" 
+.ends
+; 2. Patch where the game draws stuff
+; - Timer
+  PatchW $24af+1 TileMapWriteAddress(15, 0)
+  PatchW $24b8+1 TileMapWriteAddress(16, 0)
+; - Gear
+  PatchW $374f+1 TileMapWriteAddress(11, 0)
+  PatchW $375d+1 TileMapWriteAddress(11, 1)
+; - Score
+  PatchW $360c+1 TileMapWriteAddress(23, 0)
+; - Left
+  PatchW $3777+1 TileMapWriteAddress(6, 1)
+; - Speed
+  PatchW $2446+1 TileMapWriteAddress(24, 1)

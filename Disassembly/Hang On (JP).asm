@@ -619,11 +619,11 @@ _LABEL_1A0_VBlankHandler:
     or a
     jp nz, _LABEL_24E_ ; Skip next section if paused
 +:
-    call _LABEL_38A2_
+    call _LABEL_38A2_UpdateDistance
     call _LABEL_2446_UpdateSpeedDisplay
-    call _LABEL_2475_
+    call _LABEL_2475_UpdateTimeLeft
     call _LABEL_3686_
-    call _LABEL_373C_
+    call _LABEL_373C_UpdateGearDisplay
     ld hl, _RAM_C078_
     ld a, (hl)
     or a
@@ -1530,11 +1530,11 @@ _DATA_88C_Road:
 .db $25, $00, $00, $00, $26, $27, $28
 .dsb 10, $20
 .db $29, $00, $00, $2A, $2B, $2C
-.dsb 11, $20
+.dsb 11, $20, $2D
 
-; Data from 956 to 9D4 (127 bytes)
-_DATA_956_:
-.db $2D, $53, $09, $43, $09, $4F, $09, $52, $09, $45, $09, $20, $09, $20, $09, $20
+; Data from 957 to 9D4 (126 bytes)
+_DATA_957_HUDTilemap:
+.db $53, $09, $43, $09, $4F, $09, $52, $09, $45, $09, $20, $09, $20, $09, $20
 .db $09, $20, $09, $20, $09, $30, $09, $30, $09, $3D, $09, $66, $09, $3E, $09, $3D
 .db $0B, $72, $09, $6C, $09, $6D, $09, $20, $09, $43, $09, $4F, $09, $55, $09, $52
 .db $09, $53, $09, $45, $09, $20, $09, $30, $09, $20, $09, $73, $09, $73, $09, $73
@@ -3433,7 +3433,7 @@ _LABEL_2446_UpdateSpeedDisplay:
 	ld b, a ; And units
 	jp _LABEL_24F0_WriteDigitBToVDP
 
-_LABEL_2475_:
+_LABEL_2475_UpdateTimeLeft:
 	ld hl, _RAM_C00D_TimeLeft
 	ld a, (_RAM_C000_GameState)
 	bit 5, a
@@ -4754,7 +4754,7 @@ _LABEL_3723_:
 	jr nz, _LABEL_3723_
 	ret
 
-_LABEL_373C_:
+_LABEL_373C_UpdateGearDisplay:
 	ld hl, _RAM_C071_
 	ld a, (_RAM_C318_)
 	cp (hl)
@@ -4764,7 +4764,7 @@ _LABEL_373C_:
 	add a, a
 	ld l, a
 	ld h, $00
-	ld de, _DATA_376B_
+	ld de, _DATA_376B_GearTiles
 	add hl, de
 	ex de, hl
 	ld hl, $7822
@@ -4789,7 +4789,7 @@ _LABEL_373C_:
 	ret
 
 ; Data from 376B to 3776 (12 bytes)
-_DATA_376B_:
+_DATA_376B_GearTiles:
 .db $70, $09, $72, $0D, $71, $09, $71, $0D, $72, $09, $70, $0D
 
 _LABEL_3777_UpdateLeftDistanceDisplay:
@@ -4993,7 +4993,7 @@ _LABEL_3870_:
 	ex de, hl
 	jp WriteDataToVDP
 
-_LABEL_38A2_:
+_LABEL_38A2_UpdateDistance:
 	ld hl, (_RAM_C02A_SpeedCopy)
 	ld de, (_RAM_C057_DistanceTravelled1)
 	add hl, de
