@@ -162,6 +162,8 @@ TitleScreenLogoTiles: .incbin {"generated/TitleScreenLogoTiles.{COMPRESSION}"}
 
 
 .include "music/MusicDefinitions.asm"
+.include "music/Envelopes.asm"
+
 .include "music/RaceStartSounds.asm" ; Music 86
 .include "music/TimeCountDown.asm" ; 87
 .include "music/Congratulations.asm" ; 88
