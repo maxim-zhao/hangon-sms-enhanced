@@ -248,10 +248,17 @@ NewTitleScreenText2: .db 1, "2026", 0
 .endm
 .org $957
 .section "HUD replacement" overwrite
-.dwm Suffix9  "COURSE 0  rlm =f SCORE     00ss"
-.dwm Suffix9 "sLEFT 0.00 rno    SPEED 000KM" 
+.dwm Suffix9  "COURSE _  _lm f> SCORE     00ss"
+.dwm Suffix9 "sLEFT ____ _no ?? SPEED ___KM" 
+; lmno map to the gear LOW/TOP art
+; f>/?? draw 60
+; ss are the black tiles
+; Q is the decimal point (although the game overwrites it anyway)
+; The game will draw in the digits (and gear indicator) where I have _ here
 .ends
 ; 2. Patch where the game draws stuff
+; - Course number
+  PatchW $0112+1 TileMapWriteAddress(8, 0)
 ; - Timer
   PatchW $24af+1 TileMapWriteAddress(15, 0)
   PatchW $24b8+1 TileMapWriteAddress(16, 0)
@@ -264,3 +271,5 @@ NewTitleScreenText2: .db 1, "2026", 0
   PatchW $3777+1 TileMapWriteAddress(6, 1)
 ; - Speed
   PatchW $2446+1 TileMapWriteAddress(24, 1)
+; 3. Change the tiles used for digits to fix 4
+  PatchB $24E5 $3D; was 61 - changes a tile to make the number 4 look right

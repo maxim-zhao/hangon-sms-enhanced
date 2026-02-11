@@ -29,7 +29,7 @@ _RAM_C00D_TimeLeft db
 .ende
 
 .enum $C010 export
-_RAM_C010_ db
+_RAM_C010_Course db
 _RAM_C011_ db
 .ende
 
@@ -521,7 +521,7 @@ _LABEL_BE_:
 	xor a
 	call _LABEL_3D77_LoadStagePalettes
 _LABEL_10D_:
-	ld a, (_RAM_C010_)
+	ld a, (_RAM_C010_Course)
 	add a, $31
 	ld de, $7838
 	call _LABEL_24FC_WriteAToVRAMDE
@@ -803,7 +803,7 @@ _LABEL_29A_:
 +:
 	ld a, r
 	and $07
-	ld (_RAM_C010_), a
+	ld (_RAM_C010_Course), a
 	ld a, (_RAM_C4C6_)
 	ld (_RAM_C007_StageNumber), a
 	ld (_RAM_C04B_), a
@@ -3794,7 +3794,7 @@ _LABEL_2B4D_:
 	dec a
 	jr z, ++
 	ld b, a
-	ld a, (_RAM_C010_)
+	ld a, (_RAM_C010_Course)
 	cp $02
 	jr c, ++
 	ld a, (ix+8)
@@ -4403,7 +4403,7 @@ _LABEL_3479_:
 	or a
 	ret nz
 	ld hl, $0000
-	ld a, (_RAM_C010_)
+	ld a, (_RAM_C010_Course)
 	add a, a
 	add a, l
 	ld l, a
@@ -5524,7 +5524,7 @@ _LABEL_3F87_:
 	djnz -
 	ld a, $04
 	ld (_RAM_C064_), a
-	ld hl, _RAM_C010_
+	ld hl, _RAM_C010_Course
 	ld a, (hl)
 	inc a
 	cp $08
