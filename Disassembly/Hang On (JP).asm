@@ -111,7 +111,7 @@ _RAM_C064_ db
 _RAM_C065_ db
 _RAM_C066_ db
 _RAM_C067_ db
-_RAM_C068_ db
+_RAM_C068_RoadsideSceneryLoadIndex db
 _RAM_C069_ db
 _RAM_C06A_ db
 .ende
@@ -181,6 +181,7 @@ _RAM_C110_Voices instanceof Voice 14 ; 14*32 bytes up to c23f?
 ; 10-13 = music
 ; 14 = unused?
 
+.enm $C2F0 export
 _RAM_C2F0_ db
 _RAM_C2F1_ db
 _RAM_C2F2_ db
@@ -295,27 +296,11 @@ _RAM_C65F_ db
 .ende
 
 .enum $C680 export
-_RAM_C680_ db
+_RAM_C680_TileFlippingBuffer dsb 32*2 ; for a pair of tiles
 .ende
 
 .enum $C700 export
-_RAM_C700_ db
-.ende
-
-.enum $C880 export
-_RAM_C880_ db
-.ende
-
-.enum $CA80 export
-_RAM_CA80_ db
-.ende
-
-.enum $CD03 export
-_RAM_CD03_ db
-.ende
-
-.enum $CD40 export
-_RAM_CD40_ db
+_RAM_C700_RAMTiles dsb 134*32  ; up to d7c0
 .ende
 
 .enum $D000 export
@@ -327,11 +312,8 @@ _RAM_D700_ db
 .ende
 
 .enum $D7E0 export
-_RAM_D7E0_ db
-.ende
-
-.enum $D8A0 export
-_RAM_D8A0_ db
+_RAM_D7E0_GoSignTiles dsb 6*32
+_RAM_D8A0_BikeSpriteTiles dsb 56*32 ; up to df9f
 .ende
 
 ; Ports
@@ -371,7 +353,7 @@ _LABEL_8_WaitForVBlankAndClearPauseFlag:
 
 VDPAddressToHL:
 	ld a, l
-	out (Port_VDPAddress), a
+	rout (Port_VDPAddress), a
 	ld a, h
 	out (Port_VDPAddress), a
 	ret
@@ -825,7 +807,7 @@ _LABEL_29A_:
 	ld (_RAM_C4C6_), a
 	call _LABEL_6D7_TurnScreenOn
 	ld a, $0B
-	ld (_RAM_C068_), a
+	ld (_RAM_C068_RoadsideSceneryLoadIndex), a
 	ld (_RAM_C072_), a
 	ret
 
@@ -1277,19 +1259,23 @@ _LABEL_6F3_:
 	ld a, $00
 	ex af, af'
 	call _LABEL_80B_DecompressTiles
+  ; The next tile set goes to RAM...
 	ld de, _DATA_6A48_InGameTiles3
-	ld hl, $C700 ; Decompress to RAM
+	ld hl, _RAM_C700_RAMTiles ; Decompress to RAM
 	ld a, $FF
 	ex af, af'
 	call _LABEL_80B_DecompressTiles
+  ; Next we flip the bike sprites
 	call _LABEL_842_ReverseFlipAndEmitTiles
+  ; Now we load the 6 tiles from $0400 = the GO! sign to RAM as a backup
 	ld hl, $0400
-	ld de, _RAM_D7E0_
-	ld bc, $00C0
+	ld de, _RAM_D7E0_GoSignTiles
+	ld bc, 6*32 ; $00C0
 	call _LABEL_662_LdirFromVDP
+  ; And 56 from $0cc0 = main bike sprites, which get replaced by an explosion
 	ld hl, $0CC0
-	ld de, _RAM_D8A0_
-	ld bc, $0700
+	ld de, _RAM_D8A0_BikeSpriteTiles
+	ld bc, 56*32 ; $0700
 	call _LABEL_662_LdirFromVDP
 _LABEL_73F_:
 	di
@@ -1310,14 +1296,16 @@ _LABEL_73F_:
 	ld bc, $0040
 	call _LABEL_66F_LdirVRAMToVRAM
   ; Load the scenery tiles to VRAM
-	ld hl, _RAM_C700_
+	ld hl, _RAM_C700_RAMTiles
 	ld de, $5D40
 	ld bc, $02C0
 	call _LABEL_654_LdirToVDP
-	ld hl, _RAM_D8A0_
+  ; And bike sprites
+	ld hl, _RAM_D8A0_BikeSpriteTiles
 	ld de, $4CC0
 	ld bc, $0700
 	call _LABEL_654_LdirToVDP
+  ; Blank stuff
 	call _LABEL_67F_BlankTilemap_Palette1
 	jp _LABEL_6B5_AllSpritesOffscreen
 
@@ -1463,13 +1451,13 @@ _LABEL_842_ReverseFlipAndEmitTiles:
 	push bc
     push hl
       push de
-        ld de, _RAM_C680_
+        ld de, _RAM_C680_TileFlippingBuffer
         ld bc, 64 ; $0040
         call _LABEL_662_LdirFromVDP
         call +
       pop de
       push de
-        ld hl, _RAM_C680_
+        ld hl, _RAM_C680_TileFlippingBuffer
         ld bc, 64 ; $0040
         call _LABEL_654_LdirToVDP
       pop de
@@ -1487,7 +1475,7 @@ _LABEL_842_ReverseFlipAndEmitTiles:
 	push bc
 	push hl
     ld b, $40
-    ld hl, _RAM_C680_
+    ld hl, _RAM_C680_TileFlippingBuffer
 --:
     push bc
       ld a, (hl)
@@ -2548,20 +2536,20 @@ _LABEL_1322_:
 	ld d, $FF
 +:
 	push de
-	ld hl, _DATA_137E_
+	ld hl, _DATA_137E_RoadEdgesPaletteData
 	add hl, de
 	ld de, $C004
 	ld b, $04
 	rst $20	; WriteDataToVDP
 	pop de
 	push de
-	ld hl, _DATA_138D_
+	ld hl, _DATA_138D_WhiteLinesPaletteData
 	add hl, de
 	ld de, $C008
 	ld b, $08
 	rst $20	; WriteDataToVDP
 	pop de
-	ld hl, _DATA_139C_
+	ld hl, _DATA_139C_TyrePaletteData
 	add hl, de
 	ld de, $C011
 	ld b, $02
@@ -2569,15 +2557,15 @@ _LABEL_1322_:
 
 ; Pointers here are in the middle of the data, and index to the left
 .db $FF, $FF, $03, $03, $FF, $FF, $03
-_DATA_137E_: ; Red and white
+_DATA_137E_RoadEdgesPaletteData: ; Red and white
 .db $03, $FF, $FF, $03, $03, $FF, $FF, $03 
 
 .db $3F, $3F, $3F, $3F, $14, $14, $14
-_DATA_138D_: ; Road and white
+_DATA_138D_WhiteLinesPaletteData: ; Road and white
 .db $14, $3F, $3F, $3F, $3F, $14, $14, $14
 
 $00, $2A, $00, $2A, $00, $2A, $00
-_DATA_139C_:
+_DATA_139C_TyrePaletteData: ; Black and light grey
 .db $2A, $00, $2A, $00, $2A, $00, $2A, $00
 
 _LABEL_13A4_:
@@ -4702,7 +4690,7 @@ _DATA_36F9_:
 .db $03
 
 ; Pointer Table from 36FA to 3701 (4 entries, indexed by _RAM_C049_)
-.dw _DATA_36F3_, _DATA_7C04_, $2000 | _RAM_CD03_, _RAM_C436_
+.dw _DATA_36F3_, _DATA_7C04_, $ED03, _RAM_C436_
 
 ; Data from 3702 to 3707 (6 bytes)
 .db $7B, $01, $EB, $36, $C4, $7B
@@ -4888,7 +4876,7 @@ _LABEL_37F6_:
 	ld a, (_RAM_C069_)
 	or a
 	ret nz
-	ld a, (_RAM_C068_)
+	ld a, (_RAM_C068_RoadsideSceneryLoadIndex)
 	or a
 	ret z
 	dec a
@@ -4901,35 +4889,39 @@ _LABEL_37F6_:
 	ld (_RAM_C06A_), a
 	xor a
 +:
-	ld (_RAM_C068_), a
-	add a, a
+	ld (_RAM_C068_RoadsideSceneryLoadIndex), a
+	add a, a ; x16
 	add a, a
 	add a, a
 	add a, a
 	ld l, a
 	ld h, $00
-	add hl, hl
+	add hl, hl ; ...x64 -> offset of target
 	add hl, hl
 	ex de, hl
 	ld a, (_RAM_C007_StageNumber)
 	add a, a
 	ld l, a
 	ld h, $00
-	ld bc, _DATA_3839_
+	ld bc, _DATA_3839_RoadsideArtLocations
 	add hl, bc
 	ld c, (hl)
 	inc hl
-	ld b, (hl)
-	ld hl, $5D40
+	ld b, (hl) ; bc = source
+	ld hl, $5D40 ; start of roadside art tiles
 	add hl, de
 	ex de, hl
 	add hl, bc
-	ld bc, $40BE
+	ld bc, $40BE ; 64 bytes = one sprite's pair of tiles
 	jp WriteDataToVDP
 
 ; Pointer Table from 3839 to 3842 (5 entries, indexed by _RAM_C007_StageNumber)
-_DATA_3839_:
-.dw _RAM_C700_, _RAM_C880_, _RAM_CA80_, _RAM_CD40_, _RAM_C700_
+_DATA_3839_RoadsideArtLocations:
+.dw _RAM_C700_RAMTiles+32*0  ; $c700, pillars
+.dw _RAM_C700_RAMTiles+32*12 ; $c880, bushes
+.dw _RAM_C700_RAMTiles+32*28 ; $ca80, cacti
+.dw _RAM_C700_RAMTiles+32*32 ; $cb00, lamp posts
+.dw _RAM_C700_RAMTiles+32*0  ; ;c700, pillars
 
 _LABEL_3843_:
 	ld a, (_RAM_C069_)
@@ -4951,7 +4943,7 @@ _LABEL_3843_:
 	ld a, (_RAM_C06E_)
 	or a
 	jr nz, +
-	ld hl, _RAM_D8A0_
+	ld hl, _RAM_D8A0_BikeSpriteTiles
 +:
 	add hl, de
 	ex de, hl
@@ -4983,7 +4975,7 @@ _LABEL_3870_:
 	ld a, (_RAM_C007_StageNumber)
 	cp $04
 	jr z, +
-	ld hl, _RAM_D7E0_
+	ld hl, _RAM_D7E0_GoSignTiles
 +:
 	add hl, de
 	ex de, hl
@@ -6004,14 +5996,14 @@ _LABEL_43C0_CheckForNewSoundTrigger:
 
 _DATA_43E1_MusicDataLookup:
 .dsw 6 _LABEL_4463_NoSongDataToLoad ; $81..85
-.dw _DATA_4891_Track86 ; $86 = race start
-.dw _DATA_48DB_Track87 ; $87 = time count down
-.dw _DATA_48F1_Track88 ; $88 = congratulations
-.dw _DATA_4977_Track89 ; $89 = game over
-.dw _DATA_4AA8_Track8a ; $8a = easter egg Hang On theme
-.dw _DATA_4C6D_Track8b ; $8b = explosion
-.dw _DATA_4C99_Track8c ; $8c = ?
-.dw _DATA_4CA9_Track8d ; $8d = ?
+.dw _DATA_4891_Track86_RaceStart ; $86 = race start
+.dw _DATA_48DB_Track87_TimeCountDown ; $87 = time count down
+.dw _DATA_48F1_Track88_Congratulations ; $88 = congratulations
+.dw _DATA_4977_Track89_GameOver ; $89 = game over
+.dw _DATA_4AA8_Track8a_EasterEgg ; $8a = easter egg Hang On theme
+.dw _DATA_4C6D_Track8b_Explosion ; $8b = explosion
+.dw _DATA_4C99_Track8c_UnusedSFX1 ; $8c = ?
+.dw _DATA_4CA9_Track8d_UnusedSFX2 ; $8d = ?
 .dw _LABEL_4463_NoSongDataToLoad ; $8e
 .dw _DATA_4CB8_Music_TitleScreen ; $8f = title screen music
 
@@ -6019,25 +6011,25 @@ _DATA_43E1_MusicDataLookup:
 
 _DATA_4401_MusicLoadFunctionLookup:
 .dsw 5 _LABEL_4463_NoSongDataToLoad ; $81..84
-.dw _LABEL_4438_StopMusicAndVoice0 ; 85
-.dw _LABEL_4421_LoadMusicVoice8 ; $86
-.dw _LABEL_4421_LoadMusicVoice8 ; $87
-.dw _LABEL_4426_LoadMusicVoice8AndStopVoice1 ; $88
-.dw _LABEL_4426_LoadMusicVoice8AndStopVoice1 ; $89
-.dw _LABEL_4426_LoadMusicVoice8AndStopVoice1 ; $8a
+.dw _LABEL_4438_StopMusicAndVoice3 ; 85
+.dw _LABEL_4421_LoadMusicVoice10 ; $86
+.dw _LABEL_4421_LoadMusicVoice10 ; $87
+.dw _LABEL_4426_LoadMusicVoice10AndStopVoice3 ; $88
+.dw _LABEL_4426_LoadMusicVoice10AndStopVoice3 ; $89
+.dw _LABEL_4426_LoadMusicVoice10AndStopVoice3 ; $8a
 .dw _LABEL_442B_LoadMusicVoice10AndStopVoice1 ; $8b
-.dw _LABEL_4441_LoadMusicVoice11 ; $8c
-.dw _LABEL_4441_LoadMusicVoice11 ; $8d
+.dw _LABEL_4441_LoadMusicVoice14 ; $8c
+.dw _LABEL_4441_LoadMusicVoice14 ; $8d
 .dw _LABEL_4463_NoSongDataToLoad ; $8e
-.dw _LABEL_4426_LoadMusicVoice8AndStopVoice1 ; $8f
+.dw _LABEL_4426_LoadMusicVoice10AndStopVoice3 ; $8f
 
 ; 7th entry of Jump Table from 4401 (indexed by _RAM_C100_SoundTrigger)
-_LABEL_4421_LoadMusicVoice8:
+_LABEL_4421_LoadMusicVoice10:
 	ld de, _RAM_C110_Voices.10
 	jr ++
 
 ; 9th entry of Jump Table from 4401 (indexed by _RAM_C100_SoundTrigger)
-_LABEL_4426_LoadMusicVoice8AndStopVoice1:
+_LABEL_4426_LoadMusicVoice10AndStopVoice3:
 	ld de, _RAM_C110_Voices.10
 	jr +
 
@@ -6052,14 +6044,14 @@ _LABEL_442B_LoadMusicVoice10AndStopVoice1:
     jr +++
 
 ; 6th entry of Jump Table from 4401 (indexed by _RAM_C100_SoundTrigger)
-_LABEL_4438_StopMusicAndVoice0:
+_LABEL_4438_StopMusicAndVoice3:
 	xor a
 	ld (_RAM_C110_Voices.3.flags), a
 	call _LABEL_4629_MutePSG
 	jr _LABEL_4463_NoSongDataToLoad
 
 ; 13th entry of Jump Table from 4401 (indexed by _RAM_C100_SoundTrigger)
-_LABEL_4441_LoadMusicVoice11:
+_LABEL_4441_LoadMusicVoice14:
 	call _LABEL_4637_MuteTone3AndNoise
 	ld de, _RAM_C110_Voices.14
 ++:
@@ -6957,7 +6949,7 @@ _DATA_488D_Envelope8:
 .define PSG2 %11000000 ; $c0
 .define PSG3 %11100000 ; $e0
 
-_DATA_4891_Track86:
+_DATA_4891_Track86_RaceStart:
 .db 2 ; channels
   ChannelHeader $80, PSG0, $01, MusicData_48a4_Track86ch0, +0, $00, 2, 15
   ChannelHeader $80, PSG1, $01, MusicData_48c6_Track86ch1, +0, $00, 2, 14
@@ -6991,7 +6983,7 @@ MusicData_48c6_Track86ch1:
   SoundEndMask($00)
 
 
-_DATA_48DB_Track87:
+_DATA_48DB_Track87_TimeCountDown:
 .db 1 ; channels
   ChannelHeader $88, PSG0, $01, MusicData_48e5_Track87ch0, +0, $00, 0, 15
 
@@ -7004,7 +6996,7 @@ MusicData_48e5_Track87ch0:
   SoundEndMask($03)
 
 
-_DATA_48F1_Track88:
+_DATA_48F1_Track88_Congratulations:
 .db 3 ; channels
   ChannelHeader $80, PSG0, $01, MusicData_490d_Track88ch0, -12, $00, 3, 12
   ChannelHeader $80, PSG1, $01, MusicData_4930_Track88ch1, -12, $00, 3, 11
@@ -7038,7 +7030,7 @@ MusicData_4953_Track88ch2:
   SoundEndMask($01)
 
 
-_DATA_4977_Track89:
+_DATA_4977_Track89_GameOver:
 .db 3 ; channels
   ChannelHeader $80, PSG0, $01, MusicData_4993_Track89ch0, -12, $00, 6, 12
   ChannelHeader $80, PSG1, $01, MusicData_49f0_Track89ch1, -12, $00, 6, 12
@@ -7104,7 +7096,7 @@ SharedSequence_4a9c:
   SoundReturn
 
 
-_DATA_4AA8_Track8a:
+_DATA_4AA8_Track8a_EasterEgg:
 .db 3 ; channels
   ChannelHeader $80, PSG0, $01, MusicData_4ac4_Track8aCh0, -9, $00, 3, 15
   ChannelHeader $80, PSG1, $01, MusicData_4b40_Track8aCh1, -9, $00, 3, 14
@@ -7240,7 +7232,7 @@ SharedSequence_4c4b:
   SoundReturn
 
 
-_DATA_4C6D_Track8b:
+_DATA_4C6D_Track8b_Explosion:
 .db 2 ; channels
   ChannelHeader $A0, PSG1, $01, MusicData_4c80_Track8bCh1, +0, $00, 3, 12
   ChannelHeader $A0, PSG3, $01, MusicData_4c8b_Track8bCh3, +0, $00, 0, 15
@@ -7262,7 +7254,7 @@ MusicData_4c8b_Track8bCh3:
   SoundEndMask($01)
 
 
-_DATA_4C99_Track8c:
+_DATA_4C99_Track8c_UnusedSFX1:
 .db 1 ; channels
   ChannelHeader $A0, PSG3, $01, MusicData_4ca3, +0, $00, 7, 15
 
@@ -7272,7 +7264,7 @@ MusicData_4ca3:
   SoundEndMask($00)
 
 
-_DATA_4CA9_Track8d:
+_DATA_4CA9_Track8d_UnusedSFX2:
 .db 1 ; channels
   ChannelHeader $80, PSG3, $01, MusicData_4cb3, +0, $00, 4, 15
 
@@ -7474,7 +7466,7 @@ _LABEL_4E20_:
 	ld a, c
 	cp $87
 	jr c, _LABEL_4E2D_
-	ld hl, _RAM_C068_
+	ld hl, _RAM_C068_RoadsideSceneryLoadIndex
 	ld (hl), $0B
 	jp _LABEL_2558_
 

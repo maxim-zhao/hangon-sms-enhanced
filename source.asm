@@ -89,11 +89,11 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 ; No longer swapped!
 ; Road is always the same as the lines palette effect needs to match
 ;   Road  Ground-------
-.db ROAD, $14, $28, $2C ; was $14, $04, $08, $0C
-.db ROAD, $04, $18, $2D ; was $14, $05, $09, $0D
-.db ROAD, $06, $1A, $2F ; was $14, $06, $0A, $0E ; Desert
-.db ROAD, $00, $10, $20 ; was $14, $10, $20, $30
-.db ROAD, $14, $29, $2C ; was $14, $16, $1A, $1B
+.db colour(1,2,3), $14, $28, $2C ; was $14, $04, $08, $0C ; 1st Stage -Circuit-
+.db ROAD, $04, $18, $2D ; was $14, $05, $09, $0D ; 2nd Stage -Seaside-
+.db ROAD, $06, $1A, $2F ; was $14, $06, $0A, $0E ; 3rd Stage -Monument Valley-
+.db ROAD, $00, $10, $20 ; was $14, $10, $20, $30 ; 4th Stage -City Night-
+.db ROAD, $14, $29, $2C ; was $14, $16, $1A, $1B ; Last Stage -Circuit-
 
 .ends
 
@@ -283,3 +283,44 @@ NewTitleScreenText2: .db 1, "2026", 0
   PatchW $2446+1 TileMapWriteAddress(24, 1)
 ; 3. Change the tiles used for digits to fix 4
   PatchB $24E5 $3D; was 61 - changes a tile to make the number 4 look right
+
+
+; Per-stage road colours
+; Edit the palette above at GroundPalettes
+.define RoadPalettesRAM $d7c0 ; unused area in RAM between tile caches
+.section "Road palette loader hook"
+RoadPaletteLoader:
+  ; What we replaced to get here
+  push hl ; source
+    rst $20 ; Load data to VDP
+  pop hl
+  ld a, (hl) ; Get road colour
+  ; Now we load data to RAM for the road palette effect
+  ; 4 road, 4 white, 4 road, 4 white
+  ld hl, RoadPalettesRAM
+  ld b, 4
+-:ld (hl), a
+  inc hl
+  djnz -
+  ld a, $3f ; white
+  ld b, 4
+-:ld (hl), a
+  inc hl
+  djnz -
+  ; And duplicate
+  ld hl, RoadPalettesRAM
+  ld de, RoadPalettesRAM+8
+  ld bc, 8
+  ldir
+  ; The initial palette load still has greys in it...
+  ld hl, RoadPalettesRAM+4
+  ld de, $c008
+  ld b, 8
+  jp $20 ; and return
+FixInitialLinesPalette:
+  ; What we replaced to get here
+.ends
+  ; Hook it in
+  PatchW $3d97+1 RoadPaletteLoader
+  ; And patch the road palette effect data pointer
+  PatchW $1360+1 RoadPalettesRAM+8
