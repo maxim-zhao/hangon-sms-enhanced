@@ -80,7 +80,7 @@ SceneryPalettes:
 ;   Sky  Tyre----  Scenery-------  Clouds--
 .db $30, $00, $2A, $2c, $08, $04, $3F, $2A ; 1st Stage -Circuit-
 .db $35, $00, $2A, $1C, $18, $14, $3F, $3a ; 2nd Stage -Seaside-
-.db $0b, $00, $2A, $1b, $0A, $06, $1f, $1b ; 3rd Stage -Monument Valley-
+.db $0b, $00, $2A, $1b, $0A, $06, $2F, $1b ; 3rd Stage -Monument Valley-
 .db $00, $00, $2A, $15, $2c, $00, $10, $00 ; 4th Stage -City Night-
 .db $1B, $2A, $00, $1C, $08, $04, $2F, $3A ; Last Stage -Circuit-
 
@@ -89,10 +89,10 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 ; No longer swapped!
 ; Road is always the same as the lines palette effect needs to match
 ;   Road  Ground-------
-.db colour(1,2,3), $14, $28, $2C ; was $14, $04, $08, $0C ; 1st Stage -Circuit-
+.db ROAD, $14, $28, $2C ; was $14, $04, $08, $0C ; 1st Stage -Circuit-
 .db ROAD, $04, $18, $2D ; was $14, $05, $09, $0D ; 2nd Stage -Seaside-
-.db ROAD, $06, $1A, $2F ; was $14, $06, $0A, $0E ; 3rd Stage -Monument Valley-
-.db ROAD, $00, $10, $20 ; was $14, $10, $20, $30 ; 4th Stage -City Night-
+.db colour(2,2,2), $06, $1A, $2F ; was $14, $06, $0A, $0E ; 3rd Stage -Monument Valley-
+.db colour(2,2,3), $00, $10, $20 ; was $14, $10, $20, $30 ; 4th Stage -City Night-
 .db ROAD, $14, $29, $2C ; was $14, $16, $1A, $1B ; Last Stage -Circuit-
 
 .ends
