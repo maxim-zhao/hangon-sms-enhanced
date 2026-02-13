@@ -5,70 +5,60 @@
   PatchW $43f3 GameOver
 
 ; Adjust the length of time the game waits
-  PatchW $3e26 60*18 ; 18s
+  PatchW $3e26 60*26 ; 26s
 
 ; Add new data...
 .section "GameOver header" free
 GameOver:
-.db 3 ; channels
-  ChannelHeader $80, PSG0, $01, GameOverCh0, -12, $00, 6, 12
-  ChannelHeader $80, PSG1, $01, GameOverCh1, -12, $00, 6, 12
-  ChannelHeader $80, PSG2, $01, GameOverCh2, +0, $00, 3, 13
+.db 4 ; channels
+  ChannelHeader $80, PSG0, $01, GameOverCh0, 0, $00, 3, 12
+  ChannelHeader $80, PSG1, $01, GameOverCh1, 0, $00, 10, 9
+  ChannelHeader $80, PSG2, $01, GameOverCh2, 0, $00, 10, 9
+  ChannelHeader $80, PSG3, $01, GameOverCh3, 0, $00, 4, 12
 
 GameOverCh0:
-.db 🎵B5, 21, 7, 🎵A♯5, 🎵B5, 🎵A♯5, 21, 7, 🎵G♯5, 🎵A♯5, 🎵B5, 21, 🎵A♯5, 🎵G♯5, 14, 7, 🎵A♯5, 21, 35, 7, 🎵G♯5, 28, 🎵F♯5, 7, 🎵G♯5, 🎵A♯5, 21, 🎵G♯5, 🎵F♯5, 🎵A♯5, 🎵F♯5, 7
-  SoundCall(SharedSequence_49e7)
-.db 🎵G♯5, 7
-  SoundCall(SharedSequence_49e7)
-.db 🎵F♯5, 7
-  SoundCall(SharedSequence_49e7)
-.db 🎵B5, 21, 🎵A♯5, 🎵F♯5, 🎵G♯5, 🎵F♯5, 28, 7, 7, 🎵G♯5, 14, 🎵A♯5, 🎵B4, 🎵G♯5, 28, 7, 7, 42, 🎵A♯5, 14, 7, 🎵D♯5, 🎵F♯5, 🎵A♯5, 🎵G♯5, 14, 🎵A♯5, 🎵B5
+  SoundEnvelope(3)
+-:
+.db 🎵C♯3, 24
+  SoundLoop(0, 16, -)
+-:
+.db 12,
+  SoundLoop(0, 32, -)
+-:
+.db 12, 6, 6  
+  SoundLoop(0, 28, -)
   SoundEnvelope(8)
-.db 🎵C♯6, 28
-  SoundVolume(11)
-  SoundEnvelope(1)
-.db 35
-  SoundEndMask($01)
-
-SharedSequence_49e7:
-.db 7, 7, 7, 7, 7, 21, 14, 7
-  SoundReturn
-
-SharedSequence_4a9c:
-.db 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7
-  SoundReturn
+.db 96
+  SoundJump(GameOverCh0)
 
 GameOverCh1:
-.db 🎵C♯5, 21, 7, 7, 7, 21, 7, 7, 7, 🎵C♯5, 21, 21, 14, 7, 21, 🎵C5, 35, 7, 28, 🎵G♯4, 7, 🎵F♯5, 🎵C5, 21, 🎵C5, 🎵C5, 🎵C5, 🎵D♯5, 7
-  SoundCall(SharedSequence_49e7)
-.db 🎵F5, 7
-  SoundCall(SharedSequence_49e7)
-.db 🎵D♯5, 7
-  SoundCall(SharedSequence_49e7)
-.db 🎵F5, 21, 🎵F5, 🎵D♯5, 🎵F5, 🎵D♯5, 28, 7, 7, 14, 14, 14, 🎵F5, 28, 7, 7, 42, 🎵F♯5, 14, 7, 🎵F♯4, 🎵A♯4, 🎵C♯5, 🎵F5, 14, 🎵F♯5, 🎵G♯5
+-:
+.db 🎵F3, 96, 🎵G3, 🎵A♯3, 🎵G♯3
+  SoundLoop(0, 2, -)
   SoundEnvelope(8)
-.db 🎵A♯5, 28
-  SoundVolume(11)
-  SoundEnvelope(1)
-.db 35
-  SoundEndMask($01)
+  SoundVolume(13)
+.db 🎵C♯4, 24, 🎵G♯4, 🎵F4, 12, 🎵G♯4, 24, 🎵D♯4, 36, 🎵A♯4, 24, 🎵G4, 12, 🎵A♯4, 24, 🎵F♯4, 36, 🎵C♯5, 24, 🎵A♯4, 12, 🎵C♯5, 24, 108
+.db 🎵C♯4, 24, 🎵G♯4, 🎵F4, 12, 🎵G♯4, 24, 🎵D♯4, 36, 🎵A♯4, 24, 🎵G4, 12, 🎵A♯4, 24, 🎵F♯4, 36, 🎵C♯5, 24, 🎵A♯4, 12, 🎵C♯5, 24, 🎵F5, 108
+  SoundJump(GameOverCh1)
 
 GameOverCh2:
-.db 🎵F♯3, 7
-  SoundCall(SharedSequence_4a9c)
-.db 🎵C♯3, 7, 🎵F♯3, 🎵A♯3, 🎵F♯3, 🎵A♯3, 🎵C♯4, 🎵C♯4, 🎵F♯4, 🎵A♯4, 🎵A♯4, 🎵C♯5, 🎵F♯5, 🎵D♯3, 35, 7, 7, 7, 7, 7, 7, 7, 🎵D♯3, 7, 7, 7, 7, 7, 7, 7, 7, 7, 21, 🎵B2, 7
-  SoundCall(SharedSequence_4a9c)
-.db 🎵C♯5, 7
-  SoundCall(SharedSequence_49e7)
-.db 🎵B2, 7
-  SoundCall(SharedSequence_4a9c)
-.db 🎵C♯3, 7
-  SoundCall(SharedSequence_4a9c)
-.db 🎵B2, 28, 7, 7, 🎵B2, 14, 🎵C♯3, 🎵D♯3, 🎵C♯3, 28, 7, 7, 42, 🎵D♯3, 14, 7, 7, 🎵F♯3, 🎵A♯2, 🎵C♯3, 14, 🎵D♯3, 🎵F3
-  SoundEnvelope(8)
-.db 🎵F♯3, 28
-  SoundVolume(11)
-  SoundEnvelope(1)
-.db 35
-  SoundEndMask($01)
+--:
+-:
+.db 🎵rest, 1, 🎵G♯3, 11, 🎵rest, 1, 🎵G♯3, 11, 🎵rest, 3, 🎵G♯3, 9, 🎵rest, 1, 🎵G♯3, 11
+  SoundLoop(0, 2, -)
+-:
+.db 🎵rest, 1, 🎵A♯3, 11, 🎵rest, 1, 🎵A♯3, 11, 🎵rest, 3, 🎵A♯3, 9, 🎵rest, 1, 🎵A♯3, 11
+  SoundLoop(0, 2, -)
+-:
+.db 🎵rest, 1, 🎵C♯4, 11, 🎵rest, 1, 🎵C♯4, 11, 🎵rest, 3, 🎵C♯4, 9, 🎵rest, 1, 🎵C♯4, 11
+  SoundLoop(0, 4, -)
+  SoundLoop(1, 4, --)  
+  SoundJump(GameOverCh2)
+  
+GameOverCh3
+SoundWhiteTone2
+-:
+.db 🎵hi3, 1, 🎵rest, 11, 🎵hi3, 1, 🎵rest, 11, 🎵A6,1, 🎵A7, 2, 🎵rest, 9, 🎵hi3, 1, 🎵rest, 11
+  SoundLoop(0, 32, -)
+  SoundJump(GameOverCh3)  
 .ends
