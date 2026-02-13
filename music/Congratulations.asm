@@ -4,6 +4,9 @@
 ; Patch it in
   PatchW $43f1 Congratulations
 
+; Adjust the length of time the game waits
+  PatchW $3f9c 60*5 ; 5s
+
 ; Add new data...
 .section "Congratulations header" free
 Congratulations:

@@ -4,8 +4,8 @@
 ; Patch it in
   PatchW $43f3 GameOver
 
-; Extend the length of time the game waits
-  PatchW $3e26 2000 ; frame count
+; Adjust the length of time the game waits
+  PatchW $3e26 60*18 ; 18s
 
 ; Add new data...
 .section "GameOver header" free

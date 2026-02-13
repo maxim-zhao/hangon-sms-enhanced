@@ -5283,7 +5283,7 @@ _LABEL_3E16_:
 	jr nz, _LABEL_3E2D_
 	ld a, $01
 	ld (_RAM_C064_), a
-	ld bc, $0438
+	ld bc, $0438 ; time to wait before going back to title screen, 18s
 	ld a, $89 ; game over
 	ld (_RAM_C100_SoundTrigger), a
 _LABEL_3E2D_:
@@ -5442,7 +5442,7 @@ _LABEL_3F87_:
 	ld (hl), a
 	add hl, de
 	djnz -
-	ld bc, $012C
+	ld bc, $012C ; 5s wait
 	ld a, $88 ; congratulations
 	ld (_RAM_C100_SoundTrigger), a
 -:
