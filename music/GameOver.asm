@@ -5,7 +5,7 @@
   PatchW $43f3 GameOver
 
 ; Adjust the length of time the game waits
-  PatchW $3e26 60*26 ; 26s
+  PatchW $3e26 0 ; Loop for as long as possible
 
 ; Add new data...
 .section "GameOver header" free
