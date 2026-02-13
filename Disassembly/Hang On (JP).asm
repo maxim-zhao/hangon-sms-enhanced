@@ -1441,7 +1441,7 @@ _LABEL_818_bitplane:
 	jr _LABEL_818_bitplane
 
 ; Data from 83F to 841 (3 bytes)
-.db $52, $45, $56
+.db "REV" ; Label for the next function!?!
 
 _LABEL_842_ReverseFlipAndEmitTiles:
 	ld hl, $04C0

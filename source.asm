@@ -241,6 +241,9 @@ NewTitleScreenText2: .db 1, "2026", 0
 ; We replace J with &
 
 ; Replacement compressor
+; Algorithm Data size   Decompressor size   Total   Saving
+; PSCOMPR       10569                  33   10602        0
+; LZSA           7959           333 + 230    8522     2080
 .if COMPRESSION == "lzsa2"
 .unbackground $80b $841
 .include "asm/unlzsa2_fast.asm"
