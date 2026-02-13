@@ -3,7 +3,7 @@ WLALINK = wlalink.exe
 FLIPS = flips.exe
 BMP2TILE = bmp2tile.exe
 
-COMPRESSION = lzsa2
+COMPRESSION = zx0
 
 OBJDIR := generated
 

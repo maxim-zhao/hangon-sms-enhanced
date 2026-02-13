@@ -242,8 +242,10 @@ NewTitleScreenText2: .db 1, "2026", 0
 
 ; Replacement compressor
 ; Algorithm Data size   Decompressor size   Total   Saving
-; PSCOMPR       10569                  33   10602        0
-; LZSA           7959           333 + 230    8522     2080
+; pscompr       10569                  33   10602        0
+; psgcompr       8818
+; lzsa           7959           333 + 230    8522     2080
+; zx0            7422           288 + 188    7899     2704
 .if COMPRESSION == "lzsa2"
 .unbackground $80b $841
 .include "asm/unlzsa2_fast.asm"
@@ -252,6 +254,21 @@ NewTitleScreenText2: .db 1, "2026", 0
   PatchW $715+1 DecompressLZSA2ToVRAM
   PatchW $721+1 DecompressLZSA2ToRAM
   PatchW $74c+1 DecompressLZSA2ToVRAM
+.endif
+.if COMPRESSION == "zx0"
+.unbackground $80b $841
+.define ZX0Memory $c008 ; seems unused
+.section "dzx0"
+.define ZX0ToVRAM
+.include "asm/dzx0_fast_sms.asm" namespace dzx0_vram
+.undefine ZX0ToVRAM
+.include "asm/dzx0_fast_sms.asm" namespace dzx0_ram
+.ends
+
+  PatchW $3c0+1 dzx0_vram.DecompressZX0
+  PatchW $715+1 dzx0_vram.DecompressZX0
+  PatchW $721+1 dzx0_ram.DecompressZX0
+  PatchW $74c+1 dzx0_vram.DecompressZX0
 .endif
 
 ; Change HUD
