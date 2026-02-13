@@ -29,10 +29,15 @@ TitleScreenCh3:
   SoundEnvelope 2
   SoundWhiteTone2
   SoundVolume 12
-.db 🎵hi3, 6
+.db 🎵hi3, 1
+  SoundPeriodicTone2
+  SoundEnvelope 10
+  SoundVolume 6
+.db 🎵E5, 5
+  SoundWhiteTone2
+  SoundVolume 12
   SoundEnvelope 3
 .db 🎵A6,1 🎵A7, 2
-  SoundVolume 14
   SoundEnvelope 1
   SoundPeriodicTone2
 .db  🎵B5, 21, 🎵D6, 18
