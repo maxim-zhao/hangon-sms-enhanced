@@ -5,3 +5,5 @@
   - Would need to permanently stop the timeout, and have a way to exit
 - Background tilemaps (scenery) with tile flipping support
 - Restore vibrato support to the engine - can steal it from BIOS 1.3 disassembly
+- Redraw the background gradient to use more tiles
+  - ✅ Code already done, but not sure what art to use - if it doesn't look good, don't!
