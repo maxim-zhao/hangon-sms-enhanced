@@ -1,0 +1,6 @@
+- NUMBER 1: music in-game! With SFX on one channel
+  - Nice to have: an option to have the original three-channel SFX
+- Sound test
+  - Perhaps replacing the difficulty select based on some "code" entered
+  - Would need to permanently stop the timeout, and have a way to exit
+- Background tilemaps (scenery) with tile flipping support
