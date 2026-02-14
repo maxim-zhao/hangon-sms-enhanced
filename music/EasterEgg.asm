@@ -49,21 +49,21 @@ EasterEggCh0:
 .db 🎵G4, 90, 20, 30, 10, 10
   SoundJump(EasterEggCh0)
 
-riff1
+riff1:
 -:
 .db 🎵G4, 10, 10, 10, 20, 20, 20, 20, 20, 10, 20
   SoundLoop(0, 2, -)
   SoundReturn
   
-riff2
+riff2:
 .db 🎵G♯4, 10, 10, 10, 20, 20, 20, 20, 20, 10, 20
   SoundReturn
 
 EasterEggCh1:
 -:
-.db 🎵D♯5, 10, 10, 🎵D5, 10, 🎵D♯5, 20, 🎵F5, 20, 🎵D♯5, 20, 🎵D5, 20, 🎵D♯5, 20, 🎵D5, 10, 🎵C5 20
+.db 🎵D♯5, 10, 10, 🎵D5, 🎵D♯5, 20, 🎵F5, 20, 🎵D♯5, 20, 🎵D5, 🎵D♯5, 🎵D5, 10, 🎵C5 20
   SoundLoop(0, 11, -)
-.db 🎵D♯5, 10, 10, 🎵D5, 10, 🎵D♯5, 20, 🎵F5, 20
+.db 🎵D♯5, 10, 10, 🎵D5, 🎵D♯5, 20, 🎵F5
   SoundEnvelope(8)
 .db 🎵G5, 120
   SoundEnvelope(10)
@@ -71,7 +71,7 @@ EasterEggCh1:
 .db 🎵G5, 20
   SoundEnvelope(5)
   SoundVolume(12)
-.db 🎵D♯4, 20
+.db 🎵D♯4
   SoundEnvelope(1)
 .db 🎵C4, 90 
 ; bar 27 (0D)
@@ -80,41 +80,41 @@ EasterEggCh1:
   SoundLoop(0, 6, -)
   SoundVolume(12)
   SoundEnvelope(3)
-.db 🎵C4, 10, 🎵D4, 20, 🎵D♯4, 50, 🎵D♯4, 10, 🎵D4, 20, 🎵C4, 50, 🎵D♯4, 20, 🎵F4, 20
+.db 🎵C4, 10, 🎵D4, 20, 🎵D♯4, 50, 🎵D♯4, 10, 🎵D4, 20, 🎵C4, 50, 🎵D♯4, 20, 🎵F4
 ;bar 31 (0F)
 .db 🎵D4, 40, 🎵C4, 10, 🎵D4, 20, 🎵A♯3, 40
   SoundEnvelope(2)
   SoundVolume(6)
-.db 🎵G5, 5, 🎵A♯5, 5
+.db 🎵G5, 5, 🎵A♯5
 -:
-.db 🎵A♯4, 5, 🎵D5, 5, 🎵G5, 5, 🎵A♯5, 5
+.db 🎵A♯4, 🎵D5, 🎵G5, 🎵A♯5
   SoundLoop(0, 2, -)
 ;bar 33 (10)
   SoundVolume(12)
   SoundEnvelope(3)
-.db 🎵C4, 40, 🎵D4, 20, 🎵D♯4, 20, 🎵D4, 40, 🎵C4, 20, 🎵B3, 20
+.db 🎵C4, 40, 🎵D4, 20, 🎵D♯4 🎵D4, 40, 🎵C4, 20, 🎵B3
 ; bar 35 (11)
 .db 🎵D4, 40
   SoundCall(riffloop2)
 .db 🎵C4, 10, 10, 🎵B3, 30, 🎵C4, 20
 ; bar 37 (12)
-.db 🎵D♯4, 50, 🎵D4, 20, 🎵C4, 50, 🎵D♯4, 20, 🎵F4, 20
+.db 🎵D♯4, 50, 🎵D4, 20, 🎵C4, 50, 🎵D♯4, 20, 🎵F4
 ; bar 39 (13)
-.db 🎵D4, 40, 🎵C4, 10, 🎵D4, 20, 🎵A♯3, 50, 🎵C4, 20, 🎵D4, 20
+.db 🎵D4, 40, 🎵C4, 10, 🎵D4, 20, 🎵A♯3, 50, 🎵C4, 20, 🎵D4
 ; bar 41 (14)
-.db 🎵C4, 40, 🎵D4, 20, 🎵D♯4, 20,  🎵D4, 40, 🎵C4, 20, 🎵B3, 20
+.db 🎵C4, 40, 🎵D4, 20, 🎵D♯4, 20,  🎵D4, 40, 🎵C4, 20, 🎵B3
 ; bar 42 (15)
 .db 🎵D4, 40
   SoundCall(riffloop2)
-.db 🎵C4, 20, 🎵B3, 30, 🎵C4, 10, 🎵D4, 10
+.db 🎵C4, 20, 🎵B3, 30, 🎵C4, 10, 🎵D4
  SoundJump(EasterEggCh1)
 
-riffloop2
+riffloop2:
   SoundEnvelope(2)
   SoundVolume(6)
-.db 🎵B4, 5, 🎵D5, 5
+.db 🎵B4, 5, 🎵D5
 -:
-.db 🎵G5, 5, 🎵B5, 5, 🎵B4, 5, 🎵D5, 5
+.db 🎵G5, 🎵B5, 🎵B4, 🎵D5
   SoundLoop(0, 2, -)
   SoundVolume(12)
   SoundEnvelope(3)
@@ -140,9 +140,9 @@ EasterEggCh2:
   SoundLoop(0, 4, -)
 .db 🎵rest, 80, 80, 80
 -:
-.db 🎵C5, 5, 🎵D♯5, 5, 🎵G♯5, 5, 🎵C6, 5
+.db 🎵C5, 5, 🎵D♯5, 🎵G♯5, 🎵C6
   SoundLoop(0, 2, -)
-.db 🎵C5, 5, 🎵D♯5, 5
+.db 🎵C5, 🎵D♯5
   SoundEnvelope(4)
   SoundVolume(12)
   SoundPitchBendOn
@@ -150,7 +150,7 @@ EasterEggCh2:
   SoundPitchBendOff
   SoundEnvelope(2)
   SoundVolume (6)
-.db 🎵C6, 5, 🎵C5, 5, 🎵D♯5, 5
+.db 🎵C6, 5, 🎵C5, 🎵D♯5
   SoundEnvelope(4)
   SoundVolume(12)
   SoundPitchBendOn
@@ -158,16 +158,16 @@ EasterEggCh2:
   SoundPitchBendOff
   SoundEnvelope(2)
   SoundVolume (6)
-.db 🎵C6, 5, 🎵rest, 40 
+.db 🎵C6, 5, 🎵rest, 40
 -:
-.db 🎵rest, 80  
+.db 🎵rest, 80 
   SoundLoop(0, 28, -)
   SoundJump(EasterEggCh2)
 
-riffloop1
+riffloop1:
   SoundEnvelope(2)
   SoundVolume(6)  
-.db 🎵C5, 5, 🎵D♯5, 5, 🎵G5, 5, 🎵C6, 5
+.db 🎵C5, 5, 🎵D♯5, 🎵G5, 🎵C6
   SoundReturn
 
 EasterEggCh3:  
@@ -196,7 +196,7 @@ EasterEggCh3:
   SoundLoop(0, 4, -)
 .db 🎵rest, 80  
   SoundCall(longbass)
-.db 🎵G♯5, 10,  🎵A♯5, 30
+.db 🎵G♯5, 10, 🎵A♯5, 30
 ; bar 17 (08)
 --:
   SoundCall(hihat_bass)
@@ -270,14 +270,14 @@ SoundCall(bassline_gg5)
   SoundJump(EasterEggCh3)
 
 ; instrument and sequence macros  
-snare
+snare:
   SoundWhiteTone2
   SoundVolume(14)
   SoundEnvelope(4)
  .db 🎵A6,1, 🎵A7, 9
   SoundReturn
 
-hihat_bass
+hihat_bass:
   SoundWhiteTone2
   SoundVolume(12)
   SoundEnvelope(5)
@@ -287,19 +287,19 @@ hihat_bass
   SoundEnvelope(5)
   SoundReturn
   
-bass
+bass:
   SoundPeriodicTone2
   SoundVolume(13)
   SoundEnvelope(5)
   SoundReturn
 
-longbass
+longbass:
   SoundPeriodicTone2
   SoundVolume(15)
   SoundEnvelope(9)
   SoundReturn
 
-snarefill
+snarefill:
   SoundWhiteTone2
   SoundVolume(12)
   SoundEnvelope(4)
@@ -310,7 +310,7 @@ snarefill
 .db 🎵A6,1 🎵A7, 4, 🎵A6,1 🎵A7, 4
   SoundReturn
 
-bassline_c6
+bassline_c6:
 -:
 SoundCall(hihat_bass)
 .db 🎵C6, 9  
@@ -320,7 +320,7 @@ SoundCall(hihat_bass)
 .db 🎵C6, 9
   SoundReturn
 
-bassline_gg5
+bassline_gg5:
 -:
   SoundCall(hihat_bass)
 .db 🎵G♯5, 9
@@ -330,7 +330,7 @@ bassline_gg5
 .db 🎵G♯5, 9
   SoundReturn
 
-bassline_f5
+bassline_f5:
 -:
   SoundCall(hihat_bass)
 .db 🎵F5, 9
@@ -349,7 +349,7 @@ bassline_f5
 .db 🎵hi3, 10
   SoundReturn
   
-bassline_gg5_2
+bassline_gg5_2:
   SoundCall(snare)
   SoundCall(hihat_bass)
 .db 🎵G♯5, 9
@@ -365,7 +365,7 @@ bassline_gg5_2
   SoundLoop(0, 3, -)
   SoundReturn
   
-bassline_aa5
+bassline_aa5:
 SoundCall(snare)
   SoundCall(hihat_bass)
 .db 🎵A♯5, 9
@@ -381,7 +381,7 @@ SoundCall(snare)
   SoundLoop(0, 3, -)
   SoundReturn
 
-bassline_g5
+bassline_g5:
 SoundCall(snare)
   SoundCall(hihat_bass)
 .db 🎵G5, 9
@@ -397,7 +397,7 @@ SoundCall(snare)
   SoundLoop(0, 3, -)
   SoundReturn
   
-bassline_g5_2
+bassline_g5_2:
 --:
 -:
   SoundCall(hihat_bass)
@@ -420,7 +420,7 @@ SoundCall(hihat_bass)
 .db 🎵G5, 9
   SoundReturn
 
-noise_loop
+noise_loop:
   SoundCall(bassline_c6)
 -:
   SoundCall(hihat_bass)
