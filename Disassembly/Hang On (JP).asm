@@ -191,8 +191,43 @@ _RAM_C2F5_ dw
 _RAM_C2F7_ db
 .ende
 
+.struct Player
+b01 db ; Flags?
+b02 db
+b03 db
+b04 db
+b05 db
+b06 db
+b07 db
+b08 db
+b09 db
+b0a db ; Animation frame?
+b0b db
+b0c db
+b0d db
+b0e db
+b0f db
+b10 db
+b11 db
+b12 db
+b13 db
+b14 db
+b15 db
+b16 db
+b17 db
+b18 db
+b19 db
+b1a db
+b1b db
+b1c db
+b1d db
+b1e db
+b1f db
+b20 db
+.endst
+
 .enum $C300 export
-_RAM_C300_ db
+_RAM_C300_Player db
 _RAM_C301_ db
 _RAM_C302_ db
 .ende
@@ -208,7 +243,7 @@ _RAM_C306_ db
 .enum $C308 export
 _RAM_C308_ db
 _RAM_C309_ db
-_RAM_C30A_ db
+_RAM_C30A_PlayerAnimationFrame db
 _RAM_C30B_ db
 _RAM_C30C_ db
 _RAM_C30D_ db
@@ -716,7 +751,7 @@ _LABEL_29A_:
 	ld (ix+71), $04 ; $c047
 	ld (ix+38), $01 ; _RAM_C026_
 	ld a, $01
-	ld (_RAM_C300_), a
+	ld (_RAM_C300_Player), a
 	ld hl, _DATA_39A9_
 	ld (_RAM_C04D_), hl
 	ld hl, $0020
@@ -1814,14 +1849,14 @@ _LABEL_B39_:
 	cp $04
 	jr z, ++
 	jr c, +
-	ld a, (_RAM_C30A_)
+	ld a, (_RAM_C30A_PlayerAnimationFrame)
 	bit 2, a
 	jr z, ++
 	dec b
 	jr ++
 
 +:
-	ld a, (_RAM_C30A_)
+	ld a, (_RAM_C30A_PlayerAnimationFrame)
 	cp $03
 	jr nc, ++
 	dec b
@@ -1849,7 +1884,7 @@ _LABEL_B39_:
 	dec a
 	jr z, _LABEL_C25_
 ++:
-	ld a, (_RAM_C30A_)
+	ld a, (_RAM_C30A_PlayerAnimationFrame)
 	bit 0, a
 	jr nz, _LABEL_C57_
 	ld (ix+11), $00
@@ -1868,7 +1903,7 @@ _LABEL_C25_:
 	xor a
 	ld (_RAM_C304_), a
 +:
-	ld a, (_RAM_C30A_)
+	ld a, (_RAM_C30A_PlayerAnimationFrame)
 	cp $03
 	inc a
 	jr c, +
@@ -1880,7 +1915,7 @@ _LABEL_C25_:
 	ld (ix+11), $00
 	ld a, $03
 +:
-	ld (_RAM_C30A_), a
+	ld (_RAM_C30A_PlayerAnimationFrame), a
 _LABEL_C57_:
 	ld a, (_RAM_C30C_)
 	cp $04
@@ -2074,7 +2109,7 @@ _LABEL_D5D_:
 	jr nz, _LABEL_DB0_
 	ld (ix+21), $01
 _LABEL_DB0_:
-	ld a, (_RAM_C30A_)
+	ld a, (_RAM_C30A_PlayerAnimationFrame)
 	add a, a
 	ld c, a
 	ld b, $00
@@ -2096,7 +2131,7 @@ _LABEL_DB0_:
 	ld a, $01
 	ld (_RAM_C06E_), a
 	ld a, $0B
-	ld (_RAM_C300_), a
+	ld (_RAM_C300_Player), a
 	ld a, $00
 	ld (_RAM_C301_), a
 	ret
@@ -2126,7 +2161,7 @@ _LABEL_DE7_:
 +:
 	ld (_RAM_C30B_), a
 	ld a, b
-	ld (_RAM_C30A_), a
+	ld (_RAM_C30A_PlayerAnimationFrame), a
 ++:
 	ld (ix+28), $00
 	ld a, (_RAM_C30C_)
@@ -2143,7 +2178,7 @@ _LABEL_DE7_:
 
 +:
 	ld (ix+28), $FF
-	ld a, (_RAM_C30A_)
+	ld a, (_RAM_C30A_PlayerAnimationFrame)
 	inc d
 	cp $03
 	jr c, ++
@@ -2209,7 +2244,7 @@ _LABEL_E7B_:
 +:
 	ld (_RAM_C30B_), a
 	ld a, b
-	ld (_RAM_C30A_), a
+	ld (_RAM_C30A_PlayerAnimationFrame), a
 ++:
 	ld (ix+28), $00
 	ld a, (_RAM_C30C_)
@@ -2226,7 +2261,7 @@ _LABEL_E7B_:
 
 +:
 	ld (ix+28), $FF
-	ld a, (_RAM_C30A_)
+	ld a, (_RAM_C30A_PlayerAnimationFrame)
 	inc d
 	cp $03
 	jr nc, ++
@@ -2354,7 +2389,7 @@ _LABEL_F82_:
 	jr nz, +
 	ld a, b
 	add a, c
-	ld (_RAM_C30A_), a
+	ld (_RAM_C30A_PlayerAnimationFrame), a
 	ld a, d
 	or a
 	jr nz, +
@@ -3441,7 +3476,7 @@ _LABEL_2475_UpdateTimeLeft:
 	ld a, l
 	or h
 	ret nz ; Check for speed >0
-	ld a, (_RAM_C300_)
+	ld a, (_RAM_C300_Player)
 	cp $01
 	ret nz
 	ld a, (_RAM_C301_)
@@ -3526,7 +3561,7 @@ _LABEL_2509_:
 	ld a, (_RAM_C045_)
 	or a
 	ret nz
-	ld ix, _RAM_C300_
+	ld ix, _RAM_C300_Player
 	ld b, $08
 -:
 	push bc
@@ -3553,7 +3588,7 @@ _LABEL_252E_:
 	pop bc
 	djnz -
 	ld iy, _RAM_C442_
-	ld ix, _RAM_C300_
+	ld ix, _RAM_C300_Player
 	ld b, $08
 -:
 	bit 7, (ix+1)
@@ -3576,7 +3611,7 @@ _LABEL_2558_:
 	push bc
 	ld a, (ix+10)
 	add a, a
-	ld hl, $25C7
+	ld hl, _data_25c8_ - 1 ; $25C7
 	ld e, a
 	ld d, $00
 	add hl, de
@@ -3632,6 +3667,7 @@ _DATA_25B0_:
 .dw _LABEL_4D51_, _LABEL_4D51_, _LABEL_4EBF_, _LABEL_4FC9_
 
 ; Data from 25C8 to 2ACF (1288 bytes)
+_data_25c8_:
 .incbin "Hang On (JP)_DATA_25C8_.inc"
 
 ; 2nd entry of Jump Table from 25B0 (indexed by _RAM_C320_)
@@ -7580,11 +7616,11 @@ _LABEL_4EBF_:
 	ld a, $00
 	ld (_RAM_C310_), a
 	inc (ix+10)
-	ld a, (_RAM_C30A_)
+	ld a, (_RAM_C30A_PlayerAnimationFrame)
 	cp $6B
 	ret c
 	ld a, $01
-	ld (_RAM_C300_), a
+	ld (_RAM_C300_Player), a
 	ld a, $41
 	ld (_RAM_C301_), a
 	ld a, $0E

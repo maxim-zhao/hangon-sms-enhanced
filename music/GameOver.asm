@@ -12,8 +12,8 @@
 GameOver:
 .db 4 ; channels
   ChannelHeader $80, PSG0, $01, GameOverCh0, 0, $00, 3, 12
-  ChannelHeader $80, PSG1, $01, GameOverCh1, 0, $00, 10, 9
-  ChannelHeader $80, PSG2, $01, GameOverCh2, 0, $00, 10, 9
+  ChannelHeader $80, PSG1, $01, GameOverCh1, 0, $00, 0, 9
+  ChannelHeader $80, PSG2, $01, GameOverCh2, 0, $00, 0, 9
   ChannelHeader $80, PSG3, $01, GameOverCh3, 0, $00, 4, 12
 
 GameOverCh0:

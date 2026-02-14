@@ -11,7 +11,7 @@ EasterEgg:
   ChannelHeader $80, PSG0, $01, EasterEggCh0, 0, $00, 3, 11
   ChannelHeader $80, PSG1, $01, EasterEggCh1, 0, $00, 3, 12
   ChannelHeader $80, PSG2, $01, EasterEggCh2, 0, $00, 3, 10
-  ChannelHeader $80, PSG3, $01, EasterEggCh3, 0, $00, 9, 15
+  ChannelHeader $80, PSG3, $01, EasterEggCh3, 0, $00, 6, 15
 
 EasterEggCh0:
 --:
@@ -24,7 +24,7 @@ EasterEggCh0:
 .db 🎵G♯4, 10, 10, 10, 20, 20
   SoundEnvelope(8)
 .db 🎵A♯4, 120
-  SoundEnvelope(10)
+  SoundEnvelope(0)
   SoundVolume(8)
 .db 🎵A♯4, 50
 -:
@@ -66,7 +66,7 @@ EasterEggCh1:
 .db 🎵D♯5, 10, 10, 🎵D5, 🎵D♯5, 20, 🎵F5
   SoundEnvelope(8)
 .db 🎵G5, 120
-  SoundEnvelope(10)
+  SoundEnvelope(0)
   SoundVolume(8)
 .db 🎵G5, 20
   SoundEnvelope(5)
@@ -177,7 +177,7 @@ EasterEggCh3:
   SoundLoop(0, 4, -)
   SoundPeriodicTone2
 .db 🎵C6, 120
-  SoundEnvelope(10)
+  SoundEnvelope(0)
   SoundVolume(6)
 .db 🎵C6, 40
 -:
@@ -188,7 +188,7 @@ EasterEggCh3:
 .db 🎵C6, 10, 🎵A♯5, 30
 ; bar 13 (06)
 .db 🎵G♯5, 120
-  SoundEnvelope(10)
+  SoundEnvelope(0)
   SoundVolume(6)
   .db 🎵G♯5, 40
 -:
@@ -296,7 +296,7 @@ bass:
 longbass:
   SoundPeriodicTone2
   SoundVolume(15)
-  SoundEnvelope(9)
+  SoundEnvelope(6)
   SoundReturn
 
 snarefill:
