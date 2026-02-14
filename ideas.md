@@ -4,3 +4,4 @@
   - Perhaps replacing the difficulty select based on some "code" entered
   - Would need to permanently stop the timeout, and have a way to exit
 - Background tilemaps (scenery) with tile flipping support
+- Restore vibrato support to the engine - can steal it from BIOS 1.3 disassembly
