@@ -146,6 +146,36 @@ def dump_sequence_from_file(rom, offset):
         print(s)
 
 
+def dump_sprites(rom, offset):
+    with open(rom, "rb") as f:
+        f.seek(offset)
+        # Start with pointers
+        pointers = set()
+        labels = []
+        while True:
+            pointer = struct.unpack("H", f.read(2))[0]
+            if pointer - f.tell() > 2000:
+                # End of table
+                f.seek(f.tell() - 2)
+                break
+            # Else emit it
+            pointers.add(pointer)
+            labels.append(f"_sprite_{pointer:04X}_")
+        print(".dw ", ", ".join(labels))
+        
+        for pointer in sorted(pointers):
+            f.seek(pointer)
+            print(f"_sprite_{pointer:04X}_: .db ", end="")
+            while True:
+                # Else it's dy, dx, n
+                dy, dx, n = struct.unpack("bbB", f.read(3))
+                if dy == -128:
+                    print("🔚")
+                    break
+                print(f"{dy:+3}, {dx:+3}, ${n:02X}", end=", ")
+        
+
+
 sys.stdout.reconfigure(encoding="utf-8")
 
 verb = sys.argv[1]
@@ -153,3 +183,5 @@ if verb == 'dump_song':
     dump_song(sys.argv[2], int(sys.argv[3], 16))
 elif verb == 'dump_sequence':
     dump_sequence_from_file(sys.argv[2], int(sys.argv[3], 16))
+elif verb == 'dump_sprites':
+    dump_sprites(sys.argv[2], int(sys.argv[3], 16))

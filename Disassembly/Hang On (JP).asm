@@ -303,7 +303,7 @@ _RAM_C442_ db
 _RAM_C4C0_Level db
 _RAM_C4C1_HighScore_BCD dsb 3
 _RAM_C4C4_DoNotUsePPI db
-_RAM_C4C5_TitleScreenShortLoopCounter db ; Used to do a faster title screen loop, but seems broken - always 0
+_RAM_C4C5_TitleScreenShortLoopCounter db ; Used to do a -6ster title screen loop, but seems broken - always 0
 _RAM_C4C6_ db
 .ende
 
@@ -335,7 +335,7 @@ _RAM_C680_TileFlippingBuffer dsb 32*2 ; for a pair of tiles
 .ende
 
 .enum $C700 export
-_RAM_C700_RAMTiles dsb 134*32  ; up to d7c0
+_RAM_C700_RAMTiles dsb 134*32  ; up to -41c0
 .ende
 
 .enum $D000 export
@@ -466,7 +466,7 @@ PauseButtonHandler:
 
 _LABEL_71_EntryPoint:
 	call _LABEL_42_MutePSG
-  ; Detect RAM size for SG-1000 easter egg
+  ; Detect RAM size for SG-1000 -22ster egg
 	ld a, $AA
 	ld (_RAM_D000_), a
 	ld a, $55
@@ -1516,7 +1516,7 @@ _LABEL_842_ReverseFlipAndEmitTiles:
       ld a, (hl)
       ld b, 8 ; bits
       ; Rotate right out of a and left into c
-      ; Could be faster with a LUT?
+      ; Could be -6ster with a LUT?
 -:    rrca
       rl c
       djnz -
@@ -3609,9 +3609,9 @@ _LABEL_2558_:
 
 +:
 	push bc
-	ld a, (ix+10)
-	add a, a
-	ld hl, _data_25c8_ - 1 ; $25C7
+	ld a, (ix+10) ; Look up ?
+	add a, a ; Look up word in table but offset by one byte
+	ld hl, _data_25c8_sprite_layouts - 1 ; $25C7
 	ld e, a
 	ld d, $00
 	add hl, de
@@ -3623,15 +3623,15 @@ _LABEL_2558_:
 	ld b, (ix+7)
 	ld c, (ix+6)
 -:
-	ld a, (hl)
-	cp $80
+	ld a, (hl) ; Read byte
+	cp $80 ; $80 = end
 	jr z, ++
-	add a, e
-	cp $C8
-	jr nc, ++
+	add a, e ; Else it's a delta Y?
+	cp 200 ; $C8 ; Offscreen?
+	jr nc, ++ ; Then done
 	ld (iy+0), a
 	inc hl
-	ld a, (hl)
+	ld a, (hl) ; Next byte = delta X?
 	add a, c
 	ld d, a
 	ld a, $00
@@ -3646,7 +3646,7 @@ _LABEL_2558_:
 	ld (iy+0), d
 	inc iy
 	inc hl
-	ld a, (hl)
+	ld a, (hl) ; Next byte = tile index?
 	ld (iy+0), a
 	inc iy
 	inc hl
@@ -3667,8 +3667,102 @@ _DATA_25B0_:
 .dw _LABEL_4D51_, _LABEL_4D51_, _LABEL_4EBF_, _LABEL_4FC9_
 
 ; Data from 25C8 to 2ACF (1288 bytes)
-_data_25c8_:
-.incbin "Hang On (JP)_DATA_25C8_.inc"
+_data_25c8_sprite_layouts:
+.db 27 ; unused byte?
+.dw  _sprite_2771_, _sprite_278D_, _sprite_27A6_, _sprite_27B9_, _sprite_27D2_, _sprite_27EE_, _sprite_269D_, _sprite_26A1_, _sprite_26AD_, _sprite_26BF_, _sprite_26D7_, _sprite_2704_, _sprite_269D_, _sprite_26A5_, _sprite_26B4_, _sprite_26C6_, _sprite_26E7_, _sprite_2720_, _sprite_269D_, _sprite_26A9_, _sprite_26B8_, _sprite_26D0_, _sprite_26F4_, _sprite_2733_, _sprite_2810_, _sprite_2811_, _sprite_2815_, _sprite_2819_, _sprite_281D_, _sprite_2824_, _sprite_2810_, _sprite_282B_, _sprite_282F_, _sprite_2833_, _sprite_2837_, _sprite_283E_, _sprite_2810_, _sprite_2845_, _sprite_2849_, _sprite_284D_, _sprite_2854_, _sprite_285B_, _sprite_2810_, _sprite_2862_, _sprite_2866_, _sprite_286A_, _sprite_2871_, _sprite_2878_, _sprite_2810_, _sprite_287F_, _sprite_2883_, _sprite_2887_, _sprite_288E_, _sprite_2898_, _sprite_2810_, _sprite_28A5_, _sprite_28A9_, _sprite_28AD_, _sprite_28B4_, _sprite_28BE_, _sprite_28CB_, _sprite_28CF_, _sprite_28D6_, _sprite_28E0_, _sprite_28ED_, _sprite_2900_, _sprite_2916_, _sprite_291A_, _sprite_2921_, _sprite_292B_, _sprite_2938_, _sprite_294B_, _sprite_2810_, _sprite_29CB_, _sprite_29CF_, _sprite_29D3_, _sprite_29D7_, _sprite_29E7_, _sprite_2810_, _sprite_29FA_, _sprite_29FE_, _sprite_2A02_, _sprite_2A06_, _sprite_2A16_, _sprite_2810_, _sprite_2961_, _sprite_2965_, _sprite_2969_, _sprite_2973_, _sprite_2983_, _sprite_2810_, _sprite_2996_, _sprite_299A_, _sprite_299E_, _sprite_29A8_, _sprite_29B8_, _sprite_2A29_, _sprite_2A29_, _sprite_2A30_, _sprite_2A49_, _sprite_2A30_, _sprite_2A49_, _sprite_2A62_, _sprite_2A99_, _sprite_2A99_, _sprite_2A62_
+
+.define 🔚 $80
+; Data is (dy, dx, n)*, 🔚
+_sprite_269D_: .db -16,  -4, $0E, 🔚
+_sprite_26A1_: .db -16,  -6, $60, 🔚
+_sprite_26A5_: .db -16,  -3, $0C, 🔚
+_sprite_26A9_: .db -16,  -1, $AE, 🔚
+_sprite_26AD_: .db -16, -15, $5C, -16,  -7, $5E, 🔚
+_sprite_26B4_: .db -16,  -4, $0A, 🔚
+_sprite_26B8_: .db -16,  -1, $B0, -16,  +7, $B2, 🔚
+_sprite_26BF_: .db -18, -15, $56, -16,  -7, $58, 🔚 ; Opponent lean left, distance 2
+_sprite_26C6_: .db -24,  -8, $5A, -24,  +0, $B4,  -8,  -4, $08, 🔚
+_sprite_26D0_: .db -16,  -1, $B6, -18,  +7, $B8, 🔚 ; Opponent lean right, distance 2
+_sprite_26D7_: .db -32, -19, $48, -32, -11, $4A, -16, -22, $4C, -16, -14, $4E, -16,  -6, $50, 🔚 ; Opponent lean left, distance 1
+_sprite_26E7_: .db -32,  -8, $52, -32,  +0, $BC, -16,  -8, $54, -16,  +0, $BA, 🔚
+_sprite_26F4_: .db -32,  +4, $C4, -32, +12, $C6, -16,  -1, $BE, -16,  +7, $C0, -16, +15, $C2, 🔚 ; Opponent lean right, distance 1
+_sprite_2704_: .db -40, -13, $38, -40, -21, $36, -39, -29, $34, -24, -17, $3C, -24,  -9, $3E, -24, -25, $3A,  -9,  -5, $62,  -8, -13, $42,  -8, -21, $40, 🔚 ; Oppoennt max lean left
+_sprite_2720_: .db -40, -12, $44, -40,  -4, $06, -40,  +4, $CA, -24,  -8, $46, -24,  +0, $C8,  -8,  -4, $04, 🔚
+_sprite_2733_: .db -40,  +6, $D6, -40, +14, $D8, -39, +22, $DA, -24, +10, $D2, -24,  +2, $D0, -24, +18, $D4,  -9,  -2, $AC,  -8,  +6, $CC,  -8, +14, $CE, 🔚 ; Opponent max lean right
+_sprite_2771_: .db -40, -13, $6A, -40, -21, $68, -39, -29, $66, -24, -17, $6E, -24,  -9, $70, -24, -25, $6C,  -9,  -5, $62,  -8, -13, $74,  -8, -21, $72, 🔚 ; Player max lean left
+_sprite_278D_: .db -40, -20, $76, -40, -12, $78, -40,  -4, $7A, -24,  -4, $80, -24, -12, $7E, -24, -20, $7C,  -8,  -4, $64,  -8, -12, $82, 🔚
+_sprite_27A6_: .db -40, -12, $84, -40,  -4, $02, -40,  +4, $8A, -24,  -8, $86, -24,  +0, $88,  -8,  -4, $04, 🔚
+_sprite_27B9_: .db -40, +13, $98, -40,  +5, $96, -40,  -3, $94, -24,  -3, $8E, -24,  +5, $90, -24, +13, $92,  -8,  -3, $AA,  -8,  +5, $8C, 🔚
+_sprite_27D2_: .db -40,  +6, $A4, -40, +14, $A6, -39, +22, $A8, -24, +10, $A0, -24,  +2, $9E, -24, +18, $A2,  -9,  -2, $AC,  -8,  +6, $9A,  -8, +14, $9C, 🔚 ; Player max lean right
+_sprite_27EE_: .db -41,  +6, $A4, -41, +14, $A6, -40, +22, $A8, -25, +10, $A0, -25,  +2, $9E, -25, +18, $A2, -16,  +3, $30, -16, +11, $32, -10,  -2, $AC,  -9,  +6, $9A,  -9, +14, $9C, 🔚 ; Player max lean right skidding
+_sprite_2810_: .db 🔚
+_sprite_2811_: .db -16,  -2, $0E, 🔚
+_sprite_2815_: .db -16,  -2, $EA, 🔚
+_sprite_2819_: .db -16,  -1, $EC, 🔚
+_sprite_281D_: .db -32,  +0, $F0, -16,  +0, $EE, 🔚
+_sprite_2824_: .db -32,  +1, $F4, -16,  +1, $F2, 🔚
+_sprite_282B_: .db -16,  -6, $0E, 🔚
+_sprite_282F_: .db -16,  -6, $EA, 🔚
+_sprite_2833_: .db -16,  -7, $EC, 🔚
+_sprite_2837_: .db -32,  -8, $F0, -16,  -8, $EE, 🔚
+_sprite_283E_: .db -32,  -9, $F4, -16,  -9, $F2, 🔚
+_sprite_2845_: .db -16,  -1, $EA, 🔚
+_sprite_2849_: .db -16,  +0, $EC, 🔚
+_sprite_284D_: .db -16,  -1, $F0, -16,  +7, $EE, 🔚
+_sprite_2854_: .db -16,  +0, $F4, -16,  +8, $F2, 🔚
+_sprite_285B_: .db -16,  +1, $F8, -16,  +9, $F6, 🔚
+_sprite_2862_: .db -16,  -7, $EA, 🔚
+_sprite_2866_: .db -16,  -8, $EC, 🔚
+_sprite_286A_: .db -16,  -6, $EE, -16, -14, $F0, 🔚
+_sprite_2871_: .db -16,  -8, $F2, -16, -16, $F4, 🔚
+_sprite_2878_: .db -16,  -9, $F6, -16, -17, $F8, 🔚
+_sprite_287F_: .db -16,  -1, $EA, 🔚
+_sprite_2883_: .db -16,  +0, $EC, 🔚
+_sprite_2887_: .db -16,  -1, $F0, -16,  +7, $EE, 🔚
+_sprite_288E_: .db -24,  +0, $F4, -24,  +8, $F2,  -8,  +4, $F6, 🔚
+_sprite_2898_: .db -32,  +8, $F8, -24,  +0, $FC, -24, +16, $FE, -16,  +8, $FA, 🔚
+_sprite_28A5_: .db -16,  -6, $EA, 🔚
+_sprite_28A9_: .db -16,  -8, $EC, 🔚
+_sprite_28AD_: .db -16,  -7, $EE, -16, -15, $F0, 🔚
+_sprite_28B4_: .db -24,  -9, $F2, -24, -17, $F4,  -8, -13, $F6, 🔚
+_sprite_28BE_: .db -32, -17, $F8, -24,  -9, $FE, -24, -25, $FC, -16, -17, $FA, 🔚
+_sprite_28CB_: .db -16,  -5, $EC, 🔚
+_sprite_28CF_: .db -24,  -5, $EC,  -8,  -2, $EE, 🔚
+_sprite_28D6_: .db -40,  -4, $F2, -24,  -1, $F4, -16,  -1, $F4, 🔚
+_sprite_28E0_: .db -56,  -4, $F2, -40,  -1, $F4, -32,  -1, $F4, -16,  -1, $F4, 🔚
+_sprite_28ED_: .db -68, -11, $FA, -68,  -3, $FC, -52,  -1, $FE, -36,  -1, $FE, -24,  -1, $FE, -16,  -1, $FE, 🔚
+_sprite_2900_: .db -84, -11, $FA, -84,  -3, $FC, -68,  -1, $FE, -52,  -1, $FE, -36,  -1, $FE, -24,  -1, $FE, -16,  -1, $FE, 🔚
+_sprite_2916_: .db -16,  -3, $EA, 🔚
+_sprite_291A_: .db -24,  -3, $EA,  -8,  -6, $EE, 🔚
+_sprite_2921_: .db -40,  -4, $F0, -24,  -6, $F4, -16,  -6, $F4, 🔚
+_sprite_292B_: .db -56,  -4, $F0, -40,  -6, $F4, -32,  -6, $F4, -16,  -6, $F4, 🔚
+_sprite_2938_: .db -68,  +3, $F8, -68,  -5, $F6, -52,  -7, $FE, -36,  -7, $FE, -24,  -7, $FE, -16,  -7, $FE, 🔚
+_sprite_294B_: .db -84,  +3, $F8, -84,  -5, $F6, -68,  -7, $FE, -52,  -7, $FE, -36,  -7, $FE, -24,  -7, $FE, -16,  -7, $FE, 🔚
+_sprite_2961_: .db -16,  -2, $1A, 🔚
+_sprite_2965_: .db -16,  +0, $2E, 🔚
+_sprite_2969_: .db -12,  +2, $2C, -16,  +0, $16, -16,  +5, $16, 🔚
+_sprite_2973_: .db -15,  +5, $2A, -17,  +1, $18, -17,  +9, $18, -16,  -2, $0E, -16, +12, $0E, 🔚
+_sprite_2983_: .db -18,  +5, $26, -18, +13, $28, -18,  +1, $14, -18, +17, $14, -16,  -2, $0E, -16, +20, $0E, 🔚
+_sprite_2996_: .db -16,  -6, $1A, 🔚
+_sprite_299A_: .db -16,  -8, $E0, 🔚
+_sprite_299E_: .db -12, -10, $E2, -16,  -7, $16, -16, -12, $16, 🔚
+_sprite_29A8_: .db -15, -13, $E4, -17,  -9, $18, -17, -17, $18, -16,  -6, $0E, -16, -20, $0E, 🔚
+_sprite_29B8_: .db -18, -13, $E8, -18, -21, $E6, -18,  -9, $14, -18, -25, $14, -16,  -6, $0E, -16, -28, $0E, 🔚
+_sprite_29CB_: .db -16,  -2, $1A, 🔚
+_sprite_29CF_: .db -16,  -1, $1E, 🔚
+_sprite_29D3_: .db -16,  +1, $24, 🔚
+_sprite_29D7_: .db -20,  +3, $22, -24,  +1, $14, -16,  +1, $14, -24,  +5, $14, -16,  +5, $14, 🔚
+_sprite_29E7_: .db -31,  +5, $1C, -15,  +5, $20, -32,  +1, $14, -16,  +1, $14, -32,  +9, $14, -16,  +9, $14, 🔚
+_sprite_29FA_: .db -16,  -6, $1A, 🔚
+_sprite_29FE_: .db -16,  -8, $1E, 🔚
+_sprite_2A02_: .db -16,  -9, $24, 🔚
+_sprite_2A06_: .db -20, -11, $22, -24,  -9, $14, -16,  -9, $14, -24, -13, $14, -16, -13, $14, 🔚
+_sprite_2A16_: .db -31, -13, $1C, -15, -13, $20, -32,  -9, $14, -16,  -9, $14, -32, -17, $14, -16, -17, $14, 🔚
+_sprite_2A29_: .db -20,  -8, $10, -20,  +0, $12, 🔚
+_sprite_2A30_: .db -16,  +5, $9C, -16, -13, $96, -16,  +0, $9A, -16,  -8, $98, -24,  +5, $94, -24, -13, $8E, -24,  +0, $92, -24,  -8, $90, 🔚
+_sprite_2A49_: .db -16,  +8, $9C, -16, -16, $96, -16,  +0, $9A, -16,  -8, $98, -32,  +8, $94, -32, -16, $8E, -32,  +0, $92, -32,  -8, $90, 🔚
+_sprite_2A62_: .db  -8, +12, $66,  -8,  +4, $68,  -8,  +0, $6A,  -8,  -4, $6C,  -8, -12, $6E,  -8, -20, $70, -24, +12, $72, -24,  +4, $74, -24,  +0, $76, -24,  -4, $78, -24, -12, $7A, -24, -20, $7C, -32, +12, $7E, -32,  +4, $80, -32,  +0, $82, -32,  -4, $84, -32, -12, $86, -32, -20, $88, 🔚
+_sprite_2A99_: .db  -8, +16, $66,  -8,  +8, $68,  -8,  +0, $6A,  -8,  -8, $6C,  -8, -16, $6E,  -8, -24, $70, -24, +16, $72, -24,  +8, $74, -24,  +0, $76, -24,  -8, $78, -24, -16, $7A, -24, -24, $7C, -40, +16, $7E, -40,  +8, $80, -40,  +0, $82, -40,  -8, $84, -40, -16, $86, -40, -24, $88, 🔚
 
 ; 2nd entry of Jump Table from 25B0 (indexed by _RAM_C320_)
 _LABEL_2AD0_:
@@ -4587,7 +4681,7 @@ _LABEL_3604_DrawScore:
 	ld hl, $780C
 	call VDPAddressToHL
 	ld hl, _RAM_C004_Score_BCD
-  ; fall through
+  ; -6ll through
   
 _LABEL_3615_DrawBCDThreeBytes:
 	ld bc, $0300 ; 3 bytes, leading blanks
@@ -5768,14 +5862,14 @@ _JumpToSoundRoutine:
 	jp _LABEL_41D1_
 
 +:
-; E0 xx = volume x
+; -32 xx = volume x
 	ld a, (de)
 	ld (ix+Voice.volume), a
 	inc de
 	jp _LABEL_414F_GetNextSoundByte2
 
 ++:
-; E8 = enable pitch bend
+; -24 = enable pitch bend
 	set 5, (ix+Voice.flags)
 	jp _LABEL_414F_GetNextSoundByte2
 
@@ -5871,7 +5965,7 @@ _applyPitchBend:
 	rrca
 	rrca  ; so A now contains the high byte of the tone value
 	out (Port_PSG), a ; and send to PSG
-  ; fall through
+  ; -6ll through
 
 _LABEL_4230_SetAttenuationToL:
 	ld a, (ix+Voice.CommandHighBits) ; channel number bits + latch bit
@@ -6036,7 +6130,7 @@ _DATA_43E1_MusicDataLookup:
 .dw _DATA_48DB_Track87_TimeCountDown ; $87 = time count down
 .dw _DATA_48F1_Track88_Congratulations ; $88 = congratulations
 .dw _DATA_4977_Track89_GameOver ; $89 = game over
-.dw _DATA_4AA8_Track8a_EasterEgg ; $8a = easter egg Hang On theme
+.dw _DATA_4AA8_Track8a_EasterEgg ; $8a = -22ster egg Hang On theme
 .dw _DATA_4C6D_Track8b_Explosion ; $8b = explosion
 .dw _DATA_4C99_Track8c_UnusedSFX1 ; $8c = ?
 .dw _DATA_4CA9_Track8d_UnusedSFX2 ; $8d = ?
@@ -6104,7 +6198,7 @@ _LABEL_444B_LoadVoiceData:
     ld (de), a
     inc de
     ld a, $01   ; set duration to 1, this
-    ld (de), a  ; ensures we will fetch the first sound data byte on this update
+    ld (de), a  ; ensures we will  -2tch the first sound data byte on this update
     inc de      
     xor a
     ld b, _sizeof_Voice - 11 ; $15 ; Set remaining $15 bytes to 0
@@ -6115,12 +6209,12 @@ _LABEL_444B_LoadVoiceData:
 	djnz -  ; and load data for next voice
 
 _LABEL_4463_NoSongDataToLoad:
-	ld a, $80 ; we are done buffering song data for the channels, so set request byte to $80 so we don't reload the song each frame
+	ld a, $80 ; we are done buffering song data for the channels, so set request byte to $80 so we don't reload the song -22ch frame
 	ld (_RAM_C100_SoundTrigger), a
 	ret
 
 _LABEL_4469_UpdateSoundLoop:
--:push bc ; for each of the b voices:
+-:push bc ; for -22ch of the b voices:
     bit 7, (ix+Voice.flags) ; update voice if bit 7 of flag byte set
     call nz, UpdateVoice
     ld de, _sizeof_Voice ; $0020 ; move to next voice buffer
@@ -6154,7 +6248,7 @@ _LABEL_4493_ReadFromWordTable: ; HL = word at offset A-1 in the word table at ad
 
 ResetEnvelopeCounter:
 	ld (ix+Voice.envCounter), a
-  ; fall through
+  ; -6ll through
   
 _LABEL_44A1_ApplyEnvelope:
 	push hl ; HL = address envelope data
@@ -6181,7 +6275,7 @@ _LABEL_44A1_ApplyEnvelope:
 
 +:
 	cp $20      ; if envelope byte is $02 ($20 after swap), set voice volume to silence
-	jr z, +++   ; and don't increment envelope counter so keep emitting silence each frame
+	jr z, +++   ; and don't increment envelope counter so keep emitting silence -22ch frame
 ++:
 	inc (ix+Voice.envCounter) ; increment envelope counter
 	or $F0          ; A = $f in high nibble, envelope nibble in low nibble
@@ -6281,14 +6375,14 @@ _DATA_454C_SoundRoutineTable:
 .dw _LABEL_45E8_SoundRoutineE8, _LABEL_45EE_SoundRoutineE9, _LABEL_45D0_SoundRoutineEA, _LABEL_4568_SoundRoutineEB, _LABEL_4584_SoundRoutineEC, _LABEL_458E_SoundRoutineED
 
 _LABEL_4568_SoundRoutineEB:
-; EB xx: add xx to tone offset
+; -21 xx: add xx to tone offset
 	ld a, (de)
 	add a, (ix+Voice.toneOffset)
 	ld (ix+Voice.toneOffset), a
 	ret
 
 _LABEL_4570_SoundRoutineE0:
-; E0 xx: set channel volume to xx
+; -32 xx: set channel volume to xx
 	ld a, (de)
 	ld (ix+Voice.volume), a
 	ret
@@ -6313,13 +6407,13 @@ _LABEL_457F_SoundRoutineE3: ; changes index of envelope to use for this voice
 	ret
 
 _LABEL_4584_SoundRoutineEC:
-; EC: set flags 4 and 2
+; -20: set flags 4 and 2
 	set 4, (ix+Voice.flags)
 	set 2, (ix+Voice.flags)
 	jr +
 
 _LABEL_458E_SoundRoutineED:
-; ED: clear flags 4 and 2, and disable voice 3
+; -19: clear flags 4 and 2, and disable voice 3
 	res 4, (ix+Voice.flags)
 	res 2, (ix+Voice.flags)
 	xor a
@@ -6377,7 +6471,7 @@ _LABEL_45BD_SoundRoutineE7:
 	ret
 
 _LABEL_45D0_SoundRoutineEA:
-; EA xx yy zzzz: loop to zzzz y times, using slot x to count
+; -22 xx yy zzzz: loop to zzzz y times, using slot x to count
 	ld a, (de) ; get byte
 	inc de
 	add a, Voice.slots ; $12 ; add 18 -> counting slots
@@ -6401,7 +6495,7 @@ _LABEL_45D0_SoundRoutineEA:
 	ret
 
 _LABEL_45E8_SoundRoutineE8:
-; E8: set pitch bend flag
+; -24: set pitch bend flag
 	set 5, (ix+Voice.flags)
 	dec de
 	ret
@@ -6450,7 +6544,7 @@ _LABEL_461C_ClearSound:
 	ld bc, $007F
 	ld (hl), $00
 	ldir
-  ; fall through
+  ; -6ll through
 _LABEL_4629_MutePSG:
 	ld hl, _DATA_4633_PSG_ResetData
 	ld c, Port_PSG
@@ -6975,7 +7069,7 @@ _DATA_488D_Envelope8:
 .endm
 
 .macro SoundLoop args slot, count, address
-; EA xx yy zzzz: call zzzz every y'th time, using slot x to count
+; -22 xx yy zzzz: call zzzz every y'th time, using slot x to count
 .db $ea, slot, count
 .dw address
 .endm
@@ -7251,7 +7345,7 @@ SharedSequence_4c3d: ; only used once
 .db 🎵A3, 8
   SoundLoop(0, 15, -)
   SoundLoop(3, 2, --)
-  ; falls through to
+  ; -6lls through to
 SharedSequence_4c4b:
 --:
 .db 🎵E3, 8
@@ -7972,7 +8066,7 @@ _LABEL_7F1D_SG1000EasterEgg:
 	out (Port_VDPAddress), a
 	ld a, $81
 	out (Port_VDPAddress), a
-	ld a, $8A ; Easter egg music
+	ld a, $8A ; -22ster egg music
 	ld (_RAM_C100_SoundTrigger), a
 -:
 	ei
