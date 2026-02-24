@@ -35,6 +35,14 @@ PatchAt\1:
 .ends
 .endm
 
+.macro PatchCall args _address, _value
+.org _address
+.section "Auto patch @ \1" overwrite
+PatchAt\1:
+  call _value
+.ends
+.endm
+
 .function colour(r,g,b) (r+(g<<2)+(b<<4))
 .function TileMapWriteAddress(x, y) ($3800 + (y*32+x)*2) | $4000
 
@@ -344,3 +352,80 @@ FixInitialLinesPalette:
   PatchW $3d97+1 RoadPaletteLoader
   ; And patch the road palette effect data pointer
   PatchW $1360+1 RoadPalettesRAM+8
+
+
+; Sound engine hacking
+  ;PatchB $4111 $c9 ; Kill "init engine sound" function
+  PatchB $4239 $c9 ; Kill "update engine sound" function
+  PatchB $15d $8a ; Change music in-game
+  ;PatchW $4054 $0000 ; Kill special handling of $81 trigger
+  ;PatchW $43e1 EasterEgg ; Make 81 = music
+  ;PatchW $4401 $4426 ; Correct loader function
+  PatchW $4103 $0 ; Nop out second voice pointer set
+  PatchW $4105 $0 ; ...continued
+; The game sets sound $81 to enable "SFX mode".
+; This then persists until some music is played,
+; (most) SFX don't change it.
+; We want to instead have the SFX play on channel 1
+; while active, and let it play music otherwise.
+; First we change the sound update function to play SFX 
+; on channel 1 when the trigger is 81, and music on the
+; other three, and music on all four otherwise
+.unbackground $404f $4080
+.org $404f
+.section "Sound update changes" force
+  ld a, ($c100) ; _RAM_C100_SoundTrigger
+  cp $81 ; SFX mode
+  jr z, _SFXMode
+  ; Else check for something else
+  call $43c0 ; _LABEL_43C0_CheckForNewSoundTrigger
+  ld ix, $c110+9*32 ; Music is on channels 10-13
+  ld b, 4 ; Max channel count
+  jp $4469 ; _LABEL_4469_UpdateSoundLoop
+  
+_SFXMode:
+  call $4081 ; _LABEL_4081_CallSoundFunctionPointerIfNotZero
+  ; Process all the music channels
+  ld ix, $c110+9*32 ; Music is on channels 10-13
+  ld b, 4 ; Max channel count
+  call $4469 ; _LABEL_4469_UpdateSoundLoop
+  
+  ; Then process one SFX channel
+	ld ix, ($c108) ; _RAM_C108_VoicePointer1
+	call $413c ; _LABEL_413C_UpdateVoice_SFX
+  ret
+.ends
+; The overtake SFX don't set sound $81
+.section "Sound function pointer helper" free
+SetSoundFunction:
+  ld ($c101), hl ; _RAM_C101_SoundFunctionPointer
+  ld a, $81
+  ld ($c100), a
+  ret
+.ends
+; 1. Overtaking
+  PatchCall $2b6d SetSoundFunction
+; After some effects finish, it tries to go back to the engine.
+; We therefore patch the "start engine" function to instead be
+; "stop SFX".
+.unbackground $4111 $4130
+.org $4111
+.section "Engine sound function replacement" force
+  ld hl, 0
+  jp $4103 ; _LABEL_4103_SetSFXVoicePointers
+.ends
+; Effect E1 ends some sound effects by pointing back at 
+; the engine channels. We change this to clear the state.
+.unbackground $41c5 $41d0
+.org $41c5
+.section "SFX end replacement" force
+	; ld hl, _RAM_C110_Voices.1
+	; ld (_RAM_C108_VoicePointer1), hl
+	; ld hl, _RAM_C110_Voices.2
+	; ld (_RAM_C10A_VoicePointer2), hl
+  ld hl, 0
+  call $4103 ; _LABEL_4103_SetSFXVoicePointers
+  ld a, $80
+  ld ($c100), a ; _RAM_C100_SoundTrigger
+  nop ; to fill space
+.ends

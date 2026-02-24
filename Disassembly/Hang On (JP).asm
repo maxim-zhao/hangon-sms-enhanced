@@ -655,14 +655,14 @@ _LABEL_1A0_VBlankHandler:
     ld (_RAM_C101_SoundFunctionPointer), de
 +:
     dec (hl)
-    jr nz, ++
+    jr nz, _LABEL_21F_
     ld a, $0A
     ld (_RAM_C064_), a
     ld hl, _LABEL_40E4_SoundFunction_GoSign
     ld (_RAM_C101_SoundFunctionPointer), hl
     ld hl, _RAM_C079_
     dec (hl)
-    jr z, ++
+    jr z, _LABEL_21F_
     ld a, $28
     ld (_RAM_C078_), a
 
@@ -5703,18 +5703,18 @@ _LABEL_404F_SoundUpdate:
 
 _Sound81:
   ; In-game motorcycle engine noise mode
-	call _CallSoundFunctionPointerIfNotZero
+	call _LABEL_4081_CallSoundFunctionPointerIfNotZero
 	call _LABEL_4239_UpdateEngineSounds
 	ld ix, (_RAM_C108_VoicePointer1)
-	call _LABEL_413C_UpdateVoice
+	call _LABEL_413C_UpdateVoice_SFX
 	ld ix, (_RAM_C10A_VoicePointer2)
-	call _LABEL_413C_UpdateVoice
+	call _LABEL_413C_UpdateVoice_SFX
 	ld ix, _RAM_C110_Voices.3
-	call _LABEL_41D1_
+	call _LABEL_41D1_SFXAndMusicSharedSoundCode
 	ret
 
 +:
-_CallSoundFunctionPointerIfNotZero
+_LABEL_4081_CallSoundFunctionPointerIfNotZero
 	ld hl, (_RAM_C101_SoundFunctionPointer)
 	ld a, l
 	or h
@@ -5794,7 +5794,7 @@ _LABEL_410A_SoundFunctionEnd:
 
 _LABEL_4111_SoundFunction_Engine:
 	call _LABEL_461C_ClearSound
-	ld a, $E7
+	ld a, %01110111 ; $E7 ; Channel 3, volume 7
 	out (Port_PSG), a
 	ld a, $88 ; Enabled
 	ld (_RAM_C110_Voices.3.flags), a
@@ -5812,12 +5812,12 @@ _LABEL_4131_InitialiseLow10VoiceData:
 	ld b, $0A ; 10 channels
 	jp _LABEL_444B_LoadVoiceData
 
-_LABEL_413C_UpdateVoice:
+_LABEL_413C_UpdateVoice_SFX:
 	ld a, (ix+Voice.durCounter)
 	inc a
 	ld (ix+Voice.durCounter), a
 	sub (ix+Voice.duration)
-	jp nz, _LABEL_41D1_
+	jp nz, _LABEL_41D1_SFXAndMusicSharedSoundCode
   ; Duration expired, reset it
 	ld e, (ix+Voice.dataPtr+0)
 	ld d, (ix+Voice.dataPtr+1)
@@ -5846,7 +5846,7 @@ _readPitchBend:
 	ld (ix+Voice.dataPtr+1), d
 	xor a
 	ld (ix+Voice.durCounter), a
-	jp _LABEL_41D1_
+	jp _LABEL_41D1_SFXAndMusicSharedSoundCode
 
 _JumpToSoundRoutine:
 	cp $E0
@@ -5859,7 +5859,7 @@ _JumpToSoundRoutine:
 	jr z, +++
 	cp $E5
 	jr z, ++++
-	jp _LABEL_41D1_
+	jp _LABEL_41D1_SFXAndMusicSharedSoundCode
 
 +:
 ; -32 xx = volume x
@@ -5903,7 +5903,7 @@ _JumpToSoundRoutine:
 	ld (_RAM_C108_VoicePointer1), hl
 	ld hl, _RAM_C110_Voices.2
 	ld (_RAM_C10A_VoicePointer2), hl
-_LABEL_41D1_: ; shared between SFX and music from here on
+_LABEL_41D1_SFXAndMusicSharedSoundCode: ; shared between SFX and music from here on
 	ld e, (ix+Voice.PSGTone)
 	ld d, (ix+Voice.PSGTone+1)
 	ld a, e
@@ -6130,7 +6130,7 @@ _DATA_43E1_MusicDataLookup:
 .dw _DATA_48DB_Track87_TimeCountDown ; $87 = time count down
 .dw _DATA_48F1_Track88_Congratulations ; $88 = congratulations
 .dw _DATA_4977_Track89_GameOver ; $89 = game over
-.dw _DATA_4AA8_Track8a_EasterEgg ; $8a = -22ster egg Hang On theme
+.dw _DATA_4AA8_Track8a_EasterEgg ; $8a = easter egg Hang On theme
 .dw _DATA_4C6D_Track8b_Explosion ; $8b = explosion
 .dw _DATA_4C99_Track8c_UnusedSFX1 ; $8c = ?
 .dw _DATA_4CA9_Track8d_UnusedSFX2 ; $8d = ?
@@ -6230,7 +6230,7 @@ UpdateVoice:
 	sub (ix+Voice.duration)
 	call z, _LABEL_44D6_GetNextSoundDataByte ; if duration counter equals note duration, time to grab next sound data byte!
 	bit 2, (ix+Voice.flags)
-	jp z, _LABEL_41D1_
+	jp z, _LABEL_41D1_SFXAndMusicSharedSoundCode
 	ld l, $0F ; Mute the voice if bit 2 of the flags is set
 	jp _LABEL_4230_SetAttenuationToL
 
