@@ -398,15 +398,23 @@ _SFXMode:
 .ends
 ; The overtake SFX don't set sound $81
 .section "Sound function pointer helper" free
-SetSoundFunction:
+SetSoundFunctionHL:
   ld ($c101), hl ; _RAM_C101_SoundFunctionPointer
+  ld a, $81
+  ld ($c100), a
+  ret
+SetSoundFunctionDE:
+  ld ($c101), de ; _RAM_C101_SoundFunctionPointer
   ld a, $81
   ld ($c100), a
   ret
 .ends
 ; 1. Overtaking
-  PatchCall $2b6d SetSoundFunction
+  PatchCall $2b6d SetSoundFunctionHL
 ; 2. Skidding already does it
+; 3. GO! sign misses it
+  PatchCall $0202 SetSoundFunctionDE
+  PatchCall $0211 SetSoundFunctionHL
 ; After some effects finish, it tries to go back to the engine.
 ; We therefore patch the "start engine" function to instead be
 ; "stop SFX".
@@ -430,4 +438,23 @@ SetSoundFunction:
   ld a, $80
   ld ($c100), a ; _RAM_C100_SoundTrigger
   nop ; to fill space
+.ends
+; The game engine doesn't reset the channels when a new track
+; is played - so old channels live on. Let's change that.
+.unbackground $43c0 $43cb
+.org $43c0
+.section "New sound trigger check" force
+; Old code:
+;	bit 7, a ; 2 ; Check high bit
+;	jp z, _LABEL_461C_ResetChannels11To14 ; 3 ; 0..7f -> stop sound
+;	cp $94 ; 2
+;	jp nc, _LABEL_461C_ResetChannels11To14 ; 3 ; 94..ff -> stop sound
+; sub $80 ; 12
+; 12 bytes
+  sub $80
+  ret z
+  call $461c ; _LABEL_461C_ResetChannels11To14
+  cp $10
+  ret nc ; original value >$8f or <$80
+  nop
 .ends
