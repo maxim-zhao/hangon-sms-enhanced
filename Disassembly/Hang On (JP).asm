@@ -5873,14 +5873,14 @@ _JumpToSoundRoutine:
 	jp _LABEL_41D1_SFXAndMusicSharedSoundCode
 
 +:
-; -32 xx = volume x
+; E0 xx = volume x
 	ld a, (de)
 	ld (ix+Voice.volume), a
 	inc de
 	jp _LABEL_414F_GetNextSoundByte2
 
 ++:
-; -24 = enable pitch bend
+; E8 = enable pitch bend
 	set 5, (ix+Voice.flags)
 	jp _LABEL_414F_GetNextSoundByte2
 
@@ -6387,14 +6387,14 @@ _DATA_454C_SoundRoutineTable:
 .dw _LABEL_45E8_SoundRoutineE8, _LABEL_45EE_SoundRoutineE9, _LABEL_45D0_SoundRoutineEA, _LABEL_4568_SoundRoutineEB, _LABEL_4584_SoundRoutineEC, _LABEL_458E_SoundRoutineED
 
 _LABEL_4568_SoundRoutineEB:
-; -21 xx: add xx to tone offset
+; EB xx: add xx to tone offset
 	ld a, (de)
 	add a, (ix+Voice.toneOffset)
 	ld (ix+Voice.toneOffset), a
 	ret
 
 _LABEL_4570_SoundRoutineE0:
-; -32 xx: set channel volume to xx
+; E0 xx: set channel volume to xx
 	ld a, (de)
 	ld (ix+Voice.volume), a
 	ret
@@ -6483,7 +6483,7 @@ _LABEL_45BD_SoundRoutineE7:
 	ret
 
 _LABEL_45D0_SoundRoutineEA:
-; -22 xx yy zzzz: loop to zzzz y times, using slot x to count
+; EA xx yy zzzz: loop to zzzz y times, using slot x to count
 	ld a, (de) ; get byte
 	inc de
 	add a, Voice.slots ; $12 ; add 18 -> counting slots
@@ -6507,7 +6507,7 @@ _LABEL_45D0_SoundRoutineEA:
 	ret
 
 _LABEL_45E8_SoundRoutineE8:
-; -24: set pitch bend flag
+; E8: set pitch bend flag
 	set 5, (ix+Voice.flags)
 	dec de
 	ret
@@ -7081,7 +7081,7 @@ _DATA_488D_Envelope8:
 .endm
 
 .macro SoundLoop args slot, count, address
-; -22 xx yy zzzz: call zzzz every y'th time, using slot x to count
+; EA xx yy zzzz: call zzzz every y'th time, using slot x to count
 .db $ea, slot, count
 .dw address
 .endm
@@ -8078,7 +8078,7 @@ _LABEL_7F1D_SG1000EasterEgg:
 	out (Port_VDPAddress), a
 	ld a, $81
 	out (Port_VDPAddress), a
-	ld a, $8A ; -22ster egg music
+	ld a, $8A ; easter egg music
 	ld (_RAM_C100_SoundTrigger), a
 -:
 	ei

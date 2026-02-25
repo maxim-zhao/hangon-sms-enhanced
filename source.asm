@@ -180,7 +180,7 @@ TitleScreenLogoTiles: .incbin {"generated/TitleScreenLogoTiles.{COMPRESSION}"}
 .include "music/Explosion.asm" ; 8b
 .include "music/TitleScreenMusic.asm" ; 8f
 
-  PatchB $0460 $8a ; Patch title screen music for testing, numbers above
+  PatchB $0460 $8f ; Patch title screen music for testing, numbers above
 
   PatchW $045d 600 ; Title screen timeout, original is 440 frames
   
@@ -355,9 +355,10 @@ FixInitialLinesPalette:
 
 
 ; Sound engine hacking
-  ;PatchB $4111 $c9 ; Kill "init engine sound" function
+  ;PatchB $4111 $c9 ; Kill "init engine sound" function - replaced below instead
   PatchB $4239 $c9 ; Kill "update engine sound" function
   PatchB $15d $8a ; Change music in-game
+  PatchB $0f4a $8a ; After an explosion, start the music again
   ;PatchW $4054 $0000 ; Kill special handling of $81 trigger
   ;PatchW $43e1 EasterEgg ; Make 81 = music
   ;PatchW $4401 $4426 ; Correct loader function
