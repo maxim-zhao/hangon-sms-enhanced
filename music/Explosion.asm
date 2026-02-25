@@ -3,13 +3,17 @@
 
 ; Patch it in
   PatchW $43f7 Explosion
+; We also change it to load all the channels
+  PatchW $4417 $4426
 
 ; Add new data...
 .section "Explosion header" free
 Explosion:
-.db 2 ; channels
+.db 4 ; channels
 ; Starts with pitch bend on
+  ChannelHeader $82, PSG0, $01, ExplosionSilentChannel, +0, $00, 0, 0 ; Muted channel from $82
   ChannelHeader $A0, PSG1, $01, ExplosionCh1, +0, $00, 3, 12
+  ChannelHeader $82, PSG2, $01, ExplosionSilentChannel, +0, $00, 0, 0 ; Muted channel from $82
   ChannelHeader $A0, PSG3, $01, ExplosionCh3, +0, $00, 0, 15
 
 ExplosionCh1:
@@ -27,4 +31,10 @@ ExplosionCh3:
   SoundPitchBendOff
 .db 🎵A♯6, 50
   SoundEndMask($01)
+
+ExplosionSilentChannel:
+-:
+.db 🎵rest, 4+31+50 ; A silent note as long as the rest
+  SoundJump(-)
+
 .ends

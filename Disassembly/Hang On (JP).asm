@@ -176,10 +176,21 @@ counterSlots        dsb 15 ; +18 Slots for counters for $EA
 .enum $c110 export
 _RAM_C110_Voices instanceof Voice 14 ; 14*32 bytes up to c23f?
 
-; 1, 2 = pointed voices?
-; 3 = start of bike engine sounds
-; 10-13 = music
-; 14 = unused?
+; Address Voice Usage
+; c110       1  Engine tone 1
+; c130       2  Engine tone 2
+; c150       3  Engine noise
+; c170       4  Overtake tone 1
+; c190       5  Overtake tone 2
+; c1b0       6  Bump tone 1
+; c1d0       7  Bump tone 2
+; c1f0       8  Skid tone 1
+; c210       9  Skid tone 2
+; c230      10  GO! sign sound
+; c250      11  Music tone 1 
+; c270      12  Music tone 2 + explosion tone
+; c290      13  Music tone 3 + explosion noise
+; c2b0      14  Unused SFXes
 
 .enm $C2F0 export
 _RAM_C2F0_ db
@@ -2405,17 +2416,17 @@ _LABEL_F82_:
 	jr c, +++
 	ld a, (_RAM_C30C_)
 	or a
-	jr z, ++
+	jr z, ++ ; 0
 	cp $03
-	jr z, ++
+	jr z, ++ ; 3
 	cp $04
-	jr z, ++
-	ld de, $FF08
+	jr z, ++ ; 4
+	ld de, -248 ; $FF08
 	cp $06
-	jr z, +
+	jr z, + ; 6
 	dec a
-	jr z, +
-	ld de, $FEE3
+	jr z, + ; 1
+	ld de, -285 ; $FEE3
 +:
 	ld hl, (_RAM_C31A_Speed)
 	add hl, de
@@ -4681,7 +4692,7 @@ _LABEL_3604_DrawScore:
 	ld hl, $780C
 	call VDPAddressToHL
 	ld hl, _RAM_C004_Score_BCD
-  ; -6ll through
+  ; fall through
   
 _LABEL_3615_DrawBCDThreeBytes:
 	ld bc, $0300 ; 3 bytes, leading blanks
@@ -5697,8 +5708,8 @@ _LABEL_404F_SoundUpdate:
 	call _LABEL_43C0_CheckForNewSoundTrigger
   ; Update engine sounds even when not active
 	call _LABEL_4239_UpdateEngineSounds
-	ld ix, _RAM_C110_Voices.3 ; Do not process voices 1 and 2 = engine sounds
-	ld b, $0C ; channel count
+	ld ix, _RAM_C110_Voices.3 ; $c150 ; Do not process voices 1 and 2 = engine tones
+	ld b, 12 ; $0C ; channel count
 	jp _LABEL_4469_UpdateSoundLoop
 
 _Sound81:
@@ -5709,7 +5720,7 @@ _Sound81:
 	call _LABEL_413C_UpdateVoice_SFX
 	ld ix, (_RAM_C10A_VoicePointer2)
 	call _LABEL_413C_UpdateVoice_SFX
-	ld ix, _RAM_C110_Voices.3
+	ld ix, _RAM_C110_Voices.3 ; $c150
 	call _LABEL_41D1_SFXAndMusicSharedSoundCode
 	ret
 
@@ -5745,7 +5756,7 @@ _LABEL_40B0_SoundFunction_Bump:
 	ld hl, _DATA_47B5_Bump1
 	ld (_RAM_C110_Voices.6.dataPtr), hl ; _RAM_C1B3_
 	ld hl, _DATA_47CA_Bump2
-	ld (_RAM_C110_Voices.6.dataPtr), hl ; _RAM_C1D3_
+	ld (_RAM_C110_Voices.7.dataPtr), hl ; _RAM_C1D3_
 	ld hl, _RAM_C110_Voices.6 ; $C1B0
 	ld de, _RAM_C110_Voices.7 ; $C1D0
 	jr _LABEL_4103_SetSFXVoicePointers
@@ -5793,22 +5804,22 @@ _LABEL_410A_SoundFunctionEnd:
 	ret
 
 _LABEL_4111_SoundFunction_Engine:
-	call _LABEL_461C_ClearSound
+	call _LABEL_461C_ResetChannels11To14
 	ld a, %01110111 ; $E7 ; Channel 3, volume 7
 	out (Port_PSG), a
 	ld a, $88 ; Enabled
-	ld (_RAM_C110_Voices.3.flags), a
+	ld (_RAM_C110_Voices.3.flags), a ; $c150
 	ld hl, $0080
-	ld (_RAM_C110_Voices.3.PSGTone), hl
+	ld (_RAM_C110_Voices.3.PSGTone), hl ; $c15f
 	ld hl, $033D
-	ld (_RAM_C110_Voices.1.PSGTone), hl
-	ld de, _RAM_C110_Voices.2
-	ld hl, _RAM_C110_Voices.1
+	ld (_RAM_C110_Voices.1.PSGTone), hl ; $c11f
+	ld de, _RAM_C110_Voices.2 ; $c130
+	ld hl, _RAM_C110_Voices.1 ; $c110
 	jr _LABEL_4103_SetSFXVoicePointers
 
 _LABEL_4131_InitialiseLow10VoiceData:
 	ld hl, _DATA_46CB_Low10VoiceInitialisationData
-	ld de, _RAM_C110_Voices
+	ld de, _RAM_C110_Voices.1 ; $c110
 	ld b, $0A ; 10 channels
 	jp _LABEL_444B_LoadVoiceData
 
@@ -5899,9 +5910,9 @@ _JumpToSoundRoutine:
 	ld (_RAM_C107_FlagsMask), a
 	xor a
 	ld (ix+Voice.durCounter), a
-	ld hl, _RAM_C110_Voices.1
+	ld hl, _RAM_C110_Voices.1 ; $c110
 	ld (_RAM_C108_VoicePointer1), hl
-	ld hl, _RAM_C110_Voices.2
+	ld hl, _RAM_C110_Voices.2 ; $c130
 	ld (_RAM_C10A_VoicePointer2), hl
 _LABEL_41D1_SFXAndMusicSharedSoundCode: ; shared between SFX and music from here on
 	ld e, (ix+Voice.PSGTone)
@@ -5965,7 +5976,7 @@ _applyPitchBend:
 	rrca
 	rrca  ; so A now contains the high byte of the tone value
 	out (Port_PSG), a ; and send to PSG
-  ; -6ll through
+  ; fall through
 
 _LABEL_4230_SetAttenuationToL:
 	ld a, (ix+Voice.CommandHighBits) ; channel number bits + latch bit
@@ -5978,9 +5989,9 @@ _LABEL_4239_UpdateEngineSounds:
 	ld a, (_RAM_C104_EngineSoundCounter)
 	inc a
 	ld (_RAM_C104_EngineSoundCounter), a
-	ld a, (_RAM_C110_Voices.12.flags)
+	ld a, (_RAM_C110_Voices.13.flags) ; $c290
 	or a
-	ret nz ; Do nothing if voice 12 is active -> music is playing
+	ret nz ; Do nothing if voice 12 is active -> explosion noise
 
   ; Look up the tone for the bike engine RPM
 	ld a, (_RAM_C31D_BikeRPM)
@@ -6023,11 +6034,11 @@ _LABEL_4239_UpdateEngineSounds:
   
 +++:
   ; Use that as the tone
-  ; c15f = voice 3 PSG tone
+  ; c15f = voice 3 PSG tone = noise
 	ld (_RAM_C110_Voices.3.PSGTone), hl
-  ; If voice 10 is enabled (music is playing?) then we are done
-  ; c250 = voice 10 flags
-	ld a, (_RAM_C110_Voices.10.flags)
+  ; If voice 11 is enabled (music is playing) then we are done
+  ; c250 = voice 11 flags
+	ld a, (_RAM_C110_Voices.11.flags)
 	or a
 	ret nz
   
@@ -6103,9 +6114,9 @@ _DATA_433C_BikeRPMToneLookup:
 
 _LABEL_43C0_CheckForNewSoundTrigger:
 	bit 7, a ; Check high bit
-	jp z, _LABEL_461C_ClearSound ; 0..7f -> stop sound
+	jp z, _LABEL_461C_ResetChannels11To14 ; 0..7f -> stop sound
 	cp $94
-	jp nc, _LABEL_461C_ClearSound ; 94..ff -> stop sound
+	jp nc, _LABEL_461C_ResetChannels11To14 ; 94..ff -> stop sound
 	sub $80
 	ret z ; 80 -> no trigger
 	ld c, a ; bc = index
@@ -6137,35 +6148,36 @@ _DATA_43E1_MusicDataLookup:
 .dw _LABEL_4463_NoSongDataToLoad ; $8e
 .dw _DATA_4CB8_Music_TitleScreen ; $8f = title screen music
 
-; Lookup has no data after $8f...
+; Followed by
 
 _DATA_4401_MusicLoadFunctionLookup:
 .dsw 5 _LABEL_4463_NoSongDataToLoad ; $81..84
 .dw _LABEL_4438_StopMusicAndVoice3 ; 85
-.dw _LABEL_4421_LoadMusicVoice10 ; $86
-.dw _LABEL_4421_LoadMusicVoice10 ; $87
-.dw _LABEL_4426_LoadMusicVoice10AndStopVoice3 ; $88
-.dw _LABEL_4426_LoadMusicVoice10AndStopVoice3 ; $89
-.dw _LABEL_4426_LoadMusicVoice10AndStopVoice3 ; $8a
-.dw _LABEL_442B_LoadMusicVoice10AndStopVoice1 ; $8b
+.dw _LABEL_4421_LoadMusicVoice11 ; $86
+.dw _LABEL_4421_LoadMusicVoice11 ; $87
+.dw _LABEL_4426_LoadMusicVoice11AndStopVoice3 ; $88
+.dw _LABEL_4426_LoadMusicVoice11AndStopVoice3 ; $89
+.dw _LABEL_4426_LoadMusicVoice11AndStopVoice3 ; $8a
+.dw _LABEL_442B_LoadMusicVoice12AndStopVoice3 ; $8b
 .dw _LABEL_4441_LoadMusicVoice14 ; $8c
 .dw _LABEL_4441_LoadMusicVoice14 ; $8d
 .dw _LABEL_4463_NoSongDataToLoad ; $8e
-.dw _LABEL_4426_LoadMusicVoice10AndStopVoice3 ; $8f
+.dw _LABEL_4426_LoadMusicVoice11AndStopVoice3 ; $8f
 
 ; 7th entry of Jump Table from 4401 (indexed by _RAM_C100_SoundTrigger)
-_LABEL_4421_LoadMusicVoice10:
-	ld de, _RAM_C110_Voices.10
+_LABEL_4421_LoadMusicVoice11:
+	ld de, _RAM_C110_Voices.11 ; $c250
 	jr ++
 
 ; 9th entry of Jump Table from 4401 (indexed by _RAM_C100_SoundTrigger)
-_LABEL_4426_LoadMusicVoice10AndStopVoice3:
-	ld de, _RAM_C110_Voices.10
+_LABEL_4426_LoadMusicVoice11AndStopVoice3:
+  
+	ld de, _RAM_C110_Voices.11 ; $c250
 	jr +
 
 ; 12th entry of Jump Table from 4401 (indexed by _RAM_C100_SoundTrigger)
-_LABEL_442B_LoadMusicVoice10AndStopVoice1:
-	ld de, _RAM_C110_Voices.12
+_LABEL_442B_LoadMusicVoice12AndStopVoice3:
+	ld de, _RAM_C110_Voices.12 ; $c270
 +:
 	push bc
     xor a
@@ -6183,7 +6195,7 @@ _LABEL_4438_StopMusicAndVoice3:
 ; 13th entry of Jump Table from 4401 (indexed by _RAM_C100_SoundTrigger)
 _LABEL_4441_LoadMusicVoice14:
 	call _LABEL_4637_MuteTone3AndNoise
-	ld de, _RAM_C110_Voices.14
+	ld de, _RAM_C110_Voices.14 ; $c2b0
 ++:
 	push bc
 +++:
@@ -6248,7 +6260,7 @@ _LABEL_4493_ReadFromWordTable: ; HL = word at offset A-1 in the word table at ad
 
 ResetEnvelopeCounter:
 	ld (ix+Voice.envCounter), a
-  ; -6ll through
+  ; fall through
   
 _LABEL_44A1_ApplyEnvelope:
 	push hl ; HL = address envelope data
@@ -6407,17 +6419,17 @@ _LABEL_457F_SoundRoutineE3: ; changes index of envelope to use for this voice
 	ret
 
 _LABEL_4584_SoundRoutineEC:
-; -20: set flags 4 and 2
+; EC: set flags 4 and 2
 	set 4, (ix+Voice.flags)
 	set 2, (ix+Voice.flags)
 	jr +
 
 _LABEL_458E_SoundRoutineED:
-; -19: clear flags 4 and 2, and disable voice 3
+; ED: clear flags 4 and 2, and disable voice 14
 	res 4, (ix+Voice.flags)
 	res 2, (ix+Voice.flags)
 	xor a
-	ld (_RAM_C110_Voices.14), a
+	ld (_RAM_C110_Voices.14), a ; $c2b0
 +:
 	dec de ; No data byte so undo increment
 	ret
@@ -6538,13 +6550,13 @@ _LABEL_4612_Mute:
 	out (Port_PSG), a
 	ret
 
-_LABEL_461C_ClearSound:
-	ld hl, _RAM_C110_Voices.10
-	ld de, _RAM_C110_Voices.10 + 1
-	ld bc, $007F
+_LABEL_461C_ResetChannels11To14:
+	ld hl, _RAM_C110_Voices.11 ; $c250
+	ld de, _RAM_C110_Voices.11 + 1
+	ld bc, $007F ; Four channels
 	ld (hl), $00
 	ldir
-  ; -6ll through
+  ; fall through
 _LABEL_4629_MutePSG:
 	ld hl, _DATA_4633_PSG_ResetData
 	ld c, Port_PSG
@@ -7345,7 +7357,7 @@ SharedSequence_4c3d: ; only used once
 .db 🎵A3, 8
   SoundLoop(0, 15, -)
   SoundLoop(3, 2, --)
-  ; -6lls through to
+  ; falls through to
 SharedSequence_4c4b:
 --:
 .db 🎵E3, 8

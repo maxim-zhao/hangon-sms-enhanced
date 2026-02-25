@@ -180,7 +180,7 @@ TitleScreenLogoTiles: .incbin {"generated/TitleScreenLogoTiles.{COMPRESSION}"}
 .include "music/Explosion.asm" ; 8b
 .include "music/TitleScreenMusic.asm" ; 8f
 
-  PatchB $0460 $8f ; Patch title screen music for testing, numbers above
+  PatchB $0460 $8a ; Patch title screen music for testing, numbers above
 
   PatchW $045d 600 ; Title screen timeout, original is 440 frames
   
@@ -379,18 +379,18 @@ FixInitialLinesPalette:
   jr z, _SFXMode
   ; Else check for something else
   call $43c0 ; _LABEL_43C0_CheckForNewSoundTrigger
-  ld ix, $c110+9*32 ; Music is on channels 10-13
-  ld b, 4 ; Max channel count
+  ld ix, $c110+10*32 ; Music is on channels 11-14
+  ld b, 4 ; Channel count
   jp $4469 ; _LABEL_4469_UpdateSoundLoop
   
 _SFXMode:
   call $4081 ; _LABEL_4081_CallSoundFunctionPointerIfNotZero
   ; Process all the music channels
-  ld ix, $c110+9*32 ; Music is on channels 10-13
-  ld b, 4 ; Max channel count
+  ld ix, $c110+10*32 ; Music is on channels 11-14
+  ld b, 4 ; Channel count
   call $4469 ; _LABEL_4469_UpdateSoundLoop
   
-  ; Then process one SFX channel
+  ; Then process one SFX channel, which replaces a music channel
 	ld ix, ($c108) ; _RAM_C108_VoicePointer1
 	call $413c ; _LABEL_413C_UpdateVoice_SFX
   ret
@@ -405,6 +405,7 @@ SetSoundFunction:
 .ends
 ; 1. Overtaking
   PatchCall $2b6d SetSoundFunction
+; 2. Skidding already does it
 ; After some effects finish, it tries to go back to the engine.
 ; We therefore patch the "start engine" function to instead be
 ; "stop SFX".
