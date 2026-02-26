@@ -366,61 +366,51 @@ FixInitialLinesPalette:
   PatchW $4105 $0 ; ...continued
 ; The game sets sound $81 to enable "SFX mode".
 ; This then persists until some music is played,
-; (most) SFX don't change it.
+; (some) SFX don't change it.
 ; We want to instead have the SFX play on channel 1
 ; while active, and let it play music otherwise.
-; First we change the sound update function to play SFX 
-; on channel 1 when the trigger is 81, and music on the
-; other three, and music on all four otherwise
+; We change the per-frame update to always process all of the
+; music channels, but also to process the SFX when the pointer
+; is set. This has some issues: the music channel fights
+; the SFX channel, setting the frequency or attenuation
+; and then immediately being changed by the SFX, giving
+; a 60Hz buzz.
 .unbackground $404f $4080
 .org $404f
 .section "Sound update changes" force
   ld a, ($c100) ; _RAM_C100_SoundTrigger
   cp $81 ; SFX mode
-  jr z, _SFXMode
-  ; Else check for something else
+  jr z, _its81
+
+  ; Check for a new trigger  
   call $43c0 ; _LABEL_43C0_CheckForNewSoundTrigger
-  ld ix, $c110+10*32 ; Music is on channels 11-14
-  ld b, 4 ; Channel count
-  jp $4469 ; _LABEL_4469_UpdateSoundLoop
-  
-_SFXMode:
-  call $4081 ; _LABEL_4081_CallSoundFunctionPointerIfNotZero
+
   ; Process all the music channels
-  ld ix, $c110+10*32 ; Music is on channels 11-14
+-:ld ix, $c110+10*32 ; Music is on channels 11-14
   ld b, 4 ; Channel count
   call $4469 ; _LABEL_4469_UpdateSoundLoop
-  
-  ; Then process one SFX channel, which replaces a music channel
+  call $4081 ; _LABEL_4081_CallSoundFunctionPointerIfNotZero
 	ld ix, ($c108) ; _RAM_C108_VoicePointer1
-	call $413c ; _LABEL_413C_UpdateVoice_SFX
-  ret
-.ends
-; The overtake SFX don't set sound $81
-.section "Sound function pointer helper" free
-SetSoundFunctionHL:
-  ld ($c101), hl ; _RAM_C101_SoundFunctionPointer
-  ld a, $81
+  ld a, ixh
+  or ixl
+  ret z
+	jp $413c ; _LABEL_413C_UpdateVoice_SFX
+
+
+_its81:
+  ; Doesn't mean anything any more, make it 80
+  dec a
   ld ($c100), a
-  ret
-SetSoundFunctionDE:
-  ld ($c101), de ; _RAM_C101_SoundFunctionPointer
-  ld a, $81
-  ld ($c100), a
-  ret
+  jr -
+  
 .ends
-; 1. Overtaking
-  PatchCall $2b6d SetSoundFunctionHL
-; 2. Skidding already does it
-; 3. GO! sign misses it
-  PatchCall $0202 SetSoundFunctionDE
-  PatchCall $0211 SetSoundFunctionHL
 ; After some effects finish, it tries to go back to the engine.
 ; We therefore patch the "start engine" function to instead be
 ; "stop SFX".
 .unbackground $4111 $4130
 .org $4111
 .section "Engine sound function replacement" force
+  ; We replace this with a function that clears the SFX
   ld hl, 0
   jp $4103 ; _LABEL_4103_SetSFXVoicePointers
 .ends
@@ -434,27 +424,46 @@ SetSoundFunctionDE:
 	; ld hl, _RAM_C110_Voices.2
 	; ld (_RAM_C10A_VoicePointer2), hl
   ld hl, 0
-  call $4103 ; _LABEL_4103_SetSFXVoicePointers
-  ld a, $80
-  ld ($c100), a ; _RAM_C100_SoundTrigger
-  nop ; to fill space
+  ld ($c108), hl ; _RAM_C108_VoicePointer1
+  ld hl, 0
+  ld ($c108), hl ; Do it twice to fill space :)
 .ends
 ; The game engine doesn't reset the channels when a new track
 ; is played - so old channels live on. Let's change that.
-.unbackground $43c0 $43cb
-.org $43c0
+.unbackground $43c0 $43cc
+.org $43c0?
 .section "New sound trigger check" force
 ; Old code:
 ;	bit 7, a ; 2 ; Check high bit
 ;	jp z, _LABEL_461C_ResetChannels11To14 ; 3 ; 0..7f -> stop sound
 ;	cp $94 ; 2
 ;	jp nc, _LABEL_461C_ResetChannels11To14 ; 3 ; 94..ff -> stop sound
-; sub $80 ; 12
-; 12 bytes
+; sub $80 ; 2
+; ret z ; 1 -> 13B
+CheckForSoundTrigger:
   sub $80
-  ret z
-  call $461c ; _LABEL_461C_ResetChannels11To14
+  ret z ; it's never $81 any more...
+  ; Call this on every trigger write
+  call SoundReset
   cp $10
   ret nc ; original value >$8f or <$80
   nop
+  nop
+  nop
+  nop ; fill space to fall through
+.ends
+
+; When we do reset the music (or explode), we should kill all SFX too.
+.unbackground $461c $4628 ; This was _LABEL_461C_ResetChannels11To14 but it's not called any more.
+.section "Sound reset" free
+SoundReset:
+  ld hl, $c110 + $20 * 10 ; start of voice RAM
+  ld de, $c110 + $20 * 11
+  ld bc, $20 * 4 - 1 ; Do four channels
+  ld (hl), 0
+  ldir
+  ; Also clear the SFX pointer
+  ld hl, 0
+  ld ($c108), hl ; _RAM_C108_VoicePointer1
+  jp $4629 ; What _LABEL_461C_ResetChannels11To14 woudl fall through t0 - resets the actual PSG volumes to silent
 .ends
