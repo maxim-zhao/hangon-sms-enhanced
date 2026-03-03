@@ -30,7 +30,7 @@ _RAM_C00D_TimeLeft db
 
 .enum $C010 export
 _RAM_C010_Course db
-_RAM_C011_ db
+_RAM_C011_CourseDataIndex db
 .ende
 
 .enum $C013 export
@@ -80,7 +80,7 @@ _RAM_C045_ db
 _RAM_C048_ db
 _RAM_C049_ db
 _RAM_C04A_ db
-_RAM_C04B_ db
+_RAM_C04B_CourseFlag6 db
 .ende
 
 .enum $C04D export
@@ -117,8 +117,8 @@ _RAM_C06A_ db
 .ende
 
 .enum $C06C export
-_RAM_C06C_ db
-_RAM_C06D_ db
+_RAM_C06C_CourseFlag5 db
+_RAM_C06D_CourseFlag7 db
 _RAM_C06E_ db
 _RAM_C06F_ dw
 _RAM_C071_ db
@@ -193,7 +193,7 @@ _RAM_C110_Voices instanceof Voice 14 ; 14*32 bytes up to c23f?
 ; c2b0      14  Unused SFXes
 
 .enm $C2F0 export
-_RAM_C2F0_ db
+_RAM_C2F0_CurrentCourseSegment db
 _RAM_C2F1_ db
 _RAM_C2F2_ db
 _RAM_C2F3_ db
@@ -323,7 +323,7 @@ _RAM_C4D0_LineInterruptHandlerCode dsb $2a
 .ende
 
 .enum $C500 export
-_RAM_C500_HScrollValues dsb $5f ; Must be 256-aligned
+_RAM_C500_HScrollValues dsb $5f ; Must be 256-aligned. Actual hscroll register values.
 _RAM_C55F_ db
 _RAM_C560_ db
 .ende
@@ -337,7 +337,7 @@ _RAM_C5BF_ db
 .ende
 
 .enum $C600 export
-_RAM_C600_ dsb $5f
+_RAM_C600_RoadCurvature dsb $5f ; How much the road scrolls right per line
 _RAM_C65F_ db
 .ende
 
@@ -373,6 +373,8 @@ _RAM_D8A0_BikeSpriteTiles dsb 56*32 ; up to df9f
 .define Port_VCounter $7E
 .define Port_VDPStatus $BF
 .define Port_IOPort1 $DC
+
+.function TileMapWriteAddress(x, y) ($3800 + (y*32+x)*2) | $4000
 
 .BANK 0 SLOT 0
 .ORG $0000
@@ -559,7 +561,7 @@ _LABEL_10D_:
 	ld (_RAM_C31A_Speed), hl
 	xor a
 	ld (_RAM_C301_), a
-	ld (_RAM_C011_), a
+	ld (_RAM_C011_CourseDataIndex), a
 	ld (_RAM_C2F2_), a
 	ld bc, $7680
 	call _LABEL_63F_SetVDPRegisterCToB
@@ -834,7 +836,7 @@ _LABEL_29A_:
 	ld (_RAM_C010_Course), a
 	ld a, (_RAM_C4C6_)
 	ld (_RAM_C007_StageNumber), a
-	ld (_RAM_C04B_), a
+	ld (_RAM_C04B_CourseFlag6), a
 	ld e, a
 	ld d, $00
 	ld hl, _DATA_399D_
@@ -2535,7 +2537,7 @@ _LABEL_12E1_:
 +:
 	ex de, hl
 	ld hl, $0000
-	ld bc, _RAM_C600_
+	ld bc, _RAM_C600_RoadCurvature
 	exx
 	ld de, _RAM_C55F_
 	ld b, $88
@@ -2618,8 +2620,8 @@ _LABEL_13A4_:
 	ld a, (_RAM_C048_)
 	or a
 	ret nz
-	ld ix, _RAM_C2F0_
-	ld a, (_RAM_C2F0_)
+	ld ix, _RAM_C2F0_CurrentCourseSegment
+	ld a, (_RAM_C2F0_CurrentCourseSegment)
 	or a
 	call nz, +
 	ld a, $01
@@ -2639,24 +2641,24 @@ _LABEL_13A4_:
 	ex de, hl
 	jp (hl)
 
-; Jump Table from 13C9 to 1406 (31 entries, indexed by _RAM_C2F0_)
+; Jump Table from 13C9 to 1406 (31 entries, indexed by _RAM_C2F0_CurrentCourseSegment)
 _DATA_13C9_:
 .dw _LABEL_1407_, _LABEL_141E_, _LABEL_141E_, _LABEL_1442_, _LABEL_1442_, _LABEL_14C9_, _LABEL_14C9_, _LABEL_1507_
 .dw _LABEL_1507_, _LABEL_1574_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_
 .dw _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_1442_, _LABEL_1442_, _LABEL_15FC_, _LABEL_15FC_, _LABEL_1507_
 .dw _LABEL_1507_, _LABEL_1574_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_, _LABEL_141E_
 
-; 1st entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+; 1st entry of Jump Table from 13C9 (indexed by _RAM_C2F0_CurrentCourseSegment)
 _LABEL_1407_:
 	bit 0, (ix+8)
 	jr nz, _LABEL_141E_
 	ld (ix+8), $01
-	ld hl, _RAM_C600_
-	ld de, _RAM_C600_ + 1
+	ld hl, _RAM_C600_RoadCurvature
+	ld de, _RAM_C600_RoadCurvature + 1
 	ld bc, $005F
 	ld (hl), $00
 	ldir
-; 2nd entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+; 2nd entry of Jump Table from 13C9 (indexed by _RAM_C2F0_CurrentCourseSegment)
 _LABEL_141E_:
 	call _LABEL_1434_
 	sub $10
@@ -2677,7 +2679,7 @@ _LABEL_1434_:
 	cp d
 	ret
 
-; 4th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+; 4th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_CurrentCourseSegment)
 _LABEL_1442_:
 	call _LABEL_1434_
 	ret z
@@ -2749,7 +2751,7 @@ _LABEL_149E_:
 _LABEL_14A8_:
 	ld c, a
 	ld hl, (_RAM_C2F5_)
-	ld a, (_RAM_C2F0_)
+	ld a, (_RAM_C2F0_CurrentCourseSegment)
 	cp $04
 	ld a, $10
 	jr z, +
@@ -2767,7 +2769,7 @@ _LABEL_14A8_:
 	ld a, c
 	ret
 
-; 6th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+; 6th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_CurrentCourseSegment)
 _LABEL_14C9_:
 	call _LABEL_1434_
 	ret z
@@ -2788,7 +2790,7 @@ _LABEL_14C9_:
 	ld e, (hl)
 	inc hl
 	ld d, (hl)
-	ld hl, _RAM_C600_
+	ld hl, _RAM_C600_RoadCurvature
 	ld bc, $0060
 	ex de, hl
 	ldir
@@ -2802,7 +2804,7 @@ _LABEL_14C9_:
 	ld (_RAM_C2F5_), hl
 	ret
 
-; 8th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+; 8th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_CurrentCourseSegment)
 _LABEL_1507_:
 	call _LABEL_1434_
 	ret z
@@ -2813,7 +2815,7 @@ _LABEL_1507_:
 	call nc, _LABEL_1554_
 	ld e, a
 	ld d, $00
-	ld hl, _RAM_C600_
+	ld hl, _RAM_C600_RoadCurvature
 	add hl, de
 	push hl
 	ld b, (hl)
@@ -2879,7 +2881,7 @@ _LABEL_1554_:
 	ld a, c
 	ret
 
-; 10th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+; 10th entry of Jump Table from 13C9 (indexed by _RAM_C2F0_CurrentCourseSegment)
 _LABEL_1574_:
 	call _LABEL_1434_
 	ret z
@@ -2891,7 +2893,7 @@ _LABEL_1574_:
 	push af
 	ld e, a
 	ld d, $00
-	ld hl, _RAM_C600_
+	ld hl, _RAM_C600_RoadCurvature
 	add hl, de
 	push hl
 	ld b, (hl)
@@ -2944,7 +2946,7 @@ _LABEL_1574_:
 	inc hl
 	ld h, (hl)
 	ld l, a
-	ld de, _RAM_C600_
+	ld de, _RAM_C600_RoadCurvature
 	bit 4, (ix+0)
 	jp nz, _LABEL_15DC_
 -:
@@ -2981,7 +2983,7 @@ _LABEL_15E4_:
 	ld a, c
 	ret
 
-; 22nd entry of Jump Table from 13C9 (indexed by _RAM_C2F0_)
+; 22nd entry of Jump Table from 13C9 (indexed by _RAM_C2F0_CurrentCourseSegment)
 _LABEL_15FC_:
 	call _LABEL_1434_
 	ret z
@@ -3002,7 +3004,7 @@ _LABEL_15FC_:
 	ld e, (hl)
 	inc hl
 	ld d, (hl)
-	ld hl, _RAM_C600_
+	ld hl, _RAM_C600_RoadCurvature
 	ld b, $60
 -:
 	ld a, (de)
@@ -3898,7 +3900,7 @@ _LABEL_2B4D_:
 	cp $01
 	jr z, +
 	ld c, $1B
-	ld a, (_RAM_C2F0_)
+	ld a, (_RAM_C2F0_CurrentCourseSegment)
 	and $0F
 	cp $02
 	jr nz, +
@@ -4222,7 +4224,7 @@ _LABEL_2F66_:
 	ld c, $02
 	call _LABEL_3040_
 ++:
-	ld hl, _RAM_C06C_
+	ld hl, _RAM_C06C_CourseFlag5
 	ld a, (hl)
 	or a
 	jp nz, _LABEL_3011_
@@ -4536,38 +4538,38 @@ _LABEL_3479_:
 	add a, a
 	add a, l
 	ld l, a
-	ld de, _DATA_78D5_
-	add hl, de
+	ld de, _DATA_78D5_CourseDataTable
+	add hl, de ; Offset hl = pointer to start of course data
 	ld e, (hl)
 	inc hl
 	ld d, (hl)
-	ld a, (_RAM_C011_) ; Course segment?
+	ld a, (_RAM_C011_CourseDataIndex) ; Course segment? Counts up as we go
 -:
 	ld h, $00
 	ld l, a
 	ld c, a
-	add hl, de
+	add hl, de ; Add to hl => hl points within the course data
 	ld a, (hl)
-	cp $FF
+	cp $FF ; Never happens?
 	jp nz, +
 	xor a
-	ld (_RAM_C011_), a ; Reset counter when we get to $ff
+	ld (_RAM_C011_CourseDataIndex), a ; Reset counter when we get to $ff
 	jp -
 
 +:
 	ld e, c ; Course segment index
 	inc e
-	ld d, a ; Looked up value
-	and $0F
+	ld d, a ; Looked up value in data
+	and $0F ; Low nibble is >=4?
 	cp $04
 	jr nc, +
-	inc hl
+	inc hl ; If so, increment hl again
 	inc e
-	ld c, (hl)
+	ld c, (hl) ; And read a byte to _RAM_C2F1_
 	ld hl, _RAM_C2F1_
 	ld (hl), c
 +:
-	ld hl, _RAM_C2F0_
+	ld hl, _RAM_C2F0_CurrentCourseSegment ; Save segment data here
 	ld (hl), d
 	ld hl, $0000
 	ld a, (_RAM_C2F7_)
@@ -4576,47 +4578,46 @@ _LABEL_3479_:
 	nop
 	nop
 	ld a, e
-	ld (_RAM_C011_), a
+	ld (_RAM_C011_CourseDataIndex), a
 	ld a, $FF
 	ld (_RAM_C2F2_), a
-	ld a, d
+	ld a, d ; low 5 bits are an index
 	and $1F
 	ld l, a
 	ld h, $00
 	add hl, hl
-	ld bc, _DATA_34FC_
+	ld bc, _DATA_34FC_ ; Table of words
 	add hl, bc
 	ld c, (hl)
 	inc hl
 	ld b, (hl)
-	ld (_RAM_C2F5_), bc
-	bit 5, d
+	ld (_RAM_C2F5_), bc ; Value stored here
+	bit 5, d ; Remaining bits are flags
 	jr nz, +
 	bit 7, d
 	jr nz, ++
 	bit 6, d
 	ret z
 	ld a, $05
-	ld (_RAM_C04B_), a
+	ld (_RAM_C04B_CourseFlag6), a
 	ret
 
 +:
 	ld a, $03
-	ld (_RAM_C06C_), a
+	ld (_RAM_C06C_CourseFlag5), a
 	ret
 
 ++:
 	ld a, $03
-	ld (_RAM_C06D_), a
+	ld (_RAM_C06D_CourseFlag7), a
 	ret
 
 ; Data from 34FC to 3531 (54 bytes)
-_DATA_34FC_:
-.db $00, $00, $00, $00, $00, $02, $40, $01, $00, $00, $00, $00, $00, $02, $40, $01
-.db $00, $02, $40, $01, $00, $02
-.dsb 15, $00
-.db $FE, $C0, $FE, $00, $00, $00, $00, $00, $FE, $C0, $FE, $00, $FE, $C0, $FE, $00
-.db $FE
+_DATA_34FC_: ; indexed by course data type
+.dw $0000, $0000, $0200, $0140, $0000, $0000, $0200, $0140
+.dw $0200, $0140, $0200, $0000, $0000, $0000, $0000, $0000
+.dw $0000, $0000, $FE00, $FEC0, $0000, $0000, $FE00, $FEC0
+.dw $FE00, $FEC0, $FE00
 
 _LABEL_3532_DrawSkyTilemap:
 	ld de, _DATA_3544_CloudsTilemap
@@ -5214,7 +5215,7 @@ _LABEL_38A2_UpdateDistance:
 	jr z, +
 	push hl
 	push de
-	ld a, (_RAM_C04B_)
+	ld a, (_RAM_C04B_CourseFlag6)
 	add a, a
 	ld e, a
 	ld d, $00
@@ -5457,8 +5458,9 @@ _LABEL_3E4B_:
 	add a, a
 	ld l, a
 	ld h, $00
-	ld de, $3E95
+	ld de, _DATA_3E99_ - 4 ; $3E95
 	add hl, de
+  ; 4 bytes per entry, read to de, hl
 	ld e, (hl)
 	inc hl
 	ld d, (hl)
@@ -5503,72 +5505,63 @@ _LABEL_3E4B_:
 	jr -
 
 ; Data from 3E98 to 3E98 (1 bytes)
-.db $C9
+.db $C9 ; Unused ret?
 
 ; Pointer Table from 3E99 to 3EC0 (20 entries, indexed by _RAM_C064_)
-; Not sure where this is referenced from?
 _DATA_3E99_:
-.dw _DATA_3EC1_, _DATA_79D6_, _DATA_3ECB_, _DATA_79D0_, _DATA_3EDC_, _DATA_79C6_, _DATA_3EF6_, _DATA_79C0_
-.dw _DATA_3F17_, _DATA_79CC_, _DATA_3F2B_, _DATA_79CC_, _DATA_3F3F_, _DATA_79C6_, _DATA_3F5B_, _DATA_79CA_
-.dw _DATA_3F72_, _DATA_79CC_, _DATA_3EFB_, _DATA_79C6_
+; Data address, VDP address
+.dw _DATA_3EC1_GameOverText,                TileMapWriteAddress(11, 7)
+.dw _DATA_3ECB_CongratulationsText,         TileMapWriteAddress(9, 7)
+.dw _DATA_3EDC_ChallengeTheNextCourseText,  TileMapWriteAddress(3, 7)
+.dw _DATA_3EF6_32SpacesText,                TileMapWriteAddress(0, 7)
+.dw _DATA_3F17_Stage1Text,                  TileMapWriteAddress(6, 7)
+.dw _DATA_3F2B_Stage2Text,                  TileMapWriteAddress(6, 7)
+.dw _DATA_3F3F_Stage3Text,                  TileMapWriteAddress(3, 7)
+.dw _DATA_3F5B_Stage4Text,                  TileMapWriteAddress(5, 7)
+.dw _DATA_3F72_Stage5Text,                  TileMapWriteAddress(6, 7)
+.dw _DATA_3EFB_27SpacesText,                TileMapWriteAddress(3, 7)
 
-; 1st entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 3EC1 to 3ECA (10 bytes)
-_DATA_3EC1_:
-.db $47, $41, $4D, $45, $20, $4F, $56, $45, $52, $00
+.asciitable
+; White letters/numbers only
+  ' '     = $20
+  '1'     = $2e
+  '2'     = $2f
+  '!'     = $3a
+  '-'     = $3b
+  '3'     = $3c
+  '4'     = $40
+  'A'-'I' = $41
+  '&'     = $4a
+  'K'-'P' = $4b
+  'R'-'Y' = $52
+  's'     = $5a
+  't'     = $5b
+  'n'     = $5c
+  'd'     = $5d
+  'r'     = $5e
+  'h'     = $5f
+.enda
 
-; 3rd entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 3ECB to 3EDB (17 bytes)
-_DATA_3ECB_:
-.db $43, $4F, $4E, $47, $52, $41, $54, $55, $4C, $41, $54, $49, $4F, $4E, $53, $3A
-.db $00
-
-; 5th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 3EDC to 3EF5 (26 bytes)
-_DATA_3EDC_:
-.db $43, $48, $41, $4C, $4C, $45, $4E, $47, $45, $20, $54, $48, $45, $20, $4E, $45
-.db $58, $54, $20, $43, $4F, $55, $52, $53, $45, $00
-
-; 7th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 3EF6 to 3EFA (5 bytes)
-_DATA_3EF6_:
-.db $20, $20, $20, $20, $20
-
-; 19th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 3EFB to 3F16 (28 bytes)
-_DATA_3EFB_:
-.dsb 27, $20
-.db $00
-
-; 9th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 3F17 to 3F2A (20 bytes)
-_DATA_3F17_:
-.db $2E, $5A, $5B, $20, $53, $54, $41, $47, $45, $20, $3B, $43, $49, $52, $43, $55
-.db $49, $54, $3B, $00
-
-; 11th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 3F2B to 3F3E (20 bytes)
-_DATA_3F2B_:
-.db $2F, $5C, $5D, $20, $53, $54, $41, $47, $45, $20, $3B, $53, $45, $41, $53, $49
-.db $44, $45, $3B, $00
-
-; 13th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 3F3F to 3F5A (28 bytes)
-_DATA_3F3F_:
-.db $3C, $5E, $5D, $20, $53, $54, $41, $47, $45, $20, $3B, $4D, $4F, $4E, $55, $4D
-.db $45, $4E, $54, $20, $56, $41, $4C, $4C, $45, $59, $3B, $00
-
-; 15th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 3F5B to 3F71 (23 bytes)
-_DATA_3F5B_:
-.db $40, $5B, $5F, $20, $53, $54, $41, $47, $45, $20, $3B, $43, $49, $54, $59, $20
-.db $4E, $49, $47, $48, $54, $3B, $00
-
-; 17th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 3F72 to 3F86 (21 bytes)
-_DATA_3F72_:
-.db $4C, $41, $53, $54, $20, $53, $54, $41, $47, $45, $20, $3B, $43, $49, $52, $43
-.db $55, $49, $54, $3B, $00
+_DATA_3EC1_GameOverText:
+.asc "GAME OVER", 0
+_DATA_3ECB_CongratulationsText:
+.asc "CONGRATULATIONS!", 0
+_DATA_3EDC_ChallengeTheNextCourseText:
+.asc "CHALLENGE THE NEXT COURSE", 0
+_DATA_3EF6_32SpacesText:
+.asc "     " ; Runs into
+_DATA_3EFB_27SpacesText:
+.asc "                           ", 0
+_DATA_3F17_Stage1Text:
+.asc "1st STAGE -CIRCUIT-", 0
+_DATA_3F2B_Stage2Text:
+.asc "2nd STAGE -SEASIDE-", 0
+_DATA_3F3F_Stage3Text:
+.asc "3rd STAGE -MONUMENT VALLEY-", 0
+_DATA_3F5B_Stage4Text:
+.asc "4th STAGE -CITY NIGHT-", 0
+_DATA_3F72_Stage5Text:
+.asc "LAST STAGE -CIRCUIT-", 0
 
 _LABEL_3F87_:
 	ld a, $02
@@ -7445,7 +7438,7 @@ MusicData_4cec_TitleScreenCh2:
 
 _LABEL_4CF4_:
 	ld c, a
-	ld a, (_RAM_C2F0_)
+	ld a, (_RAM_C2F0_CurrentCourseSegment)
 	and $1F
 	ld e, a
 	ld d, $00
@@ -7573,7 +7566,7 @@ _LABEL_4D51_:
 	ld hl, _RAM_C000_GameState
 	set 5, (hl)
 	xor a
-	ld (_RAM_C011_), a
+	ld (_RAM_C011_CourseDataIndex), a
 	jr ++
 
 +:
@@ -7590,9 +7583,9 @@ _LABEL_4D51_:
 	ld (_RAM_C00C_TimeLeftFrameCounter), a
 	ld hl, $0004
 	ld (_RAM_C060_LeftDistanceBCD), hl
-	ld a, (_RAM_C011_)
+	ld a, (_RAM_C011_CourseDataIndex)
 	add a, $02
-	ld (_RAM_C011_), a
+	ld (_RAM_C011_CourseDataIndex), a
 	ld a, $14
 	ld (_RAM_C078_), a
 	ld a, $03
@@ -7600,7 +7593,7 @@ _LABEL_4D51_:
 	ld a, b
 ++:
 	ld (_RAM_C007_StageNumber), a
-	ld (_RAM_C04B_), a
+	ld (_RAM_C04B_CourseFlag6), a
 	xor a
 	ld (_RAM_C2F2_), a
 	ld a, c
@@ -7888,9 +7881,9 @@ _DATA_7589_TitleScreenTiles:
 .incbin "Hang On (JP)_DATA_7589_TitleScreenTiles.inc"
 ; Hang On logo, Mark III logo, Sega logo
 
-; Pointer Table from 78D5 to 7904 (24 entries, indexed by unknown)
-_DATA_78D5_:
-; All three rows are the same!
+; Pointer Table from 78D5 to 7904 (24 entries, indexed by _RAM_C010_Course)
+_DATA_78D5_CourseDataTable:
+; All three rows are the same! So 8 courses, and the rest is ???
 .dw _DATA_7905_, _DATA_79B6_, _DATA_7A7C_, _DATA_7B43_, _DATA_7BF6_, _DATA_7CAF_, _DATA_7D6E_, _DATA_7E34_
 .dw _DATA_7905_, _DATA_79B6_, _DATA_7A7C_, _DATA_7B43_, _DATA_7BF6_, _DATA_7CAF_, _DATA_7D6E_, _DATA_7E34_
 .dw _DATA_7905_, _DATA_79B6_, _DATA_7A7C_, _DATA_7B43_, _DATA_7BF6_, _DATA_7CAF_, _DATA_7D6E_, _DATA_7E34_
@@ -7898,8 +7891,20 @@ _DATA_78D5_:
 ; 1st entry of Pointer Table from 78D5 (indexed by unknown)
 ; Data from 7905 to 79B5 (177 bytes)
 _DATA_7905_:
-.db $01, $15, $81, $04, $05, $03, $14, $09, $01, $13, $81, $04, $05, $03, $16, $09
-.db $01, $10, $21, $04, $15, $53, $1E, $19, $01, $C8, $01, $0E, $21, $08, $15, $13
+.db       $01, $15 ; Straight
+.db $80 | $01, $04 ; Straight + right arrow signs
+.db       $05      ; Straight into curve right
+.db       $03, $14 ; Curve right
+.db       $09
+.db       $01, $13
+.db $80 | $01, $04
+.db       $05
+.db       $03, $16
+.db       $09
+.db       $01, $10
+.db $20 | $01, $04
+.db       $15
+.db $40 | $13, $1E, $19, $01, $C8, $01, $0E, $21, $08, $15, $13
 .db $0F, $17, $12, $0F, $16, $13, $0A, $19, $21, $06, $15, $13, $04, $17, $12, $0A
 .db $18, $01, $11, $81, $08, $05, $03, $12, $07, $42, $16, $08, $01, $C8, $01, $0B
 .db $81, $06, $05, $03, $11, $09, $01, $09, $81, $06, $04, $02, $0A, $06, $03, $0A
@@ -7914,36 +7919,8 @@ _DATA_7905_:
 ; 2nd entry of Pointer Table from 78D5 (indexed by unknown)
 ; Data from 79B6 to 79BF (10 bytes)
 _DATA_79B6_:
-.db $01, $15, $21, $04, $15, $13, $14, $19, $01, $0F
-
-; 8th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 79C0 to 79C5 (6 bytes)
-_DATA_79C0_:
-.db $21, $04, $15, $13, $16, $19
-
-; 6th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 79C6 to 79C9 (4 bytes)
-_DATA_79C6_:
-.db $01, $10, $81, $04
-
-; 16th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 79CA to 79CB (2 bytes)
-_DATA_79CA_:
-.db $05, $43
-
-; 10th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 79CC to 79CF (4 bytes)
-_DATA_79CC_:
-.db $1E, $09, $01, $C8
-
-; 4th entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 79D0 to 79D5 (6 bytes)
-_DATA_79D0_:
-.db $01, $0B, $21, $06, $15, $13
-
-; 2nd entry of Pointer Table from 3E99 (indexed by _RAM_C064_)
-; Data from 79D6 to 7A7B (166 bytes)
-_DATA_79D6_:
+.db $01, $15, $21, $04, $15, $13, $14, $19, $01, $0F, $21, $04, $15, $13, $16, $19
+.db $01, $10, $81, $04, $05, $43, $1E, $09, $01, $C8, $01, $0B, $21, $06, $15, $13
 .db $11, $19, $01, $09, $21, $06, $14, $12, $0A, $16, $13, $0A, $19, $21, $05, $14
 .db $12, $0B, $18, $01, $0A, $21, $08, $15, $13, $0A, $17, $52, $14, $18, $01, $C8
 .db $01, $0A, $21, $04, $15, $13, $09, $17, $12, $09, $16, $13, $09, $17, $12, $05

@@ -467,3 +467,91 @@ SoundReset:
   ld ($c108), hl ; _RAM_C108_VoicePointer1
   jp $4629 ; What _LABEL_461C_ResetChannels11To14 woudl fall through t0 - resets the actual PSG volumes to silent
 .ends
+
+
+; SFX data
+
+; In SFX, data is a mix of commands ($E0+) and 
+; PSG raw tone values (big-endian), followed by durations
+.macro SFX args tone, duration
+  .db >tone, <tone, duration
+.endm
+
+.macro SFXBend args tone, bend, duration
+  .db >tone, <tone, bend, duration
+.endm
+
+.unbackground $4728 $481c
+.section "SFX data" free
+SFX_OvertakeHi:
+  SoundPitchBendOff
+  SoundVolume(4)
+  SFX($000, 3)
+  SFX($19d, 2) 
+  SoundVolume(6)
+  SFX($19c, 4) 
+  SoundVolume(9)
+  SFX($19c, 4) 
+  SoundVolume(11)
+  SFX($19c, 4) 
+  SoundPitchBendOn
+  SFXBend($19f, +1, 4) 
+  SoundPitchBendOff
+  SFX($19b, 10) 
+  SFX($19c, 10) 
+-:SoundJump(-) ; Hold the tone
+
+SFX_OvertakeLo:
+  SoundPitchBendOn
+  SoundVolume(10)
+  SFXBend($191, -5, 8)
+  SoundPitchBendOff
+  SFX($1b9, 8)
+  SoundVolume(8)
+  SFX($1b9, 8)
+  SoundVolume(6)
+  SFX($1b9, 10)
+  SoundVolume(4)
+  SFX($1b9, 12)
+  SoundVolume(2)
+  SFX($1b9, 12
+  SoundEndMask($02)
+
+SFX_Bump:
+  SoundPitchBendOff
+  SFX($360, 1)
+  SFX($150, 1)
+  SFX($140, 1)
+  SFX($0a0, 1)
+  SFX($3f0, 1)
+  SFX($000, 1)
+  SoundEndMask($02)
+
+SFX_Skid:
+  SoundPitchBendOn
+  SFXBend($0c2, +12, 4)
+  SFXBend($0c1, +15, 3)
+  SFXBend($0c0, +12, 4)
+  SFXBend($0b9, +15, 3)
+  SoundEndMask($02)
+
+SFX_Checkpoint:
+  SoundPitchBendOff
+  SFX($030, 2)
+  SoundVolume(13)
+  SFX($030, 2)
+  SoundVolume(11)
+  SFX($030, 3)
+  SoundEndMask($03)
+.ends
+; Rewire pointers. 
+; We don't bother rewiring the second channel pointers.
+  PatchW $408f SFX_OvertakeHi
+  PatchW $46e9 SFX_OvertakeHi
+  PatchW $40a3 SFX_OvertakeLo
+  PatchW $40b7 SFX_Bump
+  PatchW $46fb SFX_Bump
+  PatchW $40d1 SFX_Skid
+  PatchW $470d SFX_Skid
+  PatchW $40eb SFX_Checkpoint
+  PatchW $471f SFX_Checkpoint
