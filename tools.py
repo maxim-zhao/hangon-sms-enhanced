@@ -173,7 +173,67 @@ def dump_sprites(rom, offset):
                     print("🔚")
                     break
                 print(f"{dy:+3}, {dx:+3}, ${n:02X}", end=", ")
-        
+
+
+course_descriptions = {
+0x00: "null", 
+0x01: "straight",
+0x02: "tight right",
+0x03: "curve right",
+0x04: "straight -> tight right",
+0x05: "straight -> curve right",
+0x06: "tight right -> curve right",
+0x07: "curve right -> tight right",
+0x08: "tight right -> straight",
+0x09: "curve right -> straight",
+0x0a: "tight right -> tight left",
+0x12: "tight left",
+0x13: "curve left",
+0x14: "straight -> tight left",
+0x15: "straight -> curve left",
+0x16: "tight left -> curve left",
+0x17: "curve left -> tight left",
+0x18: "tight left -> straight",
+0x19: "curve left -> straight",
+0x1a: "tight left -> tight right",
+}
+
+
+def dump_course(rom, offset, end):
+    with open(rom, "rb") as f:
+        f.seek(offset)
+        distance = 0
+        while f.tell() < end:
+            b = ord(f.read(1))
+            leftflag = b & 0x20 != 0
+            rightflag = b & 0x80 != 0
+            unknownflag = b & 0x40 != 0
+            b = b & 0x1f
+            s = ".db "
+            distance_before = distance
+            if (leftflag):
+                s += "↙ + "
+            if (rightflag):
+                s += "↘ + "
+            if (unknownflag):
+                s += "$40 + "
+            s += f"${b:02x}"
+            if b & 0xf < 4:
+                len = ord(f.read(1))
+                s += f", {len}"
+                distance += len
+            else:
+                distance += 1
+            s = f"{s:18} ; {distance_before}"
+            if distance > distance_before + 1:
+                s += f"..{distance-1} "
+            else:
+                s += " "
+            if b in course_descriptions:
+                s += course_descriptions[b]
+            if b & 0xf < 4:
+                s += f", length {len}"
+            print(s)
 
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -185,3 +245,5 @@ elif verb == 'dump_sequence':
     dump_sequence_from_file(sys.argv[2], int(sys.argv[3], 16))
 elif verb == 'dump_sprites':
     dump_sprites(sys.argv[2], int(sys.argv[3], 16))
+elif verb == 'dump_course':
+        dump_course(sys.argv[2], int(sys.argv[3], 16), int(sys.argv[4], 16))

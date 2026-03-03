@@ -117,8 +117,8 @@ _RAM_C06A_ db
 .ende
 
 .enum $C06C export
-_RAM_C06C_CourseFlag5 db
-_RAM_C06D_CourseFlag7 db
+_RAM_C06C_CourseFlag5_LeftArrowSigns db
+_RAM_C06D_CourseFlag7_RightArrowSigns db
 _RAM_C06E_ db
 _RAM_C06F_ dw
 _RAM_C071_ db
@@ -4224,7 +4224,7 @@ _LABEL_2F66_:
 	ld c, $02
 	call _LABEL_3040_
 ++:
-	ld hl, _RAM_C06C_CourseFlag5
+	ld hl, _RAM_C06C_CourseFlag5_LeftArrowSigns
 	ld a, (hl)
 	or a
 	jp nz, _LABEL_3011_
@@ -4604,12 +4604,12 @@ _LABEL_3479_:
 
 +:
 	ld a, $03
-	ld (_RAM_C06C_CourseFlag5), a
+	ld (_RAM_C06C_CourseFlag5_LeftArrowSigns), a
 	ret
 
 ++:
 	ld a, $03
-	ld (_RAM_C06D_CourseFlag7), a
+	ld (_RAM_C06D_CourseFlag7_RightArrowSigns), a
 	ret
 
 ; Data from 34FC to 3531 (54 bytes)
@@ -4832,7 +4832,7 @@ _DATA_36F9_:
 .db $03
 
 ; Pointer Table from 36FA to 3701 (4 entries, indexed by _RAM_C049_)
-.dw _DATA_36F3_, _DATA_7C04_, $ED03, _RAM_C436_
+.dw _DATA_36F3_, $7C04, $ED03, _RAM_C436_
 
 ; Data from 3702 to 3707 (6 bytes)
 .db $7B, $01, $EB, $36, $C4, $7B
@@ -7890,153 +7890,1043 @@ _DATA_78D5_CourseDataTable:
 
 ; 1st entry of Pointer Table from 78D5 (indexed by unknown)
 ; Data from 7905 to 79B5 (177 bytes)
+
+.define ↘ $80
+.define ↙ $20
+
+; Track values
+; 1 = straight, with length
+; 2 = straight but acts like a right turn (like wind blowing left), with length
+; 3 = curve right (must lead into it), with length
+; 4 = sharp right?
+; 5 = straight -> curve right
+; 6
+
+.enum 0
+  Track_Unknown db
+  Track_Straight db ; Straight track
+  Track_
+.ende
+
 _DATA_7905_:
-.db       $01, $15 ; Straight
-.db $80 | $01, $04 ; Straight + right arrow signs
-.db       $05      ; Straight into curve right
-.db       $03, $14 ; Curve right
-.db       $09
-.db       $01, $13
-.db $80 | $01, $04
-.db       $05
-.db       $03, $16
-.db       $09
-.db       $01, $10
-.db $20 | $01, $04
-.db       $15
-.db $40 | $13, $1E, $19, $01, $C8, $01, $0E, $21, $08, $15, $13
-.db $0F, $17, $12, $0F, $16, $13, $0A, $19, $21, $06, $15, $13, $04, $17, $12, $0A
-.db $18, $01, $11, $81, $08, $05, $03, $12, $07, $42, $16, $08, $01, $C8, $01, $0B
-.db $81, $06, $05, $03, $11, $09, $01, $09, $81, $06, $04, $02, $0A, $06, $03, $0A
-.db $09, $81, $05, $04, $02, $0B, $08, $01, $0A, $81, $08, $05, $03, $0A, $07, $42
-.db $14, $08, $01, $C8, $01, $0F, $21, $09, $14, $12, $0A, $18, $21, $05, $14, $12
-.db $0A, $1A, $02, $0A, $08, $05, $07, $02, $0F, $08, $01, $12, $21, $09, $14, $52
-.db $1E, $18, $01, $C8, $01, $0A, $81, $04, $04, $02, $0A, $08, $21, $04, $14, $12
-.db $0A, $92, $06, $1A, $02, $05, $22, $06, $0A, $12, $05, $16, $13, $0A, $19, $01
-.db $05, $81, $06, $05, $03, $05, $07, $02, $04, $22, $06, $0A, $52, $12, $18, $01
-.db $C8
+.db $01, 21        ; 0..20 straight, length 21
+.db ↘ + $01, 4     ; 21..24 straight, length 4
+.db $05            ; 25 straight -> curve right
+.db $03, 20        ; 26..45 curve right, length 20
+.db $09            ; 46 curve right -> straight
+.db $01, 19        ; 47..65 straight, length 19
+.db ↘ + $01, 4     ; 66..69 straight, length 4
+.db $05            ; 70 straight -> curve right
+.db $03, 22        ; 71..92 curve right, length 22
+.db $09            ; 93 curve right -> straight
+.db $01, 16        ; 94..109 straight, length 16
+.db ↙ + $01, 4     ; 110..113 straight, length 4
+.db $15            ; 114 straight -> curve left
+.db $40 + $13, 30  ; 115..144 curve left, length 30
+.db $19            ; 145 curve left -> straight
+.db $01, 200       ; 146..345 straight, length 200
+.db $01, 14        ; 346..359 straight, length 14
+.db ↙ + $01, 8     ; 360..367 straight, length 8
+.db $15            ; 368 straight -> curve left
+.db $13, 15        ; 369..383 curve left, length 15
+.db $17            ; 384 curve left -> tight left
+.db $12, 15        ; 385..399 tight left, length 15
+.db $16            ; 400 tight left -> curve left
+.db $13, 10        ; 401..410 curve left, length 10
+.db $19            ; 411 curve left -> straight
+.db ↙ + $01, 6     ; 412..417 straight, length 6
+.db $15            ; 418 straight -> curve left
+.db $13, 4         ; 419..422 curve left, length 4
+.db $17            ; 423 curve left -> tight left
+.db $12, 10        ; 424..433 tight left, length 10
+.db $18            ; 434 tight left -> straight
+.db $01, 17        ; 435..451 straight, length 17
+.db ↘ + $01, 8     ; 452..459 straight, length 8
+.db $05            ; 460 straight -> curve right
+.db $03, 18        ; 461..478 curve right, length 18
+.db $07            ; 479 curve right -> tight right
+.db $40 + $02, 22  ; 480..501 tight right, length 22
+.db $08            ; 502 tight right -> straight
+.db $01, 200       ; 503..702 straight, length 200
+.db $01, 11        ; 703..713 straight, length 11
+.db ↘ + $01, 6     ; 714..719 straight, length 6
+.db $05            ; 720 straight -> curve right
+.db $03, 17        ; 721..737 curve right, length 17
+.db $09            ; 738 curve right -> straight
+.db $01, 9         ; 739..747 straight, length 9
+.db ↘ + $01, 6     ; 748..753 straight, length 6
+.db $04            ; 754 straight -> tight right
+.db $02, 10        ; 755..764 tight right, length 10
+.db $06            ; 765 tight right -> curve right
+.db $03, 10        ; 766..775 curve right, length 10
+.db $09            ; 776 curve right -> straight
+.db ↘ + $01, 5     ; 777..781 straight, length 5
+.db $04            ; 782 straight -> tight right
+.db $02, 11        ; 783..793 tight right, length 11
+.db $08            ; 794 tight right -> straight
+.db $01, 10        ; 795..804 straight, length 10
+.db ↘ + $01, 8     ; 805..812 straight, length 8
+.db $05            ; 813 straight -> curve right
+.db $03, 10        ; 814..823 curve right, length 10
+.db $07            ; 824 curve right -> tight right
+.db $40 + $02, 20  ; 825..844 tight right, length 20
+.db $08            ; 845 tight right -> straight
+.db $01, 200       ; 846..1045 straight, length 200
+.db $01, 15        ; 1046..1060 straight, length 15
+.db ↙ + $01, 9     ; 1061..1069 straight, length 9
+.db $14            ; 1070 straight -> tight left
+.db $12, 10        ; 1071..1080 tight left, length 10
+.db $18            ; 1081 tight left -> straight
+.db ↙ + $01, 5     ; 1082..1086 straight, length 5
+.db $14            ; 1087 straight -> tight left
+.db $12, 10        ; 1088..1097 tight left, length 10
+.db $1a            ; 1098 tight left -> tight right
+.db $02, 10        ; 1099..1108 tight right, length 10
+.db $08            ; 1109 tight right -> straight
+.db $05            ; 1110 straight -> curve right
+.db $07            ; 1111 curve right -> tight right
+.db $02, 15        ; 1112..1126 tight right, length 15
+.db $08            ; 1127 tight right -> straight
+.db $01, 18        ; 1128..1145 straight, length 18
+.db ↙ + $01, 9     ; 1146..1154 straight, length 9
+.db $14            ; 1155 straight -> tight left
+.db $40 + $12, 30  ; 1156..1185 tight left, length 30
+.db $18            ; 1186 tight left -> straight
+.db $01, 200       ; 1187..1386 straight, length 200
+.db $01, 10        ; 1387..1396 straight, length 10
+.db ↘ + $01, 4     ; 1397..1400 straight, length 4
+.db $04            ; 1401 straight -> tight right
+.db $02, 10        ; 1402..1411 tight right, length 10
+.db $08            ; 1412 tight right -> straight
+.db ↙ + $01, 4     ; 1413..1416 straight, length 4
+.db $14            ; 1417 straight -> tight left
+.db $12, 10        ; 1418..1427 tight left, length 10
+.db ↘ + $12, 6     ; 1428..1433 tight left, length 6
+.db $1a            ; 1434 tight left -> tight right
+.db $02, 5         ; 1435..1439 tight right, length 5
+.db ↙ + $02, 6     ; 1440..1445 tight right, length 6
+.db $0a            ; 1446 tight right -> tight left
+.db $12, 5         ; 1447..1451 tight left, length 5
+.db $16            ; 1452 tight left -> curve left
+.db $13, 10        ; 1453..1462 curve left, length 10
+.db $19            ; 1463 curve left -> straight
+.db $01, 5         ; 1464..1468 straight, length 5
+.db ↘ + $01, 6     ; 1469..1474 straight, length 6
+.db $05            ; 1475 straight -> curve right
+.db $03, 5         ; 1476..1480 curve right, length 5
+.db $07            ; 1481 curve right -> tight right
+.db $02, 4         ; 1482..1485 tight right, length 4
+.db ↙ + $02, 6     ; 1486..1491 tight right, length 6
+.db $0a            ; 1492 tight right -> tight left
+.db $40 + $12, 18  ; 1493..1510 tight left, length 18
+.db $18            ; 1511 tight left -> straight
+.db $01, 200       ; 1512..1711 straight, length 200
+
+
 
 ; 2nd entry of Pointer Table from 78D5 (indexed by unknown)
 ; Data from 79B6 to 79BF (10 bytes)
 _DATA_79B6_:
-.db $01, $15, $21, $04, $15, $13, $14, $19, $01, $0F, $21, $04, $15, $13, $16, $19
-.db $01, $10, $81, $04, $05, $43, $1E, $09, $01, $C8, $01, $0B, $21, $06, $15, $13
-.db $11, $19, $01, $09, $21, $06, $14, $12, $0A, $16, $13, $0A, $19, $21, $05, $14
-.db $12, $0B, $18, $01, $0A, $21, $08, $15, $13, $0A, $17, $52, $14, $18, $01, $C8
-.db $01, $0A, $21, $04, $15, $13, $09, $17, $12, $09, $16, $13, $09, $17, $12, $05
-.db $92, $06, $1A, $02, $08, $06, $03, $08, $09, $01, $05, $81, $05, $04, $02, $08
-.db $22, $06, $0A, $12, $0E, $18, $21, $06, $14, $52, $12, $16, $19, $01, $C8, $01
-.db $0A, $21, $06, $14, $12, $0F, $18, $21, $06, $15, $13, $06, $17, $12, $0A, $18
-.db $81, $04, $04, $02, $0B, $22, $06, $0A, $12, $0A, $92, $05, $1A, $06, $03, $0A
-.db $09, $81, $08, $04, $42, $14, $08, $01, $C8, $01, $0A, $21, $04, $14, $12, $0F
-.db $18, $81, $04, $04, $02, $0A, $22, $06, $0A, $12, $05, $92, $06, $1A, $02, $08
-.db $06, $03, $0A, $09, $01, $05, $21, $06, $15, $13, $05, $17, $12, $04, $92, $06
-.db $1A, $42, $12, $08, $01, $C8
+.db $01, 21        ; 0..20 straight, length 21
+.db ↙ + $01, 4     ; 21..24 straight, length 4
+.db $15            ; 25 straight -> curve left
+.db $13, 20        ; 26..45 curve left, length 20
+.db $19            ; 46 curve left -> straight
+.db $01, 15        ; 47..61 straight, length 15
+.db ↙ + $01, 4     ; 62..65 straight, length 4
+.db $15            ; 66 straight -> curve left
+.db $13, 22        ; 67..88 curve left, length 22
+.db $19            ; 89 curve left -> straight
+.db $01, 16        ; 90..105 straight, length 16
+.db ↘ + $01, 4     ; 106..109 straight, length 4
+.db $05            ; 110 straight -> curve right
+.db $40 + $03, 30  ; 111..140 curve right, length 30
+.db $09            ; 141 curve right -> straight
+.db $01, 200       ; 142..341 straight, length 200
+.db $01, 11        ; 342..352 straight, length 11
+.db ↙ + $01, 6     ; 353..358 straight, length 6
+.db $15            ; 359 straight -> curve left
+.db $13, 17        ; 360..376 curve left, length 17
+.db $19            ; 377 curve left -> straight
+.db $01, 9         ; 378..386 straight, length 9
+.db ↙ + $01, 6     ; 387..392 straight, length 6
+.db $14            ; 393 straight -> tight left
+.db $12, 10        ; 394..403 tight left, length 10
+.db $16            ; 404 tight left -> curve left
+.db $13, 10        ; 405..414 curve left, length 10
+.db $19            ; 415 curve left -> straight
+.db ↙ + $01, 5     ; 416..420 straight, length 5
+.db $14            ; 421 straight -> tight left
+.db $12, 11        ; 422..432 tight left, length 11
+.db $18            ; 433 tight left -> straight
+.db $01, 10        ; 434..443 straight, length 10
+.db ↙ + $01, 8     ; 444..451 straight, length 8
+.db $15            ; 452 straight -> curve left
+.db $13, 10        ; 453..462 curve left, length 10
+.db $17            ; 463 curve left -> tight left
+.db $40 + $12, 20  ; 464..483 tight left, length 20
+.db $18            ; 484 tight left -> straight
+.db $01, 200       ; 485..684 straight, length 200
+.db $01, 10        ; 685..694 straight, length 10
+.db ↙ + $01, 4     ; 695..698 straight, length 4
+.db $15            ; 699 straight -> curve left
+.db $13, 9         ; 700..708 curve left, length 9
+.db $17            ; 709 curve left -> tight left
+.db $12, 9         ; 710..718 tight left, length 9
+.db $16            ; 719 tight left -> curve left
+.db $13, 9         ; 720..728 curve left, length 9
+.db $17            ; 729 curve left -> tight left
+.db $12, 5         ; 730..734 tight left, length 5
+.db ↘ + $12, 6     ; 735..740 tight left, length 6
+.db $1a            ; 741 tight left -> tight right
+.db $02, 8         ; 742..749 tight right, length 8
+.db $06            ; 750 tight right -> curve right
+.db $03, 8         ; 751..758 curve right, length 8
+.db $09            ; 759 curve right -> straight
+.db $01, 5         ; 760..764 straight, length 5
+.db ↘ + $01, 5     ; 765..769 straight, length 5
+.db $04            ; 770 straight -> tight right
+.db $02, 8         ; 771..778 tight right, length 8
+.db ↙ + $02, 6     ; 779..784 tight right, length 6
+.db $0a            ; 785 tight right -> tight left
+.db $12, 14        ; 786..799 tight left, length 14
+.db $18            ; 800 tight left -> straight
+.db ↙ + $01, 6     ; 801..806 straight, length 6
+.db $14            ; 807 straight -> tight left
+.db $40 + $12, 18  ; 808..825 tight left, length 18
+.db $16            ; 826 tight left -> curve left
+.db $19            ; 827 curve left -> straight
+.db $01, 200       ; 828..1027 straight, length 200
+.db $01, 10        ; 1028..1037 straight, length 10
+.db ↙ + $01, 6     ; 1038..1043 straight, length 6
+.db $14            ; 1044 straight -> tight left
+.db $12, 15        ; 1045..1059 tight left, length 15
+.db $18            ; 1060 tight left -> straight
+.db ↙ + $01, 6     ; 1061..1066 straight, length 6
+.db $15            ; 1067 straight -> curve left
+.db $13, 6         ; 1068..1073 curve left, length 6
+.db $17            ; 1074 curve left -> tight left
+.db $12, 10        ; 1075..1084 tight left, length 10
+.db $18            ; 1085 tight left -> straight
+.db ↘ + $01, 4     ; 1086..1089 straight, length 4
+.db $04            ; 1090 straight -> tight right
+.db $02, 11        ; 1091..1101 tight right, length 11
+.db ↙ + $02, 6     ; 1102..1107 tight right, length 6
+.db $0a            ; 1108 tight right -> tight left
+.db $12, 10        ; 1109..1118 tight left, length 10
+.db ↘ + $12, 5     ; 1119..1123 tight left, length 5
+.db $1a            ; 1124 tight left -> tight right
+.db $06            ; 1125 tight right -> curve right
+.db $03, 10        ; 1126..1135 curve right, length 10
+.db $09            ; 1136 curve right -> straight
+.db ↘ + $01, 8     ; 1137..1144 straight, length 8
+.db $04            ; 1145 straight -> tight right
+.db $40 + $02, 20  ; 1146..1165 tight right, length 20
+.db $08            ; 1166 tight right -> straight
+.db $01, 200       ; 1167..1366 straight, length 200
+.db $01, 10        ; 1367..1376 straight, length 10
+.db ↙ + $01, 4     ; 1377..1380 straight, length 4
+.db $14            ; 1381 straight -> tight left
+.db $12, 15        ; 1382..1396 tight left, length 15
+.db $18            ; 1397 tight left -> straight
+.db ↘ + $01, 4     ; 1398..1401 straight, length 4
+.db $04            ; 1402 straight -> tight right
+.db $02, 10        ; 1403..1412 tight right, length 10
+.db ↙ + $02, 6     ; 1413..1418 tight right, length 6
+.db $0a            ; 1419 tight right -> tight left
+.db $12, 5         ; 1420..1424 tight left, length 5
+.db ↘ + $12, 6     ; 1425..1430 tight left, length 6
+.db $1a            ; 1431 tight left -> tight right
+.db $02, 8         ; 1432..1439 tight right, length 8
+.db $06            ; 1440 tight right -> curve right
+.db $03, 10        ; 1441..1450 curve right, length 10
+.db $09            ; 1451 curve right -> straight
+.db $01, 5         ; 1452..1456 straight, length 5
+.db ↙ + $01, 6     ; 1457..1462 straight, length 6
+.db $15            ; 1463 straight -> curve left
+.db $13, 5         ; 1464..1468 curve left, length 5
+.db $17            ; 1469 curve left -> tight left
+.db $12, 4         ; 1470..1473 tight left, length 4
+.db ↘ + $12, 6     ; 1474..1479 tight left, length 6
+.db $1a            ; 1480 tight left -> tight right
+.db $40 + $02, 18  ; 1481..1498 tight right, length 18
+.db $08            ; 1499 tight right -> straight
+.db $01, 200       ; 1500..1699 straight, length 200
 
 ; 3rd entry of Pointer Table from 78D5 (indexed by unknown)
 ; Data from 7A7C to 7B42 (199 bytes)
 _DATA_7A7C_:
-.db $01, $0C, $81, $06, $05, $03, $0A, $07, $02, $0D, $06, $03, $0A, $09, $81, $06
-.db $05, $03, $06, $07, $02, $0A, $08, $01, $0C, $21, $08, $15, $13, $12, $17, $52
-.db $16, $18, $01, $C8, $01, $0A, $81, $06, $04, $02, $0F, $08, $81, $05, $04, $02
-.db $05, $22, $06, $0A, $12, $0A, $18, $15, $17, $12, $0F, $18, $01, $0F, $81, $07
-.db $04, $42, $1F, $08, $01, $C8, $01, $0A, $81, $04, $04, $02, $0A, $08, $81, $06
-.db $05, $03, $04, $07, $02, $0A, $08, $21, $06, $14, $12, $0A, $92, $06, $1A, $02
-.db $05, $22, $05, $0A, $16, $13, $0A, $19, $21, $06, $14, $52, $14, $18, $01, $C8
-.db $01, $0F, $81, $04, $04, $02, $0F, $22, $05, $0A, $12, $0A, $16, $13, $0A, $19
-.db $81, $05, $04, $02, $05, $0A, $12, $0A, $18, $01, $0A, $21, $08, $14, $12, $0A
-.db $92, $05, $1A, $42, $14, $08, $01, $C8, $01, $0A, $81, $04, $05, $03, $09, $07
-.db $02, $08, $06, $03, $09, $07, $02, $08, $22, $06, $0A, $12, $08, $16, $13, $05
-.db $19, $01, $05, $21, $05, $14, $12, $05, $92, $06, $1A, $02, $0A, $08, $81, $06
-.db $04, $42, $12, $06, $09, $01, $C8
+.db $01, 12        ; 0..11 straight, length 12
+.db ↘ + $01, 6     ; 12..17 straight, length 6
+.db $05            ; 18 straight -> curve right
+.db $03, 10        ; 19..28 curve right, length 10
+.db $07            ; 29 curve right -> tight right
+.db $02, 13        ; 30..42 tight right, length 13
+.db $06            ; 43 tight right -> curve right
+.db $03, 10        ; 44..53 curve right, length 10
+.db $09            ; 54 curve right -> straight
+.db ↘ + $01, 6     ; 55..60 straight, length 6
+.db $05            ; 61 straight -> curve right
+.db $03, 6         ; 62..67 curve right, length 6
+.db $07            ; 68 curve right -> tight right
+.db $02, 10        ; 69..78 tight right, length 10
+.db $08            ; 79 tight right -> straight
+.db $01, 12        ; 80..91 straight, length 12
+.db ↙ + $01, 8     ; 92..99 straight, length 8
+.db $15            ; 100 straight -> curve left
+.db $13, 18        ; 101..118 curve left, length 18
+.db $17            ; 119 curve left -> tight left
+.db $40 + $12, 22  ; 120..141 tight left, length 22
+.db $18            ; 142 tight left -> straight
+.db $01, 200       ; 143..342 straight, length 200
+.db $01, 10        ; 343..352 straight, length 10
+.db ↘ + $01, 6     ; 353..358 straight, length 6
+.db $04            ; 359 straight -> tight right
+.db $02, 15        ; 360..374 tight right, length 15
+.db $08            ; 375 tight right -> straight
+.db ↘ + $01, 5     ; 376..380 straight, length 5
+.db $04            ; 381 straight -> tight right
+.db $02, 5         ; 382..386 tight right, length 5
+.db ↙ + $02, 6     ; 387..392 tight right, length 6
+.db $0a            ; 393 tight right -> tight left
+.db $12, 10        ; 394..403 tight left, length 10
+.db $18            ; 404 tight left -> straight
+.db $15            ; 405 straight -> curve left
+.db $17            ; 406 curve left -> tight left
+.db $12, 15        ; 407..421 tight left, length 15
+.db $18            ; 422 tight left -> straight
+.db $01, 15        ; 423..437 straight, length 15
+.db ↘ + $01, 7     ; 438..444 straight, length 7
+.db $04            ; 445 straight -> tight right
+.db $40 + $02, 31  ; 446..476 tight right, length 31
+.db $08            ; 477 tight right -> straight
+.db $01, 200       ; 478..677 straight, length 200
+.db $01, 10        ; 678..687 straight, length 10
+.db ↘ + $01, 4     ; 688..691 straight, length 4
+.db $04            ; 692 straight -> tight right
+.db $02, 10        ; 693..702 tight right, length 10
+.db $08            ; 703 tight right -> straight
+.db ↘ + $01, 6     ; 704..709 straight, length 6
+.db $05            ; 710 straight -> curve right
+.db $03, 4         ; 711..714 curve right, length 4
+.db $07            ; 715 curve right -> tight right
+.db $02, 10        ; 716..725 tight right, length 10
+.db $08            ; 726 tight right -> straight
+.db ↙ + $01, 6     ; 727..732 straight, length 6
+.db $14            ; 733 straight -> tight left
+.db $12, 10        ; 734..743 tight left, length 10
+.db ↘ + $12, 6     ; 744..749 tight left, length 6
+.db $1a            ; 750 tight left -> tight right
+.db $02, 5         ; 751..755 tight right, length 5
+.db ↙ + $02, 5     ; 756..760 tight right, length 5
+.db $0a            ; 761 tight right -> tight left
+.db $16            ; 762 tight left -> curve left
+.db $13, 10        ; 763..772 curve left, length 10
+.db $19            ; 773 curve left -> straight
+.db ↙ + $01, 6     ; 774..779 straight, length 6
+.db $14            ; 780 straight -> tight left
+.db $40 + $12, 20  ; 781..800 tight left, length 20
+.db $18            ; 801 tight left -> straight
+.db $01, 200       ; 802..1001 straight, length 200
+.db $01, 15        ; 1002..1016 straight, length 15
+.db ↘ + $01, 4     ; 1017..1020 straight, length 4
+.db $04            ; 1021 straight -> tight right
+.db $02, 15        ; 1022..1036 tight right, length 15
+.db ↙ + $02, 5     ; 1037..1041 tight right, length 5
+.db $0a            ; 1042 tight right -> tight left
+.db $12, 10        ; 1043..1052 tight left, length 10
+.db $16            ; 1053 tight left -> curve left
+.db $13, 10        ; 1054..1063 curve left, length 10
+.db $19            ; 1064 curve left -> straight
+.db ↘ + $01, 5     ; 1065..1069 straight, length 5
+.db $04            ; 1070 straight -> tight right
+.db $02, 5         ; 1071..1075 tight right, length 5
+.db $0a            ; 1076 tight right -> tight left
+.db $12, 10        ; 1077..1086 tight left, length 10
+.db $18            ; 1087 tight left -> straight
+.db $01, 10        ; 1088..1097 straight, length 10
+.db ↙ + $01, 8     ; 1098..1105 straight, length 8
+.db $14            ; 1106 straight -> tight left
+.db $12, 10        ; 1107..1116 tight left, length 10
+.db ↘ + $12, 5     ; 1117..1121 tight left, length 5
+.db $1a            ; 1122 tight left -> tight right
+.db $40 + $02, 20  ; 1123..1142 tight right, length 20
+.db $08            ; 1143 tight right -> straight
+.db $01, 200       ; 1144..1343 straight, length 200
+.db $01, 10        ; 1344..1353 straight, length 10
+.db ↘ + $01, 4     ; 1354..1357 straight, length 4
+.db $05            ; 1358 straight -> curve right
+.db $03, 9         ; 1359..1367 curve right, length 9
+.db $07            ; 1368 curve right -> tight right
+.db $02, 8         ; 1369..1376 tight right, length 8
+.db $06            ; 1377 tight right -> curve right
+.db $03, 9         ; 1378..1386 curve right, length 9
+.db $07            ; 1387 curve right -> tight right
+.db $02, 8         ; 1388..1395 tight right, length 8
+.db ↙ + $02, 6     ; 1396..1401 tight right, length 6
+.db $0a            ; 1402 tight right -> tight left
+.db $12, 8         ; 1403..1410 tight left, length 8
+.db $16            ; 1411 tight left -> curve left
+.db $13, 5         ; 1412..1416 curve left, length 5
+.db $19            ; 1417 curve left -> straight
+.db $01, 5         ; 1418..1422 straight, length 5
+.db ↙ + $01, 5     ; 1423..1427 straight, length 5
+.db $14            ; 1428 straight -> tight left
+.db $12, 5         ; 1429..1433 tight left, length 5
+.db ↘ + $12, 6     ; 1434..1439 tight left, length 6
+.db $1a            ; 1440 tight left -> tight right
+.db $02, 10        ; 1441..1450 tight right, length 10
+.db $08            ; 1451 tight right -> straight
+.db ↘ + $01, 6     ; 1452..1457 straight, length 6
+.db $04            ; 1458 straight -> tight right
+.db $40 + $02, 18  ; 1459..1476 tight right, length 18
+.db $06            ; 1477 tight right -> curve right
+.db $09            ; 1478 curve right -> straight
+.db $01, 200       ; 1479..1678 straight, length 200
 
 ; 4th entry of Pointer Table from 78D5 (indexed by unknown)
 ; Data from 7B43 to 7BF5 (179 bytes)
 _DATA_7B43_:
-.db $01, $11, $81, $08, $04, $02, $0C, $22, $06, $0A, $12, $14, $16, $17, $18, $01
-.db $14, $81, $08, $05, $03, $0F, $07, $42, $1E, $08, $01, $C8, $01, $0F, $21, $04
-.db $14, $12, $0F, $92, $05, $1A, $02, $0F, $06, $03, $0A, $09, $21, $05, $14, $12
-.db $05, $1A, $02, $0A, $08, $01, $0A, $81, $08, $04, $02, $0A, $22, $05, $0A, $52
-.db $14, $18, $01, $C8, $01, $0A, $21, $06, $14, $12, $0F, $18, $21, $06, $15, $13
-.db $06, $17, $12, $0A, $18, $01, $10, $81, $04, $04, $02, $14, $08, $01, $0C, $21
-.db $08, $15, $53, $1E, $19, $01, $C8, $01, $1A, $81, $04, $04, $02, $13, $22, $06
-.db $0A, $12, $19, $16, $13, $12, $17, $12, $12, $92, $06, $1A, $02, $10, $06, $43
-.db $1E, $09, $01, $C8, $01, $0A, $21, $04, $15, $13, $09, $17, $12, $09, $16, $13
-.db $09, $17, $12, $05, $92, $06, $1A, $02, $08, $06, $03, $08, $09, $01, $05, $81
-.db $05, $04, $02, $08, $22, $06, $0A, $12, $0E, $18, $21, $06, $14, $52, $12, $16
-.db $19, $01, $C8
+.db $01, 17        ; 0..16 straight, length 17
+.db ↘ + $01, 8     ; 17..24 straight, length 8
+.db $04            ; 25 straight -> tight right
+.db $02, 12        ; 26..37 tight right, length 12
+.db ↙ + $02, 6     ; 38..43 tight right, length 6
+.db $0a            ; 44 tight right -> tight left
+.db $12, 20        ; 45..64 tight left, length 20
+.db $16            ; 65 tight left -> curve left
+.db $17            ; 66 curve left -> tight left
+.db $18            ; 67 tight left -> straight
+.db $01, 20        ; 68..87 straight, length 20
+.db ↘ + $01, 8     ; 88..95 straight, length 8
+.db $05            ; 96 straight -> curve right
+.db $03, 15        ; 97..111 curve right, length 15
+.db $07            ; 112 curve right -> tight right
+.db $40 + $02, 30  ; 113..142 tight right, length 30
+.db $08            ; 143 tight right -> straight
+.db $01, 200       ; 144..343 straight, length 200
+.db $01, 15        ; 344..358 straight, length 15
+.db ↙ + $01, 4     ; 359..362 straight, length 4
+.db $14            ; 363 straight -> tight left
+.db $12, 15        ; 364..378 tight left, length 15
+.db ↘ + $12, 5     ; 379..383 tight left, length 5
+.db $1a            ; 384 tight left -> tight right
+.db $02, 15        ; 385..399 tight right, length 15
+.db $06            ; 400 tight right -> curve right
+.db $03, 10        ; 401..410 curve right, length 10
+.db $09            ; 411 curve right -> straight
+.db ↙ + $01, 5     ; 412..416 straight, length 5
+.db $14            ; 417 straight -> tight left
+.db $12, 5         ; 418..422 tight left, length 5
+.db $1a            ; 423 tight left -> tight right
+.db $02, 10        ; 424..433 tight right, length 10
+.db $08            ; 434 tight right -> straight
+.db $01, 10        ; 435..444 straight, length 10
+.db ↘ + $01, 8     ; 445..452 straight, length 8
+.db $04            ; 453 straight -> tight right
+.db $02, 10        ; 454..463 tight right, length 10
+.db ↙ + $02, 5     ; 464..468 tight right, length 5
+.db $0a            ; 469 tight right -> tight left
+.db $40 + $12, 20  ; 470..489 tight left, length 20
+.db $18            ; 490 tight left -> straight
+.db $01, 200       ; 491..690 straight, length 200
+.db $01, 10        ; 691..700 straight, length 10
+.db ↙ + $01, 6     ; 701..706 straight, length 6
+.db $14            ; 707 straight -> tight left
+.db $12, 15        ; 708..722 tight left, length 15
+.db $18            ; 723 tight left -> straight
+.db ↙ + $01, 6     ; 724..729 straight, length 6
+.db $15            ; 730 straight -> curve left
+.db $13, 6         ; 731..736 curve left, length 6
+.db $17            ; 737 curve left -> tight left
+.db $12, 10        ; 738..747 tight left, length 10
+.db $18            ; 748 tight left -> straight
+.db $01, 16        ; 749..764 straight, length 16
+.db ↘ + $01, 4     ; 765..768 straight, length 4
+.db $04            ; 769 straight -> tight right
+.db $02, 20        ; 770..789 tight right, length 20
+.db $08            ; 790 tight right -> straight
+.db $01, 12        ; 791..802 straight, length 12
+.db ↙ + $01, 8     ; 803..810 straight, length 8
+.db $15            ; 811 straight -> curve left
+.db $40 + $13, 30  ; 812..841 curve left, length 30
+.db $19            ; 842 curve left -> straight
+.db $01, 200       ; 843..1042 straight, length 200
+.db $01, 26        ; 1043..1068 straight, length 26
+.db ↘ + $01, 4     ; 1069..1072 straight, length 4
+.db $04            ; 1073 straight -> tight right
+.db $02, 19        ; 1074..1092 tight right, length 19
+.db ↙ + $02, 6     ; 1093..1098 tight right, length 6
+.db $0a            ; 1099 tight right -> tight left
+.db $12, 25        ; 1100..1124 tight left, length 25
+.db $16            ; 1125 tight left -> curve left
+.db $13, 18        ; 1126..1143 curve left, length 18
+.db $17            ; 1144 curve left -> tight left
+.db $12, 18        ; 1145..1162 tight left, length 18
+.db ↘ + $12, 6     ; 1163..1168 tight left, length 6
+.db $1a            ; 1169 tight left -> tight right
+.db $02, 16        ; 1170..1185 tight right, length 16
+.db $06            ; 1186 tight right -> curve right
+.db $40 + $03, 30  ; 1187..1216 curve right, length 30
+.db $09            ; 1217 curve right -> straight
+.db $01, 200       ; 1218..1417 straight, length 200
+.db $01, 10        ; 1418..1427 straight, length 10
+.db ↙ + $01, 4     ; 1428..1431 straight, length 4
+.db $15            ; 1432 straight -> curve left
+.db $13, 9         ; 1433..1441 curve left, length 9
+.db $17            ; 1442 curve left -> tight left
+.db $12, 9         ; 1443..1451 tight left, length 9
+.db $16            ; 1452 tight left -> curve left
+.db $13, 9         ; 1453..1461 curve left, length 9
+.db $17            ; 1462 curve left -> tight left
+.db $12, 5         ; 1463..1467 tight left, length 5
+.db ↘ + $12, 6     ; 1468..1473 tight left, length 6
+.db $1a            ; 1474 tight left -> tight right
+.db $02, 8         ; 1475..1482 tight right, length 8
+.db $06            ; 1483 tight right -> curve right
+.db $03, 8         ; 1484..1491 curve right, length 8
+.db $09            ; 1492 curve right -> straight
+.db $01, 5         ; 1493..1497 straight, length 5
+.db ↘ + $01, 5     ; 1498..1502 straight, length 5
+.db $04            ; 1503 straight -> tight right
+.db $02, 8         ; 1504..1511 tight right, length 8
+.db ↙ + $02, 6     ; 1512..1517 tight right, length 6
+.db $0a            ; 1518 tight right -> tight left
+.db $12, 14        ; 1519..1532 tight left, length 14
+.db $18            ; 1533 tight left -> straight
+.db ↙ + $01, 6     ; 1534..1539 straight, length 6
+.db $14            ; 1540 straight -> tight left
+.db $40 + $12, 18  ; 1541..1558 tight left, length 18
+.db $16            ; 1559 tight left -> curve left
+.db $19            ; 1560 curve left -> straight
+.db $01, 200       ; 1561..1760 straight, length 200
 
 ; 5th entry of Pointer Table from 78D5 (indexed by unknown)
 ; Data from 7BF6 to 7C03 (14 bytes)
 _DATA_7BF6_:
-.db $01, $0B, $21, $06, $15, $13, $0A, $19, $01, $05, $21, $06, $14, $12
-
-; 2nd entry of Pointer Table from 36FA (indexed by _RAM_C049_)
-; Data from 7C04 to 7CAE (171 bytes)
-_DATA_7C04_:
-.db $0A, $16, $13, $0A, $19, $21, $05, $14, $12, $0B, $18, $01, $0A, $21, $08, $15
-.db $13, $0A, $17, $52, $14, $18, $01, $C8, $01, $11, $81, $07, $04, $02, $18, $22
-.db $06, $0A, $16, $13, $14, $19, $01, $10, $21, $08, $15, $13, $09, $17, $12, $0E
-.db $92, $06, $1A, $42, $14, $08, $01, $C8, $01, $0F, $81, $06, $05, $03, $0F, $07
-.db $02, $0F, $06, $03, $09, $09, $21, $05, $14, $12, $05, $1A, $02, $05, $08, $01
-.db $0B, $21, $04, $14, $12, $09, $16, $53, $1E, $19, $01, $C8, $01, $12, $81, $04
-.db $04, $02, $12, $22, $06, $0A, $12, $14, $16, $13, $0A, $17, $12, $14, $18, $81
-.db $06, $04, $02, $0C, $06, $03, $0A, $07, $42, $14, $08, $01, $C8, $01, $0A, $81
-.db $05, $05, $03, $0A, $07, $02, $0A, $22, $06, $0A, $12, $05, $16, $13, $05, $19
-.db $01, $08, $21, $04, $14, $12, $0A, $16, $13, $05, $17, $12, $07, $92, $06, $1A
-.db $02, $0A, $08, $21, $06, $14, $52, $12, $18, $01, $C8
+.db $01, 11        ; 0..10 straight, length 11
+.db ↙ + $01, 6     ; 11..16 straight, length 6
+.db $15            ; 17 straight -> curve left
+.db $13, 10        ; 18..27 curve left, length 10
+.db $19            ; 28 curve left -> straight
+.db $01, 5         ; 29..33 straight, length 5
+.db ↙ + $01, 6     ; 34..39 straight, length 6
+.db $14            ; 40 straight -> tight left
+.db $12, 10        ; 41..50 tight left, length 10
+.db $16            ; 51 tight left -> curve left
+.db $13, 10        ; 52..61 curve left, length 10
+.db $19            ; 62 curve left -> straight
+.db ↙ + $01, 5     ; 63..67 straight, length 5
+.db $14            ; 68 straight -> tight left
+.db $12, 11        ; 69..79 tight left, length 11
+.db $18            ; 80 tight left -> straight
+.db $01, 10        ; 81..90 straight, length 10
+.db ↙ + $01, 8     ; 91..98 straight, length 8
+.db $15            ; 99 straight -> curve left
+.db $13, 10        ; 100..109 curve left, length 10
+.db $17            ; 110 curve left -> tight left
+.db $40 + $12, 20  ; 111..130 tight left, length 20
+.db $18            ; 131 tight left -> straight
+.db $01, 200       ; 132..331 straight, length 200
+.db $01, 17        ; 332..348 straight, length 17
+.db ↘ + $01, 7     ; 349..355 straight, length 7
+.db $04            ; 356 straight -> tight right
+.db $02, 24        ; 357..380 tight right, length 24
+.db ↙ + $02, 6     ; 381..386 tight right, length 6
+.db $0a            ; 387 tight right -> tight left
+.db $16            ; 388 tight left -> curve left
+.db $13, 20        ; 389..408 curve left, length 20
+.db $19            ; 409 curve left -> straight
+.db $01, 16        ; 410..425 straight, length 16
+.db ↙ + $01, 8     ; 426..433 straight, length 8
+.db $15            ; 434 straight -> curve left
+.db $13, 9         ; 435..443 curve left, length 9
+.db $17            ; 444 curve left -> tight left
+.db $12, 14        ; 445..458 tight left, length 14
+.db ↘ + $12, 6     ; 459..464 tight left, length 6
+.db $1a            ; 465 tight left -> tight right
+.db $40 + $02, 20  ; 466..485 tight right, length 20
+.db $08            ; 486 tight right -> straight
+.db $01, 200       ; 487..686 straight, length 200
+.db $01, 15        ; 687..701 straight, length 15
+.db ↘ + $01, 6     ; 702..707 straight, length 6
+.db $05            ; 708 straight -> curve right
+.db $03, 15        ; 709..723 curve right, length 15
+.db $07            ; 724 curve right -> tight right
+.db $02, 15        ; 725..739 tight right, length 15
+.db $06            ; 740 tight right -> curve right
+.db $03, 9         ; 741..749 curve right, length 9
+.db $09            ; 750 curve right -> straight
+.db ↙ + $01, 5     ; 751..755 straight, length 5
+.db $14            ; 756 straight -> tight left
+.db $12, 5         ; 757..761 tight left, length 5
+.db $1a            ; 762 tight left -> tight right
+.db $02, 5         ; 763..767 tight right, length 5
+.db $08            ; 768 tight right -> straight
+.db $01, 11        ; 769..779 straight, length 11
+.db ↙ + $01, 4     ; 780..783 straight, length 4
+.db $14            ; 784 straight -> tight left
+.db $12, 9         ; 785..793 tight left, length 9
+.db $16            ; 794 tight left -> curve left
+.db $40 + $13, 30  ; 795..824 curve left, length 30
+.db $19            ; 825 curve left -> straight
+.db $01, 200       ; 826..1025 straight, length 200
+.db $01, 18        ; 1026..1043 straight, length 18
+.db ↘ + $01, 4     ; 1044..1047 straight, length 4
+.db $04            ; 1048 straight -> tight right
+.db $02, 18        ; 1049..1066 tight right, length 18
+.db ↙ + $02, 6     ; 1067..1072 tight right, length 6
+.db $0a            ; 1073 tight right -> tight left
+.db $12, 20        ; 1074..1093 tight left, length 20
+.db $16            ; 1094 tight left -> curve left
+.db $13, 10        ; 1095..1104 curve left, length 10
+.db $17            ; 1105 curve left -> tight left
+.db $12, 20        ; 1106..1125 tight left, length 20
+.db $18            ; 1126 tight left -> straight
+.db ↘ + $01, 6     ; 1127..1132 straight, length 6
+.db $04            ; 1133 straight -> tight right
+.db $02, 12        ; 1134..1145 tight right, length 12
+.db $06            ; 1146 tight right -> curve right
+.db $03, 10        ; 1147..1156 curve right, length 10
+.db $07            ; 1157 curve right -> tight right
+.db $40 + $02, 20  ; 1158..1177 tight right, length 20
+.db $08            ; 1178 tight right -> straight
+.db $01, 200       ; 1179..1378 straight, length 200
+.db $01, 10        ; 1379..1388 straight, length 10
+.db ↘ + $01, 5     ; 1389..1393 straight, length 5
+.db $05            ; 1394 straight -> curve right
+.db $03, 10        ; 1395..1404 curve right, length 10
+.db $07            ; 1405 curve right -> tight right
+.db $02, 10        ; 1406..1415 tight right, length 10
+.db ↙ + $02, 6     ; 1416..1421 tight right, length 6
+.db $0a            ; 1422 tight right -> tight left
+.db $12, 5         ; 1423..1427 tight left, length 5
+.db $16            ; 1428 tight left -> curve left
+.db $13, 5         ; 1429..1433 curve left, length 5
+.db $19            ; 1434 curve left -> straight
+.db $01, 8         ; 1435..1442 straight, length 8
+.db ↙ + $01, 4     ; 1443..1446 straight, length 4
+.db $14            ; 1447 straight -> tight left
+.db $12, 10        ; 1448..1457 tight left, length 10
+.db $16            ; 1458 tight left -> curve left
+.db $13, 5         ; 1459..1463 curve left, length 5
+.db $17            ; 1464 curve left -> tight left
+.db $12, 7         ; 1465..1471 tight left, length 7
+.db ↘ + $12, 6     ; 1472..1477 tight left, length 6
+.db $1a            ; 1478 tight left -> tight right
+.db $02, 10        ; 1479..1488 tight right, length 10
+.db $08            ; 1489 tight right -> straight
+.db ↙ + $01, 6     ; 1490..1495 straight, length 6
+.db $14            ; 1496 straight -> tight left
+.db $40 + $12, 18  ; 1497..1514 tight left, length 18
+.db $18            ; 1515 tight left -> straight
+.db $01, 200       ; 1516..1715 straight, length 200
 
 ; 6th entry of Pointer Table from 78D5 (indexed by unknown)
 ; Data from 7CAF to 7D6D (191 bytes)
 _DATA_7CAF_:
-.db $01, $0F, $81, $08, $04, $02, $0F, $22, $06, $0A, $12, $14, $16, $17, $18, $01
-.db $14, $81, $08, $05, $03, $0F, $07, $42, $1E, $08, $01, $C8, $01, $11, $21, $07
-.db $14, $12, $18, $92, $06, $1A, $06, $03, $14, $09, $01, $10, $81, $08, $05, $03
-.db $09, $07, $02, $0E, $22, $06, $0A, $52, $14, $18, $01, $C8, $01, $0D, $21, $04
-.db $14, $12, $12, $92, $06, $1A, $02, $14, $06, $03, $0A, $07, $02, $14, $08, $21
-.db $06, $14, $12, $10, $16, $13, $0A, $17, $52, $14, $18, $01, $C8, $01, $05, $21
-.db $05, $14, $12, $07, $92, $06, $1A, $02, $04, $22, $06, $0A, $18, $81, $06, $04
-.db $02, $05, $06, $03, $05, $07, $02, $04, $22, $06, $0A, $12, $07, $18, $01, $04
-.db $21, $04, $15, $13, $04, $17, $12, $04, $92, $06, $1A, $42, $14, $06, $09, $01
-.db $C8, $01, $0A, $21, $05, $15, $13, $05, $17, $12, $0A, $92, $06, $1A, $02, $05
-.db $06, $03, $05, $09, $01, $05, $81, $04, $04, $02, $0A, $06, $03, $05, $07, $02
-.db $07, $22, $06, $0A, $12, $0A, $18, $21, $06, $14, $52, $12, $18, $01, $C8
+.db $01, 15        ; 0..14 straight, length 15
+.db ↘ + $01, 8     ; 15..22 straight, length 8
+.db $04            ; 23 straight -> tight right
+.db $02, 15        ; 24..38 tight right, length 15
+.db ↙ + $02, 6     ; 39..44 tight right, length 6
+.db $0a            ; 45 tight right -> tight left
+.db $12, 20        ; 46..65 tight left, length 20
+.db $16            ; 66 tight left -> curve left
+.db $17            ; 67 curve left -> tight left
+.db $18            ; 68 tight left -> straight
+.db $01, 20        ; 69..88 straight, length 20
+.db ↘ + $01, 8     ; 89..96 straight, length 8
+.db $05            ; 97 straight -> curve right
+.db $03, 15        ; 98..112 curve right, length 15
+.db $07            ; 113 curve right -> tight right
+.db $40 + $02, 30  ; 114..143 tight right, length 30
+.db $08            ; 144 tight right -> straight
+.db $01, 200       ; 145..344 straight, length 200
+.db $01, 17        ; 345..361 straight, length 17
+.db ↙ + $01, 7     ; 362..368 straight, length 7
+.db $14            ; 369 straight -> tight left
+.db $12, 24        ; 370..393 tight left, length 24
+.db ↘ + $12, 6     ; 394..399 tight left, length 6
+.db $1a            ; 400 tight left -> tight right
+.db $06            ; 401 tight right -> curve right
+.db $03, 20        ; 402..421 curve right, length 20
+.db $09            ; 422 curve right -> straight
+.db $01, 16        ; 423..438 straight, length 16
+.db ↘ + $01, 8     ; 439..446 straight, length 8
+.db $05            ; 447 straight -> curve right
+.db $03, 9         ; 448..456 curve right, length 9
+.db $07            ; 457 curve right -> tight right
+.db $02, 14        ; 458..471 tight right, length 14
+.db ↙ + $02, 6     ; 472..477 tight right, length 6
+.db $0a            ; 478 tight right -> tight left
+.db $40 + $12, 20  ; 479..498 tight left, length 20
+.db $18            ; 499 tight left -> straight
+.db $01, 200       ; 500..699 straight, length 200
+.db $01, 13        ; 700..712 straight, length 13
+.db ↙ + $01, 4     ; 713..716 straight, length 4
+.db $14            ; 717 straight -> tight left
+.db $12, 18        ; 718..735 tight left, length 18
+.db ↘ + $12, 6     ; 736..741 tight left, length 6
+.db $1a            ; 742 tight left -> tight right
+.db $02, 20        ; 743..762 tight right, length 20
+.db $06            ; 763 tight right -> curve right
+.db $03, 10        ; 764..773 curve right, length 10
+.db $07            ; 774 curve right -> tight right
+.db $02, 20        ; 775..794 tight right, length 20
+.db $08            ; 795 tight right -> straight
+.db ↙ + $01, 6     ; 796..801 straight, length 6
+.db $14            ; 802 straight -> tight left
+.db $12, 16        ; 803..818 tight left, length 16
+.db $16            ; 819 tight left -> curve left
+.db $13, 10        ; 820..829 curve left, length 10
+.db $17            ; 830 curve left -> tight left
+.db $40 + $12, 20  ; 831..850 tight left, length 20
+.db $18            ; 851 tight left -> straight
+.db $01, 200       ; 852..1051 straight, length 200
+.db $01, 5         ; 1052..1056 straight, length 5
+.db ↙ + $01, 5     ; 1057..1061 straight, length 5
+.db $14            ; 1062 straight -> tight left
+.db $12, 7         ; 1063..1069 tight left, length 7
+.db ↘ + $12, 6     ; 1070..1075 tight left, length 6
+.db $1a            ; 1076 tight left -> tight right
+.db $02, 4         ; 1077..1080 tight right, length 4
+.db ↙ + $02, 6     ; 1081..1086 tight right, length 6
+.db $0a            ; 1087 tight right -> tight left
+.db $18            ; 1088 tight left -> straight
+.db ↘ + $01, 6     ; 1089..1094 straight, length 6
+.db $04            ; 1095 straight -> tight right
+.db $02, 5         ; 1096..1100 tight right, length 5
+.db $06            ; 1101 tight right -> curve right
+.db $03, 5         ; 1102..1106 curve right, length 5
+.db $07            ; 1107 curve right -> tight right
+.db $02, 4         ; 1108..1111 tight right, length 4
+.db ↙ + $02, 6     ; 1112..1117 tight right, length 6
+.db $0a            ; 1118 tight right -> tight left
+.db $12, 7         ; 1119..1125 tight left, length 7
+.db $18            ; 1126 tight left -> straight
+.db $01, 4         ; 1127..1130 straight, length 4
+.db ↙ + $01, 4     ; 1131..1134 straight, length 4
+.db $15            ; 1135 straight -> curve left
+.db $13, 4         ; 1136..1139 curve left, length 4
+.db $17            ; 1140 curve left -> tight left
+.db $12, 4         ; 1141..1144 tight left, length 4
+.db ↘ + $12, 6     ; 1145..1150 tight left, length 6
+.db $1a            ; 1151 tight left -> tight right
+.db $40 + $02, 20  ; 1152..1171 tight right, length 20
+.db $06            ; 1172 tight right -> curve right
+.db $09            ; 1173 curve right -> straight
+.db $01, 200       ; 1174..1373 straight, length 200
+.db $01, 10        ; 1374..1383 straight, length 10
+.db ↙ + $01, 5     ; 1384..1388 straight, length 5
+.db $15            ; 1389 straight -> curve left
+.db $13, 5         ; 1390..1394 curve left, length 5
+.db $17            ; 1395 curve left -> tight left
+.db $12, 10        ; 1396..1405 tight left, length 10
+.db ↘ + $12, 6     ; 1406..1411 tight left, length 6
+.db $1a            ; 1412 tight left -> tight right
+.db $02, 5         ; 1413..1417 tight right, length 5
+.db $06            ; 1418 tight right -> curve right
+.db $03, 5         ; 1419..1423 curve right, length 5
+.db $09            ; 1424 curve right -> straight
+.db $01, 5         ; 1425..1429 straight, length 5
+.db ↘ + $01, 4     ; 1430..1433 straight, length 4
+.db $04            ; 1434 straight -> tight right
+.db $02, 10        ; 1435..1444 tight right, length 10
+.db $06            ; 1445 tight right -> curve right
+.db $03, 5         ; 1446..1450 curve right, length 5
+.db $07            ; 1451 curve right -> tight right
+.db $02, 7         ; 1452..1458 tight right, length 7
+.db ↙ + $02, 6     ; 1459..1464 tight right, length 6
+.db $0a            ; 1465 tight right -> tight left
+.db $12, 10        ; 1466..1475 tight left, length 10
+.db $18            ; 1476 tight left -> straight
+.db ↙ + $01, 6     ; 1477..1482 straight, length 6
+.db $14            ; 1483 straight -> tight left
+.db $40 + $12, 18  ; 1484..1501 tight left, length 18
+.db $18            ; 1502 tight left -> straight
+.db $01, 200       ; 1503..1702 straight, length 200
 
 ; 7th entry of Pointer Table from 78D5 (indexed by unknown)
 ; Data from 7D6E to 7E33 (198 bytes)
 _DATA_7D6E_:
-.db $01, $0A, $81, $04, $04, $02, $0A, $06, $03, $0A, $09, $01, $0A, $21, $04, $14
-.db $12, $11, $18, $81, $06, $04, $02, $0C, $06, $03, $0B, $07, $42, $14, $06, $03
-.db $0A, $09, $01, $C8, $01, $11, $81, $06, $04, $02, $0F, $06, $03, $0A, $07, $02
-.db $04, $22, $06, $0A, $12, $07, $92, $06, $1A, $02, $0F, $08, $01, $0C, $21, $05
-.db $15, $13, $09, $17, $52, $14, $16, $13, $0A, $19, $01, $C8, $01, $0A, $81, $06
-.db $05, $03, $0F, $07, $02, $0F, $06, $03, $05, $09, $21, $05, $14, $12, $08, $1A
-.db $02, $0A, $08, $01, $0B, $21, $04, $14, $12, $09, $16, $53, $1E, $19, $01, $C8
-.db $01, $0A, $81, $05, $05, $03, $0A, $07, $02, $0A, $22, $06, $0A, $12, $05, $16
-.db $13, $05, $19, $01, $08, $21, $04, $14, $12, $0A, $16, $13, $05, $17, $12, $07
-.db $92, $06, $1A, $02, $0A, $08, $21, $06, $14, $52, $12, $18, $01, $C8, $01, $12
-.db $21, $06, $14, $12, $0E, $16, $13, $0A, $17, $12, $04, $92, $06, $1A, $02, $04
-.db $22, $06, $0A, $12, $0F, $18, $01, $0E, $81, $05, $05, $03, $09, $07, $42, $14
-.db $06, $03, $0A, $09, $01, $C8
+.db $01, 10        ; 0..9 straight, length 10
+.db ↘ + $01, 4     ; 10..13 straight, length 4
+.db $04            ; 14 straight -> tight right
+.db $02, 10        ; 15..24 tight right, length 10
+.db $06            ; 25 tight right -> curve right
+.db $03, 10        ; 26..35 curve right, length 10
+.db $09            ; 36 curve right -> straight
+.db $01, 10        ; 37..46 straight, length 10
+.db ↙ + $01, 4     ; 47..50 straight, length 4
+.db $14            ; 51 straight -> tight left
+.db $12, 17        ; 52..68 tight left, length 17
+.db $18            ; 69 tight left -> straight
+.db ↘ + $01, 6     ; 70..75 straight, length 6
+.db $04            ; 76 straight -> tight right
+.db $02, 12        ; 77..88 tight right, length 12
+.db $06            ; 89 tight right -> curve right
+.db $03, 11        ; 90..100 curve right, length 11
+.db $07            ; 101 curve right -> tight right
+.db $40 + $02, 20  ; 102..121 tight right, length 20
+.db $06            ; 122 tight right -> curve right
+.db $03, 10        ; 123..132 curve right, length 10
+.db $09            ; 133 curve right -> straight
+.db $01, 200       ; 134..333 straight, length 200
+.db $01, 17        ; 334..350 straight, length 17
+.db ↘ + $01, 6     ; 351..356 straight, length 6
+.db $04            ; 357 straight -> tight right
+.db $02, 15        ; 358..372 tight right, length 15
+.db $06            ; 373 tight right -> curve right
+.db $03, 10        ; 374..383 curve right, length 10
+.db $07            ; 384 curve right -> tight right
+.db $02, 4         ; 385..388 tight right, length 4
+.db ↙ + $02, 6     ; 389..394 tight right, length 6
+.db $0a            ; 395 tight right -> tight left
+.db $12, 7         ; 396..402 tight left, length 7
+.db ↘ + $12, 6     ; 403..408 tight left, length 6
+.db $1a            ; 409 tight left -> tight right
+.db $02, 15        ; 410..424 tight right, length 15
+.db $08            ; 425 tight right -> straight
+.db $01, 12        ; 426..437 straight, length 12
+.db ↙ + $01, 5     ; 438..442 straight, length 5
+.db $15            ; 443 straight -> curve left
+.db $13, 9         ; 444..452 curve left, length 9
+.db $17            ; 453 curve left -> tight left
+.db $40 + $12, 20  ; 454..473 tight left, length 20
+.db $16            ; 474 tight left -> curve left
+.db $13, 10        ; 475..484 curve left, length 10
+.db $19            ; 485 curve left -> straight
+.db $01, 200       ; 486..685 straight, length 200
+.db $01, 10        ; 686..695 straight, length 10
+.db ↘ + $01, 6     ; 696..701 straight, length 6
+.db $05            ; 702 straight -> curve right
+.db $03, 15        ; 703..717 curve right, length 15
+.db $07            ; 718 curve right -> tight right
+.db $02, 15        ; 719..733 tight right, length 15
+.db $06            ; 734 tight right -> curve right
+.db $03, 5         ; 735..739 curve right, length 5
+.db $09            ; 740 curve right -> straight
+.db ↙ + $01, 5     ; 741..745 straight, length 5
+.db $14            ; 746 straight -> tight left
+.db $12, 8         ; 747..754 tight left, length 8
+.db $1a            ; 755 tight left -> tight right
+.db $02, 10        ; 756..765 tight right, length 10
+.db $08            ; 766 tight right -> straight
+.db $01, 11        ; 767..777 straight, length 11
+.db ↙ + $01, 4     ; 778..781 straight, length 4
+.db $14            ; 782 straight -> tight left
+.db $12, 9         ; 783..791 tight left, length 9
+.db $16            ; 792 tight left -> curve left
+.db $40 + $13, 30  ; 793..822 curve left, length 30
+.db $19            ; 823 curve left -> straight
+.db $01, 200       ; 824..1023 straight, length 200
+.db $01, 10        ; 1024..1033 straight, length 10
+.db ↘ + $01, 5     ; 1034..1038 straight, length 5
+.db $05            ; 1039 straight -> curve right
+.db $03, 10        ; 1040..1049 curve right, length 10
+.db $07            ; 1050 curve right -> tight right
+.db $02, 10        ; 1051..1060 tight right, length 10
+.db ↙ + $02, 6     ; 1061..1066 tight right, length 6
+.db $0a            ; 1067 tight right -> tight left
+.db $12, 5         ; 1068..1072 tight left, length 5
+.db $16            ; 1073 tight left -> curve left
+.db $13, 5         ; 1074..1078 curve left, length 5
+.db $19            ; 1079 curve left -> straight
+.db $01, 8         ; 1080..1087 straight, length 8
+.db ↙ + $01, 4     ; 1088..1091 straight, length 4
+.db $14            ; 1092 straight -> tight left
+.db $12, 10        ; 1093..1102 tight left, length 10
+.db $16            ; 1103 tight left -> curve left
+.db $13, 5         ; 1104..1108 curve left, length 5
+.db $17            ; 1109 curve left -> tight left
+.db $12, 7         ; 1110..1116 tight left, length 7
+.db ↘ + $12, 6     ; 1117..1122 tight left, length 6
+.db $1a            ; 1123 tight left -> tight right
+.db $02, 10        ; 1124..1133 tight right, length 10
+.db $08            ; 1134 tight right -> straight
+.db ↙ + $01, 6     ; 1135..1140 straight, length 6
+.db $14            ; 1141 straight -> tight left
+.db $40 + $12, 18  ; 1142..1159 tight left, length 18
+.db $18            ; 1160 tight left -> straight
+.db $01, 200       ; 1161..1360 straight, length 200
+.db $01, 18        ; 1361..1378 straight, length 18
+.db ↙ + $01, 6     ; 1379..1384 straight, length 6
+.db $14            ; 1385 straight -> tight left
+.db $12, 14        ; 1386..1399 tight left, length 14
+.db $16            ; 1400 tight left -> curve left
+.db $13, 10        ; 1401..1410 curve left, length 10
+.db $17            ; 1411 curve left -> tight left
+.db $12, 4         ; 1412..1415 tight left, length 4
+.db ↘ + $12, 6     ; 1416..1421 tight left, length 6
+.db $1a            ; 1422 tight left -> tight right
+.db $02, 4         ; 1423..1426 tight right, length 4
+.db ↙ + $02, 6     ; 1427..1432 tight right, length 6
+.db $0a            ; 1433 tight right -> tight left
+.db $12, 15        ; 1434..1448 tight left, length 15
+.db $18            ; 1449 tight left -> straight
+.db $01, 14        ; 1450..1463 straight, length 14
+.db ↘ + $01, 5     ; 1464..1468 straight, length 5
+.db $05            ; 1469 straight -> curve right
+.db $03, 9         ; 1470..1478 curve right, length 9
+.db $07            ; 1479 curve right -> tight right
+.db $40 + $02, 20  ; 1480..1499 tight right, length 20
+.db $06            ; 1500 tight right -> curve right
+.db $03, 10        ; 1501..1510 curve right, length 10
+.db $09            ; 1511 curve right -> straight
+.db $01, 200       ; 1512..1711 straight, length 200
 
 ; 8th entry of Pointer Table from 78D5 (indexed by unknown)
 ; Data from 7E34 to 7F1C (233 bytes)
 _DATA_7E34_:
-.db $01, $05, $21, $05, $14, $12, $07, $92, $06, $1A, $02, $04, $22, $06, $0A, $18
-.db $81, $06, $04, $02, $05, $06, $03, $05, $07, $02, $04, $22, $06, $0A, $12, $07
-.db $18, $01, $04, $21, $04, $15, $13, $04, $17, $12, $04, $92, $06, $1A, $42, $14
-.db $06, $09, $01, $C8, $01, $0A, $21, $05, $15, $13, $05, $17, $12, $0A, $92, $06
-.db $1A, $02, $05, $06, $03, $05, $09, $01, $05, $81, $04, $04, $02, $0A, $06, $03
-.db $05, $07, $02, $07, $22, $06, $0A, $12, $0A, $18, $21, $06, $14, $52, $12, $18
-.db $01, $C8, $01, $0A, $21, $06, $15, $13, $06, $17, $12, $0A, $16, $13, $05, $19
-.db $81, $05, $04, $02, $05, $0A, $12, $05, $18, $01, $0A, $81, $04, $04, $02, $05
-.db $06, $43, $1E, $09, $01, $C8, $01, $0A, $81, $04, $05, $03, $09, $07, $02, $08
-.db $06, $03, $09, $07, $02, $08, $22, $06, $0A, $12, $08, $16, $13, $05, $19, $01
-.db $05, $21, $05, $14, $12, $05, $92, $06, $1A, $02, $0A, $08, $81, $06, $04, $42
-.db $12, $06, $09, $01, $C8, $01, $05, $81, $05, $04, $02, $07, $22, $06, $0A, $12
-.db $05, $92, $06, $1A, $08, $21, $06, $14, $12, $05, $16, $13, $05, $17, $12, $04
-.db $92, $06, $1A, $02, $07, $08, $01, $04, $81, $04, $05, $03, $04, $07, $02, $04
-.db $22, $06, $0A, $52, $14, $16, $19, $01, $C8
+.db $01, 5         ; 0..4 straight, length 5
+.db ↙ + $01, 5     ; 5..9 straight, length 5
+.db $14            ; 10 straight -> tight left
+.db $12, 7         ; 11..17 tight left, length 7
+.db ↘ + $12, 6     ; 18..23 tight left, length 6
+.db $1a            ; 24 tight left -> tight right
+.db $02, 4         ; 25..28 tight right, length 4
+.db ↙ + $02, 6     ; 29..34 tight right, length 6
+.db $0a            ; 35 tight right -> tight left
+.db $18            ; 36 tight left -> straight
+.db ↘ + $01, 6     ; 37..42 straight, length 6
+.db $04            ; 43 straight -> tight right
+.db $02, 5         ; 44..48 tight right, length 5
+.db $06            ; 49 tight right -> curve right
+.db $03, 5         ; 50..54 curve right, length 5
+.db $07            ; 55 curve right -> tight right
+.db $02, 4         ; 56..59 tight right, length 4
+.db ↙ + $02, 6     ; 60..65 tight right, length 6
+.db $0a            ; 66 tight right -> tight left
+.db $12, 7         ; 67..73 tight left, length 7
+.db $18            ; 74 tight left -> straight
+.db $01, 4         ; 75..78 straight, length 4
+.db ↙ + $01, 4     ; 79..82 straight, length 4
+.db $15            ; 83 straight -> curve left
+.db $13, 4         ; 84..87 curve left, length 4
+.db $17            ; 88 curve left -> tight left
+.db $12, 4         ; 89..92 tight left, length 4
+.db ↘ + $12, 6     ; 93..98 tight left, length 6
+.db $1a            ; 99 tight left -> tight right
+.db $40 + $02, 20  ; 100..119 tight right, length 20
+.db $06            ; 120 tight right -> curve right
+.db $09            ; 121 curve right -> straight
+.db $01, 200       ; 122..321 straight, length 200
+.db $01, 10        ; 322..331 straight, length 10
+.db ↙ + $01, 5     ; 332..336 straight, length 5
+.db $15            ; 337 straight -> curve left
+.db $13, 5         ; 338..342 curve left, length 5
+.db $17            ; 343 curve left -> tight left
+.db $12, 10        ; 344..353 tight left, length 10
+.db ↘ + $12, 6     ; 354..359 tight left, length 6
+.db $1a            ; 360 tight left -> tight right
+.db $02, 5         ; 361..365 tight right, length 5
+.db $06            ; 366 tight right -> curve right
+.db $03, 5         ; 367..371 curve right, length 5
+.db $09            ; 372 curve right -> straight
+.db $01, 5         ; 373..377 straight, length 5
+.db ↘ + $01, 4     ; 378..381 straight, length 4
+.db $04            ; 382 straight -> tight right
+.db $02, 10        ; 383..392 tight right, length 10
+.db $06            ; 393 tight right -> curve right
+.db $03, 5         ; 394..398 curve right, length 5
+.db $07            ; 399 curve right -> tight right
+.db $02, 7         ; 400..406 tight right, length 7
+.db ↙ + $02, 6     ; 407..412 tight right, length 6
+.db $0a            ; 413 tight right -> tight left
+.db $12, 10        ; 414..423 tight left, length 10
+.db $18            ; 424 tight left -> straight
+.db ↙ + $01, 6     ; 425..430 straight, length 6
+.db $14            ; 431 straight -> tight left
+.db $40 + $12, 18  ; 432..449 tight left, length 18
+.db $18            ; 450 tight left -> straight
+.db $01, 200       ; 451..650 straight, length 200
+.db $01, 10        ; 651..660 straight, length 10
+.db ↙ + $01, 6     ; 661..666 straight, length 6
+.db $15            ; 667 straight -> curve left
+.db $13, 6         ; 668..673 curve left, length 6
+.db $17            ; 674 curve left -> tight left
+.db $12, 10        ; 675..684 tight left, length 10
+.db $16            ; 685 tight left -> curve left
+.db $13, 5         ; 686..690 curve left, length 5
+.db $19            ; 691 curve left -> straight
+.db ↘ + $01, 5     ; 692..696 straight, length 5
+.db $04            ; 697 straight -> tight right
+.db $02, 5         ; 698..702 tight right, length 5
+.db $0a            ; 703 tight right -> tight left
+.db $12, 5         ; 704..708 tight left, length 5
+.db $18            ; 709 tight left -> straight
+.db $01, 10        ; 710..719 straight, length 10
+.db ↘ + $01, 4     ; 720..723 straight, length 4
+.db $04            ; 724 straight -> tight right
+.db $02, 5         ; 725..729 tight right, length 5
+.db $06            ; 730 tight right -> curve right
+.db $40 + $03, 30  ; 731..760 curve right, length 30
+.db $09            ; 761 curve right -> straight
+.db $01, 200       ; 762..961 straight, length 200
+.db $01, 10        ; 962..971 straight, length 10
+.db ↘ + $01, 4     ; 972..975 straight, length 4
+.db $05            ; 976 straight -> curve right
+.db $03, 9         ; 977..985 curve right, length 9
+.db $07            ; 986 curve right -> tight right
+.db $02, 8         ; 987..994 tight right, length 8
+.db $06            ; 995 tight right -> curve right
+.db $03, 9         ; 996..1004 curve right, length 9
+.db $07            ; 1005 curve right -> tight right
+.db $02, 8         ; 1006..1013 tight right, length 8
+.db ↙ + $02, 6     ; 1014..1019 tight right, length 6
+.db $0a            ; 1020 tight right -> tight left
+.db $12, 8         ; 1021..1028 tight left, length 8
+.db $16            ; 1029 tight left -> curve left
+.db $13, 5         ; 1030..1034 curve left, length 5
+.db $19            ; 1035 curve left -> straight
+.db $01, 5         ; 1036..1040 straight, length 5
+.db ↙ + $01, 5     ; 1041..1045 straight, length 5
+.db $14            ; 1046 straight -> tight left
+.db $12, 5         ; 1047..1051 tight left, length 5
+.db ↘ + $12, 6     ; 1052..1057 tight left, length 6
+.db $1a            ; 1058 tight left -> tight right
+.db $02, 10        ; 1059..1068 tight right, length 10
+.db $08            ; 1069 tight right -> straight
+.db ↘ + $01, 6     ; 1070..1075 straight, length 6
+.db $04            ; 1076 straight -> tight right
+.db $40 + $02, 18  ; 1077..1094 tight right, length 18
+.db $06            ; 1095 tight right -> curve right
+.db $09            ; 1096 curve right -> straight
+.db $01, 200       ; 1097..1296 straight, length 200
+.db $01, 5         ; 1297..1301 straight, length 5
+.db ↘ + $01, 5     ; 1302..1306 straight, length 5
+.db $04            ; 1307 straight -> tight right
+.db $02, 7         ; 1308..1314 tight right, length 7
+.db ↙ + $02, 6     ; 1315..1320 tight right, length 6
+.db $0a            ; 1321 tight right -> tight left
+.db $12, 5         ; 1322..1326 tight left, length 5
+.db ↘ + $12, 6     ; 1327..1332 tight left, length 6
+.db $1a            ; 1333 tight left -> tight right
+.db $08            ; 1334 tight right -> straight
+.db ↙ + $01, 6     ; 1335..1340 straight, length 6
+.db $14            ; 1341 straight -> tight left
+.db $12, 5         ; 1342..1346 tight left, length 5
+.db $16            ; 1347 tight left -> curve left
+.db $13, 5         ; 1348..1352 curve left, length 5
+.db $17            ; 1353 curve left -> tight left
+.db $12, 4         ; 1354..1357 tight left, length 4
+.db ↘ + $12, 6     ; 1358..1363 tight left, length 6
+.db $1a            ; 1364 tight left -> tight right
+.db $02, 7         ; 1365..1371 tight right, length 7
+.db $08            ; 1372 tight right -> straight
+.db $01, 4         ; 1373..1376 straight, length 4
+.db ↘ + $01, 4     ; 1377..1380 straight, length 4
+.db $05            ; 1381 straight -> curve right
+.db $03, 4         ; 1382..1385 curve right, length 4
+.db $07            ; 1386 curve right -> tight right
+.db $02, 4         ; 1387..1390 tight right, length 4
+.db ↙ + $02, 6     ; 1391..1396 tight right, length 6
+.db $0a            ; 1397 tight right -> tight left
+.db $40 + $12, 20  ; 1398..1417 tight left, length 20
+.db $16            ; 1418 tight left -> curve left
+.db $19            ; 1419 curve left -> straight
+.db $01, 200       ; 1420..1619 straight, length 200
 
 _LABEL_7F1D_SG1000EasterEgg:
 	ld sp, $C400 ; Top of 1KB RAM
