@@ -470,7 +470,8 @@ SoundReset:
 
 
 ; SFX data
-
+; Removed as it causes crashes
+/*
 ; In SFX, data is a mix of commands ($E0+) and 
 ; PSG raw tone values (big-endian), followed by durations
 .macro SFX args tone, duration
@@ -555,3 +556,4 @@ SFX_Checkpoint:
   PatchW $470d SFX_Skid
   PatchW $40eb SFX_Checkpoint
   PatchW $471f SFX_Checkpoint
+*/
