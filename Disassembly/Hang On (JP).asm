@@ -7893,20 +7893,8 @@ _DATA_78D5_CourseDataTable:
 
 .define ↘ $80
 .define ↙ $20
-
-; Track values
-; 1 = straight, with length
-; 2 = straight but acts like a right turn (like wind blowing left), with length
-; 3 = curve right (must lead into it), with length
-; 4 = sharp right?
-; 5 = straight -> curve right
-; 6
-
-.enum 0
-  Track_Unknown db
-  Track_Straight db ; Straight track
-  Track_
-.ende
+; $40 flag means "blank sky as we scroll" - this is to allow
+; the palette/scenery switch to happen
 
 _DATA_7905_:
 .db $01, 21        ; 0..20 straight, length 21
@@ -7924,7 +7912,7 @@ _DATA_7905_:
 .db $15            ; 114 straight -> curve left
 .db $40 + $13, 30  ; 115..144 curve left, length 30
 .db $19            ; 145 curve left -> straight
-.db $01, 200       ; 146..345 straight, length 200
+.db $01, 200       ; 146..345 straight, length 200 <- Stage 2 starts
 .db $01, 14        ; 346..359 straight, length 14
 .db ↙ + $01, 8     ; 360..367 straight, length 8
 .db $15            ; 368 straight -> curve left
@@ -7947,7 +7935,7 @@ _DATA_7905_:
 .db $07            ; 479 curve right -> tight right
 .db $40 + $02, 22  ; 480..501 tight right, length 22
 .db $08            ; 502 tight right -> straight
-.db $01, 200       ; 503..702 straight, length 200
+.db $01, 200       ; 503..702 straight, length 200 <- Stage 3 starts
 .db $01, 11        ; 703..713 straight, length 11
 .db ↘ + $01, 6     ; 714..719 straight, length 6
 .db $05            ; 720 straight -> curve right
@@ -7971,7 +7959,7 @@ _DATA_7905_:
 .db $07            ; 824 curve right -> tight right
 .db $40 + $02, 20  ; 825..844 tight right, length 20
 .db $08            ; 845 tight right -> straight
-.db $01, 200       ; 846..1045 straight, length 200
+.db $01, 200       ; 846..1045 straight, length 200 <- Stage 4 starts
 .db $01, 15        ; 1046..1060 straight, length 15
 .db ↙ + $01, 9     ; 1061..1069 straight, length 9
 .db $14            ; 1070 straight -> tight left
@@ -7992,7 +7980,7 @@ _DATA_7905_:
 .db $14            ; 1155 straight -> tight left
 .db $40 + $12, 30  ; 1156..1185 tight left, length 30
 .db $18            ; 1186 tight left -> straight
-.db $01, 200       ; 1187..1386 straight, length 200
+.db $01, 200       ; 1187..1386 straight, length 200 <- Stage 5 starts
 .db $01, 10        ; 1387..1396 straight, length 10
 .db ↘ + $01, 4     ; 1397..1400 straight, length 4
 .db $04            ; 1401 straight -> tight right
@@ -8020,7 +8008,7 @@ _DATA_7905_:
 .db $0a            ; 1492 tight right -> tight left
 .db $40 + $12, 18  ; 1493..1510 tight left, length 18
 .db $18            ; 1511 tight left -> straight
-.db $01, 200       ; 1512..1711 straight, length 200
+.db $01, 200       ; 1512..1711 straight, length 200 <- End/start
 
 
 

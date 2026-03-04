@@ -470,8 +470,7 @@ SoundReset:
 
 
 ; SFX data
-; Removed as it causes crashes
-/*
+
 ; In SFX, data is a mix of commands ($E0+) and 
 ; PSG raw tone values (big-endian), followed by durations
 .macro SFX args tone, duration
@@ -546,14 +545,14 @@ SFX_Checkpoint:
   SoundEndMask($03)
 .ends
 ; Rewire pointers. 
-; We don't bother rewiring the second channel pointers.
+; We rewire the second channel ones to the first to avoid crashes as the data was removed.
   PatchW $408f SFX_OvertakeHi
   PatchW $46e9 SFX_OvertakeHi
   PatchW $40a3 SFX_OvertakeLo
+  PatchW $40a9 SFX_OvertakeLo
   PatchW $40b7 SFX_Bump
   PatchW $46fb SFX_Bump
   PatchW $40d1 SFX_Skid
   PatchW $470d SFX_Skid
   PatchW $40eb SFX_Checkpoint
   PatchW $471f SFX_Checkpoint
-*/
