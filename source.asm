@@ -547,12 +547,18 @@ SFX_Checkpoint:
 ; Rewire pointers. 
 ; We rewire the second channel ones to the first to avoid crashes as the data was removed.
   PatchW $408f SFX_OvertakeHi
+  PatchW $4095 SFX_OvertakeHi
   PatchW $46e9 SFX_OvertakeHi
+  PatchW $46f2 SFX_OvertakeHi
   PatchW $40a3 SFX_OvertakeLo
   PatchW $40a9 SFX_OvertakeLo
   PatchW $40b7 SFX_Bump
+  PatchW $40bd SFX_Bump
   PatchW $46fb SFX_Bump
+  PatchW $4704 SFX_Bump
   PatchW $40d1 SFX_Skid
+  PatchW $40d7 SFX_Skid
   PatchW $470d SFX_Skid
+  PatchW $4716 SFX_Skid
   PatchW $40eb SFX_Checkpoint
   PatchW $471f SFX_Checkpoint
