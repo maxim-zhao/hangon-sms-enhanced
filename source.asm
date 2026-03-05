@@ -562,3 +562,138 @@ SFX_Checkpoint:
   PatchW $4716 SFX_Skid
   PatchW $40eb SFX_Checkpoint
   PatchW $471f SFX_Checkpoint
+
+
+; Sound test!
+; We hook into the SMS POWER! splash
+.unbackground $3ef $3fe
+.define SplashEnd $3ff
+.org $3ef
+.section "Sound test hook part 1" force
+; original code:
+;-:
+; rst $08 ; wait for VBlank
+;	ld a, (_RAM_C001_Buttons)
+;	cpl
+;	ld c, a
+;	ld a, (_RAM_C01A_Buttons_PreviousFrame)
+;	and c
+;	and $30
+;	jr nz, +
+;	djnz -
+;  
+;+: ; = SplashEnd
+
+  jp SoundTestHook
+.ends
+
+.section "Sound test hook part 2" free
+SoundTestHook:
+  ; First replicate the original logic...
+-:rst $08 ; Wait for VBlank
+  ld a, ($c001) ; Current buttons, active low
+  cpl
+  ; Change here: Up+1 = sound test
+  cp %010001
+  jp z, SoundTest
+  ; Back to normal...
+  ld c, a
+  ld a, ($c01a) ; Previous buttons, active high
+  and c
+  and $30 ; Button 1 or 2 -> go to title screen
+  jp nz, SplashEnd
+  djnz -
+  jp SplashEnd
+.ends
+
+.define SoundTestCurrentIndex $c00a ; Unused RAM
+.define SoundTestValueToPlay  $c00b ; Unused RAM
+
+.section "Sound test" free
+
+_SoundTestText:
+.db 9, "SOUND TEST", 0
+
+_TrackData:
+; Track titles from https://vgmdb.net/album/5233
+; Centre:    --------====|====--------
+.db $8f, 9, "          TITLE              ", 0
+.db $8a, 9, "HANG;ON ; THEME OF LOVE ;    ", 0 ; padded to 32 bytes per entry for easier lookup
+.db $88, 9, "          GOAL               ", 0
+.db $89, 9, "       NAME ENTRY            ", 0
+.define MAX_SOUND_INDEX 3
+
+SoundTest:
+  ; Wait for no buttons to be pressed
+-:rst $08 ; Wait for VBlank
+  ld a, ($c001) ; Current buttons, active low
+  inc a ; increment to 0 if none pressed
+  jr nz, -
+  
+  ; Draw some text
+  ld hl, TileMapWriteAddress(11, 15)
+  ld de, _SoundTestText
+  call $62f ; _LABEL_62F_DrawNullTerminatedTilemap
+
+  xor a
+
+_NewSongSelected:
+  ld (SoundTestCurrentIndex), a
+  ; Look up in table
+  add a, a
+  add a, a
+  add a, a
+  add a, a
+  add a, a
+  ld hl, _TrackData
+  add l
+  ld l, a
+  jr nc, +
+  inc h
+  ; Read trigger value
++:ld a, (hl)
+  ld (SoundTestValueToPlay), a
+  inc hl
+  ; Draw text
+  ex de,hl
+  ld hl, TileMapWriteAddress(4, 17)
+  call $62f ; _LABEL_62F_DrawNullTerminatedTilemap
+  ; fall through to main loop
+
+-:rst $08 ; Wait for VBlank
+  ld a, ($c001) ; Current buttons, active low
+  cpl
+  ; Up+1 = end sound test
+  cp %010001
+  jp z, SplashEnd
+  ld c, a
+  ld a, ($c01a) ; Previous buttons, active high
+  and c
+  ; Now a = newly pressed buttons
+  
+  bit 0, a
+  jr z, +
+  ; Up is pressed
+  ld a, (SoundTestCurrentIndex)
+  or a
+  jr z, - ; can't decrement past 0
+  dec a
+  jr _NewSongSelected
+
++:bit 1, a
+  jr z, +
+  ; Down is pressed
+  ld a, (SoundTestCurrentIndex)
+  inc a
+  cp MAX_SOUND_INDEX+1
+  jr z, - ; ignore
+  jr _NewSongSelected
+
++:and %110000
+  jr z, -
+  ; 1 or 2 pressed
+  ; Play the song
+  ld a, (SoundTestValueToPlay)
+  ld ($c100), a
+  jr -
+.ends

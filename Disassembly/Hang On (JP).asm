@@ -46,7 +46,7 @@ _RAM_C01A_Buttons_PreviousFrame db
 .ende
 
 .enum $C022 export
-_RAM_C022_ db
+_RAM_C022_TitleScreenUpDownRepeatCounter db
 _RAM_C023_TitleScreenTimeout dw
 .ende
 
@@ -991,7 +991,7 @@ _LABEL_3A8_:
 	ld (_RAM_C023_TitleScreenTimeout), de
 _LABEL_468_:
 	ld a, $1E
-	ld (_RAM_C022_), a
+	ld (_RAM_C022_TitleScreenUpDownRepeatCounter), a
 	ld hl, (_RAM_C023_TitleScreenTimeout)
 	ld de, $00F0
 	or a
@@ -1003,7 +1003,7 @@ _LABEL_47C_:
 	ld hl, _RAM_C4C0_Level
 	ld a, (_RAM_C001_Buttons)
 	cpl
-	and $33
+	and $33 ; Up, down, 1, 2
 	jr nz, +
   ; Holding buttons makes the title screen timeout stop...
 	ld hl, (_RAM_C023_TitleScreenTimeout)
@@ -1017,36 +1017,40 @@ _LABEL_47C_:
 
 +:
 	ld c, a
-	and $30
+	and $30 ; 1, 2
 	jr nz, ++
+  ; Up, down
+  ; Check for a change
 	ld a, (_RAM_C01A_Buttons_PreviousFrame)
 	cpl
 	and $03
 	cp c
 	jr nz, +
-	ld a, (_RAM_C022_)
+  ; Buttons held, update the repeat counter
+	ld a, (_RAM_C022_TitleScreenUpDownRepeatCounter)
 	dec a
-	ld (_RAM_C022_), a
+	ld (_RAM_C022_TitleScreenUpDownRepeatCounter), a
 	jr nz, _LABEL_47C_
 +:
-	bit 0, c
+	bit 0, c ; Up
 	jr nz, +
-	bit 1, c
+	bit 1, c ; Down
 	jr z, _LABEL_468_
+  ; Down pressed
 	inc (hl)
 	ld a, (hl)
-	cp $03
+	cp $03 ; Loop 0, 1, 2, 0
 	jr nz, _LABEL_468_
 	ld (hl), $00
 	jr _LABEL_468_
 
-+:
++:; Up pressed
 	dec (hl)
 	jp p, _LABEL_468_
-	ld (hl), $02
+	ld (hl), $02 ; Loop 2, 1, 0, 2
 	jr _LABEL_468_
 
-++:
+++:; 1, 2 pressed
 	ld a, $80
 +++:
 	ld b, a

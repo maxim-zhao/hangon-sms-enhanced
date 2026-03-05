@@ -1,10 +1,11 @@
 - NUMBER 1: music in-game! With SFX on one channel
-  - Nice to have: an option to have the original three-channel SFX
+  - ✅ Done
 - Sound test
   - Perhaps replacing the difficulty select based on some "code" entered
   - Would need to permanently stop the timeout, and have a way to exit
+  - ✅ Done - Up+1 on splash screen
 - Background tilemaps (scenery) with tile flipping support
-- Restore vibrato support to the engine - can steal it from BIOS 1.3 disassembly
+- Restore vibrato support to the music engine - can steal it from BIOS 1.3 disassembly
 - Redraw the background gradient to use more tiles
   - ✅ Code already done, but not sure what art to use - if it doesn't look good, don't!
 - Change the sprite layout to use two sprites for the tyre, allowing it to be fatter/have a shadow
