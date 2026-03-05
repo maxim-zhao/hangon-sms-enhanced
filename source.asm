@@ -468,7 +468,7 @@ SoundReset:
   jp $4629 ; What _LABEL_461C_ResetChannels11To14 woudl fall through t0 - resets the actual PSG volumes to silent
 .ends
 
-
+/*
 ; SFX data
 
 ; In SFX, data is a mix of commands ($E0+) and 
@@ -562,7 +562,7 @@ SFX_Checkpoint:
   PatchW $4716 SFX_Skid
   PatchW $40eb SFX_Checkpoint
   PatchW $471f SFX_Checkpoint
-
+*/
 
 ; Sound test!
 ; We hook into the SMS POWER! splash
