@@ -3690,42 +3690,48 @@ _data_25c8_sprite_layouts:
 
 .define 🔚 $80
 ; Data is (dy, dx, n)*, 🔚
-_sprite_269D_: .db -16,  -4, $0E, 🔚
-_sprite_26A1_: .db -16,  -6, $60, 🔚
-_sprite_26A5_: .db -16,  -3, $0C, 🔚
-_sprite_26A9_: .db -16,  -1, $AE, 🔚
-_sprite_26AD_: .db -16, -15, $5C, -16,  -7, $5E, 🔚
-_sprite_26B4_: .db -16,  -4, $0A, 🔚
-_sprite_26B8_: .db -16,  -1, $B0, -16,  +7, $B2, 🔚
-_sprite_26BF_: .db -18, -15, $56, -16,  -7, $58, 🔚 ; Opponent lean left, distance 2
-_sprite_26C6_: .db -24,  -8, $5A, -24,  +0, $B4,  -8,  -4, $08, 🔚
-_sprite_26D0_: .db -16,  -1, $B6, -18,  +7, $B8, 🔚 ; Opponent lean right, distance 2
+_sprite_269D_: .db -16,  -4, $0E, 🔚 ; Opponent, distance 5 (shared tile with roadside items)
+_sprite_26A1_: .db -16,  -6, $60, 🔚 ; Opponent lean left, distance 4
+_sprite_26A5_: .db -16,  -3, $0C, 🔚 ; Opponent upright, distance 4
+_sprite_26A9_: .db -16,  -1, $AE, 🔚 ; Opponent lean right, distance 4
+
+_sprite_26AD_: .db -16, -15, $5C, -16,  -7, $5E, 🔚  ; Opponent lean left, distance 3
+_sprite_26B4_: .db -16,  -4, $0A, 🔚                 ; Opponent upright, distance 3
+_sprite_26B8_: .db -16,  -1, $B0, -16,  +7, $B2, 🔚  ; Opponent lean right, distance 3
+
+_sprite_26BF_: .db -18, -15, $56, -16,  -7, $58, 🔚                ; Opponent lean left, distance 2
+_sprite_26C6_: .db -24,  -8, $5A, -24,  +0, $B4,  -8,  -4, $08, 🔚 ; Opponent upright, distance 2
+_sprite_26D0_: .db -16,  -1, $B6, -18,  +7, $B8, 🔚                ; Opponent lean right, distance 2
+
 _sprite_26D7_: .db -32, -19, $48, -32, -11, $4A
                .db -16, -22, $4C, -16, -14, $4E, -16,  -6, $50, 🔚 ; Opponent lean left, distance 1
 _sprite_26E7_: .db -32,  -8, $52, -32,  +0, $BC
-               .db -16,  -8, $54, -16,  +0, $BA, 🔚
+               .db -16,  -8, $54, -16,  +0, $BA, 🔚                ; Opponent upright, distance 1
 _sprite_26F4_: .db -32,  +4, $C4, -32, +12, $C6
                .db -16,  -1, $BE, -16,  +7, $C0, -16, +15, $C2, 🔚 ; Opponent lean right, distance 1
+
 _sprite_2704_: .db -40, -13, $38, -40, -21, $36, -39, -29, $34
                .db -24, -17, $3C, -24,  -9, $3E, -24, -25, $3A
                .db  -9,  -5, $62,  -8, -13, $42,  -8, -21, $40, 🔚 ; Opponent max lean left
 _sprite_2720_: .db -40, -12, $44, -40,  -4, $06, -40,  +4, $CA
-               .db -24,  -8, $46, -24,  +0, $C8,  -8,  -4, $04, 🔚
+               .db -24,  -8, $46, -24,  +0, $C8
+               .db  -8,  -4, $04, 🔚                               ; Opponent upright
 _sprite_2733_: .db -40,  +6, $D6, -40, +14, $D8, -39, +22, $DA
                .db -24, +10, $D2, -24,  +2, $D0, -24, +18, $D4
                .db  -9,  -2, $AC,  -8,  +6, $CC,  -8, +14, $CE, 🔚 ; Opponent max lean right
+
 _sprite_2771_: .db -40, -13, $6A, -40, -21, $68, -39, -29, $66
                .db -24, -17, $6E, -24,  -9, $70, -24, -25, $6C
                .db  -9,  -5, $62,  -8, -13, $74,  -8, -21, $72, 🔚 ; Player max lean left
 _sprite_278D_: .db -40, -20, $76, -40, -12, $78, -40,  -4, $7A
                .db -24,  -4, $80, -24, -12, $7E, -24, -20, $7C
-               .db  -8,  -4, $64,  -8, -12, $82, 🔚
+               .db  -8,  -4, $64,  -8, -12, $82, 🔚                ; Player lean left
 _sprite_27A6_: .db -40, -12, $84, -40,  -4, $02, -40,  +4, $8A
                .db -24,  -8, $86, -24,  +0, $88
-               .db  -8,  -4, $04, 🔚 ; Opponent upright
+               .db  -8,  -4, $04, 🔚                               ; Player upright
 _sprite_27B9_: .db -40, +13, $98, -40,  +5, $96, -40,  -3, $94
                .db -24,  -3, $8E, -24,  +5, $90, -24, +13, $92
-               .db  -8,  -3, $AA,  -8,  +5, $8C, 🔚
+               .db  -8,  -3, $AA,  -8,  +5, $8C, 🔚                ; Player lean right
 _sprite_27D2_: .db -40,  +6, $A4, -40, +14, $A6, -39, +22, $A8
                .db -24, +10, $A0, -24,  +2, $9E, -24, +18, $A2
                .db  -9,  -2, $AC,  -8,  +6, $9A,  -8, +14, $9C, 🔚 ; Player max lean right
@@ -3733,32 +3739,36 @@ _sprite_27EE_: .db -41,  +6, $A4, -41, +14, $A6, -40, +22, $A8
                .db -25, +10, $A0, -25,  +2, $9E, -25, +18, $A2
                .db -16,  +3, $30, -16, +11, $32
                .db -10,  -2, $AC,  -9,  +6, $9A,  -9, +14, $9C, 🔚 ; Player max lean right skidding
-_sprite_2810_: .db 🔚
-_sprite_2811_: .db -16,  -2, $0E, 🔚
-_sprite_2815_: .db -16,  -2, $EA, 🔚
-_sprite_2819_: .db -16,  -1, $EC, 🔚
+
+_sprite_2810_: .db 🔚                                              ; Nothing!
+_sprite_2811_: .db -16,  -2, $0E, 🔚 ; Roadside pole, distance 4
+_sprite_2815_: .db -16,  -2, $EA, 🔚 ; Roadside pole, distance 3
+_sprite_2819_: .db -16,  -1, $EC, 🔚 ; Roadside pole, distance 2
 _sprite_281D_: .db -32,  +0, $F0
-               .db -16,  +0, $EE, 🔚
+               .db -16,  +0, $EE, 🔚 ; Roadside pole, distance 1
 _sprite_2824_: .db -32,  +1, $F4
-               .db -16,  +1, $F2, 🔚
-_sprite_282B_: .db -16,  -6, $0E, 🔚
-_sprite_282F_: .db -16,  -6, $EA, 🔚
+               .db -16,  +1, $F2, 🔚 ; Roadside pole, distance 0
+               
+_sprite_282B_: .db -16,  -6, $0E, 🔚 ; Repeat of above for left side?
+_sprite_282F_: .db -16,  -6, $EA, 🔚 ; Same tiles, but further left
 _sprite_2833_: .db -16,  -7, $EC, 🔚
 _sprite_2837_: .db -32,  -8, $F0
                .db -16,  -8, $EE, 🔚
 _sprite_283E_: .db -32,  -9, $F4
                .db -16,  -9, $F2, 🔚
-_sprite_2845_: .db -16,  -1, $EA, 🔚
+               
+_sprite_2845_: .db -16,  -1, $EA, 🔚 ; Roadside bushes?
 _sprite_2849_: .db -16,  +0, $EC, 🔚
 _sprite_284D_: .db -16,  -1, $F0, -16,  +7, $EE, 🔚
 _sprite_2854_: .db -16,  +0, $F4, -16,  +8, $F2, 🔚
 _sprite_285B_: .db -16,  +1, $F8, -16,  +9, $F6, 🔚
-_sprite_2862_: .db -16,  -7, $EA, 🔚
+_sprite_2862_: .db -16,  -7, $EA, 🔚 ; Repeat
 _sprite_2866_: .db -16,  -8, $EC, 🔚
 _sprite_286A_: .db -16,  -6, $EE, -16, -14, $F0, 🔚
 _sprite_2871_: .db -16,  -8, $F2, -16, -16, $F4, 🔚
 _sprite_2878_: .db -16,  -9, $F6, -16, -17, $F8, 🔚
-_sprite_287F_: .db -16,  -1, $EA, 🔚
+
+_sprite_287F_: .db -16,  -1, $EA, 🔚 ; Cacti?
 _sprite_2883_: .db -16,  +0, $EC, 🔚
 _sprite_2887_: .db -16,  -1, $F0, -16,  +7, $EE, 🔚
 _sprite_288E_: .db -24,  +0, $F4, -24,  +8, $F2
@@ -3766,7 +3776,7 @@ _sprite_288E_: .db -24,  +0, $F4, -24,  +8, $F2
 _sprite_2898_: .db -32,  +8, $F8
                .db -24,  +0, $FC, -24, +16, $FE
                .db -16,  +8, $FA, 🔚
-_sprite_28A5_: .db -16,  -6, $EA, 🔚
+_sprite_28A5_: .db -16,  -6, $EA, 🔚 ; Repeat
 _sprite_28A9_: .db -16,  -8, $EC, 🔚
 _sprite_28AD_: .db -16,  -7, $EE, -16, -15, $F0, 🔚
 _sprite_28B4_: .db -24,  -9, $F2, -24, -17, $F4
@@ -3774,7 +3784,8 @@ _sprite_28B4_: .db -24,  -9, $F2, -24, -17, $F4
 _sprite_28BE_: .db -32, -17, $F8
                .db -24,  -9, $FE, -24, -25, $FC
                .db -16, -17, $FA, 🔚
-_sprite_28CB_: .db -16,  -5, $EC, 🔚
+               
+_sprite_28CB_: .db -16,  -5, $EC, 🔚 ; Streetlights
 _sprite_28CF_: .db -24,  -5, $EC
                .db  -8,  -2, $EE, 🔚
 _sprite_28D6_: .db -40,  -4, $F2
@@ -3789,14 +3800,13 @@ _sprite_28ED_: .db -68, -11, $FA, -68,  -3, $FC
                .db -36,  -1, $FE
                .db -24,  -1, $FE
                .db -16,  -1, $FE, 🔚
-_sprite_2900_: .db -84, -11, $FA
-               .db -84,  -3, $FC
+_sprite_2900_: .db -84, -11, $FA, -84,  -3, $FC
                .db -68,  -1, $FE
                .db -52,  -1, $FE
                .db -36,  -1, $FE
                .db -24,  -1, $FE
                .db -16,  -1, $FE, 🔚
-_sprite_2916_: .db -16,  -3, $EA, 🔚
+_sprite_2916_: .db -16,  -3, $EA, 🔚 ; Repeat
 _sprite_291A_: .db -24,  -3, $EA
                .db  -8,  -6, $EE, 🔚
 _sprite_2921_: .db -40,  -4, $F0
@@ -3817,31 +3827,41 @@ _sprite_294B_: .db -84,  +3, $F8, -84,  -5, $F6
                .db -36,  -7, $FE
                .db -24,  -7, $FE
                .db -16,  -7, $FE, 🔚
-_sprite_2961_: .db -16,  -2, $1A, 🔚
-_sprite_2965_: .db -16,  +0, $2E, 🔚
-_sprite_2969_: .db -12,  +2, $2C, -16,  +0, $16, -16,  +5, $16, 🔚
-_sprite_2973_: .db -15,  +5, $2A, -17,  +1, $18, -17,  +9, $18, -16,  -2, $0E, -16, +12, $0E, 🔚
-_sprite_2983_: .db -18,  +5, $26, -18, +13, $28, -18,  +1, $14, -18, +17, $14, -16,  -2, $0E, -16, +20, $0E, 🔚
-_sprite_2996_: .db -16,  -6, $1A, 🔚
-_sprite_299A_: .db -16,  -8, $E0, 🔚
-_sprite_299E_: .db -12, -10, $E2, -16,  -7, $16, -16, -12, $16, 🔚
-_sprite_29A8_: .db -15, -13, $E4, -17,  -9, $18, -17, -17, $18, -16,  -6, $0E, -16, -20, $0E, 🔚
-_sprite_29B8_: .db -18, -13, $E8, -18, -21, $E6, -18,  -9, $14, -18, -25, $14, -16,  -6, $0E, -16, -28, $0E, 🔚
-_sprite_29CB_: .db -16,  -2, $1A, 🔚
-_sprite_29CF_: .db -16,  -1, $1E, 🔚
-_sprite_29D3_: .db -16,  +1, $24, 🔚
-_sprite_29D7_: .db -20,  +3, $22, -24,  +1, $14, -16,  +1, $14, -24,  +5, $14, -16,  +5, $14, 🔚
-_sprite_29E7_: .db -31,  +5, $1C, -15,  +5, $20, -32,  +1, $14, -16,  +1, $14, -32,  +9, $14, -16,  +9, $14, 🔚
-_sprite_29FA_: .db -16,  -6, $1A, 🔚
+               
+_sprite_2961_: .db -16,  -2, $1A, 🔚 ; Left turn sign, distance 4
+_sprite_2965_: .db -16,  +0, $2E, 🔚 ; Left turn sign, distance 3
+_sprite_2969_: .db -12,  +2, $2C, -16,  +0, $16, -16,  +5, $16, 🔚 ; Left turn sign, distance 2
+_sprite_2973_: .db -15,  +5, $2A, -17,  +1, $18, -17,  +9, $18, -16,  -2, $0E, -16, +12, $0E, 🔚 ; Left turn sign, distance 1
+_sprite_2983_: .db -18,  +5, $26, -18, +13, $28, -18,  +1, $14, -18, +17, $14, -16,  -2, $0E, -16, +20, $0E, 🔚 ; Left turn sign, distance 0
+_sprite_2996_: .db -16,  -6, $1A, 🔚 ; Right turn sign, distance 4
+_sprite_299A_: .db -16,  -8, $E0, 🔚 ; Right turn sign, distance 3
+_sprite_299E_: .db -12, -10, $E2, -16,  -7, $16, -16, -12, $16, 🔚 ; Right turn sign, distance 2
+_sprite_29A8_: .db -15, -13, $E4, -17,  -9, $18, -17, -17, $18, -16,  -6, $0E, -16, -20, $0E, 🔚 ; Right turn sign, distance 1
+_sprite_29B8_: .db -18, -13, $E8, -18, -21, $E6, -18,  -9, $14, -18, -25, $14, -16,  -6, $0E, -16, -28, $0E, 🔚 ; Right turn sign, distance 0
+
+_sprite_29CB_: .db -16,  -2, $1A, 🔚 ; GO! sign, distance 4
+_sprite_29CF_: .db -16,  -1, $1E, 🔚 ; GO! sign, distance 3
+_sprite_29D3_: .db -16,  +1, $24, 🔚 ; GO! sign, distance 2
+_sprite_29D7_: .db -20,  +3, $22, -24,  +1, $14, -16,  +1, $14, -24,  +5, $14, -16,  +5, $14, 🔚 ; GO! sign, distance 1
+_sprite_29E7_: .db -31,  +5, $1C, -15,  +5, $20, -32,  +1, $14, -16,  +1, $14, -32,  +9, $14, -16,  +9, $14, 🔚 ; GO! sign, distance 0
+
+_sprite_29FA_: .db -16,  -6, $1A, 🔚 ; GO! sign, other side as above...
 _sprite_29FE_: .db -16,  -8, $1E, 🔚
 _sprite_2A02_: .db -16,  -9, $24, 🔚
 _sprite_2A06_: .db -20, -11, $22, -24,  -9, $14, -16,  -9, $14, -24, -13, $14, -16, -13, $14, 🔚
 _sprite_2A16_: .db -31, -13, $1C, -15, -13, $20, -32,  -9, $14, -16,  -9, $14, -32, -17, $14, -16, -17, $14, 🔚
-_sprite_2A29_: .db -20,  -8, $10, -20,  +0, $12, 🔚
-_sprite_2A30_: .db -16,  +5, $9C, -16, -13, $96, -16,  +0, $9A, -16,  -8, $98, -24,  +5, $94, -24, -13, $8E, -24,  +0, $92, -24,  -8, $90, 🔚
-_sprite_2A49_: .db -16,  +8, $9C, -16, -16, $96, -16,  +0, $9A, -16,  -8, $98, -32,  +8, $94, -32, -16, $8E, -32,  +0, $92, -32,  -8, $90, 🔚
-_sprite_2A62_: .db  -8, +12, $66,  -8,  +4, $68,  -8,  +0, $6A,  -8,  -4, $6C,  -8, -12, $6E,  -8, -20, $70, -24, +12, $72, -24,  +4, $74, -24,  +0, $76, -24,  -4, $78, -24, -12, $7A, -24, -20, $7C, -32, +12, $7E, -32,  +4, $80, -32,  +0, $82, -32,  -4, $84, -32, -12, $86, -32, -20, $88, 🔚
-_sprite_2A99_: .db  -8, +16, $66,  -8,  +8, $68,  -8,  +0, $6A,  -8,  -8, $6C,  -8, -16, $6E,  -8, -24, $70, -24, +16, $72, -24,  +8, $74, -24,  +0, $76, -24,  -8, $78, -24, -16, $7A, -24, -24, $7C, -40, +16, $7E, -40,  +8, $80, -40,  +0, $82, -40,  -8, $84, -40, -16, $86, -40, -24, $88, 🔚
+
+_sprite_2A29_: .db -20,  -8, $10, -20,  +0, $12, 🔚 ; Explosion, frame 1
+_sprite_2A30_: .db -16,  +5, $9C, -16, -13, $96, -16,  +0, $9A, -16,  -8, $98
+               .db -24,  +5, $94, -24, -13, $8E, -24,  +0, $92, -24,  -8, $90, 🔚 ; Explosion, frame 2 - overlapped sprites
+_sprite_2A49_: .db -16,  +8, $9C, -16, -16, $96, -16,  +0, $9A, -16,  -8, $98
+               .db -32,  +8, $94, -32, -16, $8E, -32,  +0, $92, -32,  -8, $90, 🔚 ; Explosion, frame 3 - unoverlapped               
+_sprite_2A62_: .db  -8, +12, $66,  -8,  +4, $68,  -8,  +0, $6A,  -8,  -4, $6C,  -8, -12, $6E,  -8, -20, $70
+               .db -24, +12, $72, -24,  +4, $74, -24,  +0, $76, -24,  -4, $78, -24, -12, $7A, -24, -20, $7C
+               .db -32, +12, $7E, -32,  +4, $80, -32,  +0, $82, -32,  -4, $84, -32, -12, $86, -32, -20, $88, 🔚 ; Explosion, frame 4
+_sprite_2A99_: .db  -8, +16, $66,  -8,  +8, $68,  -8,  +0, $6A,  -8,  -8, $6C,  -8, -16, $6E,  -8, -24, $70
+               .db -24, +16, $72, -24,  +8, $74, -24,  +0, $76, -24,  -8, $78, -24, -16, $7A, -24, -24, $7C
+               .db -40, +16, $7E, -40,  +8, $80, -40,  +0, $82, -40,  -8, $84, -40, -16, $86, -40, -24, $88, 🔚 ; Explosion, frame 5
 
 ; 2nd entry of Jump Table from 25B0 (indexed by _RAM_C320_)
 _LABEL_2AD0_:
