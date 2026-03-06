@@ -3628,7 +3628,7 @@ _LABEL_2558_:
 	push bc
 	ld a, (ix+10) ; Look up ?
 	add a, a ; Look up word in table but offset by one byte
-	ld hl, _data_25c8_sprite_layouts - 1 ; $25C7
+	ld hl, _data_25c7_sprite_layouts
 	ld e, a
 	ld d, $00
 	add hl, de
@@ -3681,12 +3681,10 @@ _LABEL_2558_:
 ; Jump Table from 25B0 to 25C7 (12 entries, indexed by _RAM_C320_)
 _DATA_25B0_:
 .dw _LABEL_A26_, _LABEL_2AD0_, _LABEL_4D51_, _LABEL_4D51_, _LABEL_4D51_, _LABEL_4D51_, _LABEL_4D51_, _LABEL_4D51_
-.dw _LABEL_4D51_, _LABEL_4D51_, _LABEL_4EBF_, _LABEL_4FC9_
-
-; Data from 25C8 to 2ACF (1288 bytes)
-_data_25c8_sprite_layouts:
-.db 27 ; unused byte?
-.dw  _sprite_2771_, _sprite_278D_, _sprite_27A6_, _sprite_27B9_, _sprite_27D2_, _sprite_27EE_, _sprite_269D_, _sprite_26A1_, _sprite_26AD_, _sprite_26BF_, _sprite_26D7_, _sprite_2704_, _sprite_269D_, _sprite_26A5_, _sprite_26B4_, _sprite_26C6_, _sprite_26E7_, _sprite_2720_, _sprite_269D_, _sprite_26A9_, _sprite_26B8_, _sprite_26D0_, _sprite_26F4_, _sprite_2733_, _sprite_2810_, _sprite_2811_, _sprite_2815_, _sprite_2819_, _sprite_281D_, _sprite_2824_, _sprite_2810_, _sprite_282B_, _sprite_282F_, _sprite_2833_, _sprite_2837_, _sprite_283E_, _sprite_2810_, _sprite_2845_, _sprite_2849_, _sprite_284D_, _sprite_2854_, _sprite_285B_, _sprite_2810_, _sprite_2862_, _sprite_2866_, _sprite_286A_, _sprite_2871_, _sprite_2878_, _sprite_2810_, _sprite_287F_, _sprite_2883_, _sprite_2887_, _sprite_288E_, _sprite_2898_, _sprite_2810_, _sprite_28A5_, _sprite_28A9_, _sprite_28AD_, _sprite_28B4_, _sprite_28BE_, _sprite_28CB_, _sprite_28CF_, _sprite_28D6_, _sprite_28E0_, _sprite_28ED_, _sprite_2900_, _sprite_2916_, _sprite_291A_, _sprite_2921_, _sprite_292B_, _sprite_2938_, _sprite_294B_, _sprite_2810_, _sprite_29CB_, _sprite_29CF_, _sprite_29D3_, _sprite_29D7_, _sprite_29E7_, _sprite_2810_, _sprite_29FA_, _sprite_29FE_, _sprite_2A02_, _sprite_2A06_, _sprite_2A16_, _sprite_2810_, _sprite_2961_, _sprite_2965_, _sprite_2969_, _sprite_2973_, _sprite_2983_, _sprite_2810_, _sprite_2996_, _sprite_299A_, _sprite_299E_, _sprite_29A8_, _sprite_29B8_, _sprite_2A29_, _sprite_2A29_, _sprite_2A30_, _sprite_2A49_, _sprite_2A30_, _sprite_2A49_, _sprite_2A62_, _sprite_2A99_, _sprite_2A99_, _sprite_2A62_
+.dw _LABEL_4D51_, _LABEL_4D51_, _LABEL_4EBF_
+  ret ; dangling?
+_data_25c7_sprite_layouts:
+.dw _sprite_274F_, _sprite_2771_, _sprite_278D_, _sprite_27A6_, _sprite_27B9_, _sprite_27D2_, _sprite_27EE_, _sprite_269D_, _sprite_26A1_, _sprite_26AD_, _sprite_26BF_, _sprite_26D7_, _sprite_2704_, _sprite_269D_, _sprite_26A5_, _sprite_26B4_, _sprite_26C6_, _sprite_26E7_, _sprite_2720_, _sprite_269D_, _sprite_26A9_, _sprite_26B8_, _sprite_26D0_, _sprite_26F4_, _sprite_2733_, _sprite_2810_, _sprite_2811_, _sprite_2815_, _sprite_2819_, _sprite_281D_, _sprite_2824_, _sprite_2810_, _sprite_282B_, _sprite_282F_, _sprite_2833_, _sprite_2837_, _sprite_283E_, _sprite_2810_, _sprite_2845_, _sprite_2849_, _sprite_284D_, _sprite_2854_, _sprite_285B_, _sprite_2810_, _sprite_2862_, _sprite_2866_, _sprite_286A_, _sprite_2871_, _sprite_2878_, _sprite_2810_, _sprite_287F_, _sprite_2883_, _sprite_2887_, _sprite_288E_, _sprite_2898_, _sprite_2810_, _sprite_28A5_, _sprite_28A9_, _sprite_28AD_, _sprite_28B4_, _sprite_28BE_, _sprite_28CB_, _sprite_28CF_, _sprite_28D6_, _sprite_28E0_, _sprite_28ED_, _sprite_2900_, _sprite_2916_, _sprite_291A_, _sprite_2921_, _sprite_292B_, _sprite_2938_, _sprite_294B_, _sprite_2810_, _sprite_29CB_, _sprite_29CF_, _sprite_29D3_, _sprite_29D7_, _sprite_29E7_, _sprite_2810_, _sprite_29FA_, _sprite_29FE_, _sprite_2A02_, _sprite_2A06_, _sprite_2A16_, _sprite_2810_, _sprite_2961_, _sprite_2965_, _sprite_2969_, _sprite_2973_, _sprite_2983_, _sprite_2810_, _sprite_2996_, _sprite_299A_, _sprite_299E_, _sprite_29A8_, _sprite_29B8_, _sprite_2A29_, _sprite_2A29_, _sprite_2A30_, _sprite_2A49_, _sprite_2A30_, _sprite_2A49_, _sprite_2A62_, _sprite_2A99_, _sprite_2A99_, _sprite_2A62_
 
 .define 🔚 $80
 ; Data is (dy, dx, n)*, 🔚
@@ -3699,9 +3697,10 @@ _sprite_26AD_: .db -16, -15, $5C, -16,  -7, $5E, 🔚  ; Opponent lean left, dis
 _sprite_26B4_: .db -16,  -4, $0A, 🔚                 ; Opponent upright, distance 3
 _sprite_26B8_: .db -16,  -1, $B0, -16,  +7, $B2, 🔚  ; Opponent lean right, distance 3
 
-_sprite_26BF_: .db -18, -15, $56, -16,  -7, $58, 🔚                ; Opponent lean left, distance 2
-_sprite_26C6_: .db -24,  -8, $5A, -24,  +0, $B4,  -8,  -4, $08, 🔚 ; Opponent upright, distance 2
-_sprite_26D0_: .db -16,  -1, $B6, -18,  +7, $B8, 🔚                ; Opponent lean right, distance 2
+_sprite_26BF_: .db -18, -15, $56, -16,  -7, $58, 🔚  ; Opponent lean left, distance 2
+_sprite_26C6_: .db -24,  -8, $5A, -24,  +0, $B4
+               .db  -8,  -4, $08, 🔚                 ; Opponent upright, distance 2
+_sprite_26D0_: .db -16,  -1, $B6, -18,  +7, $B8, 🔚  ; Opponent lean right, distance 2
 
 _sprite_26D7_: .db -32, -19, $48, -32, -11, $4A
                .db -16, -22, $4C, -16, -14, $4E, -16,  -6, $50, 🔚 ; Opponent lean left, distance 1
@@ -3719,7 +3718,10 @@ _sprite_2720_: .db -40, -12, $44, -40,  -4, $06, -40,  +4, $CA
 _sprite_2733_: .db -40,  +6, $D6, -40, +14, $D8, -39, +22, $DA
                .db -24, +10, $D2, -24,  +2, $D0, -24, +18, $D4
                .db  -9,  -2, $AC,  -8,  +6, $CC,  -8, +14, $CE, 🔚 ; Opponent max lean right
-
+_sprite_274F_: .db -41, -13, $6A, -41, -21, $68, -40, -29, $66
+               .db -25, -17, $6E, -25,  -9, $70, -25, -25, $6C
+               .db -16, -18, $DC, -16, -10, $DE
+               .db -10,  -5, $62,  -9, -13, $74,  -9, -21, $72, 🔚 ; Player max lean left, skidding
 _sprite_2771_: .db -40, -13, $6A, -40, -21, $68, -39, -29, $66
                .db -24, -17, $6E, -24,  -9, $70, -24, -25, $6C
                .db  -9,  -5, $62,  -8, -13, $74,  -8, -21, $72, 🔚 ; Player max lean left
