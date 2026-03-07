@@ -133,7 +133,7 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 ;	ld bc, $1408 ; 20x8
 ;	call _LABEL_3708_EmitTilemapRectangle
   ld de, LogoTiles
-  ld hl, $4000 + 102 * 32 ; Tile index 102 is safe
+  ld hl, $4000 + 359 * 32 ; Replaces the SMS POWER! splash
   call dzx0_vram.DecompressZX0
   call TitleScreenHook
   ; Exact size match, no need to pad or jump
@@ -144,16 +144,6 @@ TitleScreenHook:
   ld de, LogoTilemap
   ld hl, TileMapWriteAddress(-1, 3)
   jp dzx0_vram.DecompressZX0 ; and return
-.ends
-
-; This logo overwrites some of the in-game tiles we need,
-; and the game only restores some of them (to restore after
-; using them for the explosion). So we need to fix that.
-  PatchW $77c+1 SpritesFixup
-.section "SpritesFixup" free
-SpritesFixup:
-  call $0654 ; _LABEL_654_LdirToVDP ; what we replaced to get here
-  jp $0842 ; _LABEL_842_ReverseFlipAndEmitTiles ; and return
 .ends
 
 ; Sprite X, Y fixups
@@ -225,7 +215,7 @@ SplashScreenTilemap: .incbin "generated/splash-tilemap.lsbtilemap"
   PatchW $3e1 SplashScreenTilemap
 
 ; Rearranging the tile usage means some tilemaps need to be corrected
-.define OFFSET_EXTRA -43
+.define OFFSET_EXTRA -43-35
   PatchB $52f $AE+OFFSET_EXTRA ; (c)
   PatchB $531 $AF+OFFSET_EXTRA ; S
   PatchB $532 $B0+OFFSET_EXTRA ; E

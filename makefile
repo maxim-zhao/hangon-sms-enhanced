@@ -56,12 +56,12 @@ $(OBJDIR)/splash-tiles.bin: art/markiii-logo.png
 	$(BMP2TILE) $< -replacefirsttilewith 32 -nomirroring -savetiles $@
 
 $(OBJDIR)/splash-tilemap.lsbtilemap: art/markiii-logo.png
-	$(BMP2TILE) $< -replacefirsttilewith 32 -tilemaparea 152 16 0 8 -tileoffset 352 -nomirroring -savetilemap $@
+	$(BMP2TILE) $< -replacefirsttilewith 32 -tilemaparea 152 16 0 8 -tileoffset 359 -nomirroring -savetilemap $@
 
 $(OBJDIR)/titlescreen-extra-tiles.bin: art/titlescreen-extra.png
 	$(BMP2TILE) $< -savetiles $@
 
-$(OBJDIR)/TitleScreenTiles.bin: $(OBJDIR)/splash-tiles.bin $(OBJDIR)/titlescreen-extra-tiles.bin
+$(OBJDIR)/TitleScreenTiles.bin: $(OBJDIR)/titlescreen-extra-tiles.bin $(OBJDIR)/splash-tiles.bin 
 	copy /y /b $(subst $(space),+,$(subst /,\,$+)) $(subst /,\,$@)
 
 $(OBJDIR)/TitleScreenTiles.$(COMPRESSION): $(OBJDIR)/TitleScreenTiles.bin
@@ -79,7 +79,7 @@ $(OBJDIR)/LogoTiles.$(COMPRESSION): art/hangon-logo.png
 	$(BMP2TILE) $< -savetiles $@
 
 $(OBJDIR)/LogoTilemap.$(COMPRESSION): art/hangon-logo.png
-	$(BMP2TILE) $< -tileoffset 102 -spritepalette -savetilemap $@
+	$(BMP2TILE) $< -tileoffset 359 -spritepalette -savetilemap $@
 
 $(OBJDIR)/LogoPalette.bin: art/hangon-logo.png
 	$(BMP2TILE) $< -fullpalette -savepalette $@
