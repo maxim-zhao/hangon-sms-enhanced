@@ -77,11 +77,7 @@ TitleScreenPalette:
 .db $3e ; was $0F
 .db $03
 ; Sprites:
-.db $00, $3F
-.db $3e, $3a ; was $29, $25
-.db $15, $14, $10, $00
-.db $3e ; was $0F = yellow
-.db $27, $30, $08, $00, colour(2,2,2), $3F, $00
+.incbin {"generated/LogoPalette.bin"}
 
 SceneryPalettes:
 ; For clouds, scenery
@@ -107,17 +103,58 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 
 ; Tile assets
 .unbackground $4fe3 $78d4
-.section "BackgroundTiles" free
-BackgroundTiles: .incbin {"generated/BackgroundTiles.{COMPRESSION}"}
-SpriteTiles1: .incbin {"generated/SpriteTiles1.{COMPRESSION}"}
-SpriteTiles2: .incbin {"generated/SpriteTiles2.{COMPRESSION}"}
-TitleScreenLogoTiles: .incbin {"generated/TitleScreenLogoTiles.{COMPRESSION}"}
+
+.macro IncludeCompressedInSection args name
+.org 0
+.section "\1" free
+{name}: .incbin {"generated/{name}.{COMPRESSION}"}
 .ends
+.endm
+
+  IncludeCompressedInSection "BackgroundTiles"
+  IncludeCompressedInSection "SpriteTiles1"
+  IncludeCompressedInSection "SpriteTiles2"
+  IncludeCompressedInSection "TitleScreenTiles"
+  IncludeCompressedInSection "LogoTiles"
+  IncludeCompressedInSection "LogoTilemap"
 
   PatchW $746+1 BackgroundTiles
   PatchW $70c+1 SpriteTiles1
   PatchW $718+1 SpriteTiles2
-  PatchW $3ba+1 TitleScreenLogoTiles
+  PatchW $3ba+1 TitleScreenTiles
+
+  ; We hook the title screen logo load...
+.unbackground $424 $42f
+.org $424
+.section "Title screen logo mod part 1" force
+; Old code:
+;	ld hl, $78CA
+;	ld de, _DATA_55D_Tilemap_HangOnLogo
+;	ld bc, $1408 ; 20x8
+;	call _LABEL_3708_EmitTilemapRectangle
+  ld de, LogoTiles
+  ld hl, $4000 + 102 * 32 ; Tile index 102 is safe
+  call dzx0_vram.DecompressZX0
+  call TitleScreenHook
+  ; Exact size match, no need to pad or jump
+.ends
+
+.section "TitleScreenHook" free
+TitleScreenHook:
+  ld de, LogoTilemap
+  ld hl, TileMapWriteAddress(-1, 3)
+  jp dzx0_vram.DecompressZX0 ; and return
+.ends
+
+; This logo overwrites some of the in-game tiles we need,
+; and the game only restores some of them (to restore after
+; using them for the explosion). So we need to fix that.
+  PatchW $77c+1 SpritesFixup
+.section "SpritesFixup" free
+SpritesFixup:
+  call $0654 ; _LABEL_654_LdirToVDP ; what we replaced to get here
+  jp $0842 ; _LABEL_842_ReverseFlipAndEmitTiles ; and return
+.ends
 
 ; Sprite X, Y fixups
 ; The original game aligns the various 8x16 sprites
@@ -187,26 +224,20 @@ SplashScreenTilemap: .incbin "generated/splash-tilemap.lsbtilemap"
 .ends
   PatchW $3e1 SplashScreenTilemap
 
-.unbackground $55d $5fc ; Hang On logo tilemap
-.section "HangOnLogoTilemap" free
-HangOnLogoTilemap: .incbin "generated/logo-tilemap.lsbtilemap"
-.ends
-  PatchW $428 HangOnLogoTilemap
-
-; If we add extra tiles then we need to fix up the tile indices in a few places...
-.define OFFSET_EXTRA 7
+; Rearranging the tile usage means some tilemaps need to be corrected
+.define OFFSET_EXTRA -43
   PatchB $52f $AE+OFFSET_EXTRA ; (c)
   PatchB $531 $AF+OFFSET_EXTRA ; S
   PatchB $532 $B0+OFFSET_EXTRA ; E
   PatchB $533 $B1+OFFSET_EXTRA ; G
   PatchB $534 $B2+OFFSET_EXTRA ; A
-  PatchB $549 $AE+OFFSET_EXTRA ; (c)
-  PatchB $54b $AF+OFFSET_EXTRA ; S
-  PatchB $54c $B0+OFFSET_EXTRA ; E
-  PatchB $54d $B1+OFFSET_EXTRA ; G
-  PatchB $54e $B2+OFFSET_EXTRA ; A
-  PatchB $557 $B3+OFFSET_EXTRA ; T
-  PatchB $558 $B4+OFFSET_EXTRA ; M
+  ;PatchB $549 $AE+OFFSET_EXTRA ; (c)
+  ;PatchB $54b $AF+OFFSET_EXTRA ; S
+  ;PatchB $54c $B0+OFFSET_EXTRA ; E
+  ;PatchB $54d $B1+OFFSET_EXTRA ; G
+  ;PatchB $54e $B2+OFFSET_EXTRA ; A
+  ;PatchB $557 $B3+OFFSET_EXTRA ; T
+  ;PatchB $558 $B4+OFFSET_EXTRA ; M
 
 ; Change the title screen text
 .unbackground $536 $54f ; old text
@@ -216,9 +247,9 @@ NewTitleScreenText2: .db 1, "2026", 0
 .ends
 ; Patch it in
   PatchW $4ec NewTitleScreenText1
-  PatchW $4ee $7d82 ; location
+  PatchW $4ee TileMapWriteAddress(2, 22)
   PatchW $4f0 NewTitleScreenText2
-  PatchW $4f2 $7db4 ; location
+  PatchW $4f2 TileMapWriteAddress(26, 22)
 
 ; Text in the game:
 ; GAME OVER
@@ -245,7 +276,7 @@ NewTitleScreenText2: .db 1, "2026", 0
 ; Algorithm Data size   Decompressor size   Total   Saving
 ; pscompr       10569                  33   10602        0
 ; psgcompr       8818
-; lzsa           7959           333 + 230    8522     2080
+; lzsa2          7959           333 + 230    8522     2080
 ; zx0            7422           288 + 188    7899     2704
 .if COMPRESSION == "lzsa2"
 .unbackground $80b $841
@@ -338,8 +369,6 @@ RoadPaletteLoader:
   ld de, $c008
   ld b, 8
   jp $20 ; and return
-FixInitialLinesPalette:
-  ; What we replaced to get here
 .ends
   ; Hook it in
   PatchW $3d97+1 RoadPaletteLoader

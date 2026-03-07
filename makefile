@@ -52,25 +52,19 @@ $(OBJDIR)/BackgroundTiles.$(COMPRESSION): $(OBJDIR)/background-tiles.bin
 	$(BMP2TILE) $< -noremovedupes -savetiles $@
 
 # The title screen tileset is built up from multiple images...
-$(OBJDIR)/logo-tiles.bin: art/hangon-logo.png
-	$(BMP2TILE) $< -replacefirsttilewith 32 -nomirroring -savetiles $@
-
-$(OBJDIR)/logo-tilemap.lsbtilemap: art/hangon-logo.png
-	$(BMP2TILE) $< -replacefirsttilewith 32 -tileoffset 352 -replacefirsttilewith 32 -nomirroring -savetilemap $@
-
 $(OBJDIR)/splash-tiles.bin: art/markiii-logo.png
 	$(BMP2TILE) $< -replacefirsttilewith 32 -nomirroring -savetiles $@
 
 $(OBJDIR)/splash-tilemap.lsbtilemap: art/markiii-logo.png
-	$(BMP2TILE) $< -replacefirsttilewith 32 -tilemaparea 152 16 0 8 -tileoffset 402 -nomirroring -savetilemap $@
+	$(BMP2TILE) $< -replacefirsttilewith 32 -tilemaparea 152 16 0 8 -tileoffset 352 -nomirroring -savetilemap $@
 
 $(OBJDIR)/titlescreen-extra-tiles.bin: art/titlescreen-extra.png
 	$(BMP2TILE) $< -savetiles $@
 
-$(OBJDIR)/TitleScreenLogoTiles.bin: $(OBJDIR)/logo-tiles.bin $(OBJDIR)/splash-tiles.bin $(OBJDIR)/titlescreen-extra-tiles.bin
+$(OBJDIR)/TitleScreenTiles.bin: $(OBJDIR)/splash-tiles.bin $(OBJDIR)/titlescreen-extra-tiles.bin
 	copy /y /b $(subst $(space),+,$(subst /,\,$+)) $(subst /,\,$@)
 
-$(OBJDIR)/TitleScreenLogoTiles.$(COMPRESSION): $(OBJDIR)/TitleScreenLogoTiles.bin
+$(OBJDIR)/TitleScreenTiles.$(COMPRESSION): $(OBJDIR)/TitleScreenTiles.bin
 	$(BMP2TILE) $< -noremovedupes -savetiles $@
 
 # The sprite tiles are just tilesets...
@@ -79,6 +73,16 @@ $(OBJDIR)/SpriteTiles1.$(COMPRESSION): art/SpriteTiles1.png
 
 $(OBJDIR)/SpriteTiles2.$(COMPRESSION): art/SpriteTiles2.png
 	$(BMP2TILE) $< -noremovedupes -8x16 -tilerange 0-133 -savetiles $@
+
+# The title screen tiles are redone separately...
+$(OBJDIR)/LogoTiles.$(COMPRESSION): art/hangon-logo.png
+	$(BMP2TILE) $< -savetiles $@
+
+$(OBJDIR)/LogoTilemap.$(COMPRESSION): art/hangon-logo.png
+	$(BMP2TILE) $< -tileoffset 102 -spritepalette -savetilemap $@
+
+$(OBJDIR)/LogoPalette.bin: art/hangon-logo.png
+	$(BMP2TILE) $< -fullpalette -savepalette $@
 
 # Now we add in the recipe to actually compile...
 $(OBJDIR)/hangon-patched.o:
