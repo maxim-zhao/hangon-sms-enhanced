@@ -9,3 +9,4 @@
 - Redraw the background gradient to use more tiles
   - ✅ Code already done, but not sure what art to use - if it doesn't look good, don't!
 - Change the sprite layout to use two sprites for the tyre, allowing it to be fatter/have a shadow
+  - ❌ Needs space in VRAM which we don't have (?)
