@@ -5,8 +5,11 @@
   - Would need to permanently stop the timeout, and have a way to exit
   - ✅ Done - Up+1 on splash screen
 - Background tilemaps (scenery) with tile flipping support
+  - ❌ Current data is 192B per stage, doubling will need 1152B extra if simplistic. If we compress this (very compressible) data it will instead need 2304B of RAM...
 - Restore vibrato support to the music engine - can steal it from BIOS 1.3 disassembly
 - Redraw the background gradient to use more tiles
   - ✅ Code already done, but not sure what art to use - if it doesn't look good, don't!
 - Change the sprite layout to use two sprites for the tyre, allowing it to be fatter/have a shadow
   - ❌ Needs space in VRAM which we don't have (?)
+- Animate the title screen by tile-scrolling the letters in
+  - In time with the music? That would be tricky but nice :)

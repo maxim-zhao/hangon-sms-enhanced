@@ -80,11 +80,11 @@ _RAM_C045_ db
 _RAM_C048_ db
 _RAM_C049_ db
 _RAM_C04A_ db
-_RAM_C04B_CourseFlag6 db
+_RAM_C04B_BackgroundIndex db
 .ende
 
 .enum $C04D export
-_RAM_C04D_ dw
+_RAM_C04D_BackgroundDataPointer dw
 .ende
 
 .enum $C051 export
@@ -766,7 +766,7 @@ _LABEL_29A_:
 	ld a, $01
 	ld (_RAM_C300_Player), a
 	ld hl, _DATA_39A9_
-	ld (_RAM_C04D_), hl
+	ld (_RAM_C04D_BackgroundDataPointer), hl
 	ld hl, $0020
 	ld (_RAM_C05C_), hl
 	ld a, $14
@@ -836,17 +836,17 @@ _LABEL_29A_:
 	ld (_RAM_C010_Course), a
 	ld a, (_RAM_C4C6_)
 	ld (_RAM_C007_StageNumber), a
-	ld (_RAM_C04B_CourseFlag6), a
+	ld (_RAM_C04B_BackgroundIndex), a
 	ld e, a
 	ld d, $00
-	ld hl, _DATA_399D_
+	ld hl, _DATA_399D_BackgroundsTable
 	add hl, de
 	add hl, de
 	ld e, (hl)
 	inc hl
 	ld d, (hl)
 	ex de, hl
-	ld (_RAM_C04D_), hl
+	ld (_RAM_C04D_BackgroundDataPointer), hl
 	inc a
 	cp $04
 	jr c, +
@@ -4687,7 +4687,7 @@ _LABEL_3479_:
 	bit 6, d
 	ret z
 	ld a, $05
-	ld (_RAM_C04B_CourseFlag6), a
+	ld (_RAM_C04B_BackgroundIndex), a
 	ret
 
 +:
@@ -5151,7 +5151,7 @@ _DATA_3839_RoadsideArtLocations:
 .dw _RAM_C700_RAMTiles+32*12 ; $c880, bushes
 .dw _RAM_C700_RAMTiles+32*28 ; $ca80, cacti
 .dw _RAM_C700_RAMTiles+32*32 ; $cb00, lamp posts
-.dw _RAM_C700_RAMTiles+32*0  ; ;c700, pillars
+.dw _RAM_C700_RAMTiles+32*0  ; $c700, pillars
 
 _LABEL_3843_:
 	ld a, (_RAM_C069_)
@@ -5303,17 +5303,17 @@ _LABEL_38A2_UpdateDistance:
 	jr z, +
 	push hl
 	push de
-	ld a, (_RAM_C04B_CourseFlag6)
+	ld a, (_RAM_C04B_BackgroundIndex)
 	add a, a
 	ld e, a
 	ld d, $00
-	ld hl, _DATA_399D_
+	ld hl, _DATA_399D_BackgroundsTable
 	add hl, de
 	ld e, (hl)
 	inc hl
 	ld d, (hl)
 	ex de, hl
-	ld (_RAM_C04D_), hl
+	ld (_RAM_C04D_BackgroundDataPointer), hl
 	pop de
 	pop hl
 +:
@@ -5359,8 +5359,8 @@ _LABEL_38A2_UpdateDistance:
 	add a, a
 	add a, c
 	ld c, a
-	ld b, $00
-	ld hl, (_RAM_C04D_)
+	ld b, $00 ; bc = index * 5
+	ld hl, (_RAM_C04D_BackgroundDataPointer)
 	add hl, bc
 	ex de, hl
 	rst $18	; VDPAddressToHL
@@ -5383,24 +5383,53 @@ _LABEL_38A2_UpdateDistance:
 	ret
 
 ; Data from 399D to 39A8 (12 bytes)
-_DATA_399D_:
-.db $A9, $39, $69, $3A, $29, $3B, $E9, $3B, $A9, $39, $AA, $3C
+_DATA_399D_BackgroundsTable:
+.dw _DATA_39A9_, _DATA_3A69_, $3B29, $3BE9, _DATA_39A9_, $3CAA
+
+; Backgrounds are 192 bytes per stage, column-wise for 5 rows x 38 columns
 
 ; Data from 39A9 to 3CA8 (768 bytes)
 _DATA_39A9_:
-.db $20, $20, $20, $20, $20, $9A, $20, $20, $9B, $20, $20, $9C, $20, $A1, $9D, $20
-.db $A2, $9E, $20, $9C, $9F, $20, $A3, $A0, $20, $A4, $9E, $20, $9C, $9E, $20, $9C
-.db $9F, $20, $A3, $A0, $9A, $9D, $9D, $A5, $9D, $9E, $A6, $9E, $9F, $A7, $9F, $A0
-.db $20, $A4, $9E, $20, $A5, $9F, $20, $A6, $A0, $20, $A7, $9D, $20, $20, $A0, $20
-.db $20, $A4, $20, $20, $9C, $20, $20, $A3, $20, $20, $9D, $20, $20, $A4, $20, $20
-.db $A5, $20, $20, $A6, $20, $20, $A7
-.dsb 14, $20
-.db $A8, $20, $20, $A8, $20, $20, $AA, $20, $A9, $AB, $20, $20, $AB, $20, $20, $AB
-.db $20, $20, $AB, $20, $20, $A8, $20, $20, $A8, $20, $20, $A8, $20, $20, $20, $20
-.db $20, $9A, $20, $20, $9B, $20, $20, $9C, $20, $20, $9D, $20, $20, $A4, $20, $20
-.db $A5, $20, $20, $A6, $20, $20, $A7, $20, $20, $9A, $20, $20, $9B, $20, $20, $9C
-.db $20, $A1, $9D, $20, $A2, $9E, $20, $9C, $9F, $20, $A3, $9D, $20, $A4, $9E, $20
-.db $A6, $9F, $20, $20, $A4, $20, $20, $A6, $20, $20, $20, $20, $20, $B2, $20, $20
+.db $20, $20, $20, $20, $20
+.db $9A, $20, $20, $9B, $20
+.db $20, $9C, $20, $A1, $9D
+.db $20, $A2, $9E, $20, $9C
+.db $9F, $20, $A3, $A0, $20
+.db $A4, $9E, $20, $9C, $9E
+.db $20, $9C, $9F, $20, $A3
+.db $A0, $9A, $9D, $9D, $A5
+.db $9D, $9E, $A6, $9E, $9F
+.db $A7, $9F, $A0, $20, $A4
+.db $9E, $20, $A5, $9F, $20
+.db $A6, $A0, $20, $A7, $9D
+.db $20, $20, $A0, $20, $20
+.db $A4, $20, $20, $9C, $20
+.db $20, $A3, $20, $20, $9D
+.db $20, $20, $A4, $20, $20
+.db $A5, $20, $20, $A6, $20
+.db $20, $A7, $20, $20, $20
+.db $20, $20, $20, $20, $20
+.db $20, $20, $20, $20, $20
+.db $A8, $20, $20, $A8, $20
+.db $20, $AA, $20, $A9, $AB
+.db $20, $20, $AB, $20, $20
+.db $AB, $20, $20, $AB, $20
+.db $20, $A8, $20, $20, $A8
+.db $20, $20, $A8, $20, $20
+.db $20, $20, $20, $9A, $20
+.db $20, $9B, $20, $20, $9C
+.db $20, $20, $9D, $20, $20
+.db $A4, $20, $20, $A5, $20
+.db $20, $A6, $20, $20, $A7
+.db $20, $20, $9A, $20, $20
+.db $9B, $20, $20, $9C, $20
+.db $A1, $9D, $20, $A2, $9E
+.db $20, $9C, $9F, $20, $A3
+.db $9D, $20, $A4, $9E, $20
+.db $A6, $9F, $20, $20, $A4
+.db $20, $20, $A6, $20, $20 ; some mistake before here
+_DATA_3A69_:
+.db $20, $20, $B2, $20, $20
 .db $9B, $20, $20, $9C, $20, $20, $9D, $20, $20, $A4, $20, $20, $A5, $20, $20, $A6
 .db $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AD, $20
 .db $20, $AE, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20
@@ -7676,7 +7705,7 @@ _LABEL_4D51_:
 	ld a, b
 ++:
 	ld (_RAM_C007_StageNumber), a
-	ld (_RAM_C04B_CourseFlag6), a
+	ld (_RAM_C04B_BackgroundIndex), a
 	xor a
 	ld (_RAM_C2F2_), a
 	ld a, c
