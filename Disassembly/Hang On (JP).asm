@@ -5488,16 +5488,11 @@ _DATA_3DBA_TitleScreenPalette:
 
 ; Data from 3DDA to 3E01 (40 bytes)
 _DATA_3DDA_SceneryPalettes:
-.db $38, $00, $2A, $0C
-.db $08, $04, $3F, $2A
-.db $38, $00, $2A, $1C
-.db $18, $14, $3F, $2A
-.db $38, $00, $2A, $0B
-.db $0A, $06, $3F, $2A
-.db $10, $00, $2A, $15
-.db $26, $00, $10, $10
-.db $07, $00, $2A, $0E
-.db $0A, $06, $1F, $1B
+.db $38, $00, $2A, $0C, $08, $04, $3F, $2A
+.db $38, $00, $2A, $1C, $18, $14, $3F, $2A
+.db $38, $00, $2A, $0B, $0A, $06, $3F, $2A
+.db $10, $00, $2A, $15, $26, $00, $10, $10
+.db $07, $00, $2A, $0E, $0A, $06, $1F, $1B
 
 _DATA_3E02_GroundPalettes: ; Middle pointer again? Scenery paletes, 7 x 4 bytes
 .db $14, $04, $08, $0C

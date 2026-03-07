@@ -84,8 +84,8 @@ SceneryPalettes:
 ;   Sky  Tyre----  Scenery-------  Clouds--
 .db $30, $00, $2A, $2c, $08, $04, $3F, $2A ; 1st Stage -Circuit-
 .db $35, $00, $2A, $1C, $18, $14, $3F, $3a ; 2nd Stage -Seaside-
-.db $0b, $00, $2A, $1b, $0A, $06, $2F, $1b ; 3rd Stage -Monument Valley-
-.db $00, $00, $2A, $15, $2c, $00, $10, $00 ; 4th Stage -City Night-
+.db $0b, $00, $2A, $1b, $06, $0A, $2F, $1b ; 3rd Stage -Monument Valley-
+.db $00, $00, $2A, $15, $02, $2c, $10, $00 ; 4th Stage -City Night-
 .db $1B, $2A, $00, $1C, $08, $04, $2F, $3A ; Last Stage -Circuit-
 
 GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
