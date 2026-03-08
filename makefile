@@ -41,7 +41,7 @@ $(OBJDIR)/road.bin: art/road.png
 
 # The rest of the backgorund tileset
 $(OBJDIR)/background-other.bin: art/background-other.png
-	$(BMP2TILE) $< -noremovedupes -tilerange 0-153 -savetiles $@
+	$(BMP2TILE) $< -noremovedupes -tilerange 0-155 -savetiles $@
 
 # Then merge them together...
 $(OBJDIR)/background-tiles.bin: $(OBJDIR)/road.bin $(OBJDIR)/background-other.bin
