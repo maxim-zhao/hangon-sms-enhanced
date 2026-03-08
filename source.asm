@@ -259,7 +259,7 @@ NewTitleScreenText2: .db 1, "2026", 0
 ; COURSE
 ; SPEED
 ; LEFT
-; _________J___________W_Y_
+; _________J___________W___
 ; We replace J with &
 
 ; Replacement compressor
