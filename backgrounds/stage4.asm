@@ -1,67 +1,67 @@
 .org $3be9
 .section "Stage 4 background" overwrite
-.db " ", " ", $BD
-.db " ", " ", $BD
-.db $BE, $BF, $F0
-.db $F5, $F0, $F4
-.db $BE, $BF, $F0
-.db $F1, $F4, $BF
-.db " ", $F3, $F0
-.db $F6, $F7, $F2
-.db $BE, $F0, $BF
-.db " ", " ", $BD
-.db " ", $F3, $F0
-.db " ", " ", $BD
-.db " ", " ", $BD
-.db $F6, $F4, $BF
-.db $F0, $BF, $F0
-.db $F5, $F0, $F4
-.db $F0, $BF, $F4
-.db $BE, $F0, $F0
-.db " ", $F5, $BF
-.db $F1, $F0, $F0
-.db $F1, $BF, $BF
-.db " ", " ", $F5
-.db $F6, $F7, $F4
-.db $BE, $F0, $BF
-.db $F5, $F4, $F4
-.db $F3, $BF, $BF
-.db $BE, $F0, $F4
-.db " ", " ", $BD
-.db " ", $F3, $F0
-.db " ", " ", $BD
-.db " ", " ", $BD
-.db " ", " ", $BD
-.db " ", " ", $BD
-.db $F1, $BF, $BF
-.db $BE, $F4, $F0
-.db $F1, $F0, $BF
-.db $BF, $F0, $F4
-.db $F5, $BF, $F0
-.db $BE, $F4, $BF
-.db $F6, $F0, $BF
-.db $F3, $BF, $F0
-.db " ", $F3, $F4
-.db " ", $F5, $F4
-.db " ", " ", $BD
-.db " ", " ", $BD
-.db " ", $F1, $F0
-.db " ", $F5, $BF
-.db $BE, $F0, $BF
-.db $F1, $F4, $F4
-.db $F5, $BF, $BF
-.db $F0, $F4, $F4
-.db " ", $F3, $F0
-.db $F6, $BF, $F4
-.db $F5, $BF, $F0
-.db " ", $F5, $BF
-.db $F1, $BF, $F0
-.db $BE, $F4, $F4
-.db $F0, $F0, $F0
-.db " ", $F3, $BF
-.db $BE, $BF, $F0
-.db " ", $F5, $BF
-.db " ", $F5, $F4
-.db $F1, $F0, $BF
-.db " ", " ", $BD
+.db " " ,$F2 ,$F2 
+.db " " ,$6B ,$F7
+.db $BD ,$BE ,$F2
+.db " " ,$69 ,$F2
+.db $BF ,$F0 ,$F2
+.db " " ," " ,$F2
+.db $F1 ,$F2 ,$F1
+.db " " ,$BF ,$F2
+.db $F3 ,$F4 ,$F1
+.db " " ," " ,$6B
+.db $F5 ,$F6, $F7
+.db " " ," " ,$F2
+.db " " ," " ,$F7
+.db " " ," " ,$BD
+.db " " ," " ,$F2
+.db " " ," " ,$F6
+.db " " ,$F2 ,$F1
+.db " " ,$F2 ,$F2
+.db " " ,$F1 ,$F2
+.db " " ,$F2 ,$F2
+.db " " ,$F2 ,$F1
+.db " " ,$F2 ,$F2
+.db " " ,$69 ,$F6
+.db " " ,$69 ,$F6
+.db " " ,$BE ,$F6
+.db " " ,$F7 ,$F6
+.db " " ,$F7 ,$F2
+.db " " ," " ,$F6
+.db " " ," " ,$F1
+.db " " ," " ,$F1
+.db " " ," " ,$F7
+.db $6A ,$BE ,$F1
+.db $6B ,$F0 ,$F6
+.db $6A ,$BE ,$F6
+.db $6B ,$F2 ,$F2
+.db " " ,$F7 ,$F7
+.db " " ,$F6 ,$F2
+.db " " ,$F1 ,$F2
+.db " " ,$F2 ,$F2
+.db " " ,$69 ,$F1
+.db " " ,$F2 ,$BE
+.db " " ,$F6 ,$F6
+.db $BD ,$F6 ,$F6
+.db $F6 ,$F6 ,$F6
+.db $F6 ,$F6 ,$F6
+.db $F1 ,$F6 ,$F6
+.db $F1 ,$F6 ,$F6
+.db $6A ,$F6 ,$F6
+.db $6B ,$F6 ,$F6
+.db $6A ,$F6 ,$F6
+.db $6B ,$F6 ,$F6
+.db " " ,$F1 ,$F2
+.db $69 ,$F2 ,$F2
+.db " " ,$F1 ,$F2
+.db $6A ,$F4 ,$F2
+.db $6B ,$F2 ,$F2
+.db " " ,$6B ,$F6
+.db " " ," " ,$F7
+.db " " ," " ,$F2
+.db " " ," " ,$F1
+.db " " ,$BF ,$F7
+.db " " ," " ,$F1
+.db " " ," " ,$F1
+.db " " ," " ," "
 .ends
