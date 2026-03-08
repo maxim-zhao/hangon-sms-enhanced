@@ -1,0 +1,67 @@
+.org $3a69
+.section "Stage 2 background" overwrite
+.db " ", " ", $B2
+.db " ", " ", $9B
+.db " ", " ", $9C
+.db " ", " ", $9D
+.db " ", " ", $A4
+.db " ", " ", $A5
+.db " ", " ", $A6
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AD
+.db " ", " ", $AE
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $B0
+.db " ", " ", $AE
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $9A
+.db " ", " ", $9B
+.db " ", " ", $9C
+.db " ", $9A, $9D
+.db " ", $A7, $9E
+.db " ", " ", $A4
+.db " ", " ", $A5
+.db " ", " ", $A6
+.db " ", " ", $9A
+.db " ", " ", $9B
+.db " ", " ", $A5
+.db " ", " ", $A6
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AF
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AF
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $B1
+.db " ", " ", $AE
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $9A
+.db " ", " ", $A2
+.db " ", " ", $A5
+.db " ", " ", $A6
+.db " ", " ", $A7
+.ends

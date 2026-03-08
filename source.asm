@@ -709,3 +709,8 @@ _NewSongSelected:
   ld ($c100), a
   jr -
 .ends
+
+.include "backgrounds/stage1.asm"
+.include "backgrounds/stage2.asm"
+.include "backgrounds/stage3.asm"
+.include "backgrounds/stage4.asm"

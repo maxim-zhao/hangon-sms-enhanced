@@ -5384,95 +5384,285 @@ _LABEL_38A2_UpdateDistance:
 
 ; Data from 399D to 39A8 (12 bytes)
 _DATA_399D_BackgroundsTable:
-.dw _DATA_39A9_, _DATA_3A69_, $3B29, $3BE9, _DATA_39A9_, $3CAA
+.dw _DATA_39A9_Stage1Background
+.dw _DATA_3A69_Stage2Background
+.dw _DATA_3B29_Stage3Background
+.dw _DATA_3BE9_Stage4Background
+.dw _DATA_39A9_Stage1Background
+.dw _DATA_3CAA_BlankBackground
 
-; Backgrounds are 192 bytes per stage, column-wise for 5 rows x 38 columns
+; Backgrounds are 192 bytes per stage, column-wise for 3 rows x 64 columns
+_DATA_39A9_Stage1Background:
+.db " ", " ", " "
+.db " ", " ", $9A
+.db " ", " ", $9B
+.db " ", " ", $9C
+.db " ", $A1, $9D
+.db " ", $A2, $9E
+.db " ", $9C, $9F
+.db " ", $A3, $A0
+.db " ", $A4, $9E
+.db " ", $9C, $9E
+.db " ", $9C, $9F
+.db " ", $A3, $A0
+.db $9A, $9D, $9D
+.db $A5, $9D, $9E
+.db $A6, $9E, $9F
+.db $A7, $9F, $A0
+.db " ", $A4, $9E
+.db " ", $A5, $9F
+.db " ", $A6, $A0
+.db " ", $A7, $9D
+.db " ", " ", $A0
+.db " ", " ", $A4
+.db " ", " ", $9C
+.db " ", " ", $A3
+.db " ", " ", $9D
+.db " ", " ", $A4
+.db " ", " ", $A5
+.db " ", " ", $A6
+.db " ", " ", $A7
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", $A8
+.db " ", " ", $A8
+.db " ", " ", $AA
+.db " ", $A9, $AB
+.db " ", " ", $AB
+.db " ", " ", $AB
+.db " ", " ", $AB
+.db " ", " ", $A8
+.db " ", " ", $A8
+.db " ", " ", $A8
+.db " ", " ", " "
+.db " ", " ", $9A
+.db " ", " ", $9B
+.db " ", " ", $9C
+.db " ", " ", $9D
+.db " ", " ", $A4
+.db " ", " ", $A5
+.db " ", " ", $A6
+.db " ", " ", $A7
+.db " ", " ", $9A
+.db " ", " ", $9B
+.db " ", " ", $9C
+.db " ", $A1, $9D
+.db " ", $A2, $9E
+.db " ", $9C, $9F
+.db " ", $A3, $9D
+.db " ", $A4, $9E
+.db " ", $A6, $9F
+.db " ", " ", $A4
+.db " ", " ", $A6
+.db " ", " ", " "
 
-; Data from 39A9 to 3CA8 (768 bytes)
-_DATA_39A9_:
-.db $20, $20, $20, $20, $20
-.db $9A, $20, $20, $9B, $20
-.db $20, $9C, $20, $A1, $9D
-.db $20, $A2, $9E, $20, $9C
-.db $9F, $20, $A3, $A0, $20
-.db $A4, $9E, $20, $9C, $9E
-.db $20, $9C, $9F, $20, $A3
-.db $A0, $9A, $9D, $9D, $A5
-.db $9D, $9E, $A6, $9E, $9F
-.db $A7, $9F, $A0, $20, $A4
-.db $9E, $20, $A5, $9F, $20
-.db $A6, $A0, $20, $A7, $9D
-.db $20, $20, $A0, $20, $20
-.db $A4, $20, $20, $9C, $20
-.db $20, $A3, $20, $20, $9D
-.db $20, $20, $A4, $20, $20
-.db $A5, $20, $20, $A6, $20
-.db $20, $A7, $20, $20, $20
-.db $20, $20, $20, $20, $20
-.db $20, $20, $20, $20, $20
-.db $A8, $20, $20, $A8, $20
-.db $20, $AA, $20, $A9, $AB
-.db $20, $20, $AB, $20, $20
-.db $AB, $20, $20, $AB, $20
-.db $20, $A8, $20, $20, $A8
-.db $20, $20, $A8, $20, $20
-.db $20, $20, $20, $9A, $20
-.db $20, $9B, $20, $20, $9C
-.db $20, $20, $9D, $20, $20
-.db $A4, $20, $20, $A5, $20
-.db $20, $A6, $20, $20, $A7
-.db $20, $20, $9A, $20, $20
-.db $9B, $20, $20, $9C, $20
-.db $A1, $9D, $20, $A2, $9E
-.db $20, $9C, $9F, $20, $A3
-.db $9D, $20, $A4, $9E, $20
-.db $A6, $9F, $20, $20, $A4
-.db $20, $20, $A6, $20, $20 ; some mistake before here
-_DATA_3A69_:
-.db $20, $20, $B2, $20, $20
-.db $9B, $20, $20, $9C, $20, $20, $9D, $20, $20, $A4, $20, $20, $A5, $20, $20, $A6
-.db $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AD, $20
-.db $20, $AE, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20
-.db $B0, $20, $20, $AE, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC
-.db $20, $20, $AC, $20, $20, $9A, $20, $20, $9B, $20, $20, $9C, $20, $9A, $9D, $20
-.db $A7, $9E, $20, $20, $A4, $20, $20, $A5, $20, $20, $A6, $20, $20, $9A, $20, $20
-.db $9B, $20, $20, $A5, $20, $20, $A6, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC
-.db $20, $20, $AC, $20, $20, $AF, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20
-.db $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20
-.db $AC, $20, $20, $AC, $20, $20, $AF, $20, $20, $AC, $20, $20, $AC, $20, $20, $B1
-.db $20, $20, $AE, $20, $20, $AC, $20, $20, $AC, $20, $20, $AC, $20, $20, $9A, $20
-.db $20, $A2, $20, $20, $A5, $20, $20, $A6, $20, $20, $A7, $20, $20, $20, $20, $20
-.db $20, $20, $20, $B2, $20, $20, $B3, $20, $20, $B4, $20, $20, $B5
-.dsb 17, $20
-.db $B2, $20, $B8, $B3, $B6, $B9, $BB, $B7, $BA, $BC, $20, $20, $B4, $20, $20, $B5
-.db $20, $20, $B2, $20, $B8, $B3, $20, $B9, $BB, $20, $BA, $BC, $20, $BB, $BB, $20
-.db $BA, $BB, $20, $B6, $B9, $20, $B7, $BA, $20, $B8, $B3, $20, $B4, $BB, $20, $BA
-.db $BB, $20, $20, $B4, $20, $20, $B5
-.dsb 14, $20
-.db $B2, $20, $B8, $B3, $20, $B9, $BB, $20, $BA, $BC, $20, $20, $B4, $20, $B8, $B3
-.db $20, $BA, $BB, $20, $B4, $BC, $20, $20, $B4, $20, $B2, $BB, $20, $B3, $BC, $20
-.db $BA, $BC, $20, $B7, $BA, $20, $20, $B4, $20, $20, $B5
-.dsb 11, $20
-.db $B2, $20, $B8, $B3, $B6, $B9, $BB, $B7, $BA, $BC, $20, $20, $B4, $20, $20, $B5
-.db $20, $20, $20, $20, $20, $B2, $20, $B6, $B9, $20, $B7, $BA, $20, $20, $B4, $20
-.db $20, $B5, $20, $20, $BD, $20, $20, $BD, $BE, $BF, $F0, $F5, $F0, $F4, $BE, $BF
-.db $F0, $F1, $F4, $BF, $20, $F3, $F0, $F6, $F7, $F2, $BE, $F0, $BF, $20, $20, $BD
-.db $20, $F3, $F0, $20, $20, $BD, $20, $20, $BD, $F6, $F4, $BF, $F0, $BF, $F0, $F5
-.db $F0, $F4, $F0, $BF, $F4, $BE, $F0, $F0, $20, $F5, $BF, $F1, $F0, $F0, $F1, $BF
-.db $BF, $20, $20, $F5, $F6, $F7, $F4, $BE, $F0, $BF, $F5, $F4, $F4, $F3, $BF, $BF
-.db $BE, $F0, $F4, $20, $20, $BD, $20, $F3, $F0, $20, $20, $BD, $20, $20, $BD, $20
-.db $20, $BD, $20, $20, $BD, $F1, $BF, $BF, $BE, $F4, $F0, $F1, $F0, $BF, $BF, $F0
-.db $F4, $F5, $BF, $F0, $BE, $F4, $BF, $F6, $F0, $BF, $F3, $BF, $F0, $20, $F3, $F4
-.db $20, $F5, $F4, $20, $20, $BD, $20, $20, $BD, $20, $F1, $F0, $20, $F5, $BF, $BE
-.db $F0, $BF, $F1, $F4, $F4, $F5, $BF, $BF, $F0, $F4, $F4, $20, $F3, $F0, $F6, $BF
-.db $F4, $F5, $BF, $F0, $20, $F5, $BF, $F1, $BF, $F0, $BE, $F4, $F4, $F0, $F0, $F0
-.db $20, $F3, $BF, $BE, $BF, $F0, $20, $F5, $BF, $20, $F5, $F4, $F1, $F0, $BF, $20
-.db $20, $BD
+_DATA_3A69_Stage2Background:
+.db " ", " ", $B2
+.db " ", " ", $9B
+.db " ", " ", $9C
+.db " ", " ", $9D
+.db " ", " ", $A4
+.db " ", " ", $A5
+.db " ", " ", $A6
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AD
+.db " ", " ", $AE
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $B0
+.db " ", " ", $AE
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $9A
+.db " ", " ", $9B
+.db " ", " ", $9C
+.db " ", $9A, $9D
+.db " ", $A7, $9E
+.db " ", " ", $A4
+.db " ", " ", $A5
+.db " ", " ", $A6
+.db " ", " ", $9A
+.db " ", " ", $9B
+.db " ", " ", $A5
+.db " ", " ", $A6
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AF
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AF
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $B1
+.db " ", " ", $AE
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $AC
+.db " ", " ", $9A
+.db " ", " ", $A2
+.db " ", " ", $A5
+.db " ", " ", $A6
+.db " ", " ", $A7
 
-; Data from 3CA9 to 3D6A (194 bytes)
+_DATA_3B29_Stage3Background:
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", $B2
+.db " ", " ", $B3
+.db " ", " ", $B4
+.db " ", " ", $B5
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", $B2
+.db " ", $B8, $B3
+.db $B6, $B9, $BB
+.db $B7, $BA, $BC
+.db " ", " ", $B4
+.db " ", " ", $B5
+.db " ", " ", $B2
+.db " ", $B8, $B3
+.db " ", $B9, $BB
+.db " ", $BA, $BC
+.db " ", $BB, $BB
+.db " ", $BA, $BB
+.db " ", $B6, $B9
+.db " ", $B7, $BA
+.db " ", $B8, $B3
+.db " ", $B4, $BB
+.db " ", $BA, $BB
+.db " ", " ", $B4
+.db " ", " ", $B5
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", $B2
+.db " ", $B8, $B3
+.db " ", $B9, $BB
+.db " ", $BA, $BC
+.db " ", " ", $B4
+.db " ", $B8, $B3
+.db " ", $BA, $BB
+.db " ", $B4, $BC
+.db " ", " ", $B4
+.db " ", $B2, $BB
+.db " ", $B3, $BC
+.db " ", $BA, $BC
+.db " ", $B7, $BA
+.db " ", " ", $B4
+.db " ", " ", $B5
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", " "
+.db " ", " ", $B2
+.db " ", $B8, $B3
+.db $B6, $B9, $BB
+.db $B7, $BA, $BC
+.db " ", " ", $B4
+.db " ", " ", $B5
+.db " ", " ", " "
+.db " ", " ", $B2
+.db " ", $B6, $B9
+.db " ", $B7, $BA
+.db " ", " ", $B4
+.db " ", " ", $B5
+
+_DATA_3BE9_Stage4Background:
+.db " ", " ", $BD
+.db " ", " ", $BD
+.db $BE, $BF, $F0
+.db $F5, $F0, $F4
+.db $BE, $BF, $F0
+.db $F1, $F4, $BF
+.db " ", $F3, $F0
+.db $F6, $F7, $F2
+.db $BE, $F0, $BF
+.db " ", " ", $BD
+.db " ", $F3, $F0
+.db " ", " ", $BD
+.db " ", " ", $BD
+.db $F6, $F4, $BF
+.db $F0, $BF, $F0
+.db $F5, $F0, $F4
+.db $F0, $BF, $F4
+.db $BE, $F0, $F0
+.db " ", $F5, $BF
+.db $F1, $F0, $F0
+.db $F1, $BF, $BF
+.db " ", " ", $F5
+.db $F6, $F7, $F4
+.db $BE, $F0, $BF
+.db $F5, $F4, $F4
+.db $F3, $BF, $BF
+.db $BE, $F0, $F4
+.db " ", " ", $BD
+.db " ", $F3, $F0
+.db " ", " ", $BD
+.db " ", " ", $BD
+.db " ", " ", $BD
+.db " ", " ", $BD
+.db $F1, $BF, $BF
+.db $BE, $F4, $F0
+.db $F1, $F0, $BF
+.db $BF, $F0, $F4
+.db $F5, $BF, $F0
+.db $BE, $F4, $BF
+.db $F6, $F0, $BF
+.db $F3, $BF, $F0
+.db " ", $F3, $F4
+.db " ", $F5, $F4
+.db " ", " ", $BD
+.db " ", " ", $BD
+.db " ", $F1, $F0
+.db " ", $F5, $BF
+.db $BE, $F0, $BF
+.db $F1, $F4, $F4
+.db $F5, $BF, $BF
+.db $F0, $F4, $F4
+.db " ", $F3, $F0
+.db $F6, $BF, $F4
+.db $F5, $BF, $F0
+.db " ", $F5, $BF
+.db $F1, $BF, $F0
+.db $BE, $F4, $F4
+.db $F0, $F0, $F0
+.db " ", $F3, $BF
+.db $BE, $BF, $F0
+.db " ", $F5, $BF
+.db " ", $F5, $F4
+.db $F1, $F0, $BF
+.db " ", " ", $BD
+
 _DATA_3CA9_EmptySkyTilemap:
+; We frame the 192B of blank tilemap with a high byte and a 0 terminator
 .db 9 ; High byte
+
+_DATA_3CAA_BlankBackground:
 .dsb 192, " "
+
 .db 0
 
 _LABEL_3D6B_:
