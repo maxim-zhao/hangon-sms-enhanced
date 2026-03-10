@@ -1,8 +1,6 @@
-; Remove original data...
-.unbackground $4aa8 $4c6c
-
-; Patch it in
-  PatchW $43f5 ThemeOfLove
+; Patch it into the table
+  PatchW $43eb ThemeOfLove
+  PatchW $440b $4426 ; Load as four-channel music
 
 ; Add new data...
 .section "ThemeOfLove header" free
