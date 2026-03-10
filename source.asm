@@ -299,10 +299,12 @@ NewTitleScreenText2: .db 1, "2026", 0
 .macro Suffix9
 .redefine _out $0900+\1
 .endm
-.org $957
-.section "HUD replacement" overwrite
-.dwm Suffix9  "COURSE _  _lm f> SCORE     00ss"
-.dwm Suffix9 "sLEFT ____ _no ?? SPEED ___KM" 
+.unbackground $957 $9d4
+.section "HUD replacement" free
+HUDText:
+.db 9 ; high byte
+.db  "COURSE _  _lm f> SCORE     00ss"
+.db "sLEFT ____ _no ?? SPEED ___KM ss" , 0
 ; lmno map to the gear LOW/TOP art
 ; f>/?? draw 60
 ; ss are the black tiles
@@ -725,14 +727,13 @@ _NewSongSelected:
 .unbackground $9d5 $a25 ; Road tilemap drawing code
   IncludeCompressedInSection "RoadTilemap"
 .section "Road tilemap loader" free
-LoadRoadTilemap:
-  ld hl, $957 ; _DATA_957_HUDTilemap
-	ld de, TileMapWriteAddress(1, 0) ; $7802
-	ld b, $7E
-	rst $20
+LoadRoadAndHUDTilemap:
+  ld de, HUDText
+  ld hl, TileMapWriteAddress(1, 0) ; $7802
+  call $62f ; _LABEL_62F_DrawNullTerminatedTilemap
 
   ld de, RoadTilemap
   ld hl, TileMapWriteAddress(0, 12)
   jp dzx0_vram.DecompressZX0 ; and return
 .ends
-  PatchW $103+1 LoadRoadTilemap
+  PatchW $103+1 LoadRoadAndHUDTilemap
