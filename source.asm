@@ -716,3 +716,23 @@ _NewSongSelected:
 .include "backgrounds/stage2.asm"
 .include "backgrounds/stage3.asm"
 .include "backgrounds/stage4.asm"
+
+; Save some space by compressing the road tilemap
+; Before: 142 bytes free
+; After: 224 bytes free
+; Saving: 82 bytes
+.unbackground $88b $956 ; Road tilemap data
+.unbackground $9d5 $a25 ; Road tilemap drawing code
+  IncludeCompressedInSection "RoadTilemap"
+.section "Road tilemap loader" free
+LoadRoadTilemap:
+  ld hl, $957 ; _DATA_957_HUDTilemap
+	ld de, TileMapWriteAddress(1, 0) ; $7802
+	ld b, $7E
+	rst $20
+
+  ld de, RoadTilemap
+  ld hl, TileMapWriteAddress(0, 12)
+  jp dzx0_vram.DecompressZX0 ; and return
+.ends
+  PatchW $103+1 LoadRoadTilemap
