@@ -4443,7 +4443,7 @@ _LABEL_30FB_:
 	ld iy, _RAM_C57E_
 	ld de, _RAM_C034_
 	ld ix, _DATA_31A9_
-	ld hl, _DATA_31BB_
+	ld hl, _DATA_31BB_RoadTilemapPatchData
 	exx
 	ld b, $09
 _LABEL_310C_:
@@ -4570,51 +4570,248 @@ _DATA_31A9_:
 .db $02, $02
 
 ; Data from 31BB to 3478 (702 bytes)
-_DATA_31BB_:
-.db $E8, $7B, $0C, $E6, $7B, $0D, $E4, $7B, $20, $E2, $7B, $20, $E0, $7B, $20, $DE
-.db $7B, $20, $DC, $7B, $20, $DA, $7B, $20, $D8, $7B, $20, $D6, $7B, $0D, $D4, $7B
-.db $0C, $D2, $7B, $01, $D0, $7B, $01, $D4, $7B, $0C, $D6, $7B, $0D, $D8, $7B, $20
-.db $DA, $7B, $20, $DC, $7B, $20, $DE, $7B, $20, $E0, $7B, $20, $E2, $7B, $20, $E4
-.db $7B, $20, $E6, $7B, $0D, $E8, $7B, $0C, $EA, $7B, $01, $EC, $7B, $01, $2A, $7C
-.db $0F, $28, $7C, $10, $26, $7C, $20, $24, $7C, $20, $22, $7C, $20, $20, $7C, $20
-.db $1E, $7C, $20, $1C, $7C, $20, $1A, $7C, $20, $18, $7C, $20, $16, $7C, $20, $14
-.db $7C, $10, $12, $7C, $0F, $12, $7C, $0F, $14, $7C, $10, $16, $7C, $20, $18, $7C
-.db $20, $1A, $7C, $20, $1C, $7C, $20, $1E, $7C, $20, $20, $7C, $20, $22, $7C, $20
-.db $24, $7C, $20, $26, $7C, $20, $28, $7C, $10, $2A, $7C, $0F, $6C, $7C, $12, $6A
-.db $7C, $13, $68, $7C, $20, $66, $7C, $20, $64, $7C, $20, $62, $7C, $20, $60, $7C
-.db $20, $5E, $7C, $20, $5C, $7C, $20, $5A, $7C, $20, $58, $7C, $20, $56, $7C, $20
-.db $54, $7C, $20, $50, $7C, $12, $52, $7C, $13, $54, $7C, $20, $56, $7C, $20, $58
-.db $7C, $20, $5A, $7C, $20, $5C, $7C, $20, $5E, $7C, $20, $60, $7C, $20, $62, $7C
-.db $20, $64, $7C, $20, $66, $7C, $20, $68, $7C, $20, $B0, $7C, $15, $AE, $7C, $16
-.db $AC, $7C, $17, $AA, $7C, $20, $A8, $7C, $20, $A6, $7C, $20, $A4, $7C, $20, $A2
-.db $7C, $20, $A0, $7C, $20, $9E, $7C, $20, $9C, $7C, $20, $9A, $7C, $20, $98, $7C
-.db $20, $8C, $7C, $15, $8E, $7C, $16, $90, $7C, $17, $92, $7C, $20, $94, $7C, $20
-.db $96, $7C, $20, $98, $7C, $20, $9A, $7C, $20, $9C, $7C, $20, $9E, $7C, $20, $A0
-.db $7C, $20, $A2, $7C, $20, $A4, $7C, $20, $F2, $7C, $19, $F0, $7C, $1A, $EE, $7C
-.db $1B, $EC, $7C, $20, $EA, $7C, $20, $E8, $7C, $20, $E6, $7C, $20, $E4, $7C, $20
-.db $E2, $7C, $20, $E0, $7C, $20, $DE, $7C, $20, $DC, $7C, $20, $DA, $7C, $20, $CA
-.db $7C, $19, $CC, $7C, $1A, $CE, $7C, $1B, $D0, $7C, $20, $D2, $7C, $20, $D4, $7C
-.db $20, $D6, $7C, $20, $D8, $7C, $20, $DA, $7C, $20, $DC, $7C, $20, $DE, $7C, $20
-.db $E0, $7C, $20, $E2, $7C, $20, $34, $7D, $1D, $32, $7D, $1E, $30, $7D, $1F, $2E
-.db $7D, $20, $2C, $7D, $20, $2A, $7D, $20, $28, $7D, $20, $26, $7D, $20, $24, $7D
-.db $20, $22, $7D, $20, $20, $7D, $20, $1E, $7D, $20, $1C, $7D, $20, $08, $7D, $1D
-.db $0A, $7D, $1E, $0C, $7D, $1F, $0E, $7D, $20, $10, $7D, $20, $12, $7D, $20, $14
-.db $7D, $20, $16, $7D, $20, $18, $7D, $20, $1A, $7D, $20, $1C, $7D, $20, $1E, $7D
-.db $20, $20, $7D, $20, $76, $7D, $22, $74, $7D, $23, $72, $7D, $24, $70, $7D, $20
-.db $6E, $7D, $20, $6C, $7D, $20, $6A, $7D, $20, $68, $7D, $20, $66, $7D, $20, $64
-.db $7D, $20, $62, $7D, $20, $60, $7D, $20, $5E, $7D, $20, $46, $7D, $22, $48, $7D
-.db $23, $4A, $7D, $24, $4C, $7D, $20, $4E, $7D, $20, $50, $7D, $20, $52, $7D, $20
-.db $54, $7D, $20, $56, $7D, $20, $58, $7D, $20, $5A, $7D, $20, $5C, $7D, $20, $5E
-.db $7D, $20, $B8, $7D, $26, $B6, $7D, $27, $B4, $7D, $28, $B2, $7D, $20, $B0, $7D
-.db $20, $AE, $7D, $20, $AC, $7D, $20, $AA, $7D, $20, $A8, $7D, $20, $A6, $7D, $20
-.db $A4, $7D, $20, $A2, $7D, $20, $A0, $7D, $20, $84, $7D, $26, $86, $7D, $27, $88
-.db $7D, $28, $8A, $7D, $20, $8C, $7D, $20, $8E, $7D, $20, $90, $7D, $20, $92, $7D
-.db $20, $94, $7D, $20, $96, $7D, $20, $98, $7D, $20, $9A, $7D, $20, $9C, $7D, $20
-.db $FA, $7D, $2A, $F8, $7D, $2B, $F6, $7D, $2C, $F4, $7D, $20, $F2, $7D, $20, $F0
-.db $7D, $20, $EE, $7D, $20, $EC, $7D, $20, $EA, $7D, $20, $E8, $7D, $20, $E6, $7D
-.db $20, $E4, $7D, $20, $E2, $7D, $20, $C2, $7D, $2A, $C4, $7D, $2B, $C6, $7D, $2C
-.db $C8, $7D, $20, $CA, $7D, $20, $CC, $7D, $20, $CE, $7D, $20, $D0, $7D, $20, $D2
-.db $7D, $20, $D4, $7D, $20, $D6, $7D, $20, $D8, $7D, $20, $DA, $7D, $20
+_DATA_31BB_RoadTilemapPatchData:
+; Seems to consist of pairs of
+; (VRAM address), (byte to write)
+.macro TilemapPatch args address, value
+.dw address
+.db value
+.endm
+
+  TilemapPatch($7BE8, $0C)
+  TilemapPatch($7BE6, $0D)
+  TilemapPatch($7BE4, $20)
+  TilemapPatch($7BE2, $20)
+  TilemapPatch($7BE0, $20)
+  TilemapPatch($7BDE, $20)
+  TilemapPatch($7BDC, $20)
+  TilemapPatch($7BDA, $20)
+  TilemapPatch($7BD8, $20)
+  TilemapPatch($7BD6, $0D)
+  TilemapPatch($7BD4, $0C)
+  TilemapPatch($7BD2, $01)
+  TilemapPatch($7BD0, $01)
+  TilemapPatch($7BD4, $0C)
+  TilemapPatch($7BD6, $0D)
+  TilemapPatch($7BD8, $20)
+  TilemapPatch($7BDA, $20)
+  TilemapPatch($7BDC, $20)
+  TilemapPatch($7BDE, $20)
+  TilemapPatch($7BE0, $20)
+  TilemapPatch($7BE2, $20)
+  TilemapPatch($7BE4, $20)
+  TilemapPatch($7BE6, $0D)
+  TilemapPatch($7BE8, $0C)
+  TilemapPatch($7BEA, $01)
+  TilemapPatch($7BEC, $01)
+  TilemapPatch($7C2A, $0F)
+  TilemapPatch($7C28, $10)
+  TilemapPatch($7C26, $20)
+  TilemapPatch($7C24, $20)
+  TilemapPatch($7C22, $20)
+  TilemapPatch($7C20, $20)
+  TilemapPatch($7C1E, $20)
+  TilemapPatch($7C1C, $20)
+  TilemapPatch($7C1A, $20)
+  TilemapPatch($7C18, $20)
+  TilemapPatch($7C16, $20)
+  TilemapPatch($7C14, $10)
+  TilemapPatch($7C12, $0F)
+  TilemapPatch($7C12, $0F)
+  TilemapPatch($7C14, $10)
+  TilemapPatch($7C16, $20)
+  TilemapPatch($7C18, $20)
+  TilemapPatch($7C1A, $20)
+  TilemapPatch($7C1C, $20)
+  TilemapPatch($7C1E, $20)
+  TilemapPatch($7C20, $20)
+  TilemapPatch($7C22, $20)
+  TilemapPatch($7C24, $20)
+  TilemapPatch($7C26, $20)
+  TilemapPatch($7C28, $10)
+  TilemapPatch($7C2A, $0F)
+  TilemapPatch($7C6C, $12)
+  TilemapPatch($7C6A, $13)
+  TilemapPatch($7C68, $20)
+  TilemapPatch($7C66, $20)
+  TilemapPatch($7C64, $20)
+  TilemapPatch($7C62, $20)
+  TilemapPatch($7C60, $20)
+  TilemapPatch($7C5E, $20)
+  TilemapPatch($7C5C, $20)
+  TilemapPatch($7C5A, $20)
+  TilemapPatch($7C58, $20)
+  TilemapPatch($7C56, $20)
+  TilemapPatch($7C54, $20)
+  TilemapPatch($7C50, $12)
+  TilemapPatch($7C52, $13)
+  TilemapPatch($7C54, $20)
+  TilemapPatch($7C56, $20)
+  TilemapPatch($7C58, $20)
+  TilemapPatch($7C5A, $20)
+  TilemapPatch($7C5C, $20)
+  TilemapPatch($7C5E, $20)
+  TilemapPatch($7C60, $20)
+  TilemapPatch($7C62, $20)
+  TilemapPatch($7C64, $20)
+  TilemapPatch($7C66, $20)
+  TilemapPatch($7C68, $20)
+  TilemapPatch($7CB0, $15)
+  TilemapPatch($7CAE, $16)
+  TilemapPatch($7CAC, $17)
+  TilemapPatch($7CAA, $20)
+  TilemapPatch($7CA8, $20)
+  TilemapPatch($7CA6, $20)
+  TilemapPatch($7CA4, $20)
+  TilemapPatch($7CA2, $20)
+  TilemapPatch($7CA0, $20)
+  TilemapPatch($7C9E, $20)
+  TilemapPatch($7C9C, $20)
+  TilemapPatch($7C9A, $20)
+  TilemapPatch($7C98, $20)
+  TilemapPatch($7C8C, $15)
+  TilemapPatch($7C8E, $16)
+  TilemapPatch($7C90, $17)
+  TilemapPatch($7C92, $20)
+  TilemapPatch($7C94, $20)
+  TilemapPatch($7C96, $20)
+  TilemapPatch($7C98, $20)
+  TilemapPatch($7C9A, $20)
+  TilemapPatch($7C9C, $20)
+  TilemapPatch($7C9E, $20)
+  TilemapPatch($7CA0, $20)
+  TilemapPatch($7CA2, $20)
+  TilemapPatch($7CA4, $20)
+  TilemapPatch($7CF2, $19)
+  TilemapPatch($7CF0, $1A)
+  TilemapPatch($7CEE, $1B)
+  TilemapPatch($7CEC, $20)
+  TilemapPatch($7CEA, $20)
+  TilemapPatch($7CE8, $20)
+  TilemapPatch($7CE6, $20)
+  TilemapPatch($7CE4, $20)
+  TilemapPatch($7CE2, $20)
+  TilemapPatch($7CE0, $20)
+  TilemapPatch($7CDE, $20)
+  TilemapPatch($7CDC, $20)
+  TilemapPatch($7CDA, $20)
+  TilemapPatch($7CCA, $19)
+  TilemapPatch($7CCC, $1A)
+  TilemapPatch($7CCE, $1B)
+  TilemapPatch($7CD0, $20)
+  TilemapPatch($7CD2, $20)
+  TilemapPatch($7CD4, $20)
+  TilemapPatch($7CD6, $20)
+  TilemapPatch($7CD8, $20)
+  TilemapPatch($7CDA, $20)
+  TilemapPatch($7CDC, $20)
+  TilemapPatch($7CDE, $20)
+  TilemapPatch($7CE0, $20)
+  TilemapPatch($7CE2, $20)
+  TilemapPatch($7D34, $1D)
+  TilemapPatch($7D32, $1E)
+  TilemapPatch($7D30, $1F)
+  TilemapPatch($7D2E, $20)
+  TilemapPatch($7D2C, $20)
+  TilemapPatch($7D2A, $20)
+  TilemapPatch($7D28, $20)
+  TilemapPatch($7D26, $20)
+  TilemapPatch($7D24, $20)
+  TilemapPatch($7D22, $20)
+  TilemapPatch($7D20, $20)
+  TilemapPatch($7D1E, $20)
+  TilemapPatch($7D1C, $20)
+  TilemapPatch($7D08, $1D)
+  TilemapPatch($7D0A, $1E)
+  TilemapPatch($7D0C, $1F)
+  TilemapPatch($7D0E, $20)
+  TilemapPatch($7D10, $20)
+  TilemapPatch($7D12, $20)
+  TilemapPatch($7D14, $20)
+  TilemapPatch($7D16, $20)
+  TilemapPatch($7D18, $20)
+  TilemapPatch($7D1A, $20)
+  TilemapPatch($7D1C, $20)
+  TilemapPatch($7D1E, $20)
+  TilemapPatch($7D20, $20)
+  TilemapPatch($7D76, $22)
+  TilemapPatch($7D74, $23)
+  TilemapPatch($7D72, $24)
+  TilemapPatch($7D70, $20)
+  TilemapPatch($7D6E, $20)
+  TilemapPatch($7D6C, $20)
+  TilemapPatch($7D6A, $20)
+  TilemapPatch($7D68, $20)
+  TilemapPatch($7D66, $20)
+  TilemapPatch($7D64, $20)
+  TilemapPatch($7D62, $20)
+  TilemapPatch($7D60, $20)
+  TilemapPatch($7D5E, $20)
+  TilemapPatch($7D46, $22)
+  TilemapPatch($7D48, $23)
+  TilemapPatch($7D4A, $24)
+  TilemapPatch($7D4C, $20)
+  TilemapPatch($7D4E, $20)
+  TilemapPatch($7D50, $20)
+  TilemapPatch($7D52, $20)
+  TilemapPatch($7D54, $20)
+  TilemapPatch($7D56, $20)
+  TilemapPatch($7D58, $20)
+  TilemapPatch($7D5A, $20)
+  TilemapPatch($7D5C, $20)
+  TilemapPatch($7D5E, $20)
+  TilemapPatch($7DB8, $26)
+  TilemapPatch($7DB6, $27)
+  TilemapPatch($7DB4, $28)
+  TilemapPatch($7DB2, $20)
+  TilemapPatch($7DB0, $20)
+  TilemapPatch($7DAE, $20)
+  TilemapPatch($7DAC, $20)
+  TilemapPatch($7DAA, $20)
+  TilemapPatch($7DA8, $20)
+  TilemapPatch($7DA6, $20)
+  TilemapPatch($7DA4, $20)
+  TilemapPatch($7DA2, $20)
+  TilemapPatch($7DA0, $20)
+  TilemapPatch($7D84, $26)
+  TilemapPatch($7D86, $27)
+  TilemapPatch($7D88, $28)
+  TilemapPatch($7D8A, $20)
+  TilemapPatch($7D8C, $20)
+  TilemapPatch($7D8E, $20)
+  TilemapPatch($7D90, $20)
+  TilemapPatch($7D92, $20)
+  TilemapPatch($7D94, $20)
+  TilemapPatch($7D96, $20)
+  TilemapPatch($7D98, $20)
+  TilemapPatch($7D9A, $20)
+  TilemapPatch($7D9C, $20)
+  TilemapPatch($7DFA, $2A)
+  TilemapPatch($7DF8, $2B)
+  TilemapPatch($7DF6, $2C)
+  TilemapPatch($7DF4, $20)
+  TilemapPatch($7DF2, $20)
+  TilemapPatch($7DF0, $20)
+  TilemapPatch($7DEE, $20)
+  TilemapPatch($7DEC, $20)
+  TilemapPatch($7DEA, $20)
+  TilemapPatch($7DE8, $20)
+  TilemapPatch($7DE6, $20)
+  TilemapPatch($7DE4, $20)
+  TilemapPatch($7DE2, $20)
+  TilemapPatch($7DC2, $2A)
+  TilemapPatch($7DC4, $2B)
+  TilemapPatch($7DC6, $2C)
+  TilemapPatch($7DC8, $20)
+  TilemapPatch($7DCA, $20)
+  TilemapPatch($7DCC, $20)
+  TilemapPatch($7DCE, $20)
+  TilemapPatch($7DD0, $20)
+  TilemapPatch($7DD2, $20)
+  TilemapPatch($7DD4, $20)
+  TilemapPatch($7DD6, $20)
+  TilemapPatch($7DD8, $20)
+  TilemapPatch($7DDA, $20)
 
 _LABEL_3479_:
 	ld hl, _RAM_C2F2_
@@ -6431,7 +6628,7 @@ _LABEL_43C0_CheckForNewSoundTrigger:
 	jp (hl) ; And jump to it
 
 _DATA_43E1_MusicDataLookup:
-.dsw 6 _LABEL_4463_NoSongDataToLoad ; $81..85
+.dsw 6 _LABEL_4463_NoSongDataToLoad ; $80..85
 .dw _DATA_4891_Track86_RaceStart ; $86 = race start
 .dw _DATA_48DB_Track87_TimeCountDown ; $87 = time count down
 .dw _DATA_48F1_Track88_Congratulations ; $88 = congratulations
@@ -6446,7 +6643,7 @@ _DATA_43E1_MusicDataLookup:
 ; Followed by
 
 _DATA_4401_MusicLoadFunctionLookup:
-.dsw 5 _LABEL_4463_NoSongDataToLoad ; $81..84
+.dsw 5 _LABEL_4463_NoSongDataToLoad ; $80..84
 .dw _LABEL_4438_StopMusicAndVoice3 ; 85
 .dw _LABEL_4421_LoadMusicVoice11 ; $86
 .dw _LABEL_4421_LoadMusicVoice11 ; $87

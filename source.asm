@@ -192,6 +192,7 @@ TitleScreenHook:
 .include "music/MusicDefinitions.asm"
 .include "music/Envelopes.asm"
 
+.include "music/ThemeOfLove.asm" ; 85 <- New addition
 .include "music/RaceStartSounds.asm" ; Music 86
 .include "music/TimeCountDown.asm" ; 87
 .include "music/Congratulations.asm" ; 88
@@ -369,8 +370,8 @@ RoadPaletteLoader:
 ; Sound engine hacking
   ;PatchB $4111 $c9 ; Kill "init engine sound" function - replaced below instead
   PatchB $4239 $c9 ; Kill "update engine sound" function
-  PatchB $15d $8a ; Change music in-game
-  PatchB $0f4a $8a ; After an explosion, start the music again
+  PatchB $15d $85 ; Change music in-game
+  PatchB $0f4a $85 ; After an explosion, start the music again
   ;PatchW $4054 $0000 ; Kill special handling of $81 trigger
   ;PatchW $43e1 EasterEgg ; Make 81 = music
   ;PatchW $4401 $4426 ; Correct loader function
@@ -630,10 +631,11 @@ _TrackData:
 ; Track titles from https://vgmdb.net/album/5233
 ; Centre:    --------====|====--------
 .db $8f, 9, "          TITLE              ", 0
-.db $8a, 9, "HANG;ON ; THEME OF LOVE ;    ", 0 ; padded to 32 bytes per entry for easier lookup
+.db $85, 9, "HANG;ON ; THEME OF LOVE ;    ", 0 ; padded to 32 bytes per entry for easier lookup
 .db $88, 9, "          GOAL               ", 0
 .db $89, 9, "       NAME ENTRY            ", 0
-.define MAX_SOUND_INDEX 3
+.db $8A, 9, " EASTER EGG ; FORKLIFT       ", 0
+.define MAX_SOUND_INDEX 4
 
 SoundTest:
   ; Wait for no buttons to be pressed
