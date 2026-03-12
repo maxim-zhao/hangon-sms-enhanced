@@ -37,9 +37,15 @@ GameOverCh1:
   SoundLoop(0, 2, -)
   SoundEnvelope(8)
   SoundVolume(13)
-.db 🎵C♯4, 24, 🎵G♯4, 🎵F4, 12, 🎵G♯4, 24, 🎵D♯4, 36, 🎵A♯4, 24, 🎵G4, 12, 🎵A♯4, 24, 🎵F♯4, 36, 🎵C♯5, 24, 🎵A♯4, 12, 🎵C♯5, 24, 108
-.db 🎵C♯4, 24, 🎵G♯4, 🎵F4, 12, 🎵G♯4, 24, 🎵D♯4, 36, 🎵A♯4, 24, 🎵G4, 12, 🎵A♯4, 24, 🎵F♯4, 36, 🎵C♯5, 24, 🎵A♯4, 12, 🎵C♯5, 24, 🎵F5, 108
+  SoundCall(GameOverRiff1)
+.db 108
+  SoundCall(GameOverRiff1)
+.db 🎵F5, 108
   SoundJump(GameOverCh1)
+
+GameOverRiff1:
+.db 🎵C♯4, 24, 🎵G♯4, 🎵F4, 12, 🎵G♯4, 24, 🎵D♯4, 36, 🎵A♯4, 24, 🎵G4, 12, 🎵A♯4, 24, 🎵F♯4, 36, 🎵C♯5, 24, 🎵A♯4, 12, 🎵C♯5, 24
+  SoundReturn
 
 GameOverCh2:
 --:

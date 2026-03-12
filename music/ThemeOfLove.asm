@@ -9,7 +9,7 @@ ThemeOfLove:
   ChannelHeader $80, PSG0, $01, ThemeOfLoveCh0, 0, $00, 3, 11
   ChannelHeader $80, PSG1, $01, ThemeOfLoveCh1, 0, $00, 3, 12
   ChannelHeader $80, PSG2, $01, ThemeOfLoveCh2, 0, $00, 3, 10
-  ChannelHeader $80, PSG3, $01, ThemeOfLoveCh3, 0, $00, 6, 15
+  ChannelHeader $80, PSG3, $01, ThemeOfLoveCh3, 0, $00, 5, 15
 .ends
 
 .section "Theme of Love channel 0" free
@@ -50,24 +50,32 @@ ThemeOfLoveCh0:
   SoundJump(ThemeOfLoveCh0)
 .ends
 
+.section "Melody pattern" free
+melody_pattern
+.db 10, 10, 20, 20, 20, 20, 20, 10, 20
+  SoundReturn
+.ends
+
 .section "Riff1 callable" free
 riff1:
--:
-.db 🎵G4, 10, 10, 10, 20, 20, 20, 20, 20, 10, 20
-  SoundLoop(0, 2, -)
+--:
+.db 🎵G4, 10
+  SoundCall(melody_pattern)
+  SoundLoop(0, 2, --)
   SoundReturn
 .ends
 
 .section "Riff2 callable" free
 riff2:
-.db 🎵G♯4, 10, 10, 10, 20, 20, 20, 20, 20, 10, 20
+.db 🎵G♯4, 10
+  SoundCall(melody_pattern)
   SoundReturn
 .ends
 
 .section "Theme of Love channel 1" free
 ThemeOfLoveCh1:
 -:
-.db 🎵D♯5, 10, 10, 🎵D5, 🎵D♯5, 20, 🎵F5, 20, 🎵D♯5, 20, 🎵D5, 🎵D♯5, 🎵D5, 10, 🎵C5 20
+.db 🎵D♯5, 10, 10, 🎵D5, 🎵D♯5, 20, 🎵F5, 🎵D♯5, 🎵D5, 🎵D♯5, 🎵D5, 10, 🎵C5 20
   SoundLoop(0, 11, -)
 .db 🎵D♯5, 10, 10, 🎵D5, 🎵D♯5, 20, 🎵F5
   SoundEnvelope(8)
@@ -108,12 +116,12 @@ ThemeOfLoveCh1:
 ; bar 39 (13)
 .db 🎵D4, 40, 🎵C4, 10, 🎵D4, 20, 🎵A♯3, 50, 🎵C4, 20, 🎵D4
 ; bar 41 (14)
-.db 🎵C4, 40, 🎵D4, 20, 🎵D♯4, 20,  🎵D4, 40, 🎵C4, 20, 🎵B3
+.db 🎵C4, 40, 🎵D4, 20, 🎵D♯4, 🎵D4, 40, 🎵C4, 20, 🎵B3
 ; bar 42 (15)
 .db 🎵D4, 40
   SoundCall(riffloop2)
 .db 🎵C4, 20, 🎵B3, 30, 🎵C4, 10, 🎵D4
- SoundJump(ThemeOfLoveCh1)
+  SoundJump(ThemeOfLoveCh1)
 
 riffloop2:
   SoundEnvelope(2)
@@ -130,7 +138,8 @@ riffloop2:
 .section "Theme of Love channel 2" free
 ThemeOfLoveCh2:
 -:
-.db 🎵C4, 10, 10, 10, 20, 20, 20, 20, 20, 10, 20
+.db 🎵C4, 10
+  SoundCall(melody_pattern)
   SoundLoop(0, 3, -)
 .db 🎵C4, 10, 10, 10, 20, 20, 20
   SoundEnvelope(4)
@@ -142,11 +151,11 @@ ThemeOfLoveCh2:
 .db 🎵C4, -40, 10
   SoundLoop(0, 3, -)
   SoundPitchBendOff
-.db 🎵rest, 80, 80, 40
+.db 🎵rest, 120, 80
 -:
   SoundCall(riffloop1)
   SoundLoop(0, 4, -)
-.db 🎵rest, 80, 80, 80
+.db 🎵rest, 120, 120
 -:
 .db 🎵C5, 5, 🎵D♯5, 🎵G♯5, 🎵C6
   SoundLoop(0, 2, -)
@@ -183,56 +192,44 @@ riffloop1:
 ThemeOfLoveCh3:  
 ; bar 9 (04)
 -:
-.db 🎵rest, 80, 80
-  SoundLoop(0, 4, -)
+.db 🎵rest, 80
+  SoundLoop(0, 8, -)
   SoundPeriodicTone2
 .db 🎵C6, 120
   SoundEnvelope(0)
   SoundVolume(6)
 .db 🎵C6, 40
--:
-  SoundCall(snare)
-  SoundLoop(0, 4, -)
-.db 🎵rest, 80
-  SoundCall(longbass)
+  SoundCall(snareloop)
 .db 🎵C6, 10, 🎵A♯5, 30
 ; bar 13 (06)
 .db 🎵G♯5, 120
   SoundEnvelope(0)
   SoundVolume(6)
   .db 🎵G♯5, 40
--:
-  SoundCall(snare)
-  SoundLoop(0, 4, -)
-.db 🎵rest, 80  
-  SoundCall(longbass)
+  SoundCall(snareloop)
 .db 🎵G♯5, 10, 🎵A♯5, 30
 ; bar 17 (08)
---:
+---:
   SoundCall(hihat_bass)
 .db 🎵A♯5, 9
   SoundCall(hihat_bass)
 .db 🎵C6, 9
+--:
+  SoundCall(snare)
 -:
-  SoundCall(snare)
   SoundCall(hihat_bass)
 .db 🎵C6, 9
-  SoundCall(hihat_bass)
+  SoundLoop(2, 3, -)
+  SoundLoop(1, 3, --)
+  SoundCall(snare_hihat_bass)
 .db 🎵C6, 9
-  SoundCall(hihat_bass)
-.db 🎵C6, 9
-  SoundLoop(1, 3, -)
-  SoundCall(snare)
-  SoundCall(hihat_bass)
-.db 🎵C6, 9
-  SoundLoop(0, 2, --)
+  SoundLoop(0, 2, ---)
 ; bar 21 (0A)
   SoundCall(hihat_bass)
 .db 🎵G5, 9
   SoundCall(hihat_bass)
 .db 🎵G♯5, 9
-  SoundCall(snare)
-  SoundCall(hihat_bass)
+  SoundCall(snare_hihat_bass)
 .db 🎵G♯5, 9
 --:
 SoundCall(bassline_gg5)
@@ -242,8 +239,7 @@ SoundCall(bassline_gg5)
 .db 🎵G5, 9
   SoundCall(hihat_bass)
 .db 🎵G♯5, 9
-  SoundCall(snare)
-  SoundCall(hihat_bass)
+  SoundCall(snare_hihat_bass)
 .db 🎵G♯5, 9
   SoundCall(bassline_gg5)
   SoundCall(hihat_bass)
@@ -251,15 +247,12 @@ SoundCall(bassline_gg5)
   SoundCall(hihat_bass)
 .db 🎵G♯5, 9
 -:
-  SoundCall(snare)
-  SoundCall(bass)
+  SoundCall(snare_bass)
 .db 🎵G♯5, 10  
   SoundLoop(0, 5, -)
-  SoundCall(snare)
-  SoundCall(bass)
+  SoundCall(snare_bass)
 .db 🎵D♯6, 10
-  SoundCall(snare)
-  SoundCall(bass)
+  SoundCall(snare_bass)
 .db 🎵C6, 10
 --:
   SoundCall(bassline_c6)
@@ -274,8 +267,7 @@ SoundCall(bassline_gg5)
   SoundCall(noise_loop)
   SoundCall(hihat_bass)
 .db 🎵A♯5, 9
-  SoundCall(snare)
-  SoundCall(hihat_bass)
+  SoundCall(snare_hihat_bass)
 .db 🎵C6, 9
   SoundJump(ThemeOfLoveCh3)
 .ends
@@ -286,19 +278,32 @@ snare:
   SoundWhiteTone2
   SoundVolume(14)
   SoundEnvelope(4)
- .db 🎵A6,1, 🎵A7, 9
+ .db 🎵A6, 1, 🎵A7, 9
   SoundReturn
 .ends
 
-.section "Hi-hat bass" free
+.section "Hi-hat and bass" free
 hihat_bass:
   SoundWhiteTone2
   SoundVolume(12)
   SoundEnvelope(5)
 .db 🎵hi3, 1
   SoundPeriodicTone2
-  SoundVolume (13)
-  SoundEnvelope(5)
+  SoundVolume(13)
+  SoundReturn
+.ends
+
+.section "Snare, hi-hat and bass" free
+snare_hihat_bass:
+  SoundCall(snare)
+  SoundCall(hihat_bass)
+  SoundReturn
+.ends
+
+.section "Snare and bass" free
+snare_bass:
+  SoundCall(snare)
+  SoundCall(bass)
   SoundReturn
 .ends
 
@@ -318,27 +323,42 @@ longbass:
   SoundReturn
 .ends
 
+.section "Snare loop" free
+snareloop
+-:
+  SoundCall(snare)
+  SoundLoop(0, 4, -)
+.db 🎵rest, 80  
+  SoundCall(longbass)
+  SoundReturn
+.ends
+
+.section "Snare fill part" free
+snarefillpart
+.db 🎵A6, 1, 🎵A7, 4, 🎵A6, 1, 🎵A7, 4
+  SoundReturn
+.ends
+
 .section "Snare fill" free
 snarefill:
   SoundWhiteTone2
-  SoundVolume(12)
   SoundEnvelope(4)
-.db 🎵A6,1 🎵A7, 4, 🎵A6,1 🎵A7, 4
+  SoundVolume(12)
+  SoundCall(snarefillpart)
   SoundVolume(13)
-.db 🎵A6,1 🎵A7, 4, 🎵A6,1 🎵A7, 4
+  SoundCall(snarefillpart)
   SoundVolume(14)
-.db 🎵A6,1 🎵A7, 4, 🎵A6,1 🎵A7, 4
+  SoundCall(snarefillpart)
   SoundReturn
 .ends
 
 .section "Bassline C6" free
 bassline_c6:
 -:
-SoundCall(hihat_bass)
+  SoundCall(hihat_bass)
 .db 🎵C6, 9  
   SoundLoop(0, 2, -)
-  SoundCall(snare)
-SoundCall(hihat_bass)
+  SoundCall(snare_hihat_bass)
 .db 🎵C6, 9
   SoundReturn
 .ends
@@ -349,8 +369,7 @@ bassline_gg5:
   SoundCall(hihat_bass)
 .db 🎵G♯5, 9
   SoundLoop(0, 2, -)
-  SoundCall(snare)
-  SoundCall(hihat_bass)
+  SoundCall(snare_hihat_bass)
 .db 🎵G♯5, 9
   SoundReturn
 .ends
@@ -361,8 +380,7 @@ bassline_f5:
   SoundCall(hihat_bass)
 .db 🎵F5, 9
   SoundLoop(0, 2, -)
-  SoundCall(snare)
-  SoundCall(hihat_bass)
+  SoundCall(snare_hihat_bass)
 .db 🎵F5, 9
 -:
   SoundCall(hihat_bass)
@@ -378,8 +396,7 @@ bassline_f5:
 
 .section "Bassline GG5 2" free
 bassline_gg5_2:
-  SoundCall(snare)
-  SoundCall(hihat_bass)
+  SoundCall(snare_hihat_bass)
 .db 🎵G♯5, 9
   SoundCall(hihat_bass)
   SoundVolume(7)
@@ -396,8 +413,7 @@ bassline_gg5_2:
 
 .section "Bassline AA5" free
 bassline_aa5:
-SoundCall(snare)
-  SoundCall(hihat_bass)
+  SoundCall(snare_hihat_bass)
 .db 🎵A♯5, 9
   SoundCall(hihat_bass)
   SoundVolume(7)
@@ -414,8 +430,7 @@ SoundCall(snare)
 
 .section "Bassline G5" free
 bassline_g5:
-SoundCall(snare)
-  SoundCall(hihat_bass)
+  SoundCall(snare_hihat_bass)
 .db 🎵G5, 9
   SoundCall(hihat_bass)
   SoundVolume(7)
@@ -437,8 +452,7 @@ bassline_g5_2:
   SoundCall(hihat_bass)
 .db 🎵G5, 9  
   SoundLoop(0, 2, -)
-  SoundCall(snare)
-SoundCall(hihat_bass)
+  SoundCall(snare_hihat_bass)
 .db 🎵G5, 9
   SoundLoop(1, 2, --)
   SoundCall(hihat_bass)
@@ -446,8 +460,7 @@ SoundCall(hihat_bass)
 .db 🎵G5, 9
   SoundCall(hihat_bass)
 .db 🎵G5, 9
-  SoundCall(snare)
-  SoundCall(hihat_bass) 
+  SoundCall(snare_hihat_bass) 
 .db 🎵G5, 9
   SoundCall(hihat_bass)
   SoundVolume(7)
@@ -465,8 +478,7 @@ noise_loop:
   SoundCall(bassline_gg5_2)
   SoundCall(bassline_aa5)
   SoundCall(bassline_g5)
-  SoundCall(snare)
-  SoundCall(hihat_bass)
+  SoundCall(snare_hihat_bass)
 .db 🎵G5, 9
 ; bar 33 (10)
 --:
