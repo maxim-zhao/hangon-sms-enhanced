@@ -51,24 +51,18 @@ $(OBJDIR)/background-tiles.bin: $(OBJDIR)/road.bin $(OBJDIR)/background-other.bi
 $(OBJDIR)/BackgroundTiles.$(COMPRESSION): $(OBJDIR)/background-tiles.bin
 	$(BMP2TILE) $< -noremovedupes -savetiles $@
 
-$(OBJDIR)/RoadTilemap.$(COMPRESSION): art/road.png
-	$(BMP2TILE) $< -tileoffset 256 -tilemaparea 256 96 0 96 -savetilemap $@
+#$(OBJDIR)/RoadTilemap.$(COMPRESSION): art/road.png
+#	$(BMP2TILE) $< -tileoffset 256 -tilemaparea 256 96 0 96 -savetilemap $@
+
+$(OBJDIR)/InGameTilemap.$(COMPRESSION): art/ingame.png
+	$(BMP2TILE) $< -tileoffset 256 -tilemaparea 256 192 0 168 -savetilemap $@
 
 # The title screen tileset is built up from multiple images...
-$(OBJDIR)/splash-tiles.bin: art/markiii-logo.png
+$(OBJDIR)/SplashScreenTiles.$(COMPRESSION): art/markiii-logo.png
 	$(BMP2TILE) $< -replacefirsttilewith 32 -nomirroring -savetiles $@
 
 $(OBJDIR)/splash-tilemap.lsbtilemap: art/markiii-logo.png
-	$(BMP2TILE) $< -replacefirsttilewith 32 -tilemaparea 152 16 0 8 -tileoffset 359 -nomirroring -savetilemap $@
-
-$(OBJDIR)/titlescreen-extra-tiles.bin: art/titlescreen-extra.png
-	$(BMP2TILE) $< -savetiles $@
-
-$(OBJDIR)/TitleScreenTiles.bin: $(OBJDIR)/titlescreen-extra-tiles.bin $(OBJDIR)/splash-tiles.bin 
-	copy /y /b $(subst $(space),+,$(subst /,\,$+)) $(subst /,\,$@)
-
-$(OBJDIR)/TitleScreenTiles.$(COMPRESSION): $(OBJDIR)/TitleScreenTiles.bin
-	$(BMP2TILE) $< -noremovedupes -savetiles $@
+	$(BMP2TILE) $< -replacefirsttilewith 32 -tilemaparea 152 16 0 8 -tileoffset 346 -nomirroring -savetilemap $@
 
 # The sprite tiles are just tilesets...
 $(OBJDIR)/SpriteTiles1.$(COMPRESSION): art/SpriteTiles1.png
@@ -78,13 +72,13 @@ $(OBJDIR)/SpriteTiles2.$(COMPRESSION): art/SpriteTiles2.png
 	$(BMP2TILE) $< -noremovedupes -8x16 -tilerange 0-133 -savetiles $@
 
 # The title screen tiles are redone separately...
-$(OBJDIR)/LogoTiles.$(COMPRESSION): art/hangon-logo.png
-	$(BMP2TILE) $< -savetiles $@
+$(OBJDIR)/TitleScreenTiles.$(COMPRESSION): art/title-screen.png
+	$(BMP2TILE) $< -nomirroring -tilerange 45-999 -savetiles $@
 
-$(OBJDIR)/LogoTilemap.$(COMPRESSION): art/hangon-logo.png
-	$(BMP2TILE) $< -tileoffset 359 -spritepalette -savetilemap $@
+$(OBJDIR)/TitleScreenTilemap.$(COMPRESSION): art/title-screen.png
+	$(BMP2TILE) $< -nomirroring -spritepalette -replacefirsttilewith 0 -tileoffset 302 -tilemaparea 256 192 0 40 -savetilemap $@
 
-$(OBJDIR)/LogoPalette.bin: art/hangon-logo.png
+$(OBJDIR)/LogoPalette.bin: art/title-screen.png
 	$(BMP2TILE) $< -fullpalette -savepalette $@
 
 # Now we add in the recipe to actually compile...

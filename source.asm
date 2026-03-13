@@ -16,7 +16,7 @@ banks 1
 ; Empty space at end
 .unbackground $7f4d $7fff
 ; So we can add a header!
-.sdsctag 0.1, "Hang On enhanced", "SMS Power! Hacks Competition 2026", "chirinea"
+.sdsctag 0.9, "Hang On enhanced", "SMS Power! Hacks Competition 2026", "chirinea"
 
 ; Helper macros for patching
 .macro PatchW args _address, _value
@@ -114,17 +114,17 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
   IncludeCompressedInSection "BackgroundTiles"
   IncludeCompressedInSection "SpriteTiles1"
   IncludeCompressedInSection "SpriteTiles2"
-  IncludeCompressedInSection "TitleScreenTiles"
-  IncludeCompressedInSection "LogoTiles"
-  IncludeCompressedInSection "LogoTilemap"
 
   PatchW $746+1 BackgroundTiles
   PatchW $70c+1 SpriteTiles1
   PatchW $718+1 SpriteTiles2
-  PatchW $3ba+1 TitleScreenTiles
 
   ; We hook the title screen logo load...
-.unbackground $424 $42f
+  IncludeCompressedInSection "TitleScreenTiles"
+  IncludeCompressedInSection "TitleScreenTilemap"
+.unbackground $424 $42f ; code loading tilemap
+.unbackground $55d $5fc ; logo tilemap data
+.unbackground $4d8 $55c ; Title screen text
 .org $424
 .section "Title screen logo mod part 1" force
 ; Old code:
@@ -132,17 +132,17 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 ;	ld de, _DATA_55D_Tilemap_HangOnLogo
 ;	ld bc, $1408 ; 20x8
 ;	call _LABEL_3708_EmitTilemapRectangle
-  ld de, LogoTiles
-  ld hl, $4000 + 359 * 32 ; Replaces the SMS POWER! splash
+  ld de, TitleScreenTilemap
+  ld hl, TileMapWriteAddress(0, 0)
   call dzx0_vram.DecompressZX0
+  ; Out of space, just enough to call out
   call TitleScreenHook
-  ; Exact size match, no need to pad or jump
 .ends
 
 .section "TitleScreenHook" free
 TitleScreenHook:
-  ld de, LogoTilemap
-  ld hl, TileMapWriteAddress(-1, 3)
+  ld de, TitleScreenTiles
+  ld hl, $4000 + 346 * 32 ; Tile 346
   jp dzx0_vram.DecompressZX0 ; and return
 .ends
 
@@ -209,39 +209,28 @@ TitleScreenHook:
   ;PatchW $46c8 1 ; Patch 🎵hi3
   
 ; Splash screen and logo
+.unbackground $3b7 $3c2 ; code loading tiles
+.org $3b7
+.section "Splash screen tile loader" force
+; Old code:
+; ld hl, $6C00
+; ld de, _DATA_7589_TitleScreenTiles
+; ld a, $00
+; ex af, af'
+; call _LABEL_80B_DecompressTiles
+  ld de, SplashScreenTiles
+  ld hl, $4000 + 346 * 32 ; Tile 346
+  call dzx0_vram.DecompressZX0
+  jp $3c3 ; space filling
+.ends
+  IncludeCompressedInSection "SplashScreenTiles"
+
 .unbackground $5fd $622 ; Mark III logo tilemap
 .section "SplashScreenTilemap" free
 SplashScreenTilemap: .incbin "generated/splash-tilemap.lsbtilemap"
 .ends
   PatchW $3e1 SplashScreenTilemap
-
-; Rearranging the tile usage means some tilemaps need to be corrected
-.define OFFSET_EXTRA -43-35
-  PatchB $52f $AE+OFFSET_EXTRA ; (c)
-  PatchB $531 $AF+OFFSET_EXTRA ; S
-  PatchB $532 $B0+OFFSET_EXTRA ; E
-  PatchB $533 $B1+OFFSET_EXTRA ; G
-  PatchB $534 $B2+OFFSET_EXTRA ; A
-  ;PatchB $549 $AE+OFFSET_EXTRA ; (c)
-  ;PatchB $54b $AF+OFFSET_EXTRA ; S
-  ;PatchB $54c $B0+OFFSET_EXTRA ; E
-  ;PatchB $54d $B1+OFFSET_EXTRA ; G
-  ;PatchB $54e $B2+OFFSET_EXTRA ; A
-  ;PatchB $557 $B3+OFFSET_EXTRA ; T
-  ;PatchB $558 $B4+OFFSET_EXTRA ; M
-
-; Change the title screen text
-.unbackground $536 $54f ; old text
-.section "Title screen text" free
-NewTitleScreenText1: .db 9, "MOD BY MAXIM J CHIRINEA", 0
-NewTitleScreenText2: .db 1, "2026", 0
-.ends
-; Patch it in
-  PatchW $4ec NewTitleScreenText1
-  PatchW $4ee TileMapWriteAddress(2, 22)
-  PatchW $4f0 NewTitleScreenText2
-  PatchW $4f2 TileMapWriteAddress(26, 22)
-
+  
 ; Text in the game:
 ; GAME OVER
 ; CONGRATULATIONS!
@@ -269,15 +258,6 @@ NewTitleScreenText2: .db 1, "2026", 0
 ; psgcompr       8818
 ; lzsa2          7959           333 + 230    8522     2080
 ; zx0            7422           288 + 188    7899     2704
-.if COMPRESSION == "lzsa2"
-.unbackground $80b $841
-.include "asm/unlzsa2_fast.asm"
-
-  PatchW $3c0+1 DecompressLZSA2ToVRAM
-  PatchW $715+1 DecompressLZSA2ToVRAM
-  PatchW $721+1 DecompressLZSA2ToRAM
-  PatchW $74c+1 DecompressLZSA2ToVRAM
-.endif
 .if COMPRESSION == "zx0"
 .unbackground $80b $841
 .define ZX0Memory $c008 ; seems unused
@@ -288,30 +268,13 @@ NewTitleScreenText2: .db 1, "2026", 0
 .include "asm/dzx0_fast_sms.asm" namespace dzx0_ram
 .ends
 
-  PatchW $3c0+1 dzx0_vram.DecompressZX0
   PatchW $715+1 dzx0_vram.DecompressZX0
   PatchW $721+1 dzx0_ram.DecompressZX0
   PatchW $74c+1 dzx0_vram.DecompressZX0
 .endif
 
 ; Change HUD
-; 1. Rearrange the template
-.macro Suffix9
-.redefine _out $0900+\1
-.endm
-.unbackground $957 $9d4
-.section "HUD replacement" free
-HUDText:
-.db 9 ; high byte
-.db  "COURSE _  _lm f> SCORE     00ss"
-.db "sLEFT ____ _no ?? SPEED ___KM ss" , 0
-; lmno map to the gear LOW/TOP art
-; f>/?? draw 60
-; ss are the black tiles
-; Q is the decimal point (although the game overwrites it anyway)
-; The game will draw in the digits (and gear indicator) where I have _ here
-.ends
-; 2. Patch where the game draws stuff
+; Patch where the game draws stuff
 ; - Course number
   PatchW $0112+1 TileMapWriteAddress(8, 0)
 ; - Timer
@@ -446,7 +409,7 @@ _its81:
 ; The game engine doesn't reset the channels when a new track
 ; is played - so old channels live on. Let's change that.
 .unbackground $43c0 $43cc
-.org $43c0?
+.org $43c0
 .section "New sound trigger check" force
 ; Old code:
 ;	bit 7, a ; 2 ; Check high bit
@@ -631,12 +594,12 @@ _SoundTestText:
 
 _TrackData:
 ; Track titles from https://vgmdb.net/album/5233
-; Centre:    --------====|====--------
-.db $8f, 9, "          TITLE              ", 0
-.db $85, 9, "HANG;ON ; THEME OF LOVE ;    ", 0 ; padded to 32 bytes per entry for easier lookup
-.db $88, 9, "          GOAL               ", 0
-.db $89, 9, "       NAME ENTRY            ", 0
-.db $8A, 9, " EASTER EGG ; FORKLIFT       ", 0
+; Centre:    ----------====|====----------
+.db $8f, 9, "            TITLE            ", 0
+.db $85, 9, "  HANG;ON ; THEME OF LOVE ;  ", 0 ; padded to 32 bytes per entry for easier lookup
+.db $88, 9, "            GOAL             ", 0
+.db $89, 9, "         NAME ENTRY          ", 0
+.db $8A, 9, " EASTER EGG ; FORKLIFT RACE ;", 0
 .define MAX_SOUND_INDEX 4
 
 SoundTest:
@@ -672,7 +635,7 @@ _NewSongSelected:
   inc hl
   ; Draw text
   ex de,hl
-  ld hl, TileMapWriteAddress(4, 17)
+  ld hl, TileMapWriteAddress(2, 17)
   call $62f ; _LABEL_62F_DrawNullTerminatedTilemap
   ; fall through to main loop
 
@@ -719,21 +682,52 @@ _NewSongSelected:
 .include "backgrounds/stage3.asm"
 .include "backgrounds/stage4.asm"
 
-; Save some space by compressing the road tilemap
-; Before: 142 bytes free
-; After: 224 bytes free
-; Saving: 82 bytes
-.unbackground $88b $956 ; Road tilemap data
-.unbackground $9d5 $a25 ; Road tilemap drawing code
-  IncludeCompressedInSection "RoadTilemap"
-.section "Road tilemap loader" free
-LoadRoadAndHUDTilemap:
-  ld de, HUDText
-  ld hl, TileMapWriteAddress(1, 0) ; $7802
-  call $62f ; _LABEL_62F_DrawNullTerminatedTilemap
-
-  ld de, RoadTilemap
-  ld hl, TileMapWriteAddress(0, 12)
-  jp dzx0_vram.DecompressZX0 ; and return
+; Save space by simplifying the initial road loader
+; Original:
+; _LABEL_3532_DrawSkyTilemap: 18 bytes code
+; _DATA_3544_CloudsTilemap: 130 bytes
+; _LABEL_9D5_DrawRoad: 51 bytes code
+; _DATA_957_HUDTilemap: 126 bytes
+; _DATA_88C_Road: 202 bytes
+; Total: 527 bytes
+; After:
+; Tilemap: 303 bytes
+; Loading code: 9 bytes
+; Total: 312 bytes (?)
+.unbackground $3532 $35c5
+.unbackground $088b $a25
+  IncludeCompressedInSection "InGameTilemap"
+.unbackground $100 $108 ; Calls to three functions
+.org $100
+.section "In-game tilemap loader" force
+  ld de, InGameTilemap
+  ld hl, TileMapWriteAddress(0, 0)
+  call dzx0_vram.DecompressZX0 ; exact fit
 .ends
-  PatchW $103+1 LoadRoadAndHUDTilemap
+
+; We still need more space, so now let's target the 
+; 192 bytes of $20 used to draw an empty skyline.
+.unbackground $3ca9 $3d6a
+; That's used via _DATA_3CA9_EmptySkyTilemap (no longer needed
+; due to the replacement tilemap above) and _DATA_3CAA_BlankBackground
+; in the backgrounds table. We replace that pointer with 0...
+  PatchW $39a7 $0000
+; The code loads this to _RAM_C04D_BackgroundDataPointer.
+; We patch when that's read, to handle the null.
+  PatchCall $3984 BackgroundDataPointerHook
+.section "BackgroundDataPointerHook" free
+BackgroundDataPointerHook:
+  ; New code
+  ld a, h
+  or l
+  jr z, _zero
+_realPointer:
+  ; What we replaced to get here
+  add hl, bc
+-:ex de, hl
+  jp $18 ; VDPAddressToHL and return
+_zero:
+  ; Else, we want to point de to three blank tiles.
+  ld hl, $39a9 ; Stage 1 background start
+  jr -
+.ends

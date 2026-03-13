@@ -765,7 +765,7 @@ _LABEL_29A_:
 	ld (ix+38), $01 ; _RAM_C026_
 	ld a, $01
 	ld (_RAM_C300_Player), a
-	ld hl, _DATA_39A9_
+	ld hl, _DATA_39A9_Stage1Background
 	ld (_RAM_C04D_BackgroundDataPointer), hl
 	ld hl, $0020
 	ld (_RAM_C05C_), hl
@@ -1062,6 +1062,27 @@ _LABEL_47C_:
 	ld (_RAM_C000_GameState), a
 	ret
 
+.asciitable
+; White letters/numbers only
+  ' '     = $20
+  '1'     = $2e
+  '2'     = $2f
+  '!'     = $3a
+  '-'     = $3b
+  '3'     = $3c
+  '4'     = $40
+  'A'-'I' = $41
+  '&'     = $4a
+  'K'-'P' = $4b
+  'R'-'Y' = $52
+  's'     = $5a
+  't'     = $5b
+  'n'     = $5c
+  'd'     = $5d
+  'r'     = $5e
+  'h'     = $5f
+.enda
+
 ; Data from 4D8 to 55C (133 bytes)
 _DATA_4D8_TitleScreenText:
 .dw _DATA_4fc_, $7b8e
@@ -1075,7 +1096,7 @@ _DATA_4D8_TitleScreenText:
 .dw _DATA_55A_, $7CAE
 _DATA_4fc_: .db 9, "PUSH START BUTTON", 0
 _DATA_50F_: .db 9, "LEVEL", 0
-_DATA_516_: .db 9, "HI", $3B, "SCORE", 0
+_DATA_516_: .db 9, "HI-SCORE", 0
 _DATA_520_: .db 9, "ORIGINAL GAME ", $AE, " ", $AF, $B0, $B1, $B2, 0
 _DATA_536_: .db 9, "REPROGRAMMED GAME ", $AE, " ", $AF, $B0, $B1, $B2, 0
 _DATA_550_: .db 1, "1985", 0
@@ -1098,10 +1119,12 @@ _DATA_5FD_Tilemap_MarkIIILogo:
 .db $92, $93, $92, $93, $92, $93, $94, $95, $20, $96, $97, $94, $95, $98, $99, $9A, $9B, $9C, $9D
 .db $9E, $9F, $A0, $A1, $A2, $A3, $A4, $A5, $20, $A6, $A7, $A4, $A5, $A8, $A9, $AA, $AB, $AC, $AD
 
-_LABEL_623_:
+_LABEL_623_Multiply:
+  ; Inputs: h, e
+  ; Output: hl = h * e
 	ld d, $00
 	ld l, d
-	ld b, $08
+	ld b, 8 ; bits
 -:
 	add hl, hl
 	jr nc, +
@@ -4057,7 +4080,7 @@ _LABEL_2B4D_:
 	inc c
 +:
 	ld e, a
-	call _LABEL_623_
+	call _LABEL_623_Multiply
 	dec c
 	jr nz, +
 	ld a, l
@@ -4094,7 +4117,7 @@ _LABEL_2B4D_:
 	neg
 +:
 	ld e, a
-	call _LABEL_623_
+	call _LABEL_623_Multiply
 	ld a, h
 	ld b, $00
 	dec c
@@ -4178,7 +4201,7 @@ _LABEL_2CEB_:
 +:
 	ld e, a
 	push de
-	call _LABEL_623_
+	call _LABEL_623_Multiply
 	pop de
 	ld a, h
 	add a, e
@@ -5550,7 +5573,7 @@ _LABEL_38A2_UpdateDistance:
 	add a, a
 	add a, c
 	ld c, a
-	ld b, $00 ; bc = index * 5
+	ld b, $00 ; bc = index * 3
 	ld hl, (_RAM_C04D_BackgroundDataPointer)
 	add hl, bc
 	ex de, hl
@@ -5951,7 +5974,7 @@ _LABEL_3E4B_:
 	add a, a
 	ld l, a
 	ld h, $00
-	ld de, _DATA_3E99_ - 4 ; $3E95
+	ld de, _DATA_3E99_TextTable - 4 ; $3E95
 	add hl, de
   ; 4 bytes per entry, read to de, hl
 	ld e, (hl)
@@ -6001,7 +6024,7 @@ _LABEL_3E4B_:
 .db $C9 ; Unused ret?
 
 ; Pointer Table from 3E99 to 3EC0 (20 entries, indexed by _RAM_C064_)
-_DATA_3E99_:
+_DATA_3E99_TextTable:
 ; Data address, VDP address
 .dw _DATA_3EC1_GameOverText,                TileMapWriteAddress(11, 7)
 .dw _DATA_3ECB_CongratulationsText,         TileMapWriteAddress(9, 7)
@@ -6013,27 +6036,6 @@ _DATA_3E99_:
 .dw _DATA_3F5B_Stage4Text,                  TileMapWriteAddress(5, 7)
 .dw _DATA_3F72_Stage5Text,                  TileMapWriteAddress(6, 7)
 .dw _DATA_3EFB_27SpacesText,                TileMapWriteAddress(3, 7)
-
-.asciitable
-; White letters/numbers only
-  ' '     = $20
-  '1'     = $2e
-  '2'     = $2f
-  '!'     = $3a
-  '-'     = $3b
-  '3'     = $3c
-  '4'     = $40
-  'A'-'I' = $41
-  '&'     = $4a
-  'K'-'P' = $4b
-  'R'-'Y' = $52
-  's'     = $5a
-  't'     = $5b
-  'n'     = $5c
-  'd'     = $5d
-  'r'     = $5e
-  'h'     = $5f
-.enda
 
 _DATA_3EC1_GameOverText:
 .asc "GAME OVER", 0
@@ -8028,7 +8030,7 @@ _LABEL_4D51_:
 	add hl, bc
 	ld h, (hl)
 	ld e, a
-	call _LABEL_623_
+	call _LABEL_623_Multiply
 	ld a, h
 	or a
 	rra
