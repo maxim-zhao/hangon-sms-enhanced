@@ -124,8 +124,9 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
   IncludeCompressedInSection "TitleScreenTilemap"
 .unbackground $424 $42f ; code loading tilemap
 .unbackground $55d $5fc ; logo tilemap data
-.unbackground $4d8 $55c ; Title screen text
-.org $424
+.unbackground $4d8 $55c ; Title screen text data
+.unbackground $40b $423
+.org $40b
 .section "Title screen logo mod part 1" force
 ; Old code:
 ;	ld hl, $78CA
@@ -135,15 +136,10 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
   ld de, TitleScreenTilemap
   ld hl, TileMapWriteAddress(0, 0)
   call dzx0_vram.DecompressZX0
-  ; Out of space, just enough to call out
-  call TitleScreenHook
-.ends
-
-.section "TitleScreenHook" free
-TitleScreenHook:
   ld de, TitleScreenTiles
   ld hl, $4000 + 346 * 32 ; Tile 346
-  jp dzx0_vram.DecompressZX0 ; and return
+  call dzx0_vram.DecompressZX0
+  jp $430 ; back to original code
 .ends
 
 ; Sprite X, Y fixups
@@ -731,3 +727,8 @@ _zero:
   ld hl, $39a9 ; Stage 1 background start
   jr -
 .ends
+
+; OK, now we have space, let's use it all up again...
+; Let's add "extended play" with the stage name
+;.section "Extended play message" free
+;.db 9, "EXTENDED PLAY", 0
