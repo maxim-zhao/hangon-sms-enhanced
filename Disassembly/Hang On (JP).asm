@@ -88,7 +88,7 @@ _RAM_C04D_BackgroundDataPointer dw
 .ende
 
 .enum $C051 export
-_RAM_C051_ dw
+_RAM_C051_XScroll dw
 _RAM_C053_ db
 .ende
 
@@ -107,7 +107,7 @@ _RAM_C05E_ db
 _RAM_C060_LeftDistanceBCD db
 _RAM_C061_LeftDistanceFractionBCD db
 _RAM_C062_DistanceTravelled2 dw
-_RAM_C064_ db
+_RAM_C064_TextTrigger db
 _RAM_C065_ db
 _RAM_C066_ db
 _RAM_C067_ db
@@ -124,13 +124,13 @@ _RAM_C06F_ dw
 _RAM_C071_ db
 _RAM_C072_ db
 _RAM_C073_VBlankCounter db ; Used as a source of randomness?
-_RAM_C074_ db
+_RAM_C074_TimePerStage db
 _RAM_C075_ db
 .ende
 
 .enum $C078 export
-_RAM_C078_ db
-_RAM_C079_ db
+_RAM_C078_MessageFlashFrameTimer db
+_RAM_C079_MessageFlashCounter db
 .ende
 
 .enum $C100 export
@@ -654,30 +654,32 @@ _LABEL_1A0_VBlankHandler:
     call _LABEL_2475_UpdateTimeLeft
     call _LABEL_3686_
     call _LABEL_373C_UpdateGearDisplay
-    ld hl, _RAM_C078_
+    ld hl, _RAM_C078_MessageFlashFrameTimer
     ld a, (hl)
     or a
-    jp z, _LABEL_21F_
+    jp z, _LABEL_21F_ ; no message
 
     cp $14
     jr nz, +
+    ; $14 -> 
     ld a, (_RAM_C007_StageNumber)
-    add a, $05
-    ld (_RAM_C064_), a
+    add a, $05 ; Offset of stage text from stage number
+    ld (_RAM_C064_TextTrigger), a
     ld de, _LABEL_40E4_SoundFunction_GoSign
     ld (_RAM_C101_SoundFunctionPointer), de
 +:
     dec (hl)
     jr nz, _LABEL_21F_
-    ld a, $0A
-    ld (_RAM_C064_), a
+    ; Zero -> blank
+    ld a, $0A ; 27 spaces
+    ld (_RAM_C064_TextTrigger), a
     ld hl, _LABEL_40E4_SoundFunction_GoSign
     ld (_RAM_C101_SoundFunctionPointer), hl
-    ld hl, _RAM_C079_
+    ld hl, _RAM_C079_MessageFlashCounter
     dec (hl)
     jr z, _LABEL_21F_
     ld a, $28
-    ld (_RAM_C078_), a
+    ld (_RAM_C078_MessageFlashFrameTimer), a
 
 _LABEL_21F_:
     call _LABEL_3E4B_
@@ -756,9 +758,9 @@ _LABEL_29A_:
 	ld (ix+31), $10 ; $c01f
 	ld (ix+24), $01 ; $c018
 	ld (ix+32), $01 ; $c020
-	ld (ix+12), $3C ; _RAM_C00C_TimeLeftFrameCounter
-	ld (ix+13), $3C ; _RAM_C00D_TimeLeft
-	ld (ix+116), $3C ; _RAM_C074_
+	ld (ix+12), $3C ; _RAM_C00C_TimeLeftFrameCounter = 60
+	ld (ix+13), $3C ; _RAM_C00D_TimeLeft = 60
+	ld (ix+116), $3C ; _RAM_C074_TimePerStage = 60
 	ld (ix+42), $80 ; _RAM_C02A_SpeedCopy
 	ld (ix+19), $54 ; _RAM_C013_
 	ld (ix+71), $04 ; $c047
@@ -969,7 +971,7 @@ _LABEL_3A8_:
 	call _LABEL_3615_DrawBCDThreeBytes
   
 	xor a
-	ld (_RAM_C051_), a
+	ld (_RAM_C051_XScroll), a
 	ld (_RAM_C05A_), a
 	call _LABEL_6D7_TurnScreenOn
 	ei
@@ -5057,8 +5059,8 @@ _LABEL_3659_:
 	ld (_RAM_C049_), a
 	ld a, $AE
 	ld (_RAM_C04A_), a
-	ld a, $05
-	ld (_RAM_C064_), a
+	ld a, $05 ; Stage 1
+	ld (_RAM_C064_TextTrigger), a
 	ld a, $86 ; race start
 	ld (_RAM_C100_SoundTrigger), a
 	ret
@@ -5115,8 +5117,8 @@ _LABEL_3686_:
 	ld hl, $7BB6
 	ld bc, $0207
 	call _LABEL_3723_
-	ld a, $0A
-	ld (_RAM_C064_), a
+	ld a, $0A ; 27 spaces
+	ld (_RAM_C064_TextTrigger), a
 	ret
 
 ; Data from 36DD to 36F2 (22 bytes)
@@ -5486,7 +5488,7 @@ _LABEL_38A2_UpdateDistance:
 	ld a, (_RAM_C053_)
 	add a, d
 	ld (_RAM_C053_), a
-	ld hl, (_RAM_C051_)
+	ld hl, (_RAM_C051_XScroll)
 	ld d, h
 	ld e, l
 	ld b, $00
@@ -5508,7 +5510,7 @@ _LABEL_38A2_UpdateDistance:
 	dec d
 +:
 	ld c, e
-	ld hl, (_RAM_C051_)
+	ld hl, (_RAM_C051_XScroll)
 	ex de, hl
 	add hl, de
 	res 1, h
@@ -5531,7 +5533,7 @@ _LABEL_38A2_UpdateDistance:
 	pop de
 	pop hl
 +:
-	ld (_RAM_C051_), hl
+	ld (_RAM_C051_XScroll), hl
 	ld a, e
 	and $F8
 	ld b, a
@@ -5939,8 +5941,8 @@ _LABEL_3E16_:
 	ld a, (_RAM_C000_GameState)
 	and $04
 	jr nz, _LABEL_3E2D_
-	ld a, $01
-	ld (_RAM_C064_), a
+	ld a, $01 ; Game Over
+	ld (_RAM_C064_TextTrigger), a
 	ld bc, $0438 ; time to wait before going back to title screen, 18s
 	ld a, $89 ; game over
 	ld (_RAM_C100_SoundTrigger), a
@@ -5965,12 +5967,12 @@ _LABEL_3E2D_:
 	jp _LABEL_BE_
 
 _LABEL_3E4B_:
-	ld hl, _RAM_C064_
+	ld hl, _RAM_C064_TextTrigger
 	ld a, (hl)
 	or a
 	ret z
 	ld (hl), $00
-	add a, a
+	add a, a ; Multiply by 4
 	add a, a
 	ld l, a
 	ld h, $00
@@ -5985,7 +5987,7 @@ _LABEL_3E4B_:
 	inc hl
 	ld h, (hl)
 	ld l, a
-	ld a, (_RAM_C051_)
+	ld a, (_RAM_C051_XScroll)
 	rrca
 	rrca
 	and $3E
@@ -5995,6 +5997,7 @@ _LABEL_3E4B_:
 	ld a, h
 	cp $7A
 	jr c, +
+  ; If past $7a00, subtract 32, to make it wrap
 	ld h, $79
 	ld a, l
 	sub $40
@@ -6023,7 +6026,7 @@ _LABEL_3E4B_:
 ; Data from 3E98 to 3E98 (1 bytes)
 .db $C9 ; Unused ret?
 
-; Pointer Table from 3E99 to 3EC0 (20 entries, indexed by _RAM_C064_)
+; Pointer Table from 3E99 to 3EC0 (20 entries, indexed by _RAM_C064_TextTrigger)
 _DATA_3E99_TextTable:
 ; Data address, VDP address
 .dw _DATA_3EC1_GameOverText,                TileMapWriteAddress(11, 7)
@@ -6059,8 +6062,8 @@ _DATA_3F72_Stage5Text:
 .asc "LAST STAGE -CIRCUIT-", 0
 
 _LABEL_3F87_:
-	ld a, $02
-	ld (_RAM_C064_), a
+	ld a, $02 ; Congratulations
+	ld (_RAM_C064_TextTrigger), a
 	ld hl, _RAM_C380_
 	ld de, $001F
 	ld b, $04
@@ -6128,8 +6131,8 @@ _LABEL_3F87_:
 	call _LABEL_2509_
 	pop bc
 	djnz -
-	ld a, $03
-	ld (_RAM_C064_), a
+	ld a, $03 ; Challenge the next course
+	ld (_RAM_C064_TextTrigger), a
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	call _LABEL_2509_
@@ -6144,8 +6147,8 @@ _LABEL_3F87_:
 	call _LABEL_2509_
 	pop bc
 	djnz -
-	ld a, $04
-	ld (_RAM_C064_), a
+	ld a, $04 ; 32 spaces
+	ld (_RAM_C064_TextTrigger), a
 	ld hl, _RAM_C010_Course
 	ld a, (hl)
 	inc a
@@ -6155,11 +6158,11 @@ _LABEL_3F87_:
 	inc a
 	cp $03
 	jr c, +
-	ld a, (_RAM_C074_)
+	ld a, (_RAM_C074_TimePerStage)
 	sub $02
 	cp $32
 	jr c, ++
-	ld (_RAM_C074_), a
+	ld (_RAM_C074_TimePerStage), a
 	jr ++
 
 +:
@@ -8067,7 +8070,7 @@ _LABEL_4D51_:
 +:
 	ld b, a
 	ld a, (_RAM_C00D_TimeLeft)
-	ld hl, _RAM_C074_
+	ld hl, _RAM_C074_TimePerStage
 	add a, (hl)
 	cp 100 ; $64
 	jr c, +
@@ -8082,9 +8085,9 @@ _LABEL_4D51_:
 	add a, $02
 	ld (_RAM_C011_CourseDataIndex), a
 	ld a, $14
-	ld (_RAM_C078_), a
+	ld (_RAM_C078_MessageFlashFrameTimer), a
 	ld a, $03
-	ld (_RAM_C079_), a
+	ld (_RAM_C079_MessageFlashCounter), a
 	ld a, b
 ++:
 	ld (_RAM_C007_StageNumber), a

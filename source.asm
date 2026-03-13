@@ -46,6 +46,28 @@ PatchAt\1:
 .function colour(r,g,b) (r+(g<<2)+(b<<4))
 .function TileMapWriteAddress(x, y) ($3800 + (y*32+x)*2) | $4000
 
+; The game's text encoding
+.asciitable
+; White letters/numbers only
+  map ' '        = $20
+  map '1'        = $2e
+  map '2'        = $2f
+  map '!'        = $3a
+  map '-'        = $3b
+  map '3'        = $3c
+  map '4'        = $40
+  map 'A' to 'I' = $41
+  map '&'        = $4a
+  map 'K' to 'P' = $4b
+  map 'R' to 'Y' = $52
+  map 's'        = $5a
+  map 't'        = $5b
+  map 'n'        = $5c
+  map 'd'        = $5d
+  map 'r'        = $5e
+  map 'h'        = $5f
+.enda
+
 .bank 0 slot 0
 
 ; Change road colour from dark teal ($14) to grey ($15)
@@ -586,16 +608,16 @@ SoundTestHook:
 .section "Sound test" free
 
 _SoundTestText:
-.db 9, "SOUND TEST", 0
+.asc 9, "SOUND TEST", 0
 
 _TrackData:
 ; Track titles from https://vgmdb.net/album/5233
 ; Centre:    ----------====|====----------
-.db $8f, 9, "            TITLE            ", 0
-.db $85, 9, "  HANG;ON ; THEME OF LOVE ;  ", 0 ; padded to 32 bytes per entry for easier lookup
-.db $88, 9, "            GOAL             ", 0
-.db $89, 9, "         NAME ENTRY          ", 0
-.db $8A, 9, " EASTER EGG ; FORKLIFT RACE ;", 0
+.asc $8f, 9, "            TITLE            ", 0
+.asc $85, 9, "  HANG-ON - THEME OF LOVE -  ", 0 ; padded to 32 bytes per entry for easier lookup
+.asc $88, 9, "            GOAL             ", 0
+.asc $89, 9, "         NAME ENTRY          ", 0
+.asc $8A, 9, " EASTER EGG - FORKLIFT RACE -", 0
 .define MAX_SOUND_INDEX 4
 
 SoundTest:
@@ -730,5 +752,100 @@ _zero:
 
 ; OK, now we have space, let's use it all up again...
 ; Let's add "extended play" with the stage name
-;.section "Extended play message" free
-;.db 9, "EXTENDED PLAY", 0
+.unbackground $3e99 $3f86
+  PatchW $3e59 TextTable-4
+.section "Text table" free
+TextTable:
+.dw _GameOverText,                TileMapWriteAddress(11, 7)  ; 1
+.dw _CongratulationsText,         TileMapWriteAddress(9, 7)   ; 2
+.dw _ChallengeTheNextCourseText,  TileMapWriteAddress(3, 7)   ; 3
+.dw _32SpacesText,                TileMapWriteAddress(0, 7)   ; 4
+.dw _Stage1Text,                  TileMapWriteAddress(6, 7)   ; 5
+.dw _Stage2Text,                  TileMapWriteAddress(6, 7)   ; 6
+.dw _Stage3Text,                  TileMapWriteAddress(3, 7)   ; 7
+.dw _Stage4Text,                  TileMapWriteAddress(5, 7)   ; 8
+.dw _Stage5Text,                  TileMapWriteAddress(6, 7)   ; 9
+.dw _27SpacesText,                TileMapWriteAddress(3, 7)   ; a
+.dw _ExtendedPlayText,            TileMapWriteAddress(3, 7)   ; b
+
+_GameOverText:                .asc "GAME OVER", 0
+_CongratulationsText:         .asc "CONGRATULATIONS!", 0
+_ChallengeTheNextCourseText:  .asc "CHALLENGE THE NEXT COURSE", 0
+_32SpacesText:                .asc "     " ; Runs into
+_27SpacesText:                .asc "                           ", 0
+_Stage1Text:                  .asc "1st STAGE -CIRCUIT-", 0
+_Stage2Text:                  .asc "2nd STAGE -SEASIDE-", 0
+_Stage3Text:                  .asc "3rd STAGE -MONUMENT VALLEY-", 0
+_Stage4Text:                  .asc "4th STAGE -CITY NIGHT-", 0
+_Stage5Text:                  .asc "LAST STAGE -CIRCUIT-", 0
+_ExtendedPlayText:            .asc "       EXTENDED PLAY       ", 0
+.ends
+
+; We want to subvert it to show "extended play" instead of flashing,
+; but blank on the last iteration
+;  PatchCall $21c ExtendedPlayHelper
+;.section "Extended play helper" free
+;ExtendedPlayHelper:
+;  ; What we replaced to get here
+;  ld ($c078), a ; _RAM_C078_MessageFlashFrameTimer
+;  ; and now change the text
+;  ld a, $b
+;  ld ($c064), a ; _RAM_C064_TextTrigger
+;  ret
+;.ends
+
+; We change the text to "extended play" on the first three flashes
+  PatchCall $1f7 ExtendedPlayHelper
+.section "Extended play helper" free
+ExtendedPlayHelper:
+  ; Check the repeat counter
+  ld a, ($c079)
+  cp 4
+  jr c, +
+  ld a, $b - 5
+  ret
++:; What we replaced to get here
+  ld a, ($c007)
+  ret
+.ends
+  ; Then increase the counter
+  PatchB $4e10 6
+  ; But now it's too long! Let's tweak the timings
+.define FlashFrames 10 ; original is 20
+  PatchB $4e0b FlashFrames
+  PatchB $01f4 FlashFrames
+  PatchB $021b FlashFrames*2
+  ; But the beeping sounds bad, let's kill the "off" beep
+  PatchW $20e+0 0
+  PatchW $20e+2 0
+  PatchW $20e+4 0
+
+; Change the border colour during vblank
+  PatchCall $1ad VBlankStart
+
+.section "VBlankStart" free
+VBlankStart:
+  ; our code
+  ld a, $0d
+  out ($bf), a
+  ld a, $87
+  out ($bf), a
+  ; what we replaced to get here
+  jp $37f6
+.ends
+
+  PatchCall $259 VBlankEnd
+  PatchB $25c 0
+
+.section "VBlankEnd" free
+VBlankEnd:
+  ; what we replaced to get here
+  ld hl, $C073
+  inc (hl)  
+  ; our code
+  ld a, $0c
+  out ($bf), a
+  ld a, $87
+  out ($bf), a
+  ret
+.ends
