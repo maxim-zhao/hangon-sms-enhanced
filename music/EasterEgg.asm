@@ -78,7 +78,7 @@ ForkliftCh2:
   SoundCall(Sequence0Ch2)
 .db 60, 84, 🎵A2, 1, 🎵rest, 11
   SoundCall(Sequence0Ch2)
-.db 24, 🎵A2, 1, 🎵rest, 71, 🎵A2, 1, 🎵rest, 41
+.db 24, 🎵A2, 1, 🎵rest, 70, 🎵A2, 1, 🎵rest, 42
   SoundCall(TomFill)
 MainLoopCh2
   SoundCall(Sequence1Ch2)
@@ -155,8 +155,9 @@ ForkliftCh3:
 .db 🎵G5, 12
 -:
   SoundCall(SnareForklift)
-  SoundLoop(0, 3, -)
-.db 🎵rest, 1, 🎵A6, 🎵A7, 10,
+  SoundCall(SnareForklift)
+.db 🎵A6, 1, 🎵A7, 10, 🎵rest, 1
+  SoundCall(SnareForklift)
 -:  
 .db 🎵A6, 1, 🎵A7, 5,
   SoundLoop(0, 5, -)
