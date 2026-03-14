@@ -952,17 +952,17 @@ ToneFixActive:
   jp $4506
   
 _table:
-.db $B4 ; Corrected PSG tone values for E1 up to D2
-.db $AA
+.db $B5 ; Corrected PSG tone values for E1 up to D2
+.db $AB
 .db $A1
 .db $98
-.db $8F
-.db $87
-.db $7F
-.db $78
+.db $90
+.db $88
+.db $80
+.db $79
 .db $72
 .db $D7
-.db $65
+.db $66
 .ends
 
 ; Patch the Easter Egg to set the flag needed above

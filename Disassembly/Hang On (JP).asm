@@ -100,7 +100,7 @@ _RAM_C057_DistanceTravelled1 dw
 _RAM_C05A_ db
 _RAM_C05B_ db
 _RAM_C05C_ dw
-_RAM_C05E_ db
+_RAM_C05E_LastPaletteLoadStageNmber db
 .ende
 
 .enum $C060 export
@@ -682,13 +682,13 @@ _LABEL_1A0_VBlankHandler:
     ld (_RAM_C078_MessageFlashFrameTimer), a
 
 _LABEL_21F_:
-    call _LABEL_3E4B_
+    call _LABEL_3E4B_MaybeDrawText
     call _LABEL_3604_DrawScore
     call _LABEL_3777_UpdateLeftDistanceDisplay
-    call _LABEL_1322_
-    call _LABEL_3D6B_
-    call _LABEL_12E1_
-    call _LABEL_30FB_
+    call _LABEL_1322_DrawSpeed
+    call _LABEL_3D6B_LoadStagePalette
+    call _LABEL_12E1_UpdateRoadCurve
+    call _LABEL_30FB_PatchRoadTilemap
     jp +
 
 _LABEL_237_:
@@ -2529,7 +2529,7 @@ _DATA_124A_:
 .db $29, $29, $29, $2A, $2A, $2A, $2B, $2B, $2B, $2C, $2C, $2C, $2D, $2D, $2D, $2E
 .db $2E, $2E, $2F, $2F, $2F, $2F, $30
 
-_LABEL_12E1_:
+_LABEL_12E1_UpdateRoadCurve:
 	ld hl, _RAM_C048_
 	ld a, (hl)
 	or a
@@ -2577,7 +2577,7 @@ _LABEL_12E1_:
 	djnz -
 	ret
 
-_LABEL_1322_:
+_LABEL_1322_DrawSpeed:
 	ld hl, (_RAM_C31A_Speed)
 	ld (_RAM_C02A_SpeedCopy), hl
 	call _LABEL_379E_
@@ -4459,7 +4459,7 @@ _DATA_30D3_:
 .db $69, $6E, $73, $78, $7D, $82, $87, $8C, $91, $96, $9B, $A0, $FF, $B4, $78, $8C
 .db $78, $6E, $64, $50, $46, $3C, $32, $2D, $2B, $28, $1E
 
-_LABEL_30FB_:
+_LABEL_30FB_PatchRoadTilemap:
 	ld iy, _RAM_C57E_
 	ld de, _RAM_C034_
 	ld ix, _DATA_31A9_
@@ -5882,13 +5882,13 @@ _DATA_3CAA_BlankBackground:
 
 .db 0
 
-_LABEL_3D6B_:
-	ld a, (_RAM_C05E_)
+_LABEL_3D6B_LoadStagePalette:
+	ld a, (_RAM_C05E_LastPaletteLoadStageNmber)
 	ld b, a
 	ld a, (_RAM_C007_StageNumber)
 	cp b
 	ret z
-	ld (_RAM_C05E_), a
+	ld (_RAM_C05E_LastPaletteLoadStageNmber), a
 
 _LABEL_3D77_LoadStagePalettes:
   ; a*4
@@ -5967,7 +5967,7 @@ _LABEL_3E2D_:
 	call _LABEL_35EB_
 	jp _LABEL_BE_
 
-_LABEL_3E4B_:
+_LABEL_3E4B_MaybeDrawText:
 	ld hl, _RAM_C064_TextTrigger
 	ld a, (hl)
 	or a
