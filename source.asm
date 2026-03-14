@@ -19,6 +19,7 @@ banks 1
 ; $c008..c009 ; ZX0 memory
 ; $c00a..c00b ; Used by the sound test
 ; $c00e ; SG-1000 mode flag
+; $c080..c083 ; Split counter, one byte per digit
 ; $d7c0..d7cf ; unused area in RAM between tile caches, used for the road palette
 
 
@@ -804,30 +805,47 @@ _ExtendedPlayText:            .asc "       EXTENDED PLAY       ", 0
 ;.ends
 
 ; We change the text to "extended play" on the first three flashes
-  PatchCall $1f7 ExtendedPlayHelper
-.section "Extended play helper" free
-ExtendedPlayHelper:
-  ; Check the repeat counter
-  ld a, ($c079)
-  cp 4
-  jr c, +
-  ld a, $b - 5
-  ret
-+:; What we replaced to get here
-  ld a, ($c007)
-  ret
-.ends
-  ; Then increase the counter
-  PatchB $4e10 6
-  ; But now it's too long! Let's tweak the timings
 .define FlashFrames 10 ; original is 20
+.define FlashCount 6 ; original is 3
+.unbackground $1f3 $21e ; We may as well replace it now...
+.org $1f3
+.section "Stage end text flashing" force
+TextFlashing:
+    cp FlashFrames
+    jr nz, ++
+    ; FlashFrames -> show stage name
+    ; Check the repeat counter (new code)
+    ld a, ($c079) ; _RAM_C079_MessageFlashCounter
+    cp FlashCount
+    call z, ShowSplit
+    cp 4
+    ld a, $b ; Value for "extended play"
+    jr nc, +
+    ld a, ($c007) ; _RAM_C007_StageNumber ; Value if < 4
+    add a, 5
++:  ld ($c064), a ; _RAM_C064_TextTrigger
+    ld de, $40E4 ; _LABEL_40E4_SoundFunction_GoSign
+    ld ($c101), de ; _RAM_C101_SoundFunctionPointer
+++: dec (hl)
+    jp nz, $21f ; after this code
+    ; Zero -> blank
+    ld a, $0A ; 27 spaces
+    jp TextFlashingContinued ; out of space
+.ends
+.section "TextFlashingContinued" free
+TextFlashingContinued:
+    ld ($c064), a ; _RAM_C064_TextTrigger
+    ld hl, $c079 ; _RAM_C079_MessageFlashCounter
+    dec (hl)
+    jp z, $21f
+    ld a, FlashFrames*2
+    ld ($c078), a ; _RAM_C078_MessageFlashFrameTimer
+    jp $21f
+.ends
+  ; Patch other places where the flashing frame count is used
+  PatchB $4e10 FlashCount
   PatchB $4e0b FlashFrames
-  PatchB $01f4 FlashFrames
-  PatchB $021b FlashFrames*2
-  ; But the beeping sounds bad, let's kill the "off" beep
-  PatchW $20e+0 0
-  PatchW $20e+2 0
-  PatchW $20e+4 0
+
 
 .ifdef TIMING_PALETTE
 
@@ -879,6 +897,7 @@ EndOfVBlank:
     ld ($c002), a ; _RAM_C002_VBlankComplete
     ld hl, $c073 ; _RAM_C073_VBlankCounter
     inc (hl)
+    call SplitAddAFrame
 .ifdef TIMING_PALETTE
     di
     ld a, $0c
@@ -975,5 +994,98 @@ EasterEggHook:
   ; new code
   ld a, 1
   ld (IsSG1000), a
+  ret
+.ends
+
+; Let's try to do split times!
+.define SplitSecondsTens $c080
+.define SplitSecondsUnits $c081
+.define SplitSecondsTenths $c082
+.define SplitSecondsHundredths $c083
+.section "SplitAddAFrame" free
+SplitAddAFrame:
+  ; This is called from inside VBlank.
+  ; We copy the code used in the original game's frame counter
+  ; to detect if it's in a game
+  ld a, ($c02d) ; _RAM_C02D_PauseFlag
+  or a
+  ret nz
+  ld a, ($c000) ; _RAM_C000_GameState
+  bit 5, a
+  ret nz
+  ld a, ($c049) ; ???
+  or a
+  ret nz
+  ; OK, we are in-game
+  ; We do the maths per-frame rather than count frames
+  ; and try to format it later
+  ld hl, SplitSecondsHundredths
+-:ld a, (hl)
+  inc a
+  cp 10
+  jr z, +
+  ld (hl), a
+  ret
++:xor a
+  ld (hl), a
+  dec hl ; Next unit up
+  jr - ; Loop, we will eventually get out
+.ends
+
+; Patch in initialisation of the time to zero at the start of the game
+  PatchCall $2c8 InitSplitTimer
+.section "InitSplitTimer" free
+InitSplitTimer:
+  ; What we replaced to get here
+  ld ($C300), a ; _RAM_C300_Player+0
+  ; Our code
+ResetSplit: ; also called from elswhere
+  ld hl, 0
+  ld (SplitSecondsTens), hl
+  ld (SplitSecondsTenths), hl
+  ret
+.ends
+
+; Patch the stage end text trigger to also reset the scroll
+  PatchCall $4e0c ResetScrollOnCheckpoint
+.section "ResetScrollOnCheckpoint" free
+ResetScrollOnCheckpoint:
+  ; What we replaced to get here
+  ld ($c078), a ; _RAM_C078_MessageFlashFrameTimer
+  ; And our extra
+  xor a
+  ld ($c051), a ; _RAM_C051_XScroll_BackgroundScenery
+  ret
+  ; TODO the same on CONGRATULATIONS
+.ends
+
+; Now we want to format the time onto the screen
+.section "Show split" free
+_split: .asc 9, "STAGE SPLIT", 0
+ShowSplit:
+  push af
+  push hl
+    ld hl, TileMapWriteAddress(7, 9) ; TODO
+    ld de, _split
+    call $62f ; _LABEL_62F_DrawNullTerminatedTilemap
+    ld hl, TileMapWriteAddress(19, 9) ; TODO
+    rst $18 ; VDPAddressToHL
+    ld hl, SplitSecondsTens
+    ld b, (hl)
+    call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
+    inc hl
+    ld b, (hl)
+    call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
+    ; cheat for .
+    ld b, 33
+    call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
+    inc hl
+    ld b, (hl)
+    call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
+    inc hl
+    ld b, (hl)
+    call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
+  pop hl
+  pop af
   ret
 .ends

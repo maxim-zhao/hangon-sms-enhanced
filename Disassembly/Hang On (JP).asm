@@ -88,7 +88,7 @@ _RAM_C04D_BackgroundDataPointer dw
 .ende
 
 .enum $C051 export
-_RAM_C051_XScroll dw
+_RAM_C051_XScroll_BackgroundScenery dw
 _RAM_C053_ db
 .ende
 
@@ -972,7 +972,7 @@ _LABEL_3A8_:
 	call _LABEL_3615_DrawBCDThreeBytes
   
 	xor a
-	ld (_RAM_C051_XScroll), a
+	ld (_RAM_C051_XScroll_BackgroundScenery), a
 	ld (_RAM_C05A_), a
 	call _LABEL_6D7_TurnScreenOn
 	ei
@@ -5489,7 +5489,7 @@ _LABEL_38A2_UpdateDistance:
 	ld a, (_RAM_C053_)
 	add a, d
 	ld (_RAM_C053_), a
-	ld hl, (_RAM_C051_XScroll)
+	ld hl, (_RAM_C051_XScroll_BackgroundScenery)
 	ld d, h
 	ld e, l
 	ld b, $00
@@ -5511,7 +5511,7 @@ _LABEL_38A2_UpdateDistance:
 	dec d
 +:
 	ld c, e
-	ld hl, (_RAM_C051_XScroll)
+	ld hl, (_RAM_C051_XScroll_BackgroundScenery)
 	ex de, hl
 	add hl, de
 	res 1, h
@@ -5534,7 +5534,7 @@ _LABEL_38A2_UpdateDistance:
 	pop de
 	pop hl
 +:
-	ld (_RAM_C051_XScroll), hl
+	ld (_RAM_C051_XScroll_BackgroundScenery), hl
 	ld a, e
 	and $F8
 	ld b, a
@@ -5988,7 +5988,7 @@ _LABEL_3E4B_MaybeDrawText:
 	inc hl
 	ld h, (hl)
 	ld l, a
-	ld a, (_RAM_C051_XScroll)
+	ld a, (_RAM_C051_XScroll_BackgroundScenery)
 	rrca
 	rrca
 	and $3E
@@ -7262,9 +7262,9 @@ _DATA_4728_OvertakeHi1:
   SoundPitchBendOn
   SFXbend($19f, +1, 4) 
   SoundPitchBendOff
-  SFX($19b, 10) 
+-:SFX($19b, 10) 
   SFX($19c, 10) 
--:SoundJump(-)
+  SoundJump(-)
 ; data ends at $474e
 
 ; Data from 474F to 481C (206 bytes)
