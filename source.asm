@@ -502,9 +502,9 @@ SFX_OvertakeHi:
   SoundPitchBendOn
   SFXBend($19f, +1, 4) 
   SoundPitchBendOff
-  SFX($19b, 10) 
+-:SFX($19b, 10) 
   SFX($19c, 10) 
--:SoundJump(-) ; Hold the tone
+  SoundJump(-) ; Hold the tone
 
 SFX_OvertakeLo:
   SoundPitchBendOn
