@@ -346,7 +346,7 @@ _RAM_C680_TileFlippingBuffer dsb 32*2 ; for a pair of tiles
 .ende
 
 .enum $C700 export
-_RAM_C700_RAMTiles dsb 134*32  ; up to -41c0
+_RAM_C700_RAMTiles dsb 134*32  ; up to d7c0
 .ende
 
 .enum $D000 export

@@ -15,6 +15,13 @@ banks 1
 
 .define TIMING_PALETTE
 
+; RAM used:
+; $c008..c009 ; ZX0 memory
+; $c00a..c00b ; Used by the sound test
+; $c00e ; SG-1000 mode flag
+; $d7c0..d7cf ; unused area in RAM between tile caches, used for the road palette
+
+
 ; Empty space at end
 .unbackground $7f4d $7fff
 ; So we can add a header!
@@ -896,3 +903,77 @@ EndOfVBlank:
 .ends
   ; Fix up jump
   PatchW $1da EndOfVBlank
+
+
+; Patch tones for SG-1000 mode so 1/16 tones work
+  PatchCall $44f5 ToneFix
+.section "ToneFix" free
+ToneFix:
+  push af
+    ; Check note is in rangefor our table
+    cp $a0-$80
+    jr c, _no ; note is <$a0
+    cp $ab-$80
+    jr nc, _no ; note is >$aa
+    ld a, (IsSG1000)
+    or a
+    jr nz, +
+_no: 
+  pop af
+  ; What we replaced to get here
+  ld hl, $4640 ; _DATA_4640_ToneTable
+  ret
++:  ; OK, so what channel is this?
+    ld a, (ix+1) ; Command high bits
+    cp $e0 ; ch3
+    jr nz, _no
+    ; OK, so now get our note back
+  pop af
+ToneFixActive:
+  ; We expect one of these...
+  ; 🎵E5 = $a0 -> E1 = 41.20 Hz 
+  ; 🎵G5 = $a3 -> G1 = 49.00 Hz 
+  ; 🎵A5 = $a5 -> A1 = 55.00 Hz 
+  ; 🎵C6 = $a8 -> C2 = 65.41 Hz 
+  ; 🎵D6 = $aa -> D2 = 73.42 Hz 
+  sub $a0 - $80 ; index into table
+  ld hl, _table
+  ld b, 0
+  ld c, a
+  add hl, bc
+  ; read it
+  ld a, (hl)
+  ; use that
+  ld (ix+15), a
+  xor a ; all have high byte 0
+  ld (ix+16), a
+  ; and jump to the code after the lookup
+  pop bc ; discard return address
+  jp $4506
+  
+_table:
+.db $B4 ; Corrected PSG tone values for E1 up to D2
+.db $AA
+.db $A1
+.db $98
+.db $8F
+.db $87
+.db $7F
+.db $78
+.db $72
+.db $D7
+.db $65
+.ends
+
+; Patch the Easter Egg to set the flag needed above
+.define IsSG1000 $c00e
+  PatchCall $7f2d EasterEggHook
+.section "EasterEggHook" free
+EasterEggHook:
+  ; What we replaced to get here
+  call $4131 ; _LABEL_4131_InitialiseLow10VoiceData
+  ; new code
+  ld a, 1
+  ld (IsSG1000), a
+  ret
+.ends
