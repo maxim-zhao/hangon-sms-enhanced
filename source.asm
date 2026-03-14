@@ -13,6 +13,8 @@ banks 1
 
 .background "hangon-j.sms"
 
+.define TIMING_PALETTE
+
 ; Empty space at end
 .unbackground $7f4d $7fff
 ; So we can add a header!
@@ -464,7 +466,7 @@ SoundReset:
   jp $4629 ; What _LABEL_461C_ResetChannels11To14 woudl fall through t0 - resets the actual PSG volumes to silent
 .ends
 
-/*
+
 ; SFX data
 
 ; In SFX, data is a mix of commands ($E0+) and 
@@ -558,7 +560,7 @@ SFX_Checkpoint:
   PatchW $4716 SFX_Skid
   PatchW $40eb SFX_Checkpoint
   PatchW $471f SFX_Checkpoint
-*/
+
 
 ; Sound test!
 ; We hook into the SMS POWER! splash
@@ -820,6 +822,8 @@ ExtendedPlayHelper:
   PatchW $20e+2 0
   PatchW $20e+4 0
 
+.ifdef TIMING_PALETTE
+
 ; Change the border colour during vblank
   PatchCall $1ad VBlankStart
 
@@ -834,18 +838,61 @@ VBlankStart:
   jp $37f6
 .ends
 
-  PatchCall $259 VBlankEnd
-  PatchB $25c 0
+.endif
 
-.section "VBlankEnd" free
-VBlankEnd:
-  ; what we replaced to get here
-  ld hl, $C073
-  inc (hl)  
-  ; our code
-  ld a, $0c
-  out ($bf), a
-  ld a, $87
-  out ($bf), a
+
+; We sometimes get glitching of the stage end text 
+; because the frame time takes too long and the line interrupts
+; for scrolling are missed. We rewrite it to move parts
+; to after re-enabling interrupts. These can only be parts not 
+; accessing the VDP.
+.unbackground $245 $26c
+.org $245
+.section "Rearranged VBlank" force
+  jp VBlankFix
+.ends
+.section "VBlankFix" free
+VBlankFix:
+    ; We enable interrupts now, to allow line interrupts
+    ei
+    ; Then continue with what we replaced
+    call $790 ; _LABEL_790_ReadControls
+    ld ($c001), a ; _RAM_C001_Buttons
+.ifdef TIMING_PALETTE
+    di
+    ld a, $0e
+    out ($bf), a
+    ld a, $87
+    out ($bf), a
+    ei
+.endif
+    call $404f ; _LABEL_404F_SoundUpdate
+EndOfVBlank:
+    ld a, $01
+    ld ($c002), a ; _RAM_C002_VBlankComplete
+    ld hl, $c073 ; _RAM_C073_VBlankCounter
+    inc (hl)
+.ifdef TIMING_PALETTE
+    di
+    ld a, $0c
+    out ($bf), a
+    ld a, $87
+    out ($bf), a
+    ei
+.endif
+  pop hl
+  pop de
+  pop bc
+  pop af
+  ex af, af'
+  exx
+  pop iy
+  pop ix
+  pop hl
+  pop de
+  pop bc
+  pop af
   ret
 .ends
+  ; Fix up jump
+  PatchW $1da EndOfVBlank

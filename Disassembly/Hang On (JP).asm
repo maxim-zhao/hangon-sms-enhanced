@@ -647,7 +647,7 @@ _LABEL_1A0_VBlankHandler:
     jr nz, + ; bit 2 set -> can't pause
     ld a, (_RAM_C02D_PauseFlag)
     or a
-    jp nz, _LABEL_24E_ ; Skip next section if paused
+    jp nz, _LABEL_24E_EndOfVBlank ; Skip next section if paused
 +:
     call _LABEL_38A2_UpdateDistance
     call _LABEL_2446_UpdateSpeedDisplay
@@ -694,16 +694,17 @@ _LABEL_21F_:
 _LABEL_237_:
     or a
     jr nz, +
+    ; Draw stage number
     ld hl, $7C24
     rst $18	; VDPAddressToHL
     ld a, (_RAM_C4C0_Level)
     add a, "1" ; $31
     out (Port_VDPData), a
 +:
-    call _LABEL_790_
+    call _LABEL_790_ReadControls
     ld (_RAM_C001_Buttons), a
     call _LABEL_404F_SoundUpdate
-_LABEL_24E_:
+_LABEL_24E_EndOfVBlank:
     ld a, $01
     ld (_RAM_C002_VBlankComplete), a
     ld bc, $2F8A ; Set line interrupt counter to $2f
@@ -1390,7 +1391,7 @@ _LABEL_73F_:
 _DATA_785_VDPRegisterData:
 .db $66, $82, $FF, $FF, $FF, $FF, $FB, $0C, $00, $00, $FF
 
-_LABEL_790_:
+_LABEL_790_ReadControls:
   ; Copy to previous frame
 	ld a, (_RAM_C001_Buttons)
 	ld (_RAM_C01A_Buttons_PreviousFrame), a
