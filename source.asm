@@ -13,7 +13,7 @@ banks 1
 
 .background "hangon-j.sms"
 
-.define TIMING_PALETTE
+;.define TIMING_PALETTE
 
 ; RAM used:
 ; $c008..c009 ; ZX0 memory
@@ -841,7 +841,8 @@ TextFlashingContinued:
     ld a, FlashFrames*2
     ld ($c078), a ; _RAM_C078_MessageFlashFrameTimer
     jp $21f
-+:  jp ClearSplit
++:  call ClearSplit
+    jp $21f
 .ends
   ; Patch other places where the flashing frame count is used
   PatchB $4e10 FlashCount
@@ -893,12 +894,13 @@ VBlankFix:
     ei
 .endif
     call $404f ; _LABEL_404F_SoundUpdate
+    call SplitAddAFrame
 EndOfVBlank:
+    ei ; again, so pause works
     ld a, $01
     ld ($c002), a ; _RAM_C002_VBlankComplete
     ld hl, $c073 ; _RAM_C073_VBlankCounter
     inc (hl)
-    call SplitAddAFrame
 .ifdef TIMING_PALETTE
     di
     ld a, $0c
@@ -1079,10 +1081,29 @@ ResetScrollOnCheckpoint:
   ; What we replaced to get here
   ld ($c078), a ; _RAM_C078_MessageFlashFrameTimer
   ; And our extra
+ResetScroll:
   xor a
   ld ($c051), a ; _RAM_C051_XScroll_BackgroundScenery
   ret
-  ; TODO the same on CONGRATULATIONS
+.ends
+
+; The same for CONGRATULATIONS
+  PatchCall $3f89 ResetScrollAtEnd
+.section "ResetScrollAtEnd" free
+ResetScrollAtEnd:
+  ; What we replaced to get here
+  ld ($c064), a ; _RAM_C064_TextTrigger
+  call ResetScroll
+  jp ShowSplit ; Show it now
+.ends
+
+; Clear it on "challenge the next course"
+  PatchCall $3ff3 ClearSplitAfterCongratulations
+.section "ClearSplitAfterCongratulations" free
+ClearSplitAfterCongratulations:
+  ; What we replaced to get here
+  ld ($c064), a ; _RAM_C064_TextTrigger
+  jp ClearSplit
 .ends
 
 ; Now we want to format the time onto the screen
@@ -1102,8 +1123,8 @@ ShowSplit:
     inc hl
     ld b, (hl)
     call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
-    ; cheat for .
-    ld b, 33
+    ; cheat for "
+    ld b, 39
     call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
     inc hl
     ld b, (hl)
@@ -1126,5 +1147,5 @@ ClearSplit:
 -:call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
   dec c
   jr nz, -
-  jp $21f
+  ret
 .ends

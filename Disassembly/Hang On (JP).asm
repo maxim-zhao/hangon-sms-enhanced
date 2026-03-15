@@ -6114,7 +6114,7 @@ _LABEL_3F87_:
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	push bc
-	call _LABEL_2509_
+    call _LABEL_2509_
 	pop bc
 	djnz -
 	ld a, $05
@@ -6129,7 +6129,7 @@ _LABEL_3F87_:
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	push bc
-	call _LABEL_2509_
+    call _LABEL_2509_
 	pop bc
 	djnz -
 	ld a, $03 ; Challenge the next course
@@ -6145,7 +6145,7 @@ _LABEL_3F87_:
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	push bc
-	call _LABEL_2509_
+    call _LABEL_2509_
 	pop bc
 	djnz -
 	ld a, $04 ; 32 spaces
