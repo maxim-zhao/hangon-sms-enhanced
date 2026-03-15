@@ -6718,7 +6718,7 @@ _LABEL_4463_NoSongDataToLoad:
 	ret
 
 _LABEL_4469_UpdateSoundLoop:
--:push bc ; for -22ch of the b voices:
+-:push bc ; for each of the b voices:
     bit 7, (ix+Voice.flags) ; update voice if bit 7 of flag byte set
     call nz, UpdateVoice
     ld de, _sizeof_Voice ; $0020 ; move to next voice buffer

@@ -937,7 +937,7 @@ EndOfVBlank:
 .section "ToneFix" free
 ToneFix:
   push af
-    ; Check note is in rangefor our table
+    ; Check note is in range for our table
     cp $a0-$80
     jr c, _no ; note is <$a0
     cp $ab-$80
@@ -1152,5 +1152,54 @@ ClearSplit:
 -:call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
   dec c
   jr nz, -
+  ret
+.ends
+
+; SFX and music fight over channel PSG0.
+; Let's amend the code that writes to the PSG to avoid this.
+; $c108 is non-zero while SFX is active.
+  PatchCall $421f SoundFightFix
+  PatchB $4222 0
+.section "SoundFightFix" free
+SoundFightFix:
+; Patched over:
+; ld c, a
+; ld a, e
+; and $0F
+; Need to protect:
+; a = channel mask
+; ix = channel struct address
+; de = tone value
+; l = attenuation
+
+  ; a = channel mask
+  cp PSG0
+  jr z, +
+  ; What we overwrote to get here
+--:
+  ld c, a
+  ld a, e
+  and $0F
+  ret
+
++:; is an SFX active?
+  ld a, ($c108)
+  or a
+  jr nz, +
+  ; No
+-:ld a, PSG0
+  jr --
++:; is this a music channel?
+  push hl
+    push ix
+    pop hl
+    ld bc, $10000 - $c250
+    add hl, bc
+  pop hl
+  jr nc, -
+  ; Yes, so skip
+  ; discard return address
+  pop bc
+  ; so we can return to the parent
   ret
 .ends
