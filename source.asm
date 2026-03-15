@@ -26,7 +26,7 @@ banks 1
 ; Empty space at end
 .unbackground $7f4d $7fff
 ; So we can add a header!
-.sdsctag 0.9, "Hang On enhanced", "SMS Power! Hacks Competition 2026", "chirinea"
+.sdsctag 0.9, "Hang-On Enhanced", "SMS Power! Hacks Competition 2026", "chirinea"
 
 ; Helper macros for patching
 .macro PatchW args _address, _value
