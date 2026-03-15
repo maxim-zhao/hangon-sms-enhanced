@@ -65,7 +65,7 @@
 ; Loop a fixed number of times.
 ; Pick a slot not already in use for looping, start at 0
 .macro SoundLoop args slot, count, address
-; EA xx yy zzzz: call zzzz every y'th time, using slot x to count
+; EA xx yy zzzz: jump to zzzz y times, using slot x to count, then continue
 .db $ea, slot, count
 .dw address
 .endm

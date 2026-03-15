@@ -544,11 +544,12 @@ SFX_Skid:
 SFX_Checkpoint:
   SoundPitchBendOff
   SoundVolume(15)
-  SFX($05a, 2)
+  SFX($05a, 1)
+  SFX($071, 1)
   SoundVolume(11)
   SFX($05a, 1)
-  SoundVolume(05)
-  SFX($05a, 1)
+  SoundVolume(07)
+  SFX($071, 1)
   SoundEndMask($03)
 .ends
 ; Rewire pointers. 
