@@ -1019,7 +1019,21 @@ SplitAddAFrame:
   ; OK, we are in-game
   ; We do the maths per-frame rather than count frames
   ; and try to format it later
-  ld hl, SplitSecondsHundredths
+  ; Hundredths are handled oddly because we are adding 1/60th
+  ld a, (SplitSecondsHundredths)
+  ld hl, _HundredthsTable
+  add a, l
+  ld l, a
+  adc h
+  sub l
+  ld h, a
+  ; now (hl) is our new value
+  ld a, (hl)
+  ld (SplitSecondsHundredths), a
+  or a
+  ret nz
+  ; For the rest, we can loop as they are all base 10
+  ld hl, SplitSecondsTenths
 -:ld a, (hl)
   inc a
   cp 10
@@ -1030,6 +1044,17 @@ SplitAddAFrame:
   ld (hl), a
   dec hl ; Next unit up
   jr - ; Loop, we will eventually get out
+
+_HundredthsTable:
+.db 2 ; 0 -> 2
+.db -1
+.db 3 ; 2 -> 3
+.db 5 ; 3 -> 5
+.db -1
+.db 7 ; 5 -> 7
+.db -1
+.db 8 ; 7 -> 8
+.db 0 ; 8 -> 10
 .ends
 
 ; Patch in initialisation of the time to zero at the start of the game
@@ -1061,14 +1086,14 @@ ResetScrollOnCheckpoint:
 
 ; Now we want to format the time onto the screen
 .section "Show split" free
-_split: .asc 9, "STAGE SPLIT", 0
+_split: .asc 9, "LAPTIME", 0
 ShowSplit:
   push af
   push hl
-    ld hl, TileMapWriteAddress(7, 9) ; TODO
+    ld hl, TileMapWriteAddress(9, 9)
     ld de, _split
     call $62f ; _LABEL_62F_DrawNullTerminatedTilemap
-    ld hl, TileMapWriteAddress(19, 9) ; TODO
+    ld hl, TileMapWriteAddress(17, 9)
     rst $18 ; VDPAddressToHL
     ld hl, SplitSecondsTens
     ld b, (hl)
