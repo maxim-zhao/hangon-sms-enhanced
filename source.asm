@@ -543,6 +543,7 @@ SFX_Skid:
 
 SFX_Checkpoint:
   SoundPitchBendOff
+  SoundVolume(15)
   SFX($05a, 2)
   SoundVolume(11)
   SFX($05a, 1)
@@ -812,9 +813,9 @@ _ExtendedPlayText:            .asc "       EXTENDED PLAY       ", 0
 .org $1f3
 .section "Stage end text flashing" force
 TextFlashing:
-    cp FlashOnFrames
+    cp FlashOnFrames+1
     jr nz, ++
-    ; FlashOnFrames -> show stage name
+    ; FlashOnFrames+1 -> show stage name
     ; Check the repeat counter (new code)
     ld a, ($c079) ; _RAM_C079_MessageFlashCounter
     cp FlashCount
@@ -849,7 +850,7 @@ TextFlashingContinued:
 .ends
   ; Patch other places where the flashing frame count is used
   PatchB $4e10 FlashCount
-  PatchB $4e0b FlashOnFrames
+  PatchB $4e0b FlashOnFrames+1
 
 
 .ifdef TIMING_PALETTE
