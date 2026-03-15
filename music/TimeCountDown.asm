@@ -9,7 +9,8 @@
 TimeCountDown:
 .db 1 ; channels
   ChannelHeader $88, PSG0, $01, TimeCountDownCh0, +0, $00, 0, 15
-
+.ends
+.section "TimeCountDownCh0" free
 TimeCountDownCh0:
 .db 🎵D7, 2
   SoundVolume(13)

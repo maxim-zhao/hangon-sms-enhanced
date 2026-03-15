@@ -47,8 +47,6 @@ CongratulationsCh1:
 .db 🎵A4, 14, 7, 🎵A4, 14, 7, 🎵F♯4, 21, 21
 .db 🎵E4, 42, 🎵C♯4
   SoundEndMask($01)
-
-  SoundReturn
 .ends
 .section "CongratulationsCh3" free
 CongratulationsCh3:
