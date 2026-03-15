@@ -14,7 +14,8 @@ Congratulations:
   ChannelHeader $80, PSG0, $01, CongratulationsCh0, 0, $00, 3, 12
   ChannelHeader $80, PSG1, $01, CongratulationsCh1, 0, $00, 3, 12
   ChannelHeader $80, PSG3, $01, CongratulationsCh3, 0, $00, 3, 13
-
+.ends
+.section "CongratulationsCh0" free
 CongratulationsCh0:
   SoundCall(congrats_pattern_ch0)
 .db 🎵G♯4, 7,🎵F♯4, 🎵G♯4, 🎵D5, 14, 🎵B4, 7,  🎵A4, 🎵G♯4, 🎵A4, 🎵E5, 14, 🎵C♯5, 7
@@ -27,11 +28,13 @@ CongratulationsCh0:
 .db 🎵C♯5, 14, 7, 🎵E5, 14, 🎵C♯5, 7, 🎵F♯5, 21, 🎵D5
 .db 🎵G♯4, 42, 🎵A4
   SoundEndMask($01)
-
+.ends
+.section "congrats_pattern_ch0" free
 congrats_pattern_ch0:
 .db 🎵A3, 14, 7, 🎵C♯4, 14, 🎵D4, 7, 🎵E4, 21, 🎵A4, 21
   SoundReturn
-
+.ends
+.section "CongratulationsCh1" free
 CongratulationsCh1:
 .db 🎵A3, 14, 7, 14, 7, 🎵C♯4, 21, 🎵E4
 .db 🎵E4, 7, 🎵D4, 🎵E4, 🎵B4, 14, 🎵G♯4, 7, 🎵E4, 🎵E4, 🎵E4, 🎵C♯4, 14, 7
@@ -46,7 +49,8 @@ CongratulationsCh1:
   SoundEndMask($01)
 
   SoundReturn
-
+.ends
+.section "CongratulationsCh3" free
 CongratulationsCh3:
   SoundPeriodicTone2
 .db 🎵A6, 21, 🎵E6, 🎵C♯6, 🎵A5, 14 , 🎵A♯5, 7

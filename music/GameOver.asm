@@ -15,7 +15,8 @@ GameOver:
   ChannelHeader $80, PSG1, $01, GameOverCh1, 0, $00, 0, 9
   ChannelHeader $80, PSG2, $01, GameOverCh2, 0, $00, 0, 9
   ChannelHeader $80, PSG3, $01, GameOverCh3, 0, $00, 4, 12
-
+.ends
+.section "GameOverCh0" free
 GameOverCh0:
   SoundEnvelope(3)
 -:
@@ -30,7 +31,8 @@ GameOverCh0:
   SoundEnvelope(8)
 .db 96
   SoundJump(GameOverCh0)
-
+.ends
+.section "GameOverCh1" free
 GameOverCh1:
 -:
 .db 🎵F3, 96, 🎵G3, 🎵A♯3, 🎵G♯3
@@ -42,11 +44,13 @@ GameOverCh1:
   SoundCall(GameOverRiff1)
 .db 🎵F5, 108
   SoundJump(GameOverCh1)
-
+.ends
+.section "GameOverRiff1" free
 GameOverRiff1:
 .db 🎵C♯4, 24, 🎵G♯4, 🎵F4, 12, 🎵G♯4, 24, 🎵D♯4, 36, 🎵A♯4, 24, 🎵G4, 12, 🎵A♯4, 24, 🎵F♯4, 36, 🎵C♯5, 24, 🎵A♯4, 12, 🎵C♯5, 24
   SoundReturn
-
+.ends
+.section "GameOverCh2" free
 GameOverCh2:
 --:
 -:
@@ -60,9 +64,10 @@ GameOverCh2:
   SoundLoop(0, 4, -)
   SoundLoop(1, 4, --)  
   SoundJump(GameOverCh2)
-  
-GameOverCh3
-SoundWhiteTone2
+.ends
+.section "GameOverCh3" free
+GameOverCh3:
+  SoundWhiteTone2
 -:
 .db 🎵hi3, 1, 🎵rest, 11, 🎵hi3, 1, 🎵rest, 11, 🎵A6,1, 🎵A7, 2, 🎵rest, 9, 🎵hi3, 1, 🎵rest, 11
   SoundLoop(0, 32, -)

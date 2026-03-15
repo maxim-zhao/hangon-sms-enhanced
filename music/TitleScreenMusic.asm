@@ -11,17 +11,20 @@ TitleScreenMusic:
   ChannelHeader $80, PSG0, $01, TitleScreenCh0, 0, $00, 1, 12
   ChannelHeader $80, PSG1, $01, TitleScreenCh1, 0, $00, 1, 12
   ChannelHeader $80, PSG3, $01, TitleScreenCh3, 0, $00, 1, 14
-
+.ends
+.section "TitleScreenCh0" free
 TitleScreenCh0:
 .db 🎵B3, 127, 🎵rest, 5, 🎵C4, 127, 🎵rest, 5, 🎵D4, 127, 🎵rest, 5, 🎵C4, 127, 🎵rest, 5
   SoundEndMask($01)
-
+.ends
+.section "TitleScreenCh1" free
 TitleScreenCh1:
 -:
 .db 🎵E3, 127, 🎵rest, 5
   SoundLoop(0, 4, -)
   SoundEndMask($01)
-
+.ends
+.section "TitleScreenCh3" free
 TitleScreenCh3:
 -:
   SoundPeriodicTone2
