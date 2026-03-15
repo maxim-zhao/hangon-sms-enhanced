@@ -1112,10 +1112,10 @@ _split: .asc 9, "LAPTIME", 0
 ShowSplit:
   push af
   push hl
-    ld hl, TileMapWriteAddress(9, 9)
+    ld hl, TileMapWriteAddress(10, 9)
     ld de, _split
     call $62f ; _LABEL_62F_DrawNullTerminatedTilemap
-    ld hl, TileMapWriteAddress(17, 9)
+    ld hl, TileMapWriteAddress(18, 9)
     rst $18 ; VDPAddressToHL
     ld hl, SplitSecondsTens
     ld b, (hl)
