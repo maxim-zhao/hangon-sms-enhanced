@@ -837,10 +837,11 @@ TextFlashingContinued:
     ld ($c064), a ; _RAM_C064_TextTrigger
     ld hl, $c079 ; _RAM_C079_MessageFlashCounter
     dec (hl)
-    jp z, $21f
+    jp z, +
     ld a, FlashFrames*2
     ld ($c078), a ; _RAM_C078_MessageFlashFrameTimer
     jp $21f
++:  jp ClearSplit
 .ends
   ; Patch other places where the flashing frame count is used
   PatchB $4e10 FlashCount
@@ -1110,7 +1111,20 @@ ShowSplit:
     inc hl
     ld b, (hl)
     call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
+    ; As soon as we are done, rest the counters
+    call ResetSplit
   pop hl
   pop af
   ret
+.ends
+
+.section "ClearSplit" free
+ClearSplit:
+  ld hl, TileMapWriteAddress(9, 9)
+  rst $18 ; VDPAddressToHL
+  ld bc, ((-16) << 8) + 13 ; 13 characters, " "
+-:call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
+  dec c
+  jr nz, -
+  jp $21f
 .ends
