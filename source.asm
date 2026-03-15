@@ -543,11 +543,11 @@ SFX_Skid:
 
 SFX_Checkpoint:
   SoundPitchBendOff
-  SFX($030, 2)
-  SoundVolume(13)
-  SFX($030, 2)
+  SFX($05a, 2)
   SoundVolume(11)
-  SFX($030, 3)
+  SFX($05a, 1)
+  SoundVolume(05)
+  SFX($05a, 1)
   SoundEndMask($03)
 .ends
 ; Rewire pointers. 
@@ -805,15 +805,16 @@ _ExtendedPlayText:            .asc "       EXTENDED PLAY       ", 0
 ;.ends
 
 ; We change the text to "extended play" on the first three flashes
-.define FlashFrames 10 ; original is 20
+.define FlashOnFrames 12 ; original is 20
+.define FlashOffFrames 4 ; original is 20
 .define FlashCount 6 ; original is 3
 .unbackground $1f3 $21e ; We may as well replace it now...
 .org $1f3
 .section "Stage end text flashing" force
 TextFlashing:
-    cp FlashFrames
+    cp FlashOnFrames
     jr nz, ++
-    ; FlashFrames -> show stage name
+    ; FlashOnFrames -> show stage name
     ; Check the repeat counter (new code)
     ld a, ($c079) ; _RAM_C079_MessageFlashCounter
     cp FlashCount
@@ -835,10 +836,12 @@ TextFlashing:
 .section "TextFlashingContinued" free
 TextFlashingContinued:
     ld ($c064), a ; _RAM_C064_TextTrigger
+    ld de, $40E4 ; _LABEL_40E4_SoundFunction_GoSign
+    ld ($c101), de ; _RAM_C101_SoundFunctionPointer
     ld hl, $c079 ; _RAM_C079_MessageFlashCounter
     dec (hl)
     jp z, +
-    ld a, FlashFrames*2
+    ld a, FlashOnFrames+FlashOffFrames
     ld ($c078), a ; _RAM_C078_MessageFlashFrameTimer
     jp $21f
 +:  call ClearSplit
@@ -846,7 +849,7 @@ TextFlashingContinued:
 .ends
   ; Patch other places where the flashing frame count is used
   PatchB $4e10 FlashCount
-  PatchB $4e0b FlashFrames
+  PatchB $4e0b FlashOnFrames
 
 
 .ifdef TIMING_PALETTE
@@ -1141,7 +1144,7 @@ ShowSplit:
 
 .section "ClearSplit" free
 ClearSplit:
-  ld hl, TileMapWriteAddress(9, 9)
+  ld hl, TileMapWriteAddress(10, 9)
   rst $18 ; VDPAddressToHL
   ld bc, ((-16) << 8) + 13 ; 13 characters, " "
 -:call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
