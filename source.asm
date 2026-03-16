@@ -1203,3 +1203,6 @@ SoundFightFix:
   ; so we can return to the parent
   ret
 .ends
+
+.include "acceleration.asm"
+

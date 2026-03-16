@@ -239,12 +239,6 @@ b20 db
 
 .enum $C300 export
 _RAM_C300_Player db
-_RAM_C301_ db
-_RAM_C302_ db
-.ende
-
-.enum $C304 export
-_RAM_C304_ db
 .ende
 
 .enum $C306 export
@@ -265,12 +259,12 @@ _RAM_C312_ db
 _RAM_C313_ db
 _RAM_C314_ db
 _RAM_C315_ db
-_RAM_C316_ db
+_RAM_C316_PlayerControls db
 _RAM_C317_ db
-_RAM_C318_ db
-_RAM_C319_ db
-_RAM_C31A_Speed db
-_RAM_C31B_ db
+_RAM_C318_Gear db
+_RAM_C319_SpeedLo db
+_RAM_C31A_SpeedMiddle db
+_RAM_C31B_SpeedHi db
 _RAM_C31C_ db
 _RAM_C31D_BikeRPM db
 .ende
@@ -558,9 +552,9 @@ _LABEL_10D_:
 	ld hl, $0004
 	ld (_RAM_C060_LeftDistanceBCD), hl
 	ld hl, $0000
-	ld (_RAM_C31A_Speed), hl
+	ld (_RAM_C31A_SpeedMiddle), hl
 	xor a
-	ld (_RAM_C301_), a
+	ld (_RAM_C300_Player + 1), a
 	ld (_RAM_C011_CourseDataIndex), a
 	ld (_RAM_C2F2_), a
 	ld bc, $7680
@@ -1660,12 +1654,12 @@ _LABEL_9D5_DrawRoad:
 
 ; 1st entry of Jump Table from 25B0 (indexed by _RAM_C320_)
 _LABEL_A26_:
-	ld a, (_RAM_C301_)
+	ld a, (_RAM_C300_Player + 1)
 	bit 7, a
 	jr nz, +
 	bit 6, a
 	jp nz, _LABEL_F18_
-	ld de, _RAM_C301_
+	ld de, _RAM_C300_Player + 1
 	ld hl, _DATA_1014_
 	ld bc, $001F
 	ldir
@@ -1673,7 +1667,7 @@ _LABEL_A26_:
 
 +:
 	ld a, (_RAM_C001_Buttons)
-	ld (_RAM_C316_), a
+	ld (_RAM_C316_PlayerControls), a
 	ld a, (_RAM_C000_GameState)
 	bit 5, a
 	jp nz, _LABEL_F55_
@@ -1697,94 +1691,100 @@ _LABEL_A26_:
 	ld (ix+31), $FF
 	ld (ix+9), $00
 +:
-	ld a, (_RAM_C318_)
+	ld a, (_RAM_C318_Gear) ; 0..2
 	sub $01
 	jr c, ++
 	jr z, +
-	ld de, _DATA_1033_
-	ld bc, $FED3
+  ; TOP gear
+	ld de, _DATA_1033_Acceleration_TopGear
+	ld bc, $FED3 ; -301 -> 300 top speed
 	jr +++
 
-+:
++: ; Middle gear
 	ld de, _DATA_108D_
-	ld bc, $FF32
+	ld bc, $FF32 ; -206 -> 205 top speed
 	jr +++
 
-++:
+++: ; LOW gear
 	ld de, _DATA_10E7_
-	ld bc, $FF8C
+	ld bc, $FF8C ; -116 -> 115 top speed
 +++:
-	ld hl, (_RAM_C31A_Speed)
-	add hl, bc
-	ld bc, $FF00
-	jr c, +
-	ld a, (_RAM_C316_)
+  ; de = lookup table
+  ; bc = negated top speed for this gear
+	ld hl, (_RAM_C31A_SpeedMiddle)
+	add hl, bc ; Check for top speed
+	ld bc, $FF00 ; -256
+	jr c, + ; Skip if over top speed
+	ld a, (_RAM_C316_PlayerControls)
 	bit 5, a
-	ld bc, $FFB4
+	ld bc, $FFB4 ; -76
 	jr nz, +
-	ld hl, (_RAM_C31A_Speed)
+  ; Index by speed high two bytes (range 0..299, displayed as km/h)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	add hl, de
+  ; Read pointed byte
 	ld e, (hl)
 	ld d, $00
-	ld hl, (_RAM_C319_)
+  ; Add to speed as a 16-bit number
+	ld hl, (_RAM_C319_SpeedLo)
 	add hl, de
-	ld (_RAM_C319_), hl
-	ld a, (_RAM_C31B_)
+	ld (_RAM_C319_SpeedLo), hl
+	ld a, (_RAM_C31B_SpeedHi)
 	adc a, $00
-	ld (_RAM_C31B_), a
+	ld (_RAM_C31B_SpeedHi), a
 	jr ++
 
 +:
-	ld hl, (_RAM_C319_)
+	ld hl, (_RAM_C319_SpeedLo)
 	add hl, bc
-	ld (_RAM_C319_), hl
-	ld a, (_RAM_C31B_)
+	ld (_RAM_C319_SpeedLo), hl
+	ld a, (_RAM_C31B_SpeedHi)
 	adc a, $FF
-	ld (_RAM_C31B_), a
+	ld (_RAM_C31B_SpeedHi), a
 	jr c, ++
 	ld hl, $0000
-	ld (_RAM_C31A_Speed), hl
-	ld (_RAM_C319_), hl
+	ld (_RAM_C31A_SpeedMiddle), hl
+	ld (_RAM_C319_SpeedLo), hl
 	ld (_RAM_C31C_), hl
 	jr _LABEL_B39_
 
 ++:
-	ld a, (_RAM_C316_)
+	ld a, (_RAM_C316_PlayerControls)
 	bit 4, a
 	jr nz, +
 	ld de, $FF34
-	ld hl, (_RAM_C319_)
+	ld hl, (_RAM_C319_SpeedLo)
 	add hl, de
-	ld (_RAM_C319_), hl
-	ld a, (_RAM_C31B_)
+	ld (_RAM_C319_SpeedLo), hl
+	ld a, (_RAM_C31B_SpeedHi)
 	adc a, $FF
-	ld (_RAM_C31B_), a
+	ld (_RAM_C31B_SpeedHi), a
 	jr c, +
 	ld hl, $0000
-	ld (_RAM_C31A_Speed), hl
-	ld (_RAM_C319_), hl
+	ld (_RAM_C31A_SpeedMiddle), hl
+	ld (_RAM_C319_SpeedLo), hl
 	ld (_RAM_C31C_), hl
 	jr _LABEL_B39_
 
 +:
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	srl h
 	rr l
-	ld a, (_RAM_C318_)
+	ld a, (_RAM_C318_Gear)
 	sub $01
 	jr c, +
 	jr z, ++
-	ld de, _DATA_124A_
+	ld de, _DATA_124A_RPM_Hi
 	jr ++++
 
 +:
 	ld b, $60
-	ld de, _DATA_115F_
+	ld de, _DATA_115F_RPM_Lo
 	jr +++
 
 ++:
 	ld b, $8E
-	ld de, $11BE
+	ld de, _DATA_11BE_RPM_Middle
 +++:
 	ld a, l
 	cp b
@@ -1798,7 +1798,7 @@ _LABEL_A26_:
 +++++:
 	ld (_RAM_C31D_BikeRPM), a
 _LABEL_B39_:
-	ld a, (_RAM_C316_)
+	ld a, (_RAM_C316_PlayerControls)
 	cpl
 	and $03
 	jr z, +++
@@ -1810,19 +1810,19 @@ _LABEL_B39_:
 	jr z, +++
 	dec b
 	jr nz, +
-	ld a, (_RAM_C318_)
+	ld a, (_RAM_C318_Gear)
 	or a
 	jr z, +++
 	dec a
 	jr ++
 
 +:
-	ld a, (_RAM_C318_)
+	ld a, (_RAM_C318_Gear)
 	cp $02
 	jr z, +++
 	inc a
 ++:
-	ld (_RAM_C318_), a
+	ld (_RAM_C318_Gear), a
 	ld (ix+9), $FF
 +++:
 	ld hl, (_RAM_C2F5_)
@@ -1870,7 +1870,7 @@ _LABEL_B39_:
 	ld a, (_RAM_C315_)
 	or a
 	jp nz, _LABEL_F82_
-	ld a, (_RAM_C316_)
+	ld a, (_RAM_C316_PlayerControls)
 	bit 2, a
 	jp z, _LABEL_DE7_
 	bit 3, a
@@ -1900,7 +1900,7 @@ _LABEL_B39_:
 ++:
 	ld a, b
 	ld (_RAM_C308_), a
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld de, $FFF6
 	add hl, de
 	jr nc, _LABEL_C25_
@@ -1928,17 +1928,17 @@ _LABEL_B39_:
 	jr _LABEL_C57_
 
 _LABEL_C25_:
-	ld a, (_RAM_C316_)
+	ld a, (_RAM_C316_PlayerControls)
 	cpl
 	and $0C
 	jr nz, +
-	ld a, (_RAM_C304_)
+	ld a, (_RAM_C300_Player + 4)
 	inc a
-	ld (_RAM_C304_), a
+	ld (_RAM_C300_Player + 4), a
 	cp $07
 	jr c, _LABEL_C57_
 	xor a
-	ld (_RAM_C304_), a
+	ld (_RAM_C300_Player + 4), a
 +:
 	ld a, (_RAM_C30A_PlayerAnimationFrame)
 	cp $03
@@ -1958,7 +1958,7 @@ _LABEL_C57_:
 	cp $04
 	jr c, ++
 	jr z, _LABEL_CB2_
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ex de, hl
 	cp $06
 	jr nz, +
@@ -1986,7 +1986,7 @@ _LABEL_C57_:
 	jr z, _LABEL_CB2_
 	cp $03
 	jr z, _LABEL_CB2_
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	dec a
 	jr nz, +
 	ld e, l
@@ -2045,7 +2045,7 @@ _LABEL_CDB_:
 	jr c, _LABEL_D5D_
 +:
 	ld de, $FFB4
-	ld a, (_RAM_C318_)
+	ld a, (_RAM_C318_Gear)
 	or a
 	jr z, +
 	sla e
@@ -2055,16 +2055,16 @@ _LABEL_CDB_:
 	sla e
 	rl d
 +:
-	ld hl, (_RAM_C319_)
+	ld hl, (_RAM_C319_SpeedLo)
 	add hl, de
-	ld (_RAM_C319_), hl
-	ld a, (_RAM_C31B_)
+	ld (_RAM_C319_SpeedLo), hl
+	ld a, (_RAM_C31B_SpeedHi)
 	adc a, $FF
-	ld (_RAM_C31B_), a
+	ld (_RAM_C31B_SpeedHi), a
 	jr c, +
 	ld hl, $0000
-	ld (_RAM_C319_), hl
-	ld (_RAM_C31A_Speed), hl
+	ld (_RAM_C319_SpeedLo), hl
+	ld (_RAM_C31A_SpeedMiddle), hl
 	ld (_RAM_C31C_), hl
 	jr _LABEL_D5D_
 
@@ -2072,9 +2072,9 @@ _LABEL_CDB_:
 	ld a, (_RAM_C313_)
 	or a
 	jr nz, +
-	ld a, (_RAM_C302_)
+	ld a, (_RAM_C300_Player + 2)
 	sub $02
-	ld (_RAM_C302_), a
+	ld (_RAM_C300_Player + 2), a
 	ld a, $81
 	ld (_RAM_C100_SoundTrigger), a
 	ld hl, _LABEL_40B0_SoundFunction_Bump
@@ -2083,7 +2083,7 @@ _LABEL_CDB_:
 +:
 	ld b, a
 	ld d, $07
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld a, h
 	or a
 	jr nz, +
@@ -2123,11 +2123,11 @@ _LABEL_D5D_:
 	jr z, +
 	ld de, $FF08
 +:
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	add hl, de
 	jp nc, _LABEL_DB0_
 	cp $04
-	ld a, (_RAM_C316_)
+	ld a, (_RAM_C316_PlayerControls)
 	ld b, (ix+13)
 	jr c, +
 	bit 3, a
@@ -2158,7 +2158,7 @@ _LABEL_DB0_:
 	inc hl
 	add a, (hl)
 	ld (_RAM_C311_), a
-	ld a, (_RAM_C316_)
+	ld a, (_RAM_C316_PlayerControls)
 	ld (_RAM_C317_), a
 	ld a, (_RAM_C312_)
 	or a
@@ -2170,12 +2170,12 @@ _LABEL_DB0_:
 	ld a, $0B
 	ld (_RAM_C300_Player), a
 	ld a, $00
-	ld (_RAM_C301_), a
+	ld (_RAM_C300_Player + 1), a
 	ret
 
 _LABEL_DE7_:
 	xor a
-	ld (_RAM_C304_), a
+	ld (_RAM_C300_Player + 4), a
 	ld a, (_RAM_C30D_)
 	or a
 	jr z, +
@@ -2225,7 +2225,7 @@ _LABEL_DE7_:
 	jr z, ++
 	ld de, $0180
 ++:
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld a, h
 	or a
 	jr nz, +
@@ -2256,7 +2256,7 @@ _LABEL_DE7_:
 
 _LABEL_E7B_:
 	xor a
-	ld (_RAM_C304_), a
+	ld (_RAM_C300_Player + 4), a
 	ld a, (_RAM_C30D_)
 	or a
 	jr z, +
@@ -2308,7 +2308,7 @@ _LABEL_E7B_:
 	jr z, ++
 	ld de, $0180
 ++:
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld a, h
 	or a
 	jr nz, +
@@ -2394,25 +2394,25 @@ _LABEL_F55_:
 	ret
 
 ++:
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld de, $FFFE
 	add hl, de
 	jr c, +
 	ld hl, $0000
 +:
-	ld (_RAM_C31A_Speed), hl
+	ld (_RAM_C31A_SpeedMiddle), hl
 	ret
 
 _LABEL_F82_:
 	ld hl, $0000
 	ld (_RAM_C30E_), hl
-	ld hl, (_RAM_C319_)
-	ld a, (_RAM_C31B_)
+	ld hl, (_RAM_C319_SpeedLo)
+	ld a, (_RAM_C31B_SpeedHi)
 	ld de, $FFCD
 	add hl, de
-	ld (_RAM_C319_), hl
+	ld (_RAM_C319_SpeedLo), hl
 	adc a, $FF
-	ld (_RAM_C31B_), a
+	ld (_RAM_C31B_SpeedHi), a
 	ld bc, $01FF
 	ld a, (_RAM_C30D_)
 	dec a
@@ -2454,7 +2454,7 @@ _LABEL_F82_:
 	jr z, + ; 1
 	ld de, -285 ; $FEE3
 +:
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	add hl, de
 	jr nc, ++
 	xor a
@@ -2463,7 +2463,7 @@ _LABEL_F82_:
 ++:
 	ld (ix+11), $18
 	xor a
-	ld (_RAM_C304_), a
+	ld (_RAM_C300_Player + 4), a
 	ld (_RAM_C31C_), a
 	ld (_RAM_C315_), a
 +++:
@@ -2472,18 +2472,32 @@ _LABEL_F82_:
 
 ; Data from 1006 to 1013 (14 bytes)
 _DATA_1006_:
-.db $EC, $0F, $EC, $0F, $F1, $0D, $FA, $0C, $03, $0D, $06, $0F, $06, $0F
+.dw $0FEC, $0FEC, $0DF1, $0CFA, $0D03, $0F06, $0F06
 
 ; Data from 1014 to 1032 (31 bytes)
-_DATA_1014_:
+_DATA_1014_: ; Player struct data
 .db $80, $B6, $57, $00, $00, $7C, $00, $00, $00, $03, $00, $00, $00, $00, $00, $80
 .db $80
 .dsb 14, $00
 
 ; Data from 1033 to 108C (90 bytes)
-_DATA_1033_:
-.dsb 60, $14
-.dsb 30, $23
+AccelerationTable:
+; Indexed by the "whole number" speed in km/h
+; (_RAM_C31A_SpeedMiddle and _RAM_C31B_SpeedHi)
+; Each gear starts at a different point to move the "peak"
+; to a certain speed range, and each has a different 
+; maximum point at which you don't accelerate.
+; The values are in units of 1/256 km/h per frame.
+; Thus for example:
+; Value km/h/f  m/s^2   g
+;   20  0.078    1.30   0.133
+;   66  0.258    4.30   0.438
+;  128  0.5      8.33   0.849
+;  179  0.699   11.65   1.188
+; The data is very coarse, though.
+_DATA_1033_Acceleration_TopGear:
+.dsb 60, 20 ;  0..59 km/h: 20/256 km/h/frame
+.dsb 30, 25 ; 60..89 km/h: 20/256 km/h/frame
 
 ; Data from 108D to 10E6 (90 bytes)
 _DATA_108D_:
@@ -2495,17 +2509,21 @@ _DATA_108D_:
 _DATA_10E7_:
 .dsb 20, $80
 .dsb 70, $B3
+
 .db $80, $80, $80, $80, $80, $66, $66, $66, $66, $66, $4C, $4C, $4C, $4C, $33, $33
 .db $33, $33, $19, $19, $19, $19, $0C, $0C, $06, $04, $02, $02, $01, $01
 
 ; Data from 115F to 1249 (235 bytes)
-_DATA_115F_:
+_DATA_115F_RPM_Lo:
 .db $01, $02, $03, $04, $04, $05, $06, $07, $08, $08, $09, $0A, $0B, $0C, $0C, $0D
 .db $0E, $0F, $0F, $10, $11, $12, $13, $14, $14, $15, $16, $17, $18, $19, $19, $1A
 .db $1B, $1C, $1D, $1D, $1E, $1F, $20, $21, $22, $22, $23, $24, $25, $26, $26, $27
 .db $28, $29, $2A, $2B, $2B, $2C, $2D, $2E, $2F, $2F, $30, $30, $31, $31, $31, $32
 .db $32, $33, $33, $33, $34, $34, $35, $35, $35, $36, $36, $37, $37, $37, $38, $38
-.db $39, $39, $39, $3A, $3A, $3B, $3B, $3B, $3C, $3C, $3D, $3D, $3D, $3E, $3E, $01
+.db $39, $39, $39, $3A, $3A, $3B, $3B, $3B, $3C, $3C, $3D, $3D, $3D, $3E, $3E, 
+
+_DATA_11BE_RPM_Middle:
+.db $01
 .db $01, $02, $02, $03, $03, $04, $04, $04, $05, $05, $06, $06, $07, $07, $08, $08
 .db $08, $09, $09, $0A, $0A, $0B, $0B, $0C, $0C, $0C, $0D, $0D, $0E, $0E, $0F, $0F
 .db $0F, $10, $10, $11, $11, $12, $12, $13, $13, $14, $14, $15, $15, $16, $16, $16
@@ -2517,7 +2535,7 @@ _DATA_115F_:
 .db $3A, $3B, $3B, $3B, $3C, $3C, $3D, $3D, $3D, $3E, $3E
 
 ; Data from 124A to 12E0 (151 bytes)
-_DATA_124A_:
+_DATA_124A_RPM_Hi:
 .db $01, $01, $01, $02, $02, $02, $03, $03, $03, $03, $04, $04, $04, $05, $05, $05
 .db $06, $06, $06, $06, $07, $07, $07, $08, $08, $08, $09, $09, $09, $09, $0A, $0A
 .db $0A, $0B, $0B, $0B, $0C, $0C, $0C, $0C, $0D, $0D, $0D, $0E, $0E, $0E, $0F, $0F
@@ -2578,10 +2596,10 @@ _LABEL_12E1_UpdateRoadCurve:
 	ret
 
 _LABEL_1322_DrawSpeed:
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld (_RAM_C02A_SpeedCopy), hl
 	call _LABEL_379E_
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld e, l
 	ld d, h
 	srl d
@@ -3468,7 +3486,7 @@ _DATA_23C6_:
 _LABEL_2446_UpdateSpeedDisplay:
 	ld hl, $784E
 	call VDPAddressToHL
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld de, $0064 ; 100
 	ld b, $FF
 	and a
@@ -3509,14 +3527,14 @@ _LABEL_2475_UpdateTimeLeft:
 	dec (hl) ; and decrement seconds
 	jp p, + ; Update time display
 	inc (hl)
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld a, l
 	or h
 	ret nz ; Check for speed >0
 	ld a, (_RAM_C300_Player)
 	cp $01
 	ret nz
-	ld a, (_RAM_C301_)
+	ld a, (_RAM_C300_Player + 1)
 	or a
 	ret p
 	ld hl, _RAM_C000_GameState
@@ -3919,10 +3937,10 @@ _LABEL_2AD0_:
 	ld (ix+25), a
 	ld b, a
 	ld c, a
-	ld a, (_RAM_C31B_)
+	ld a, (_RAM_C31B_SpeedHi)
 	or a
 	jr nz, ++
-	ld a, (_RAM_C31A_Speed)
+	ld a, (_RAM_C31A_SpeedMiddle)
 	cp $C8
 	jr nc, ++
 	ld (ix+25), $01
@@ -4063,9 +4081,9 @@ _LABEL_2B4D_:
 	ld (ix+8), a
 +++:
 	ld (ix+1), $80
-	ld a, (_RAM_C31B_)
+	ld a, (_RAM_C31B_SpeedHi)
 	rrca
-	ld a, (_RAM_C31A_Speed)
+	ld a, (_RAM_C31A_SpeedMiddle)
 	rra
 	or a
 	rra
@@ -4317,7 +4335,7 @@ _LABEL_2F66_:
 	ld b, $03
 +:
 	ld de, _DATA_30D3_
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	srl h
 	rr l
 	srl l
@@ -4341,7 +4359,7 @@ _LABEL_2F66_:
 	or a
 	jp nz, _LABEL_3015_
 	ld hl, (_RAM_C06F_)
-	ld de, (_RAM_C31A_Speed)
+	ld de, (_RAM_C31A_SpeedMiddle)
 	add hl, de
 	ld a, h
 	sub $1B
@@ -4397,7 +4415,7 @@ _LABEL_3015_:
 +:
 	push hl
 	ld hl, (_RAM_C06F_)
-	ld de, (_RAM_C31A_Speed)
+	ld de, (_RAM_C31A_SpeedMiddle)
 	add hl, de
 	ld a, h
 	sub $1B
@@ -5191,7 +5209,7 @@ _LABEL_3723_:
 
 _LABEL_373C_UpdateGearDisplay:
 	ld hl, _RAM_C071_
-	ld a, (_RAM_C318_)
+	ld a, (_RAM_C318_Gear)
 	cp (hl)
 	ret z
 	ld (hl), a
@@ -6093,7 +6111,7 @@ _LABEL_3F87_:
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	call _LABEL_2509_
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld a, l
 	or h
 	jr nz, -
@@ -6137,7 +6155,7 @@ _LABEL_3F87_:
 -:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	call _LABEL_2509_
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld a, l
 	or h
 	jr nz, -
@@ -8022,9 +8040,9 @@ _LABEL_4D51_:
 	ld (_RAM_C067_), a
 +:
 	ld (ix+1), $80
-	ld a, (_RAM_C31B_)
+	ld a, (_RAM_C31B_SpeedHi)
 	rrca
-	ld a, (_RAM_C31A_Speed)
+	ld a, (_RAM_C31A_SpeedMiddle)
 	rra
 	or a
 	rra
@@ -8200,13 +8218,13 @@ _LABEL_4EBF_:
 	ld (ix+1), $80
 	ld a, $FF
 	ld (_RAM_C067_), a
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld de, $FFF8
 	add hl, de
 	jr c, +
 	ld hl, $0000
 +:
-	ld (_RAM_C31A_Speed), hl
+	ld (_RAM_C31A_SpeedMiddle), hl
 	inc (ix+16)
 	ld a, (_RAM_C310_)
 	cp $09
@@ -8220,7 +8238,7 @@ _LABEL_4EBF_:
 	ld a, $01
 	ld (_RAM_C300_Player), a
 	ld a, $41
-	ld (_RAM_C301_), a
+	ld (_RAM_C300_Player + 1), a
 	ld a, $0E
 	ld (_RAM_C069_), a
 	xor a
@@ -8244,7 +8262,7 @@ _LABEL_4F15_:
 +:
 	ld a, b
 	ld (_RAM_C075_), a
-	ld hl, (_RAM_C31A_Speed)
+	ld hl, (_RAM_C31A_SpeedMiddle)
 	ld de, $FF24
 	add hl, de
 	jr nc, _LABEL_4F9E_
@@ -8311,7 +8329,7 @@ _LABEL_4F8A_:
 	ld (_RAM_C075_), a
 _LABEL_4F9E_:
 	xor a
-	ld de, (_RAM_C31A_Speed)
+	ld de, (_RAM_C31A_SpeedMiddle)
 	ld hl, $FFA6
 	add hl, de
 	jr nc, +
@@ -8322,7 +8340,7 @@ _LABEL_4F9E_:
 	jr nc, +
 	inc a
 +:
-	ld (_RAM_C318_), a
+	ld (_RAM_C318_Gear), a
 	ld hl, (_RAM_C2F5_)
 	bit 7, h
 	jr z, +
@@ -8348,7 +8366,7 @@ _LABEL_4FC9_:
 +:
 	ld hl, $FEED
 ++:
-	ld de, (_RAM_C31A_Speed)
+	ld de, (_RAM_C31A_SpeedMiddle)
 	add hl, de
 	jr nc, +++
 	res 4, c
