@@ -1206,3 +1206,11 @@ SoundFightFix:
 
 .include "acceleration.asm"
 
+; Now we have no engine sounds, we don't need to update the
+; bike RPM. This saves a lot of space...
+.unbackground $115f $12e0 ; Lookup tables
+.unbackground $b0b $b38 ; Code
+.org $b0b
+.section "Skip RPM" force
+  jp $b39
+.ends
