@@ -231,7 +231,7 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 
   PatchB $0460 $8f ; Patch title screen music for testing, numbers above
 
-  PatchW $045d 600 ; Title screen timeout, original is 440 frames
+  PatchW $045d 528 ; Title screen timeout, original is 440 frames
   
 
   ;PatchW $46c8 1 ; Patch 🎵hi3
