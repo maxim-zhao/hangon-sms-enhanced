@@ -16,7 +16,6 @@ TitleScreenMusic:
 TitleScreenCh0:
 .db 🎵B3, 127, 🎵rest, 5, 🎵C4, 127, 🎵rest, 5, 🎵D4, 127, 🎵rest, 5, 🎵C4, 127, 🎵rest, 5
   SoundJump (TitleScreenCh0)
-  SoundEndMask($01)
 .ends
 .section "TitleScreenCh1" free
 TitleScreenCh1:
@@ -24,7 +23,6 @@ TitleScreenCh1:
 .db 🎵E3, 127, 🎵rest, 5
   SoundLoop(0, 4, -)
   SoundJump (TitleScreenCh1)
-  SoundEndMask($01)
 .ends
 .section "TitleScreenCh3" free
 TitleScreenCh3:
@@ -45,5 +43,4 @@ TitleScreenCh3:
 .db  🎵B5, 21, 🎵D6, 18
   SoundLoop(0, 8, -)
   SoundJump (TitleScreenCh3)
-  SoundEndMask($01)
 .ends
