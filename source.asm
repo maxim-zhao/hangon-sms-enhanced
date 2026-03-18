@@ -32,7 +32,7 @@ banks 1
 .macro PatchW args _address, _value
 .org _address
 .section "Auto patch @ \1" overwrite
-PatchAt\1:
+PatchWAt{%.4x{\1}}:
   .dw _value
 .ends
 .endm
@@ -40,7 +40,7 @@ PatchAt\1:
 .macro PatchB args _address, _value
 .org _address
 .section "Auto patch @ \1" overwrite
-PatchAt\1:
+PatchBAt{%.4x{\1}}:
   .db _value
 .ends
 .endm
@@ -48,7 +48,7 @@ PatchAt\1:
 .macro PatchCall args _address, _value
 .org _address
 .section "Auto patch @ \1" overwrite
-PatchAt\1:
+PatchCallAt{%.4x{\1}}:
   call _value
 .ends
 .endm
@@ -58,24 +58,13 @@ PatchAt\1:
 
 ; The game's text encoding
 .asciitable
-; White letters/numbers only
   map ' '        = $20
-  map '1'        = $2e
-  map '2'        = $2f
   map '!'        = $3a
   map '-'        = $3b
-  map '3'        = $3c
-  map '4'        = $40
   map 'A' to 'I' = $41
   map '&'        = $4a
   map 'K' to 'P' = $4b
   map 'R' to 'Y' = $52
-  map 's'        = $5a
-  map 't'        = $5b
-  map 'n'        = $5c
-  map 'd'        = $5d
-  map 'r'        = $5e
-  map 'h'        = $5f
 .enda
 
 .bank 0 slot 0
@@ -161,10 +150,10 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 .org $40b
 .section "Title screen logo mod part 1" force
 ; Old code:
-;	ld hl, $78CA
-;	ld de, _DATA_55D_Tilemap_HangOnLogo
-;	ld bc, $1408 ; 20x8
-;	call _LABEL_3708_EmitTilemapRectangle
+;  ld hl, $78CA
+;  ld de, _DATA_55D_Tilemap_HangOnLogo
+;  ld bc, $1408 ; 20x8
+;  call _LABEL_3708_EmitTilemapRectangle
   ld de, TitleScreenTilemap
   ld hl, TileMapWriteAddress(0, 0)
   call dzx0_vram.DecompressZX0
@@ -305,9 +294,6 @@ SplashScreenTilemap: .incbin "generated/splash-tilemap.lsbtilemap"
 ; Patch where the game draws stuff
 ; - Course number
   PatchW $0112+1 TileMapWriteAddress(8, 0)
-; - Timer
-  PatchW $24af+1 TileMapWriteAddress(15, 0)
-  PatchW $24b8+1 TileMapWriteAddress(16, 0)
 ; - Gear
   PatchW $374f+1 TileMapWriteAddress(11, 0)
   PatchW $375d+1 TileMapWriteAddress(11, 1)
@@ -318,7 +304,7 @@ SplashScreenTilemap: .incbin "generated/splash-tilemap.lsbtilemap"
 ; - Speed
   PatchW $2446+1 TileMapWriteAddress(24, 1)
 ; 3. Change the tiles used for digits to fix 4
-  PatchB $24E5 $3D; was 61 - changes a tile to make the number 4 look right
+;  PatchB $24E5 $3D; was 61 - changes a tile to make the number 4 look right
 
 
 ; Per-stage road colours
@@ -396,11 +382,11 @@ RoadPaletteLoader:
   ld b, 4 ; Channel count
   call $4469 ; _LABEL_4469_UpdateSoundLoop
   call $4081 ; _LABEL_4081_CallSoundFunctionPointerIfNotZero
-	ld ix, ($c108) ; _RAM_C108_VoicePointer1
+  ld ix, ($c108) ; _RAM_C108_VoicePointer1
   ld a, ixh
   or ixl
   ret z
-	jp $413c ; _LABEL_413C_UpdateVoice_SFX
+  jp $413c ; _LABEL_413C_UpdateVoice_SFX
 
 
 _its81:
@@ -425,10 +411,10 @@ _its81:
 .unbackground $41c5 $41d0
 .org $41c5
 .section "SFX end replacement" force
-	; ld hl, _RAM_C110_Voices.1
-	; ld (_RAM_C108_VoicePointer1), hl
-	; ld hl, _RAM_C110_Voices.2
-	; ld (_RAM_C10A_VoicePointer2), hl
+  ; ld hl, _RAM_C110_Voices.1
+  ; ld (_RAM_C108_VoicePointer1), hl
+  ; ld hl, _RAM_C110_Voices.2
+  ; ld (_RAM_C10A_VoicePointer2), hl
   ld hl, 0
   ld ($c108), hl ; _RAM_C108_VoicePointer1
   ld hl, 0
@@ -440,10 +426,10 @@ _its81:
 .org $43c0
 .section "New sound trigger check" force
 ; Old code:
-;	bit 7, a ; 2 ; Check high bit
-;	jp z, _LABEL_461C_ResetChannels11To14 ; 3 ; 0..7f -> stop sound
-;	cp $94 ; 2
-;	jp nc, _LABEL_461C_ResetChannels11To14 ; 3 ; 94..ff -> stop sound
+;  bit 7, a ; 2 ; Check high bit
+;  jp z, _LABEL_461C_ResetChannels11To14 ; 3 ; 0..7f -> stop sound
+;  cp $94 ; 2
+;  jp nc, _LABEL_461C_ResetChannels11To14 ; 3 ; 94..ff -> stop sound
 ; sub $80 ; 2
 ; ret z ; 1 -> 13B
 CheckForSoundTrigger:
@@ -581,14 +567,14 @@ SFX_Checkpoint:
 ; original code:
 ;-:
 ; rst $08 ; wait for VBlank
-;	ld a, (_RAM_C001_Buttons)
-;	cpl
-;	ld c, a
-;	ld a, (_RAM_C01A_Buttons_PreviousFrame)
-;	and c
-;	and $30
-;	jr nz, +
-;	djnz -
+;  ld a, (_RAM_C001_Buttons)
+;  cpl
+;  ld c, a
+;  ld a, (_RAM_C01A_Buttons_PreviousFrame)
+;  and c
+;  and $30
+;  jr nz, +
+;  djnz -
 ;  
 ;+: ; = SplashEnd
 
@@ -769,28 +755,28 @@ _zero:
 .section "Text table" free
 TextTable:
 .dw _GameOverText,                TileMapWriteAddress(11, 7)  ; 1
-.dw _CongratulationsText,         TileMapWriteAddress(9, 7)   ; 2
+.dw _CongratulationsText,         TileMapWriteAddress(8, 7)   ; 2
 .dw _ChallengeTheNextCourseText,  TileMapWriteAddress(3, 7)   ; 3
 .dw _32SpacesText,                TileMapWriteAddress(0, 7)   ; 4
-.dw _Stage1Text,                  TileMapWriteAddress(6, 7)   ; 5
-.dw _Stage2Text,                  TileMapWriteAddress(6, 7)   ; 6
-.dw _Stage3Text,                  TileMapWriteAddress(3, 7)   ; 7
-.dw _Stage4Text,                  TileMapWriteAddress(5, 7)   ; 8
+.dw _Stage1Text,                  TileMapWriteAddress(5, 7)   ; 5
+.dw _Stage2Text,                  TileMapWriteAddress(4, 7)   ; 6
+.dw _Stage3Text,                  TileMapWriteAddress(2, 7)   ; 7
+.dw _Stage4Text,                  TileMapWriteAddress(3, 7)   ; 8
 .dw _Stage5Text,                  TileMapWriteAddress(6, 7)   ; 9
 .dw _27SpacesText,                TileMapWriteAddress(3, 7)   ; a
-.dw _ExtendedPlayText,            TileMapWriteAddress(3, 7)   ; b
-
-_GameOverText:                .asc "GAME OVER", 0
-_CongratulationsText:         .asc "CONGRATULATIONS!", 0
-_ChallengeTheNextCourseText:  .asc "CHALLENGE THE NEXT COURSE", 0
+.dw _ExtendedPlayText,            TileMapWriteAddress(9, 7)   ; b
+;                                  |<X-------------><-------------X>|
+_GameOverText:                .asc            "GAME OVER", 0
+_CongratulationsText:         .asc         "CONGRATULATIONS!", 0
+_ChallengeTheNextCourseText:  .asc    "CHALLENGE THE NEXT COURSE", 0
 _32SpacesText:                .asc "     " ; Runs into
 _27SpacesText:                .asc "                           ", 0
-_Stage1Text:                  .asc "1st STAGE -CIRCUIT-", 0
-_Stage2Text:                  .asc "2nd STAGE -SEASIDE-", 0
-_Stage3Text:                  .asc "3rd STAGE -MONUMENT VALLEY-", 0
-_Stage4Text:                  .asc "4th STAGE -CITY NIGHT-", 0
-_Stage5Text:                  .asc "LAST STAGE -CIRCUIT-", 0
-_ExtendedPlayText:            .asc "       EXTENDED PLAY       ", 0
+_Stage1Text:                  .asc      "FIRST STAGE -CIRCUIT-", 0
+_Stage2Text:                  .asc     "SECOND STAGE -SEASIDE-", 0
+_Stage3Text:                  .asc   "THIRD STAGE -MONUMENT VALLEY-", 0
+_Stage4Text:                  .asc    "FOURTH STAGE -CITY NIGHT-", 0
+_Stage5Text:                  .asc       "LAST STAGE -CIRCUIT-", 0
+_ExtendedPlayText:            .asc          "EXTENDED PLAY", 0
 .ends
 
 ; We want to subvert it to show "extended play" instead of flashing,
@@ -1213,4 +1199,52 @@ SoundFightFix:
 .org $b0b
 .section "Skip RPM" force
   jp $b39
+.ends
+
+
+; The time display is a bit inefficient in tile usage. Let's improve that.
+.unbackground $24a6 $24ef
+.org $24a6
+.section "Time left display" force
+DrawTimeLeft:
+  ; hl points to the number
+  ld a, (hl)
+  ; Get the tens digit
+  ld b, -1
+  ld e, 10
+-:sub e
+  inc b ; Count how many times we can subtract 10 until it underflows
+  jr nc, -
+  ld de, TileMapWriteAddress(15, 0) ; Left digit
+  push af
+    call +
+  pop af
+  add a, 10 ; Restore units
+  ld b, a
+  ld de, TileMapWriteAddress(16, 0) ; Right digit
+  ; Fall through
++:sla b ; x2
+  ld h, 0
+  ld l, b
+  ld bc, DigitTilemaps
+  add hl, bc
+  ld b, 2
+  rst $20 ; WriteDataToVDP
+  ; Add to hl to point to the right data
+  push de
+    ld de, 18
+    add hl, de
+  pop de
+  ; Second row
+  push hl
+    ld hl, $40
+    add hl, de
+    ex de, hl
+  pop hl
+  ld b, 2
+  jp $20 ; and done
+.ends
+.section "Digit tilemaps" free
+DigitTilemaps:
+.include "generated/DigitsTiles.inc"
 .ends

@@ -51,11 +51,11 @@ $(OBJDIR)/background-tiles.bin: $(OBJDIR)/road.bin $(OBJDIR)/background-other.bi
 $(OBJDIR)/BackgroundTiles.$(COMPRESSION): $(OBJDIR)/background-tiles.bin
 	$(BMP2TILE) $< -noremovedupes -savetiles $@
 
-#$(OBJDIR)/RoadTilemap.$(COMPRESSION): art/road.png
-#	$(BMP2TILE) $< -tileoffset 256 -tilemaparea 256 96 0 96 -savetilemap $@
-
 $(OBJDIR)/InGameTilemap.$(COMPRESSION): art/ingame.png
-	$(BMP2TILE) $< -tileoffset 256 -tilemaparea 256 192 0 168 -savetilemap $@
+	$(BMP2TILE) $< -tileoffset 256 -tilemaparea 256 192 0 208 -savetilemap $@
+
+$(OBJDIR)/DigitsTiles.inc: art/ingame.png
+	$(BMP2TILE) $< -tileoffset 256 -tilemaparea 80 16 0 184 -savetilemap $@
 
 # The title screen tileset is built up from multiple images...
 $(OBJDIR)/SplashScreenTiles.$(COMPRESSION): art/markiii-logo.png

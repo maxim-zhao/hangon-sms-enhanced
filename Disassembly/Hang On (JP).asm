@@ -546,7 +546,7 @@ _LABEL_BE_:
 	call _LABEL_3D77_LoadStagePalettes
 _LABEL_10D_:
 	ld a, (_RAM_C010_Course)
-	add a, $31
+	add a, $31 ; "1"
 	ld de, $7838
 	call _LABEL_24FC_WriteAToVRAMDE
 	ld hl, $0004
@@ -1701,12 +1701,12 @@ _LABEL_A26_:
 	jr +++
 
 +: ; Middle gear
-	ld de, _DATA_108D_
+	ld de, _DATA_108D_Acceleration_MiddleGear
 	ld bc, $FF32 ; -206 -> 205 top speed
 	jr +++
 
 ++: ; LOW gear
-	ld de, _DATA_10E7_
+	ld de, _DATA_10E7_Acceleration_LowGear
 	ld bc, $FF8C ; -116 -> 115 top speed
 +++:
   ; de = lookup table
@@ -1768,7 +1768,7 @@ _LABEL_A26_:
 
 +:
 	ld hl, (_RAM_C31A_SpeedMiddle)
-	srl h
+	srl h ; Divide by 2
 	rr l
 	ld a, (_RAM_C318_Gear)
 	sub $01
@@ -2498,23 +2498,21 @@ AccelerationTable:
 _DATA_1033_Acceleration_TopGear:
 .dsb 60, 20 ;  0..59 km/h: 20/256 km/h/frame
 .dsb 30, 25 ; 60..89 km/h: 20/256 km/h/frame
-
-; Data from 108D to 10E6 (90 bytes)
-_DATA_108D_:
+; runs into
+_DATA_108D_Acceleration_MiddleGear:
 .dsb 20, $23
 .dsb 40, $42
 .dsb 30, $61
-
-; Data from 10E7 to 115E (120 bytes)
-_DATA_10E7_:
+; runs into
+_DATA_10E7_Acceleration_LowGear:
 .dsb 20, $80
 .dsb 70, $B3
-
 .db $80, $80, $80, $80, $80, $66, $66, $66, $66, $66, $4C, $4C, $4C, $4C, $33, $33
 .db $33, $33, $19, $19, $19, $19, $0C, $0C, $06, $04, $02, $02, $01, $01
 
 ; Data from 115F to 1249 (235 bytes)
 _DATA_115F_RPM_Lo:
+; Maps speed/2 to RPM for SFX only
 .db $01, $02, $03, $04, $04, $05, $06, $07, $08, $08, $09, $0A, $0B, $0C, $0C, $0D
 .db $0E, $0F, $0F, $10, $11, $12, $13, $14, $14, $15, $16, $17, $18, $19, $19, $1A
 .db $1B, $1C, $1D, $1D, $1E, $1F, $20, $21, $22, $22, $23, $24, $25, $26, $26, $27
@@ -2534,7 +2532,6 @@ _DATA_11BE_RPM_Middle:
 .db $34, $34, $35, $35, $35, $36, $36, $37, $37, $37, $38, $38, $39, $39, $39, $3A
 .db $3A, $3B, $3B, $3B, $3C, $3C, $3D, $3D, $3D, $3E, $3E
 
-; Data from 124A to 12E0 (151 bytes)
 _DATA_124A_RPM_Hi:
 .db $01, $01, $01, $02, $02, $02, $03, $03, $03, $03, $04, $04, $04, $05, $05, $05
 .db $06, $06, $06, $06, $07, $07, $07, $08, $08, $08, $09, $09, $09, $09, $0A, $0A
@@ -9459,6 +9456,6 @@ _LABEL_7F1D_SG1000EasterEgg:
 
 ; Data from 7F4D to 7FFF (179 bytes)
 .dsb 158, $FF
-.db $48, $2E, $4F, $20, $53, $45, $50, $2E, $20, $31, $31, $20, $31, $39, $38, $35
-.db $20, $02, $05, $00, $3C
+.db "H.O SEP. 11 1985 "
+.db $02, $05, $00, $3C
 

@@ -12,3 +12,4 @@ linkfile
 *.lzsa2
 *.?ps
 *.zx0
+/generated/
