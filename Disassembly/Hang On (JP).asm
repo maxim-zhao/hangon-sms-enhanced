@@ -473,7 +473,7 @@ PauseButtonHandler:
 
 _LABEL_71_EntryPoint:
 	call _LABEL_42_MutePSG
-  ; Detect RAM size for SG-1000 -22ster egg
+  ; Detect RAM size for SG-1000 easter egg
 	ld a, $AA
 	ld (_RAM_D000_), a
 	ld a, $55
@@ -1713,10 +1713,10 @@ _LABEL_A26_:
   ; bc = negated top speed for this gear
 	ld hl, (_RAM_C31A_SpeedMiddle)
 	add hl, bc ; Check for top speed
-	ld bc, $FF00 ; -256
+	ld bc, $FF00 ; -255
 	jr c, + ; Skip if over top speed
 	ld a, (_RAM_C316_PlayerControls)
-	bit 5, a
+	bit 5, a ; Button 2
 	ld bc, $FFB4 ; -76
 	jr nz, +
   ; Index by speed high two bytes (range 0..299, displayed as km/h)
@@ -4985,18 +4985,19 @@ _LABEL_35C6_:
 	ld (_RAM_C072_), a
 	ret
 
-_LABEL_35EB_:
+_LABEL_35EB_UpdateHighScore:
+  ; Point at score and high score
 	ld de, _RAM_C004_Score_BCD+2
 	ld hl, _RAM_C4C1_HighScore_BCD+2
-	ld b, $03
-	xor a
+	ld b, $03 ; Bytes to compare
+	xor a ; clear carry
 -:
 	ld a, (de)
 	sbc a, (hl)
 	dec hl
 	dec de
 	djnz -
-	ret c
+	ret c ; Carry means score was less than the high score
 	inc de
 	inc hl
 	ex de, hl
@@ -5979,7 +5980,7 @@ _LABEL_3E2D_:
 	or c
 	jr nz, _LABEL_3E2D_
 +:
-	call _LABEL_35EB_
+	call _LABEL_35EB_UpdateHighScore
 	jp _LABEL_BE_
 
 _LABEL_3E4B_MaybeDrawText:

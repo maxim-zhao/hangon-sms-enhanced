@@ -26,7 +26,7 @@ banks 1
 ; Empty space at end
 .unbackground $7f4d $7fff
 ; So we can add a header!
-.sdsctag 0.9, "Hang-On Enhanced", "SMS Power! Hacks Competition 2026", "chirinea"
+.sdsctag 0.9, "Hang-On Enhanced", "SMS Power! Hacks Competition 2026", "chirinea & Maxim"
 
 ; Helper macros for patching
 .macro PatchW args _address, _value
@@ -1247,4 +1247,77 @@ DrawTimeLeft:
 .section "Digit tilemaps" free
 DigitTilemaps:
 .include "generated/DigitsTiles.inc"
+.ends
+
+; High score saving
+
+; If we access SRAM then wew need to move the stack down...
+  PatchW $0004 $dff0
+  
+; We also want Emulicious to emulate SRAM, so let's tickle 
+; the register...
+  PatchCall $0071 MakeEmuliciousEmulateSRAM
+.section "MakeEmuliciousEmulateSRAM" free
+MakeEmuliciousEmulateSRAM:
+  ld b, 8
+-:ld a, 8
+  ld ($fffc), a
+  ld ($800f), a
+  ld a, $80
+  ld ($fffc), a
+  djnz -
+  ret
+.ends
+
+; High score is stored at _RAM_C4C1_HighScore_BCD as 3 bytes BCD
+; We hook when it's first drawn
+  PatchCall $436 HighScoreLoad
+.section "HighScoreLoad" free
+_marker: .db "HELLO WORLD"
+HighScoreLoad:
+;  ; Let's check if we have anything saved
+  ld a, $08
+  ld ($fffc), a ; SRAM on
+  ld hl, $8000 ; Start of SRAM
+  ld de, _marker ; Freeload on this
+  ld b, _sizeof__marker
+-:ld a, (de)
+  cp (hl)
+  jr nz, _failed
+  inc hl
+  inc de
+  djnz -
+  ; Marker is there, copy the data
+  ld hl, $8010
+  ld de, $c4c1 ; _RAM_C4C1_HighScore_BCD
+-:ld bc, 3
+  ldir
+  ; Disable SRAM
+  ld a, $80
+  ld ($fffc), a
+  ; What we replaced to get here
+  ld hl, $c4c1 ; _RAM_C4C1_HighScore_BCD
+  ret
+_failed:
+  ; Let's write the marker and a zero high score
+  ld hl, _marker
+  ld de, $8000
+  ld bc, _sizeof__marker
+  ldir
+CopyHighScoreToSRAM:
+  ld hl, $c4c1
+  ld de, $8010
+  jr -  
+.ends
+
+; Now we hook the high score save
+  PatchCall $3601 HighScoreSave
+.section "HighScoreSave" free
+HighScoreSave:
+  ; What we replaced to get here
+  ldir ; Copy score to high score
+  ; Now copy it to SRAM too
+  ld a, $08
+  ld ($fffc), a ; SRAM on
+  jp CopyHighScoreToSRAM ; Can reuse the code above
 .ends
