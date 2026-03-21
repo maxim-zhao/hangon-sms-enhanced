@@ -778,19 +778,6 @@ _Stage5Text:                  .asc       "LAST STAGE -CIRCUIT-", 0
 _ExtendedPlayText:            .asc          "EXTENDED PLAY", 0
 .ends
 
-; We want to subvert it to show "extended play" instead of flashing,
-; but blank on the last iteration
-;  PatchCall $21c ExtendedPlayHelper
-;.section "Extended play helper" free
-;ExtendedPlayHelper:
-;  ; What we replaced to get here
-;  ld ($c078), a ; _RAM_C078_MessageFlashFrameTimer
-;  ; and now change the text
-;  ld a, $b
-;  ld ($c064), a ; _RAM_C064_TextTrigger
-;  ret
-;.ends
-
 ; We change the text to "extended play" on the first three flashes
 .define FlashOnFrames 12 ; original is 20
 .define FlashOffFrames 4 ; original is 20
