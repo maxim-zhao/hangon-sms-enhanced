@@ -163,6 +163,11 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
   jp $430 ; back to original code
 .ends
 
+; We have moved parts of the UI to the right one tile,
+; so we patch things here...
+  PatchW $431 TileMapWriteAddress(18, 18) ; was 17, 18
+  PatchW $23b TileMapWriteAddress(19, 16) ; was 18, 16
+
 ; Sprite X, Y fixups
 ; The original game aligns the various 8x16 sprites
 ; relative to the mob origin using this data.
