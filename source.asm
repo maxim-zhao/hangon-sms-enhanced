@@ -103,11 +103,11 @@ TitleScreenPalette:
 SceneryPalettes:
 ; For clouds, scenery
 ;   Sky  Tyre----  Scenery-------  Clouds--
-.db $30, $00, $2A, $2c, $08, $04, $3F, $2A ; 1st Stage -Circuit-
-.db $35, $00, $2A, $1C, $18, $14, $3F, $3a ; 2nd Stage -Seaside-
+.db $30, $00, $2A, $2C, $08, $04, $3F, $2A ; 1st Stage -Circuit-
+.db $3A, $00, $2A, $1C, $18, $14, $3F, $2A ; 2nd Stage -Seaside-
 .db $0b, $00, $2A, $1B, $06, $0D, $2F, $0A ; 3rd Stage -Monument Valley-
 .db $00, $00, $2A, $38, $20, $3C, $10, $00 ; 4th Stage -City Night-
-.db $1B, $2A, $00, $1C, $08, $04, $2F, $3A ; Last Stage -Circuit-
+.db $1B, $00, $2A, $1C, $08, $04, $2F, $3A ; Last Stage -Circuit-
 
 GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 ; For the ground and road?
@@ -760,17 +760,16 @@ TextTable:
 .dw _32SpacesText,                TileMapWriteAddress(0, 7)   ; 4
 .dw _Stage1Text,                  TileMapWriteAddress(5, 7)   ; 5
 .dw _Stage2Text,                  TileMapWriteAddress(4, 7)   ; 6
-.dw _Stage3Text,                  TileMapWriteAddress(2, 7)   ; 7
+.dw _Stage3Text,                  TileMapWriteAddress(1, 7)   ; 7
 .dw _Stage4Text,                  TileMapWriteAddress(3, 7)   ; 8
 .dw _Stage5Text,                  TileMapWriteAddress(6, 7)   ; 9
-.dw _27SpacesText,                TileMapWriteAddress(3, 7)   ; a
+.dw _32SpacesText,                TileMapWriteAddress(1, 7)   ; a
 .dw _ExtendedPlayText,            TileMapWriteAddress(9, 7)   ; b
 ;                                  |<X-------------><-------------X>|
 _GameOverText:                .asc            "GAME OVER", 0
 _CongratulationsText:         .asc         "CONGRATULATIONS!", 0
 _ChallengeTheNextCourseText:  .asc    "CHALLENGE THE NEXT COURSE", 0
-_32SpacesText:                .asc "     " ; Runs into
-_27SpacesText:                .asc "                           ", 0
+_32SpacesText:                .asc "                                ", 0
 _Stage1Text:                  .asc      "FIRST STAGE -CIRCUIT-", 0
 _Stage2Text:                  .asc     "SECOND STAGE -SEASIDE-", 0
 _Stage3Text:                  .asc   "THIRD STAGE -MONUMENT VALLEY-", 0
