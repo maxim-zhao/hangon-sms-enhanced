@@ -805,7 +805,7 @@ _LABEL_29A_:
 	jp nz, -
 	ld hl, $7F80
 	call VDPAddressToHL
-	ld hl, _RAM_C401_
+	ld hl, _RAM_C400_+1
 	ld b, $2C
 -:
 	outi
@@ -1260,7 +1260,7 @@ _LABEL_69A_BlankTilemap_Palette2:
 	ret
 
 _LABEL_6B5_AllSpritesOffscreen:
-	ld hl, $7F00 ; Sprite table  Ys
+	ld hl, $7F00 ; Sprite table Ys
 	ld bc, $0040 ; Count
 	ld a, $EF ; Offscreen
 _LABEL_6BD_FillVRAM:

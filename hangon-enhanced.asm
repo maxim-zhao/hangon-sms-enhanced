@@ -1318,8 +1318,9 @@ HighScoreSave:
 ; Further title screen hacking...
 ; We use memory in the $d7c0..f range as that's free here
 .enum $d7c0
+  TitleScreenDataPointerPointer dw ; pointer into table
   TitleScreenDataPointer dw
-  TitleScreenLetterCounter db ; Counts 8..0
+  TitleScreenAnimationActive db ; 0 = done
   TitleScreenVRAMPointer dw ; VRAM address to write at next
   TitleScreenLetterMovementCounter db ; Counts down moves
 .ende
@@ -1342,15 +1343,11 @@ TitleScreenAnimationPart1:
   or c
   jr nz, -
   ; Now initialise the RAM we use
-  ld hl, $c700
-  ld (TitleScreenDataPointer), hl
-  ld hl, TileMapWriteAddress(31, 3)
-  ld (TitleScreenVRAMPointer), hl
-  ld a, 8
-  ld (TitleScreenLetterCounter), a
-  ld a, 26
-  ld (TitleScreenLetterMovementCounter), a
-  ret
+  ld hl, TitleScreenAnimationData
+  ld (TitleScreenDataPointerPointer), hl
+  ld a, 1
+  ld (TitleScreenAnimationActive), a
+  jp TitleScreenAnimationNextData ; and return
 .ends
 
 ; We need to restore the art we ruined above
@@ -1373,45 +1370,32 @@ ReloadSceneryTiles:
 .section "TitleScreenAnimationPart3" free
 TitleScreenAnimationPart3:
   ; Check if we are done
-  ld a, (TitleScreenLetterCounter)
+  ld a, (TitleScreenAnimationActive)
   or a
   jr z, _done
   ; If not, load some data
   ld hl, (TitleScreenVRAMPointer)
   ld de, (TitleScreenDataPointer)
-  ld b, 8 ; Row count
--:rst $18 ; VDPAddressToHL
-  ld a, (de)
-  out ($be), a
-  inc de
-  ld a, (de)
-  out ($be), a
-  inc de
-  ld a, (de)
-  out ($be), a
-  inc de
-  ld a, (de)
-  out ($be), a
-  inc de
-  ld a, (de)
-  out ($be), a
-  inc de
-  ld a, (de)
-  out ($be), a
-  ; Draw a blank to the right
-  xor a
-  out ($be), a
-  out ($be), a
-  push de
-    ld de, 64
-    add hl, de
-  pop de
-  ; Now add to de to get the next row of source data
-  push hl
-    ld hl, 64-5
-    add hl, de
+  ld bc, (8 << 8) + $be ; Row count
+-:push bc
+    rst $18 ; VDPAddressToHL
     ex de, hl
-  pop hl
+      outi ; 6 bytes = 3 columns
+      outi
+      outi
+      outi
+      outi
+      outi
+      ; Draw a blank to the right
+      xor a
+      out (c), a
+      out (c), a
+      ld bc, 64-6 ; amount to add to source pointer
+      add hl, bc
+    ex de, hl
+    ld bc, 64 ; amount to add to dest pointer
+    add hl, bc
+  pop bc
   djnz - ; Repeat 
   ; Now set up for the next frame
   ld hl, TitleScreenVRAMPointer
@@ -1419,14 +1403,82 @@ TitleScreenAnimationPart3:
   dec (hl)
   ld hl, TitleScreenLetterMovementCounter
   dec (hl)
-  ; If it gets to 0, stop (for now)
-  jr nz, _done
-  ; Stop
-  xor a
-  ld (TitleScreenLetterCounter), a
+  ; If it gets to 0, move to the next char
+  call z, TitleScreenAnimationNextData
 
 _done:
   ; What we replaced to get here
   ld hl, $c4c0 ; _RAM_C4C0_Level
   ret
+
+TitleScreenAnimationNextData:
+  ld hl, (TitleScreenDataPointerPointer)
+  ld e, (hl)
+  inc hl
+  ld d, (hl)
+  ; If 0, we are done
+  ld a, d
+  or e
+  jr z, _alldone
+  ; Else save it
+  ld (TitleScreenDataPointer), de
+  inc hl
+  ld a, (hl)
+  ld (TitleScreenLetterMovementCounter), a
+  ; Store moved pointer
+  inc hl
+  ld (TitleScreenDataPointerPointer), hl
+  ; Now stuff that's invariant
+  ld hl, TileMapWriteAddress(31, 3)
+  ld (TitleScreenVRAMPointer), hl
+  ret
+  
+_alldone:
+  ; a = 0
+  ld (TitleScreenAnimationActive), a
+  ret
+  
+TitleScreenAnimationData:
+.dw $c700+6*0
+.db 27
+.dw $c700+6*1
+.db 24
+.dw $c700+6*2
+.db 21
+.dw $c700+6*3
+.db 18
+.dw $c700+6*4
+.db 15
+.dw $c700+6*5
+.db 12
+.dw $c700+6*6
+.db 9
+.dw $c700+6*7
+.db 6
+.dw 0 ; terminator
 .ends
+
+; There is some overlfow. Let's change the function that moves
+; all the sprites to Y=$ef to instead hide the left column.
+.section "Sprites hider" free
+HideSprites:
+  ld hl, $7f00
+  rst $18 ; VDPAddressToHL
+  ld bc, (12 << 8) + $be
+  xor a
+-:out (c), a
+  add 16
+  djnz -
+  ld a, $e0
+  out (c), a ; terminator
+  ld hl, $7f80
+  rst $18 ; VDPAddressToHL
+  ld b, 12
+  ld hl, $0008
+-:out (c),l
+  out (c),h
+  djnz -
+  ret
+.ends
+  PatchW $3b5 HideSprites
+  PatchW $783 HideSprites
