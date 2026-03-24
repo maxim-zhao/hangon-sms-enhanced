@@ -112,8 +112,8 @@ _RAM_C065_ db
 _RAM_C066_ db
 _RAM_C067_ db
 _RAM_C068_RoadsideSceneryLoadIndex db
-_RAM_C069_ db
-_RAM_C06A_ db
+_RAM_C069_ReloadBikeSprites db
+_RAM_C06A_LoadGoSign db
 .ende
 
 .enum $C06C export
@@ -296,8 +296,8 @@ _RAM_C436_ db
 .ende
 
 .enum $C43F export
-_RAM_C43F_ db
-_RAM_C440_ db
+_RAM_C43F_SpriteYs db
+_RAM_C440_SpriteXNs db
 .ende
 
 .enum $C442 export
@@ -623,10 +623,10 @@ _LABEL_1A0_VBlankHandler:
 	push bc
 	push de
 	push hl
-    call _LABEL_37F6_
-    call _LABEL_3870_
-    call _LABEL_3843_
-    call _LABEL_26D_
+    call _LABEL_37F6_MaybeSlowLoadSceneryTiles
+    call _LABEL_3870_MaybeReloadBikeSprites
+    call _LABEL_3843_MaybeReloadBikeSprites
+    call _LABEL_26D_UpdateSpriteTable
     ld a, (_RAM_C05B_)
     neg
     ld b, a
@@ -720,24 +720,24 @@ _LABEL_24E_EndOfVBlank:
 	ei
 	ret
 
-_LABEL_26D_:
+_LABEL_26D_UpdateSpriteTable:
 	ld hl, _RAM_C045_
 	ld a, (hl)
 	or a
 	ret z
 	ld (hl), $00
-	ld hl, $7F15
+	ld hl, $7F15 ; 15th sprite Y
 	rst $18	; VDPAddressToHL
-	ld hl, _RAM_C43F_
+	ld hl, _RAM_C43F_SpriteYs
 	ld bc, $2B00 | Port_VDPData
 -:
 	outi
 	inc hl
 	inc hl
 	jp nz, -
-	ld hl, $7FAA
+	ld hl, $7FAA ; 15th sprite XN
 	rst $18	; VDPAddressToHL
-	ld hl, _RAM_C440_
+	ld hl, _RAM_C440_SpriteXNs
 	ld b, $56
 -:
 	outi
@@ -993,9 +993,9 @@ _LABEL_468_:
 	ld de, $00F0
 	or a
 	sbc hl, de
-	jr nc, _LABEL_47C_
+	jr nc, _LABEL_47C_TitleScreenLoop
 	ld (_RAM_C023_TitleScreenTimeout), de
-_LABEL_47C_:
+_LABEL_47C_TitleScreenLoop:
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	ld hl, _RAM_C4C0_Level
 	ld a, (_RAM_C001_Buttons)
@@ -1008,7 +1008,7 @@ _LABEL_47C_:
 	ld (_RAM_C023_TitleScreenTimeout), hl
 	ld a, h
 	or l
-	jr nz, _LABEL_47C_
+	jr nz, _LABEL_47C_TitleScreenLoop
 	ld a, $84
 	jr +++
 
@@ -1027,7 +1027,7 @@ _LABEL_47C_:
 	ld a, (_RAM_C022_TitleScreenUpDownRepeatCounter)
 	dec a
 	ld (_RAM_C022_TitleScreenUpDownRepeatCounter), a
-	jr nz, _LABEL_47C_
+	jr nz, _LABEL_47C_TitleScreenLoop
 +:
 	bit 0, c ; Up
 	jr nz, +
@@ -2164,7 +2164,7 @@ _LABEL_DB0_:
 	or a
 	ret z
 	ld a, $0E
-	ld (_RAM_C069_), a
+	ld (_RAM_C069_ReloadBikeSprites), a
 	ld a, $01
 	ld (_RAM_C06E_), a
 	ld a, $0B
@@ -5339,8 +5339,8 @@ _LABEL_379E_:
 	ld a, c
 	jp _LABEL_35C6_
 
-_LABEL_37F6_:
-	ld a, (_RAM_C069_)
+_LABEL_37F6_MaybeSlowLoadSceneryTiles:
+	ld a, (_RAM_C069_ReloadBikeSprites)
 	or a
 	ret nz
 	ld a, (_RAM_C068_RoadsideSceneryLoadIndex)
@@ -5353,7 +5353,7 @@ _LABEL_37F6_:
 	ld a, $00
 	jr nz, +
 	ld a, $03
-	ld (_RAM_C06A_), a
+	ld (_RAM_C06A_LoadGoSign), a
 	xor a
 +:
 	ld (_RAM_C068_RoadsideSceneryLoadIndex), a
@@ -5390,12 +5390,12 @@ _DATA_3839_RoadsideArtLocations:
 .dw _RAM_C700_RAMTiles+32*32 ; $cb00, lamp posts
 .dw _RAM_C700_RAMTiles+32*0  ; $c700, pillars
 
-_LABEL_3843_:
-	ld a, (_RAM_C069_)
+_LABEL_3843_MaybeReloadBikeSprites:
+	ld a, (_RAM_C069_ReloadBikeSprites)
 	or a
 	ret z
 	dec a
-	ld (_RAM_C069_), a
+	ld (_RAM_C069_ReloadBikeSprites), a
 	add a, a
 	add a, a
 	add a, a
@@ -5420,15 +5420,15 @@ _LABEL_3843_:
 	ex de, hl
 	jp WriteDataToVDP
 
-_LABEL_3870_:
-	ld a, (_RAM_C069_)
+_LABEL_3870_MaybeReloadBikeSprites:
+	ld a, (_RAM_C069_ReloadBikeSprites)
 	or a
 	ret nz
-	ld a, (_RAM_C06A_)
+	ld a, (_RAM_C06A_LoadGoSign)
 	or a
 	ret z
 	dec a
-	ld (_RAM_C06A_), a
+	ld (_RAM_C06A_LoadGoSign), a
 	add a, a
 	add a, a
 	add a, a
@@ -6200,7 +6200,7 @@ _LABEL_3F87_:
 	ld a, $64
 	ld (_RAM_C067_), a
 	ld a, $03
-	ld (_RAM_C06A_), a
+	ld (_RAM_C06A_LoadGoSign), a
 	jp _LABEL_10D_
 
 
@@ -8242,7 +8242,7 @@ _LABEL_4EBF_:
 	ld a, $41
 	ld (_RAM_C300_Player + 1), a
 	ld a, $0E
-	ld (_RAM_C069_), a
+	ld (_RAM_C069_ReloadBikeSprites), a
 	xor a
 	ld (_RAM_C06E_), a
 	ret

@@ -21,6 +21,7 @@ banks 1
 ; $c00e ; SG-1000 mode flag
 ; $c080..c083 ; Split counter, one byte per digit
 ; $d7c0..d7cf ; unused area in RAM between tile caches, used for the road palette
+;             ; Also used for the title screen animation
 
 
 ; Empty space at end
@@ -112,7 +113,6 @@ SceneryPalettes:
 GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 ; For the ground and road?
 ; No longer swapped!
-; Road is always the same as the lines palette effect needs to match
 ;   Road  Ground-------
 .db ROAD, $14, $28, $2C ; was $14, $04, $08, $0C ; 1st Stage -Circuit-
 .db ROAD, $04, $18, $2D ; was $14, $05, $09, $0D ; 2nd Stage -Seaside-
@@ -157,6 +157,7 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
   ld de, TitleScreenTilemap
   ld hl, TileMapWriteAddress(0, 0)
   call dzx0_vram.DecompressZX0
+  call TitleScreenAnimationPart1
   ld de, TitleScreenTiles
   ld hl, $4000 + 346 * 32 ; Tile 346
   call dzx0_vram.DecompressZX0
@@ -723,7 +724,7 @@ _NewSongSelected:
 .section "In-game tilemap loader" force
   ld de, InGameTilemap
   ld hl, TileMapWriteAddress(0, 0)
-  call dzx0_vram.DecompressZX0 ; exact fit
+  call ReloadSceneryTiles ; exact fit
 .ends
 
 ; We still need more space, so now let's target the 
@@ -1311,4 +1312,121 @@ HighScoreSave:
   ld a, $08
   ld ($fffc), a ; SRAM on
   jp CopyHighScoreToSRAM ; Can reuse the code above
+.ends
+
+
+; Further title screen hacking...
+; We use memory in the $d7c0..f range as that's free here
+.enum $d7c0
+  TitleScreenDataPointer dw
+  TitleScreenLetterCounter db ; Counts 8..0
+  TitleScreenVRAMPointer dw ; VRAM address to write at next
+  TitleScreenLetterMovementCounter db ; Counts down moves
+.ende
+.section "TitleScreenAnimationPart1" superfree
+TitleScreenAnimationPart1:
+  ; We have loaded the tilemap to VRAM. Now copy part of it to RAM...
+  ; $c700..$df9f = RAM copy of tiles, lots of space but we need to restore the data if we use it
+  ld hl, TileMapWriteAddress(5, 3) - $4000 ; Read address, top left of logo
+  ld de, $c700 ; Tile copy in RAM
+  ld bc, 32*2*8 ; 8 rows = 512 bytes
+  call $662 ; _LABEL_662_LdirFromVDP
+  ; Now we blank the tilemap...
+  ld hl, TileMapWriteAddress(5, 3)
+  rst $18 ; VDPAddressToHL
+  ld bc, 32*2*8
+-:xor a
+  out ($be), a
+  dec bc
+  ld a, b
+  or c
+  jr nz, -
+  ; Now initialise the RAM we use
+  ld hl, $c700
+  ld (TitleScreenDataPointer), hl
+  ld hl, TileMapWriteAddress(31, 3)
+  ld (TitleScreenVRAMPointer), hl
+  ld a, 8
+  ld (TitleScreenLetterCounter), a
+  ld a, 26
+  ld (TitleScreenLetterMovementCounter), a
+  ret
+.ends
+
+; We need to restore the art we ruined above
+.section "TitleScreenAnimationPart2" superfree
+ReloadSceneryTiles:
+  call dzx0_vram.DecompressZX0 ; What we replaced to get here
+  ; Then trigger a (slow) reload to VRAM
+  ld a, $b ; means "load them all"
+  ld ($c068), a
+  ; But also put the right data back in RAM
+  ld hl, $c700 ; _RAM_C700_RAMTiles
+  ld de, SpriteTiles2
+  jp dzx0_ram.DecompressZX0 ; and return
+.ends
+
+; OK, now let's try to do something on the title screen, 
+; during VBlank. Luckily not much else happens so we can 
+; catch the end of the VBlank handler and still do stuff.
+  PatchCall $47d TitleScreenAnimationPart3
+.section "TitleScreenAnimationPart3" free
+TitleScreenAnimationPart3:
+  ; Check if we are done
+  ld a, (TitleScreenLetterCounter)
+  or a
+  jr z, _done
+  ; If not, load some data
+  ld hl, (TitleScreenVRAMPointer)
+  ld de, (TitleScreenDataPointer)
+  ld b, 8 ; Row count
+-:rst $18 ; VDPAddressToHL
+  ld a, (de)
+  out ($be), a
+  inc de
+  ld a, (de)
+  out ($be), a
+  inc de
+  ld a, (de)
+  out ($be), a
+  inc de
+  ld a, (de)
+  out ($be), a
+  inc de
+  ld a, (de)
+  out ($be), a
+  inc de
+  ld a, (de)
+  out ($be), a
+  ; Draw a blank to the right
+  xor a
+  out ($be), a
+  out ($be), a
+  push de
+    ld de, 64
+    add hl, de
+  pop de
+  ; Now add to de to get the next row of source data
+  push hl
+    ld hl, 64-5
+    add hl, de
+    ex de, hl
+  pop hl
+  djnz - ; Repeat 
+  ; Now set up for the next frame
+  ld hl, TitleScreenVRAMPointer
+  dec (hl)
+  dec (hl)
+  ld hl, TitleScreenLetterMovementCounter
+  dec (hl)
+  ; If it gets to 0, stop (for now)
+  jr nz, _done
+  ; Stop
+  xor a
+  ld (TitleScreenLetterCounter), a
+
+_done:
+  ; What we replaced to get here
+  ld hl, $c4c0 ; _RAM_C4C0_Level
+  ret
 .ends

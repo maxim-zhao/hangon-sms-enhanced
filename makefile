@@ -18,18 +18,18 @@ empty:=
 space:= $(empty) $(empty)
 
 # Default target is the patch
-default: hangon-patched.bps hangon-patched.ips
+default: hangon-enhanced.bps hangon-enhanced.ips
 
 $(OBJDIR):
 	md $(OBJDIR)
 
 clean:
 	rd /s /q $(OBJDIR)
-	del *.ips;*.bps;hangon-patched.sms;*.sym
+	del *.ips;*.bps;hangon-enhanced.sms;*.sym
 
 # Generate the dependencies list for assembly
-$(OBJDIR)/auto.makefile: source.asm | $(OBJDIR)
-	$(WLAZ80) -M -t -D COMPRESSION=$(COMPRESSION) -o $(OBJDIR)/hangon-patched.o source.asm > $@
+$(OBJDIR)/auto.makefile: hangon-enhanced.asm | $(OBJDIR)
+	$(WLAZ80) -M -t -D COMPRESSION=$(COMPRESSION) -o $(OBJDIR)/hangon-enhanced.o hangon-enhanced.asm > $@
 
 -include $(OBJDIR)/auto.makefile
 
@@ -82,17 +82,17 @@ $(OBJDIR)/LogoPalette.bin: art/title-screen.png
 	$(BMP2TILE) $< -fullpalette -savepalette $@
 
 # Now we add in the recipe to actually compile...
-$(OBJDIR)/hangon-patched.o:
-	$(WLAZ80) -D COMPRESSION=$(COMPRESSION) -o $@ source.asm
+$(OBJDIR)/hangon-enhanced.o:
+	$(WLAZ80) -D COMPRESSION=$(COMPRESSION) -o $@ hangon-enhanced.asm
 
 # And then link
-hangon-patched.sms: $(OBJDIR)/hangon-patched.o
+hangon-enhanced.sms: $(OBJDIR)/hangon-enhanced.o
 	echo [objects] > $(OBJDIR)/linkfile
 	echo "$<" >> $(OBJDIR)/linkfile
 	$(WLALINK) -d -r -v -S $(OBJDIR)/linkfile $@
 
-%.bps: hangon-j.sms hangon-patched.sms
-	$(FLIPS) --create hangon-j.sms hangon-patched.sms $@
+%.bps: hangon-j.sms hangon-enhanced.sms
+	$(FLIPS) --create hangon-j.sms hangon-enhanced.sms $@
 
-%.ips: hangon-j.sms hangon-patched.sms
-	$(FLIPS) --create hangon-j.sms hangon-patched.sms $@
+%.ips: hangon-j.sms hangon-enhanced.sms
+	$(FLIPS) --create hangon-j.sms hangon-enhanced.sms $@
