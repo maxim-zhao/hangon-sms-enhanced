@@ -1485,3 +1485,7 @@ HideSprites:
 .ends
   PatchW $3b5 HideSprites
   PatchW $783 HideSprites
+
+; Patch out the delay on startup
+  PatchB $a9 0
+  PatchW $aa 0
