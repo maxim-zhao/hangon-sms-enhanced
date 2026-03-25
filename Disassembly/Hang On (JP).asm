@@ -535,8 +535,8 @@ _LABEL_BE_:
 	ld (_RAM_C015_HaveDoneColdStart), a
 
 	call _LABEL_4131_InitialiseLow10VoiceData
-	call _LABEL_3A8_
-	call _LABEL_29A_
+	call _LABEL_3A8_SplashAndTitleScreen
+	call _LABEL_29A_InitializeGameplay
 	di
 	call _LABEL_6CC_TurnScreenOff
 	call _LABEL_67F_BlankTilemap_Palette1
@@ -748,7 +748,7 @@ _LABEL_26D_UpdateSpriteTable:
 	jp nz, -
 	ret
 
-_LABEL_29A_:
+_LABEL_29A_InitializeGameplay:
 	ld ix, _RAM_C000_GameState
 	ld (ix+31), $10 ; $c01f
 	ld (ix+24), $01 ; $c018
@@ -885,7 +885,7 @@ _LABEL_37E_LineInterruptHandler:
 	ei
 	ret
 
-_LABEL_3A8_:
+_LABEL_3A8_SplashAndTitleScreen:
 	di
 	ld de, $C000
 	ld hl, _DATA_3DBA_TitleScreenPalette
@@ -1391,7 +1391,7 @@ _LABEL_790_ReadControls:
 	ld (_RAM_C01A_Buttons_PreviousFrame), a
 	ld a, (_RAM_C4C4_DoNotUsePPI)
 	or a
-	jr nz, _LABEL_7E8_
+	jr nz, _LABEL_7E8_ReadControlsWithoutPPI
 	ld a, $07
 	out (_PORT_DE_), a
 	in a, (Port_IOPort1)
@@ -1438,7 +1438,7 @@ _LABEL_790_ReadControls:
 	ld a, c
 	jr +
 
-_LABEL_7E8_:
+_LABEL_7E8_ReadControlsWithoutPPI:
 	in a, (Port_IOPort1)
 +:
 	ld hl, _RAM_C000_GameState
@@ -1446,7 +1446,7 @@ _LABEL_7E8_:
 	ret z
 	cpl
 	and $30
-	jp z, _LABEL_4F15_
+	jp z, _LABEL_4F15_DemoControls
 	ld hl, _RAM_C015_HaveDoneColdStart
 	ld (hl), $01
 	ld a, $FF
@@ -8247,7 +8247,7 @@ _LABEL_4EBF_:
 	ld (_RAM_C06E_), a
 	ret
 
-_LABEL_4F15_:
+_LABEL_4F15_DemoControls:
 	ld c, $FF
 	ld b, $00
 	ld a, (_RAM_C075_)
