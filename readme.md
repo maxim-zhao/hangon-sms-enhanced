@@ -19,7 +19,7 @@ What is changed?
 ----------------
 
 - Redrawn splash screen
-- Redrawn title screen
+- Redrawn title screen with animation
 - Now there is in-game music, with SFX
 - All music has been rearranged and made more similar to the
   original arcade music, using the original game's music engine
