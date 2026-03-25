@@ -226,7 +226,7 @@ GroundPalettes: ; changing backgrounds, 28 bytes, $3dfa..3e15
 
   PatchB $0460 $8f ; Patch title screen music for testing, numbers above
 
-  PatchW $045d 528 ; Title screen timeout, original is 440 frames
+  PatchW $045d 132*4*2+27 ; Title screen timeout, original is 440 frames
   
 
   ;PatchW $46c8 1 ; Patch 🎵hi3
@@ -1321,6 +1321,7 @@ HighScoreSave:
   TitleScreenDataPointerPointer dw ; pointer into table
   TitleScreenDataPointer dw
   TitleScreenAnimationActive db ; 0 = done
+  TitleScreenAnimationWaitCounter db ; Delay before drawing
   TitleScreenVRAMPointer dw ; VRAM address to write at next
   TitleScreenLetterMovementCounter db ; Counts down moves
 .ende
@@ -1347,7 +1348,46 @@ TitleScreenAnimationPart1:
   ld (TitleScreenDataPointerPointer), hl
   ld a, 1
   ld (TitleScreenAnimationActive), a
-  jp TitleScreenAnimationNextData ; and return
+
+TitleScreenAnimationNextData:
+  ld hl, (TitleScreenDataPointerPointer)
+  ld a, (hl)
+  cp -1
+  jr z, _alldone
+  inc hl
+  ld (TitleScreenAnimationWaitCounter), a
+  ld e, (hl)
+  inc hl
+  ld d, (hl)
+  inc hl
+  ; Else save it
+  ld (TitleScreenDataPointer), de
+  ld a, (hl)
+  ld (TitleScreenLetterMovementCounter), a
+  ; Store moved pointer
+  inc hl
+  ld (TitleScreenDataPointerPointer), hl
+  ; Now stuff that's invariant
+  ld hl, TileMapWriteAddress(31, 3)
+  ld (TitleScreenVRAMPointer), hl
+  ret
+  
+_alldone:
+  xor a
+  ld (TitleScreenAnimationActive), a
+  ret
+  
+TitleScreenAnimationData:
+.table byte, word, byte
+.row  0, $c700+6*0, 27
+.row  9+33, $c700+6*1, 24
+.row 12+33, $c700+6*2, 21
+.row 15+33, $c700+6*3, 18
+.row 18+33, $c700+6*4, 15
+.row 21+33, $c700+6*5, 12
+.row 24+33, $c700+6*6,  9
+.row 27+33, $c700+6*7,  6
+.db -1 ; terminator
 .ends
 
 ; We need to restore the art we ruined above
@@ -1373,7 +1413,11 @@ TitleScreenAnimationPart3:
   ld a, (TitleScreenAnimationActive)
   or a
   jr z, _done
-  ; If not, load some data
+  ; If not, check the counter
+  ld a, (TitleScreenAnimationWaitCounter)
+  or a
+  jr nz, _counting
+  ; Counter is 0, carry on
   ld hl, (TitleScreenVRAMPointer)
   ld de, (TitleScreenDataPointer)
   ld bc, (8 << 8) + $be ; Row count
@@ -1405,71 +1449,30 @@ TitleScreenAnimationPart3:
   dec (hl)
   ; If it gets to 0, move to the next char
   call z, TitleScreenAnimationNextData
-
+  ; fall through
 _done:
   ; What we replaced to get here
   ld hl, $c4c0 ; _RAM_C4C0_Level
   ret
 
-TitleScreenAnimationNextData:
-  ld hl, (TitleScreenDataPointerPointer)
-  ld e, (hl)
-  inc hl
-  ld d, (hl)
-  ; If 0, we are done
-  ld a, d
-  or e
-  jr z, _alldone
-  ; Else save it
-  ld (TitleScreenDataPointer), de
-  inc hl
-  ld a, (hl)
-  ld (TitleScreenLetterMovementCounter), a
-  ; Store moved pointer
-  inc hl
-  ld (TitleScreenDataPointerPointer), hl
-  ; Now stuff that's invariant
-  ld hl, TileMapWriteAddress(31, 3)
-  ld (TitleScreenVRAMPointer), hl
-  ret
-  
-_alldone:
-  ; a = 0
-  ld (TitleScreenAnimationActive), a
-  ret
-  
-TitleScreenAnimationData:
-.dw $c700+6*0
-.db 27
-.dw $c700+6*1
-.db 24
-.dw $c700+6*2
-.db 21
-.dw $c700+6*3
-.db 18
-.dw $c700+6*4
-.db 15
-.dw $c700+6*5
-.db 12
-.dw $c700+6*6
-.db 9
-.dw $c700+6*7
-.db 6
-.dw 0 ; terminator
+_counting:
+  dec a
+  ld (TitleScreenAnimationWaitCounter), a
+  jr _done
 .ends
 
-; There is some overlfow. Let's change the function that moves
+; There is some overflow. Let's change the function that moves
 ; all the sprites to Y=$ef to instead hide the left column.
 .section "Sprites hider" free
 HideSprites:
   ld hl, $7f00
   rst $18 ; VDPAddressToHL
-  ld bc, (12 << 8) + $be
+  ld bc, (6 << 8) + $be
   xor a
 -:out (c), a
   add 16
   djnz -
-  ld a, $e0
+  ld a, $d0
   out (c), a ; terminator
   ld hl, $7f80
   rst $18 ; VDPAddressToHL
