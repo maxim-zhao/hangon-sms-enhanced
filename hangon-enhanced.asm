@@ -1519,7 +1519,8 @@ AccelerationDivideByTwo:
 
 ; Remove code for drawing tilemap rects and filling them,
 ; and code + data for managing the start light sequence
-.unbackground $3659 $373b
+.unbackground $3659 $3707
+.unbackground $3723 $373b
 
 ; Important entry points:
 ; _LABEL_3659_DrawStartLights: draw them, set RAM state
