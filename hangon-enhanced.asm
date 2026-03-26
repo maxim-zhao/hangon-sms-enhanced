@@ -1077,6 +1077,7 @@ ResetScrollAtEnd:
   ; What we replaced to get here
   ld ($c064), a ; _RAM_C064_TextTrigger
   call ResetScroll
+  rst $8 ; wait for vblank
   jp ShowSplit ; Show it now
 .ends
 
@@ -1086,7 +1087,16 @@ ResetScrollAtEnd:
 ClearSplitAfterCongratulations:
   ; What we replaced to get here
   ld ($c064), a ; _RAM_C064_TextTrigger
-  jp ClearSplit
+  ; fall through
+
+ClearSplit:
+  ld hl, TileMapWriteAddress(10, 9)
+  rst $18 ; VDPAddressToHL
+  ld bc, ((-16) << 8) + 13 ; 13 characters, " "
+-:call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
+  dec c
+  jr nz, -
+  ret
 .ends
 
 ; Now we want to format the time onto the screen
@@ -1122,16 +1132,6 @@ ShowSplit:
   ret
 .ends
 
-.section "ClearSplit" free
-ClearSplit:
-  ld hl, TileMapWriteAddress(10, 9)
-  rst $18 ; VDPAddressToHL
-  ld bc, ((-16) << 8) + 13 ; 13 characters, " "
--:call $24f0 ; _LABEL_24F0_WriteDigitBToVDP
-  dec c
-  jr nz, -
-  ret
-.ends
 
 ; SFX and music fight over channel PSG0.
 ; Let's amend the code that writes to the PSG to avoid this.
