@@ -1540,6 +1540,12 @@ DrawStartLights:
   ld a, $86 ; race start
   ld ($c100), a ; _RAM_C100_SoundTrigger
   
+  ; Wait for line 192
+-:in a, ($7e)
+  cp 192
+  jr nz, -
+  di
+  
   ; There are four lights...
   ld hl, TileMapWriteAddress(2, 10)
   call DrawLightPair
@@ -1564,6 +1570,7 @@ DrawStartLights:
   ld b, _sizeof__goTiles
   otir
 
+  ei
   ret
 
 _goTiles: .db $1c, $08, $1d, $08, $20, $08
