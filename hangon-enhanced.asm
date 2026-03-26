@@ -1182,8 +1182,6 @@ SoundFightFix:
   ret
 .ends
 
-.include "acceleration.asm"
-
 ; Now we have no engine sounds, we don't need to update the
 ; bike RPM. This saves a lot of space...
 .unbackground $115f $12e0 ; Lookup tables
@@ -1489,3 +1487,285 @@ HideSprites:
 ; Patch out the delay on startup
   PatchB $a9 0
   PatchW $aa 0
+
+; OK, now it's 26th March and we have another idea
+; and only 56 bytes of space once the art is in place.
+; Time to free up some more...
+
+.include "acceleration.asm"
+; We have halved the size of the lookup table, so we need
+; to fix the pointers and divide the speed by 2...
+  PatchW $a83 AccelerationTable+0
+  PatchW $a8b AccelerationTable+90/2
+  PatchW $a93 AccelerationTable+180/2
+  PatchCall $aae AccelerationDivideByTwo
+  PatchB $ab1 0 ; actually already 0, but we want an explicit nop
+.section "AccelerationDivideByTwo" free
+AccelerationDivideByTwo:
+; Replaced:
+; add hl, de
+; ld e, (hl)
+; ld d, $00
+  ; Divide hl by 2
+  srl h
+  rr l
+  add hl, de
+  ld e, (hl)
+  ld d, 0
+  ret
+.ends
+
+; Now we have 197 bytes! Now we start to redraw the start signs...
+
+; Remove code for drawing tilemap rects and filling them,
+; and code + data for managing the start light sequence
+.unbackground $3659 $373b
+
+; Important entry points:
+; _LABEL_3659_DrawStartLights: draw them, set RAM state
+; _LABEL_3686_UpdateStartLights: per-frame updates
+  PatchCall $13b DrawStartLights
+  PatchCall $1e5 UpdateStartLights
+
+.section "Draw start lights" free
+DrawStartLights:
+  ; Important stuff from the original
+  ld a, 4
+  ld ($c049), a ; _RAM_C049_StartLightPhase
+  ld a, 174 ; $AE ; Initial counter before lights come on
+  ld ($c04a), a ; _RAM_C04A_StartLightTimer
+  ld a, 5 ; Stage 1
+  ld ($c064), a ; _RAM_C064_TextTrigger
+  ld a, $86 ; race start
+  ld ($c100), a ; _RAM_C100_SoundTrigger
+  
+  ; There are four lights...
+  ld hl, TileMapWriteAddress(2, 10)
+  call DrawLightPair
+  ld hl, TileMapWriteAddress(25, 10)
+  call DrawLightPair
+  
+  ; Now draw the top
+  ld hl, TileMapWriteAddress(15, 8)
+  ld de, $8283 ; Tiles to use
+  call DrawBar
+  ld hl, TileMapWriteAddress(2, 8)
+  call DrawBar
+  ld hl, TileMapWriteAddress(15, 9)
+  ld de, $8485
+  call DrawBar
+  ld hl, TileMapWriteAddress(2, 9)
+  call DrawBar
+  ; Finally the GO! tiles at 1c, 1d, 20
+  ld hl, TileMapWriteAddress(14, 9)
+  rst $18
+  ld hl, _goTiles
+  ld b, _sizeof__goTiles
+  otir
+
+  ret
+
+_goTiles: .db $1c, $08, $1d, $08, $20, $08
+
+DrawLightPair:
+  ld de, LightTilemap
+  ; We emit 2x2x5 first...
+  ld bc, 5 * 256 + $be
+-:rst $18 ; VDPAddressToHL
+  push hl
+    call _emitTwo
+    ; And repeat from the values saved in hl
+    out (c), h
+    ld a, 9
+    out (c), a
+    out (c), l
+    ld a, 9
+    out (c), a
+  pop hl
+  call _nextRow
+  djnz -
+  ; Then we want to draw the legs, four times
+  ; de points to the data we want... and hl is two less than we want
+  inc hl
+  inc hl
+  ld b, 4
+-:rst $18 ; VDPAddressToHL
+  push hl
+    call _emitTwo
+    dec de ; rewind
+    dec de
+  pop hl
+  call _nextRow
+  djnz -
+  ; And the foot
+  inc de
+  inc de
+  rst $18
+  ; fall through!
+
+_emitTwo:
+  ex de, hl ; so hl = source
+  ld a, (hl)
+  inc hl
+  out (c), a
+  ld d, a ; remember it
+  ld a, 9 ; high byte
+  out (c), a
+  ld a, (hl)
+  inc hl
+  out (c), a
+  ld e, a ; remember it
+  ld a, 9 ; high byte
+  out (c), a
+  ex de, hl
+  ret
+
+_nextRow:
+  ; Add 64 to the VRAM address in hl, preserving de
+  push de
+    ld de, 64
+    add hl, de
+  pop de
+  ret
+
+LightTilemap: .incbin "generated/light-tilemap.lsbtilemap"
+
+DrawBar:
+  rst $18 ; VDPAddressToHL
+  ld b, 7 ; assume c is $be
+  ld a, 9 ; High byte
+-:out (c), d
+  out (c), a
+  out (c), e
+  out (c), a
+  djnz -
+  ret
+
+UpdateStartLights:
+  ; Important stuff from the original
+  ld a, ($c049) ; _RAM_C049_StartLightPhase
+  or a
+  ret z
+  ld hl, $c04a ; _RAM_C04A_StartLightTimer
+  dec (hl)
+  ret nz
+  ld (hl), 48 ; $30 ; Time between light changes
+  dec a
+  ld ($c049), a ; _RAM_C049_StartLightPhase
+  jr z, _clearLights
+
+  ; Get the light phase data. It counts 3, 2, 1
+  dec a
+  add a, a
+  add a, a
+  ld e, a
+  ld d, 0
+  ld hl, _data
+  add hl, de
+  ; We want to draw that twice
+  ld de, TileMapWriteAddress(2, 11)
+  push hl
+    call DrawLights
+  pop hl
+  ld de, TileMapWriteAddress(25, 11)
+  ; fall through and return
+
+DrawLights:
+  ; First read the offset to add to de
+  push de
+    ld c, (hl)
+    inc hl
+    ld b, (hl)
+    inc hl
+  pop de
+  ex de, hl
+  add hl, bc
+  rst $18 ; now we are pointing at it
+  push hl
+    ex de, hl ; get data pointer back in hl
+    ld e, (hl)
+    inc hl
+    ld d, (hl) ; Now we are pointing at tilemap data in de
+    ; We want to emit it twice with 9s in between
+    ld c, $be
+    call +
+  pop hl
+  call _nextRow
+  rst $18
++:call _emitTwo
+  dec de
+  dec de
+  jp _emitTwo ; and return
+
+_data:
+.dw  64, _blue ; Blank + blue
+.dw   0, _red2  ; Blank + red
+.dw   0, _red1  ; Red + blank
+
+_red2: .db $76 $77 ; overlaps into
+_red1: .db $7e $7f ; overlaps into
+_blue: .db $76 $77 $80 $81
+
+_clearLights:
+  ld a, $a ; Blank
+  ld ($c064), a ; _RAM_C064_TextTrigger
+
+  ; Now we want to clear all sorts of stuff...
+  ld hl, TileMapWriteAddress(1, 8) - $4000 ; source
+  ld de, TileMapWriteAddress(2, 8) ; dest
+  ld bc, (32-5)*256 + 2 ; cols, rows
+  call _copyTilemap
+
+  ; Now the lights themselves...
+  ; hl is at a good place
+  push hl
+    ld de, TileMapWriteAddress(2, 10) ; dest
+    ld bc, 4 * 256 + 5 ; cols, rows
+    push bc
+      call _copyTilemap
+    pop bc
+  pop hl
+  ld de, TileMapWriteAddress(25, 10) ; dest
+  call _copyTilemap
+
+  ; hl is at a good place
+  push hl
+    ld de, TileMapWriteAddress(3, 15) ; dest
+    ld bc, 2 * 256 + 5 ; cols, rows
+    push bc
+      call _copyTilemap
+    pop bc
+  pop hl
+  ld de, TileMapWriteAddress(26, 15) ; dest
+  ; fall through and return
+
+_copyTilemap:
+  ; Copy b rows from hl to de (VRAM addresses), writing c columns
+--:
+  push bc
+    rst $18 ; Set read address
+    push hl
+      ; Read it in (two bytes)
+      ld c, $be
+      in h, (c)
+      in l, (c)
+      ; Set write address
+      ex de, hl
+      rst $18
+      ex de, hl
+      ; Write it out b times
+-:    out (c), h
+      out (c), l
+      djnz -
+    pop hl
+    ; Now go down one row for both source and dest
+    ex de, hl
+    call _nextRow
+    ex de, hl
+    call _nextRow
+  pop bc
+  ; And repeat
+  dec c
+  jr nz, --
+  ret
+.ends

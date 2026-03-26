@@ -78,8 +78,8 @@ _RAM_C045_ db
 
 .enum $C048 export
 _RAM_C048_ db
-_RAM_C049_ db
-_RAM_C04A_ db
+_RAM_C049_StartLightPhase db
+_RAM_C04A_StartLightTimer db
 _RAM_C04B_BackgroundIndex db
 .ende
 
@@ -562,7 +562,7 @@ _LABEL_10D_:
 	ld a, (_RAM_C000_GameState)
 	and $04
 	jr nz, +
-	call _LABEL_3659_
+	call _LABEL_3659_DrawStartLights
 	call _LABEL_6D7_TurnScreenOn
 	rst $08	; _LABEL_8_WaitForVBlankAndClearPauseFlag
 	call _LABEL_2509_
@@ -571,7 +571,7 @@ _LABEL_10D_:
 	ld a, (_RAM_C015_HaveDoneColdStart)
 	or a
 	jp nz, _LABEL_BE_
-	ld a, (_RAM_C049_)
+	ld a, (_RAM_C049_StartLightPhase)
 	or a
 	jr nz, -
 +:
@@ -646,7 +646,7 @@ _LABEL_1A0_VBlankHandler:
     call _LABEL_38A2_UpdateDistance
     call _LABEL_2446_UpdateSpeedDisplay
     call _LABEL_2475_UpdateTimeLeft
-    call _LABEL_3686_
+    call _LABEL_3686_UpdateStartLights
     call _LABEL_373C_UpdateGearDisplay
     ld hl, _RAM_C078_MessageFlashFrameTimer
     ld a, (hl)
@@ -1713,7 +1713,7 @@ _LABEL_A26_:
   ; bc = negated top speed for this gear
 	ld hl, (_RAM_C31A_SpeedMiddle)
 	add hl, bc ; Check for top speed
-	ld bc, $FF00 ; -255
+	ld bc, $FF00 ; -256
 	jr c, + ; Skip if over top speed
 	ld a, (_RAM_C316_PlayerControls)
 	bit 5, a ; Button 2
@@ -3514,7 +3514,7 @@ _LABEL_2475_UpdateTimeLeft:
 	bit 5, a
 	jr nz, +
 	dec hl ; point to _RAM_C00C_TimeLeftFrameCounter
-	ld a, (_RAM_C049_)
+	ld a, (_RAM_C049_StartLightPhase)
 	or a
 	ret nz
 	dec (hl)
@@ -5067,35 +5067,35 @@ _DATA_3646_: ; Score bonuses?
 .db $00, $00, $01
 .db $00, $00, $00, $30
 
-_LABEL_3659_:
+_LABEL_3659_DrawStartLights:
 	ld hl, $7B84
-	ld de, _DATA_36DD_
+	ld de, _DATA_36DD_Tilemap_StartLights
 	ld bc, $0207
 	call _LABEL_3708_EmitTilemapRectangle
 	ld hl, $7BB6
-	ld de, _DATA_36DD_
+	ld de, _DATA_36DD_Tilemap_StartLights
 	ld bc, $0207
 	call _LABEL_3708_EmitTilemapRectangle
 	ld a, $04
-	ld (_RAM_C049_), a
-	ld a, $AE
-	ld (_RAM_C04A_), a
+	ld (_RAM_C049_StartLightPhase), a
+	ld a, $AE ; Initial counter before lights come on
+	ld (_RAM_C04A_StartLightTimer), a
 	ld a, $05 ; Stage 1
 	ld (_RAM_C064_TextTrigger), a
 	ld a, $86 ; race start
 	ld (_RAM_C100_SoundTrigger), a
 	ret
 
-_LABEL_3686_:
-	ld a, (_RAM_C049_)
+_LABEL_3686_UpdateStartLights:
+	ld a, (_RAM_C049_StartLightPhase)
 	or a
 	ret z
-	ld hl, _RAM_C04A_
+	ld hl, _RAM_C04A_StartLightTimer
 	dec (hl)
 	ret nz
-	ld (hl), $30
+	ld (hl), $30 ; Time between light changes
 	dec a
-	ld (_RAM_C049_), a
+	ld (_RAM_C049_StartLightPhase), a
 	jp z, +
 	dec a
 	ld c, a
@@ -5104,7 +5104,7 @@ _LABEL_3686_:
 	add a, c
 	ld l, a
 	ld h, $00
-	ld de, _DATA_36F9_
+	ld de, _DATA_36F9_LightTilemaps
 	add hl, de
 	ld c, (hl)
 	inc hl
@@ -5130,37 +5130,47 @@ _LABEL_3686_:
 	call _LABEL_3708_EmitTilemapRectangle
 	ret
 
-+:
++:; Counter got to 0, clear the items
 	ld hl, $7B84
 	ld de, $0100
 	ld bc, $0207
-	call _LABEL_3723_
+	call _LABEL_3723_FillTilemapRect
 	ld hl, $7BB6
 	ld bc, $0207
-	call _LABEL_3723_
+	call _LABEL_3723_FillTilemapRect
 	ld a, $0A ; 27 spaces
 	ld (_RAM_C064_TextTrigger), a
 	ret
 
 ; Data from 36DD to 36F2 (22 bytes)
-_DATA_36DD_:
-.db $74, $75, $78, $79, $7E, $7F, $80, $81, $78, $79, $84, $85, $86, $87, $76, $77
-.db $78, $79, $7A, $7B, $7C, $7D
+_DATA_36DD_Tilemap_StartLights:
+.db $74, $75 ; top
+.db $78, $79 ; top light off
+.db $7E, $7F ; middle light top off
+.db $80, $81 ; middle light bottom off
+.db $78, $79 ; bottom light off
+.db $84, $85 ; leg
+.db $86, $87 ; foot
 
-; 1st entry of Pointer Table from 36FA (indexed by _RAM_C049_)
-; Data from 36F3 to 36F8 (6 bytes)
-_DATA_36F3_:
-.db $7E, $7F, $80, $81, $82, $83
+_DATA_36EB_TilemapLight1:
+.db $76, $77 ; top light on
+
+_DATA_36ED_TilemapLight2:
+.db $78, $79 ; top light off
+.db $7A, $7B ; middle light top on
+.db $7C, $7D ; middle light bottom on
+
+_DATA_36F3_TilemapLight3:
+.db $7E, $7F ; middle light top off
+.db $80, $81 ; middle light bottom off
+.db $82, $83 ; blue light on
 
 ; Data from 36F9 to 36F9 (1 bytes)
-_DATA_36F9_:
-.db $03
-
-; Pointer Table from 36FA to 3701 (4 entries, indexed by _RAM_C049_)
-.dw _DATA_36F3_, $7C04, $ED03, _RAM_C436_
-
-; Data from 3702 to 3707 (6 bytes)
-.db $7B, $01, $EB, $36, $C4, $7B
+_DATA_36F9_LightTilemaps:
+.table byte, word, byte, byte
+.row 3, _DATA_36F3_TilemapLight3, $04, $7C ; Middle light off + bottom light on
+.row 3, _DATA_36ED_TilemapLight2, $C4, $7B ; Top light off + middle light on
+.row 1, _DATA_36EB_TilemapLight1, $C4, $7B ; Top light on
 
 _LABEL_3708_EmitTilemapRectangle:
   ; Emit b bytes from de to VRAM address hl
@@ -5187,7 +5197,7 @@ _LABEL_3708_EmitTilemapRectangle:
 	jr nz, _LABEL_3708_EmitTilemapRectangle
 	ret
 
-_LABEL_3723_:
+_LABEL_3723_FillTilemapRect:
 	push bc
 	rst $18	; VDPAddressToHL
 -:
@@ -5206,7 +5216,7 @@ _LABEL_3723_:
 	adc a, $00
 	ld h, a
 	dec c
-	jr nz, _LABEL_3723_
+	jr nz, _LABEL_3723_FillTilemapRect
 	ret
 
 _LABEL_373C_UpdateGearDisplay:
