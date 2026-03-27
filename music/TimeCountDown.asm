@@ -12,10 +12,10 @@ TimeCountDown:
 .ends
 .section "TimeCountDownCh0" free
 TimeCountDownCh0:
-.db 🎵D7, 2
+.db 🎵D♯6, 2
   SoundVolume(13)
-.db 🎵D7, 2
+.db 🎵D♯6, 2
   SoundVolume(11)
-.db 🎵D7, 3
+.db 🎵D♯6, 3
   SoundEndMask($03)
 .ends

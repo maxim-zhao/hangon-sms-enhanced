@@ -1657,7 +1657,7 @@ UpdateStartLights:
   ld hl, $c04a ; _RAM_C04A_StartLightTimer
   dec (hl)
   ret nz
-  ld (hl), 48 ; $30 ; Time between light changes
+  ld (hl), 60 ; $30 ; Time between light changes
   dec a
   ld ($c049), a ; _RAM_C049_StartLightPhase
   jr z, _clearLights

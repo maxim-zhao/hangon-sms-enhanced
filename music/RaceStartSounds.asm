@@ -16,28 +16,26 @@ RaceStartSoundsCh0:
 -:
 .db 🎵hi2, 12
   SoundLoop(0, 14, -)
-.db 🎵hi2, 6
   SoundEnvelope(1)
-.db 🎵A5, 6
-  SoundEnvelope(2)
--:
-.db 🎵hi2, 12
-  SoundLoop(0, 3, -)
-.db 🎵hi2, 6
-  SoundEnvelope(1)
-.db 🎵A5, 6, 🎵rest, 36, 🎵A6, 48
+.db 🎵A4, 15, 🎵rest, 45, 🎵A4, 15 🎵rest, 45, 🎵A5, 30, 🎵rest
   SoundEndMask($00)
 .ends
 .section "RaceStartSoundsCh1" free
 RaceStartSoundsCh1:
 -:
 .db 🎵rest, 1, 🎵hi1, 11
-  SoundLoop(0, 19, -)
-.db 🎵rest, 37
+  SoundLoop(0, 14, -)
+.db 🎵rest, 1
   SoundEnvelope(1)
+  -:
   SoundPitchBendOn
-.db 🎵A6, -1, 1
+.db 🎵A4, -1, 1
   SoundPitchBendOff
-.db 47
+.db 14, 🎵rest 45
+  SoundLoop(0, 2, -)
+  SoundPitchBendOn
+.db 🎵A5, -1, 1
+  SoundPitchBendOff
+.db 30, 🎵rest
   SoundEndMask($00)
 .ends
