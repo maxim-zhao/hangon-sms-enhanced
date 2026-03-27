@@ -29,6 +29,7 @@ What is changed?
 - Redrawn background art
 - Road and scenery colours changed
 - Rearranged HUD to more closely match the arcade game
+- Race start redrawn to be similar to the arcade game
 - New checkpoint SFX and text
 - Split times are shown at each checkpoint, with frame accuracy
 - Motorcycle acceleration is now smoothly varying with speed
