@@ -1,13 +1,13 @@
 ; Simple 32KB memory map
 .memorymap
-slotsize $8000
+slotsize $c000
 slot 0 $0000
 defaultslot 0
 .endme
 
 .rombankmap
 bankstotal 1
-banksize $8000
+banksize $c000
 banks 1
 .endro
 
@@ -330,7 +330,7 @@ RoadPaletteLoader:
 -:ld (hl), a
   inc hl
   djnz -
-  ld a, $3f ; white
+  ld a, %101010 ;$3f ; white
   ld b, 4
 -:ld (hl), a
   inc hl
