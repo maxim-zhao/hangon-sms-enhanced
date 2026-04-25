@@ -1,15 +1,13 @@
 ; This disassembly was created using Emulicious (https://www.emulicious.net)
 .MEMORYMAP
-SLOTSIZE $4000
+SLOTSIZE $8000
 SLOT 0 $0000
-SLOT 1 $4000
-SLOT 2 $8000
-DEFAULTSLOT 2
+DEFAULTSLOT 0
 .ENDME
 .ROMBANKMAP
-BANKSTOTAL 2
-BANKSIZE $4000
-BANKS 2
+BANKSTOTAL 1
+BANKSIZE $8000
+BANKS 1
 .ENDRO
 
 .enum $C000 export
@@ -170,12 +168,12 @@ envCounter          db  ; +13 ; index into current envelope
 b14 db ; unused
 PSGTone             dw  ; +15-16
 pitchBend           db  ; +17
-counterSlots        dsb 15 ; +18 Slots for counters for $EA
+counterSlots        dsb 14 ; +18 Slots for counters for $EA
 .ENDST
 
 .enum $c110 export
 _RAM_C110_Voices instanceof Voice 14 ; 14*32 bytes up to c23f?
-
+.ende
 ; Address Voice Usage
 ; c110       1  Engine tone 1
 ; c130       2  Engine tone 2
@@ -192,7 +190,7 @@ _RAM_C110_Voices instanceof Voice 14 ; 14*32 bytes up to c23f?
 ; c290      13  Music tone 3 + explosion noise
 ; c2b0      14  Unused SFXes
 
-.enm $C2F0 export
+.enum $C2F0 export
 _RAM_C2F0_CurrentCourseSegment db
 _RAM_C2F1_ db
 _RAM_C2F2_ db
@@ -395,7 +393,7 @@ _LABEL_8_WaitForVBlankAndClearPauseFlag:
 
 VDPAddressToHL:
 	ld a, l
-	rout (Port_VDPAddress), a
+	out (Port_VDPAddress), a
 	ld a, h
 	out (Port_VDPAddress), a
 	ret
@@ -692,7 +690,7 @@ _LABEL_237_:
     ld hl, $7C24
     rst $18	; VDPAddressToHL
     ld a, (_RAM_C4C0_Level)
-    add a, "1" ; $31
+    add a, '1' ; $31
     out (Port_VDPData), a
 +:
     call _LABEL_790_ReadControls
@@ -872,7 +870,7 @@ _LABEL_37E_LineInterruptHandler:
 	ret
 
 ; Executed in RAM at 4e5
-+:  ld a, (_RAM_C500_HScrollValues + $51)
++:  ld a, (_RAM_C051_XScroll_BackgroundScenery)
     neg
     out (Port_VDPAddress), a
     ld a, $88 ; -> H scroll
@@ -1060,24 +1058,23 @@ _LABEL_47C_TitleScreenLoop:
 	ret
 
 .asciitable
-; White letters/numbers only
-  ' '     = $20
-  '1'     = $2e
-  '2'     = $2f
-  '!'     = $3a
-  '-'     = $3b
-  '3'     = $3c
-  '4'     = $40
-  'A'-'I' = $41
-  '&'     = $4a
-  'K'-'P' = $4b
-  'R'-'Y' = $52
-  's'     = $5a
-  't'     = $5b
-  'n'     = $5c
-  'd'     = $5d
-  'r'     = $5e
-  'h'     = $5f
+; Yellow letters/numbers only
+  map ' '     = $20
+  map '0' to '9' = $30
+  ;map '1'     = $2e
+  ;map '2'     = $2f
+  map '!'     = $3a
+  map '-'     = $3b
+  ;map '3'     = $3c
+  ;map '4'     = $40
+  map 'A' to 'P' = $41
+  map 'R' to 'Y' = $52
+  map 's'     = $5a
+  map 't'     = $5b
+  map 'n'     = $5c
+  map 'd'     = $5d
+  map 'r'     = $5e
+  map 'h'     = $5f
 .enda
 
 ; Data from 4D8 to 55C (133 bytes)
@@ -1091,14 +1088,14 @@ _DATA_4D8_TitleScreenText:
 .dw _DATA_550_, $7DB4
 .dw _DATA_556_, $78F2
 .dw _DATA_55A_, $7CAE
-_DATA_4fc_: .db 9, "PUSH START BUTTON", 0
-_DATA_50F_: .db 9, "LEVEL", 0
-_DATA_516_: .db 9, "HI-SCORE", 0
-_DATA_520_: .db 9, "ORIGINAL GAME ", $AE, " ", $AF, $B0, $B1, $B2, 0
-_DATA_536_: .db 9, "REPROGRAMMED GAME ", $AE, " ", $AF, $B0, $B1, $B2, 0
-_DATA_550_: .db 1, "1985", 0
-_DATA_556_: .db 1, $B3, $B4, 0 ; "TM" on logo
-_DATA_55A_: .db 9, "0", 0 ; High score trailing digit
+_DATA_4fc_: .asc 9, "PUSH START BUTTON", 0
+_DATA_50F_: .asc 9, "LEVEL", 0
+_DATA_516_: .asc 9, "HI-SCORE", 0
+_DATA_520_: .asc 9, "ORIGINAL GAME ", $AE, " ", $AF, $B0, $B1, $B2, 0
+_DATA_536_: .asc 9, "REPROGRAMMED GAME ", $AE, " ", $AF, $B0, $B1, $B2, 0
+_DATA_550_: .asc 1, "1985", 0
+_DATA_556_: .asc 1, $B3, $B4, 0 ; "TM" on logo
+_DATA_55A_: .asc 9, "0", 0 ; High score trailing digit
 
 ; Data from 55D to 5FC (160 bytes)
 _DATA_55D_Tilemap_HangOnLogo:
@@ -1590,7 +1587,8 @@ _DATA_88C_Road:
 .db $25, $00, $00, $00, $26, $27, $28
 .dsb 10, $20
 .db $29, $00, $00, $2A, $2B, $2C
-.dsb 11, $20, $2D
+.dsb 11, $20
+.db $2D
 
 ; Data from 957 to 9D4 (126 bytes)
 _DATA_957_HUDTilemap:
@@ -1624,7 +1622,7 @@ _LABEL_9D5_DrawRoad:
 	jr nz, --
   ; Repeat but now it's mirrored for the other side
 	ld hl, $7DDE
-	ld de, _DATA_956_
+	ld de, _DATA_957_HUDTilemap-1
 	ld c, $0C
 --:
 	rst $18	; VDPAddressToHL
@@ -2497,7 +2495,7 @@ AccelerationTable:
 ; The data is very coarse, though.
 _DATA_1033_Acceleration_TopGear:
 .dsb 60, 20 ;  0..59 km/h: 20/256 km/h/frame
-.dsb 30, 25 ; 60..89 km/h: 20/256 km/h/frame
+.dsb 30, 35 ; 60..89 km/h: 35/256 km/h/frame
 ; runs into
 _DATA_108D_Acceleration_MiddleGear:
 .dsb 20, $23
@@ -2651,7 +2649,7 @@ _DATA_137E_RoadEdgesPaletteData: ; Red and white
 _DATA_138D_WhiteLinesPaletteData: ; Road and white
 .db $14, $3F, $3F, $3F, $3F, $14, $14, $14
 
-$00, $2A, $00, $2A, $00, $2A, $00
+.db $00, $2A, $00, $2A, $00, $2A, $00
 _DATA_139C_TyrePaletteData: ; Black and light grey
 .db $2A, $00, $2A, $00, $2A, $00, $2A, $00
 
@@ -3590,7 +3588,7 @@ _DATA_24DC_TimeDisplayTileIndices:
 
 _LABEL_24F0_WriteDigitBToVDP:
 	ld a, b
-	add a, "0" ; $30
+	add a, '0' ; $30
 	out (Port_VDPData), a
 	push af
 	pop af
@@ -4950,12 +4948,12 @@ _LABEL_3532_DrawSkyTilemap:
 ; Data from 3544 to 35C5 (130 bytes)
 _DATA_3544_CloudsTilemap:
 .db 9, "   ", $88, $89, $8A, $8B, $8C, $20, $20, $91, $92, $93, $94
-.dsb 21, " "
+.dsb 21, ' '
 .db $8D, $8E, $8F, $90, $20, $20, $20, $95, $96, $97, $98, $99, $20, $20, $91, $92
 .db $93, $94
-.dsb 28, " "
+.dsb 28, ' '
 .db $95, $96, $97, $98, $99, $20, $20, $20, $20, $20, $88, $89, $8A, $8B, $8C
-.dsb 27, " "
+.dsb 27, ' '
 .db $8D, $8E, $8F, $90, $20, 0
 
 _LABEL_35C6_:
@@ -5041,11 +5039,11 @@ _LABEL_3618_DrawBCD:
 	jr nz, +
 	cp c
 	jr nz, +
-	ld a, " " ; $20
+	ld a, ' ' ; $20
 	jr ++
 
 +:
-	add a, "0" ; $30
+	add a, '0' ; $30
 	ld c, a
 ++:
 	out (Port_VDPData), a
@@ -5397,7 +5395,7 @@ _DATA_3839_RoadsideArtLocations:
 .dw _RAM_C700_RAMTiles+32*0  ; $c700, pillars
 .dw _RAM_C700_RAMTiles+32*12 ; $c880, bushes
 .dw _RAM_C700_RAMTiles+32*28 ; $ca80, cacti
-.dw _RAM_C700_RAMTiles+32*32 ; $cb00, lamp posts
+.dw _RAM_C700_RAMTiles+32*50 ; $cd40, lamp posts
 .dw _RAM_C700_RAMTiles+32*0  ; $c700, pillars
 
 _LABEL_3843_MaybeReloadBikeSprites:
@@ -5908,7 +5906,7 @@ _DATA_3CA9_EmptySkyTilemap:
 .db 9 ; High byte
 
 _DATA_3CAA_BlankBackground:
-.dsb 192, " "
+.dsb 192, ' '
 
 .db 0
 
@@ -6061,7 +6059,7 @@ _LABEL_3E4B_MaybeDrawText:
 _DATA_3E99_TextTable:
 ; Data address, VDP address
 .dw _DATA_3EC1_GameOverText,                TileMapWriteAddress(11, 7)
-.dw _DATA_3ECB_CongratulationsText,         TileMapWriteAddress(9, 7)
+.dw _DATA_3ECB_CongratulationsText,         TileMapWriteAddress(8, 7)
 .dw _DATA_3EDC_ChallengeTheNextCourseText,  TileMapWriteAddress(3, 7)
 .dw _DATA_3EF6_32SpacesText,                TileMapWriteAddress(0, 7)
 .dw _DATA_3F17_Stage1Text,                  TileMapWriteAddress(6, 7)
@@ -6082,13 +6080,17 @@ _DATA_3EF6_32SpacesText:
 _DATA_3EFB_27SpacesText:
 .asc "                           ", 0
 _DATA_3F17_Stage1Text:
-.asc "1st STAGE -CIRCUIT-", 0
+.db $2e ; '1'
+.asc "st STAGE -CIRCUIT-", 0
 _DATA_3F2B_Stage2Text:
-.asc "2nd STAGE -SEASIDE-", 0
+.db $2f ; '2'
+.asc "nd STAGE -SEASIDE-", 0
 _DATA_3F3F_Stage3Text:
-.asc "3rd STAGE -MONUMENT VALLEY-", 0
+.db $3c ;'3'
+.asc "rd STAGE -MONUMENT VALLEY-", 0
 _DATA_3F5B_Stage4Text:
-.asc "4th STAGE -CITY NIGHT-", 0
+.db $40 ; '4'
+.asc "th STAGE -CITY NIGHT-", 0
 _DATA_3F72_Stage5Text:
 .asc "LAST STAGE -CIRCUIT-", 0
 
@@ -6327,7 +6329,7 @@ _LABEL_410A_SoundFunctionEnd:
 
 _LABEL_4111_SoundFunction_Engine:
 	call _LABEL_461C_ResetChannels11To14
-	ld a, %01110111 ; $E7 ; Channel 3, volume 7
+	ld a, %11100111 ; $E7 ; Channel 3, volume 7
 	out (Port_PSG), a
 	ld a, $88 ; Enabled
 	ld (_RAM_C110_Voices.3.flags), a ; $c150
@@ -6649,7 +6651,7 @@ _LABEL_43C0_CheckForNewSoundTrigger:
 	ld c, (hl) ; Store in BC
 	inc hl
 	ld b, (hl)
-	ld de, _DATA_4401_MusicLoadFunctionLookup - _DATA_43E1_MusicDataLookup + 1 ; $001F ; Then in here
+	ld de, _DATA_4401_MusicLoadFunctionLookup - _DATA_43E1_MusicDataLookup - 1 ; $001F ; Then in here
 	add hl, de
 	ld a, (hl)
 	inc hl
@@ -6725,7 +6727,8 @@ _LABEL_4441_LoadMusicVoice14:
 	ld b, (hl) ; B = 1st byte song data = number of voices for this song
 	inc hl  ; and now HL points to the data for the first voice in the song data structure
 _LABEL_444B_LoadVoiceData:
--:push bc
+--:
+  push bc
     ld bc, $0009  ; copy 9 bytes of voice data to the start of the voice buffer
     ldir
     ld a, _sizeof_Voice ; Initialise stack offset to end of struct
@@ -6740,7 +6743,7 @@ _LABEL_444B_LoadVoiceData:
     inc de
     djnz -
 	pop bc
-	djnz -  ; and load data for next voice
+	djnz -- ; and load data for next voice
 
 _LABEL_4463_NoSongDataToLoad:
 	ld a, $80 ; we are done buffering song data for the channels, so set request byte to $80 so we don't reload the song -22ch frame
@@ -6852,7 +6855,7 @@ ProcessToneIndex:
 	ld (ix+Voice.PSGTone+1), a
 	bit 5, (ix+Voice.flags)
 	jr z, _bit5Zero
-_readPitchBend:
+_readPitchBend_:
 	ld a, (de)  ; Next byte is a bend value, if enabled
 	inc de
 	ld (ix+Voice.pitchBend), a
@@ -6928,7 +6931,7 @@ _LABEL_4575_SoundRoutineE2:
 
 _LABEL_4579_SoundRoutineE4:
 ; E4: set noise to white tone2 mode
-	ld a, $11100111 ; $E7
+	ld a, %11100111 ; $E7
 +:
 	out (Port_PSG), a
 	dec de ; No data byte so undo increment
@@ -7008,7 +7011,7 @@ _LABEL_45D0_SoundRoutineEA:
 ; EA xx yy zzzz: loop to zzzz y times, using slot x to count
 	ld a, (de) ; get byte
 	inc de
-	add a, Voice.slots ; $12 ; add 18 -> counting slots
+	add a, Voice.counterSlots ; $12 ; add 18 -> counting slots
 	ld c, a
 	ld b, $00
 	push ix
@@ -7242,6 +7245,89 @@ _DATA_4640_ToneTable:
 .dw $0005 ; 22372Hz
 .db $ff
 
+.macro ChannelHeader args flags, CommandHighBits, b2, dataPtr, toneOffset, b6, envelope, volume
+.db flags, CommandHighBits, b2
+.dw dataPtr
+.db toneOffset, b6, envelope, volume
+.endm
+
+; Macros for the in-track commands
+
+; Set the channel volume
+.macro SoundVolume args level
+.db $E0, level
+.endm
+
+; End the track. Not sure what the mask values mean.
+.macro SoundEndMask args mask
+.db $E1, mask
+.endm
+
+; PSG3 will now play 1/16 bass driven by PSG2
+.macro SoundPeriodicTone2
+.db $E2
+.endm
+
+; Set the volume envelope for the channel
+.macro SoundEnvelope args index
+.db $E3, index
+.endm
+
+; PSG3 will now play noise driven by PSG2
+.macro SoundWhiteTone2
+.db $E4
+.endm
+
+; Do a jump, useful for looping tracks
+.macro SoundJump args offset
+.db $E5
+.dw offset
+.endm
+
+; Play a sub-track that is shared in multiple places.
+; The sub-track must end with SoundReturn.
+; Can be nested, but not too deep!
+.macro SoundCall args offset
+.db $E6
+.dw offset
+.endm
+
+; End of a called sub-track
+.macro SoundReturn
+.db $E7
+.endm
+
+; Enable pitch bend
+.macro SoundPitchBendOn
+.db $E8
+.endm
+
+; Disable pitch bend
+.macro SoundPitchBendOff
+.db $E9
+.endm
+
+; Loop a fixed number of times.
+; Pick a slot not already in use for looping, start at 0
+.macro SoundLoop args slot, count, address
+; EA xx yy zzzz: jump to zzzz y times, using slot x to count, then continue
+.db $ea, slot, count
+.dw address
+.endm
+
+; Change track transposition. This adds on to the current transposition.
+.macro SoundTranspose args semitones
+.db $eb, semitones
+.endm
+
+; No macros for ec, ed as I don't know how they work... and the game doesn't use them
+
+; Definitions for the channel high three bits
+.define PSG0 %10000000 ; $80
+.define PSG1 %10100000 ; $a0
+.define PSG2 %11000000 ; $c0
+.define PSG3 %11100000 ; $e0
+
 ; Data from 46CB to 4727 (93 bytes)
 _DATA_46CB_Low10VoiceInitialisationData:
 ;               flags       b2,     dataPtr                       envelope,
@@ -7290,7 +7376,7 @@ _DATA_4728_OvertakeHi1:
   SoundVolume(11)
   SFX($19c, 4) 
   SoundPitchBendOn
-  SFXbend($19f, +1, 4) 
+  SFXBend($19f, +1, 4) 
   SoundPitchBendOff
 -:SFX($19b, 10) 
   SFX($19c, 10) 
@@ -7328,9 +7414,9 @@ _DATA_4770_OvertakeHi2:
   SoundPitchBendOn
   SFXBend($194, +1, 2)
   SoundPitchBendOff
-  SFX($192, 8)
+-:SFX($192, 8)
   SFX($191, 8)
--:SoundJump(-)
+  SoundJump(-)
 ; data ends at $4793
 
 _DATA_4794_OvertakeLo2:
@@ -7342,7 +7428,7 @@ _DATA_4794_OvertakeLo2:
   SoundVolume(7)
   SFX($1c8, 8)
   SoundVolume(5)
-  SFX($1c8, 10)
+  SFX($1c7, 10)
   SoundVolume(3)
   SFX($1c9, 12)
   SoundVolume(2)
@@ -7566,52 +7652,6 @@ _DATA_488D_Envelope8:
 ; ######...
 ; ######...
 ; ######...
-
-.macro ChannelHeader args flags, CommandHighBits, b2, dataPtr, toneOffset, b6, envelope, volume
-.db flags, CommandHighBits, b2
-.dw dataPtr
-.db toneOffset, b6, envelope, volume
-.endm
-
-.macro SoundVolume args level
-.db $E0, level
-.endm
-
-.macro SoundEndMask args mask
-.db $E1, index
-.endm
-
-.macro SoundEnvelope args index
-.db $E3, index
-.endm
-
-.macro SoundCall args offset
-.db $E6
-.dw offset
-.endm
-
-.macro SoundReturn
-.db $E7
-.endm
-
-.macro SoundPitchBendOn
-.db $E8
-.endm
-
-.macro SoundPitchBendOff
-.db $E9
-.endm
-
-.macro SoundLoop args slot, count, address
-; EA xx yy zzzz: call zzzz every y'th time, using slot x to count
-.db $ea, slot, count
-.dw address
-.endm
-
-.define PSG0 %10000000 ; $80
-.define PSG1 %10100000 ; $a0
-.define PSG2 %11000000 ; $c0
-.define PSG3 %11100000 ; $e0
 
 _DATA_4891_Track86_RaceStart:
 .db 2 ; channels
@@ -8392,22 +8432,22 @@ _LABEL_4FC9_:
 
 ; Data from 4FE3 to 5F02 (3872 bytes)
 _DATA_4FE3_InGameTiles1:
-.incbin "Hang On (JP)_DATA_4FE3_InGameTiles1.inc"
+.incbin "DATA_4FE3_InGameTiles1.pscompr"
 ; Road, font, HUD, clouds, mountains
 
 ; Data from 5F03 to 6A47 (2885 bytes)
 _DATA_5F03_InGameTiles2:
-.incbin "Hang On (JP)_DATA_5F03_InGameTiles2.inc"
+.incbin "DATA_5F03_InGameTiles2.pscompr"
 ; Motorcycles, GO!, ..?
 
 ; Data from 6A48 to 7588 (2881 bytes)
 _DATA_6A48_InGameTiles3:
-.incbin "Hang On (JP)_DATA_6A48_InGameTiles3.inc"
+.incbin "DATA_6A48_InGameTiles3.pscompr"
 ; Poles, explosion, ..?
 
 ; Data from 7589 to 78D4 (844 bytes)
 _DATA_7589_TitleScreenTiles:
-.incbin "Hang On (JP)_DATA_7589_TitleScreenTiles.inc"
+.incbin "DATA_7589_TitleScreenTiles.pscompr"
 ; Hang On logo, Mark III logo, Sega logo
 
 ; Pointer Table from 78D5 to 7904 (24 entries, indexed by _RAM_C010_Course)
